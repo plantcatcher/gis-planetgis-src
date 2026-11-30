@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球火箭发射基地分布图 · 互动地图</title>
+  <meta name="description" content="一张能回放的全球火箭发射场版图——46 座轨道发射场、21 个国家与地区、1957—2026 年启用历程。拖动时间轴看发射塔架如何从拜科努尔铺到赤道、海岸与海上平台。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <h1>全球火箭发射基地分布图</h1>
+    <p class="sub">46 座轨道发射场 · 21 个国家与地区 · 1957—2026 启用历程</p>
+  </div>
+
+  <!-- 当前年份启用情况 -->
+  <div class="champ-banner" id="champ-banner">
+    <span class="cb-trophy">✦</span>
+    <div class="cb-text">
+      <div class="cb-line1"><b id="cb-year">2026</b> · 截至本年 · <span id="cb-edition">已启用 46 座场</span></div>
+      <div class="cb-line2">本年新增 <span id="cb-champion">—</span><i id="cb-detail">—</i></div>
+    </div>
+    <span class="cb-apps" id="cb-apps">25 座现役</span>
+  </div>
+
+  <!-- 左侧发射场目录（移动端为底部抽屉） -->
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起目录" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <h2 id="panel-title">发射场目录 / 历史排行</h2>
+      <button class="panel-close" id="panel-close" aria-label="收起目录">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-nations">–</b><span>已启用场</span></div>
+      <div><b id="stat-golds">–</b><span id="stat-golds-label">累计发射</span></div>
+      <div><b id="stat-teams">–</b><span>现役场</span></div>
+      <div><b id="stat-year">2026</b><span>最新年份</span></div>
+    </div>
+    <div class="panel-tools">
+      <div class="pt-group">
+        <span class="pt-label">统计口径</span>
+        <div class="mode-seg" id="mode-seg">
+          <button class="mode-btn active" data-mode="cum" type="button">历史累计</button>
+          <button class="mode-btn" data-mode="now" type="button">2025 活跃</button>
+        </div>
+        <div class="era-filter" id="era-filter"><!-- JS 渲染图例 --></div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">运行状态</span>
+        <select class="prov-select" id="status-select"><!-- JS 渲染 --></select>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">国家 / 地区</span>
+        <select class="prov-select" id="country-select"><!-- JS 渲染 --></select>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">纬度带</span>
+        <select class="prov-select" id="lat-select">
+          <option value="all">全部纬度</option>
+          <option value="low">低纬（0—30°）</option>
+          <option value="mid">中纬（30—60°）</option>
+          <option value="high">高纬（60—90°）</option>
+        </select>
+      </div>
+    </div>
+    <div class="city-list" id="city-list"><!-- JS 渲染 --></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-rocket-launch-sites" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开发射场目录" aria-expanded="true">目录</button>
+
+  <!-- 右上角：搜索 + 底图/叠加设置 -->
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜索发射场 / 国家 / 火箭 / 英文" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>地形晕渲</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleProv" aria-pressed="true">国家版图</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">场站标注</button>
+          <button class="tool-btn" id="toggleGrid" aria-pressed="true">赤道与纬线</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">口径说明</span>
+        <span style="font-size:11px;color:var(--text-muted);line-height:1.6">发射次数取 Space Stats 截至 2026-10-31 的轨道级发射记录，不含亚轨道试飞与失败入轨任务。环大小表示全场历史累计次数，时间轴只控制「该场截至当年是否已启用」，不回放逐年发射量。2025 年次数取自《2025 年世界航天发射活动总结》表 1；同场区不同工位合并。坐标取场区代表点，海上平台与空射起飞地取代表位置。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部启用时间轴 -->
+  <div class="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="播放时间轴">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top"><span class="tl-year" id="tl-year">2026 年 · 已启用 46 座</span><span class="tl-cum" id="tl-cum">本年新增 <b>—</b></span></div>
+      <input type="range" class="tl-slider" id="tl-slider" min="0" max="69" step="1" value="69" />
+      <div class="tl-scale"><span>1957</span><span>1975</span><span>1993</span><span>2010</span><span>2026</span></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v2.js"></script>
+</body>
+</html>

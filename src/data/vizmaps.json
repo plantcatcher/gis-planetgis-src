@@ -3618,6 +3618,65 @@
         "desc": "[adcode, 名称, 类型, 省, 父级]，类型 county / special；供左侧实时搜索下拉使用"
       }
     ]
+  },
+  {
+    "slug": "world-rocket-launch-sites",
+    "entry": "/maps/world-rocket-launch-sites/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（坐标取发射场区代表点，非发射工位；海上平台、潜艇发射区与空射起飞地取代表位置；与 Esri 全球底图直接对齐，无偏移。国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界 choropleth、赤道与 ±30°/±60° 纬线）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "主源为 Space Stats「Orbital launches by launch sites」（2026-10-31 更新），逐场收录 46 座场、累计 7,423 次轨道级发射、首次与最近发射日期；不含亚轨道试飞与失败入轨任务。2025 年发射次数取自《2025 年世界航天发射活动总结》表 1（spacejournal.cn），同场区不同工位合并：卡角 82 + 肯尼迪 27 = 109，文昌 12 + 海南商业 9 = 21，黄海/海阳 7。肯尼迪航天中心 LC-39 计入 Cape Canaveral，不单列；Space Stats 对 Starbase 的首条入轨记录记在 2026-09-28，2025 年 5 次为星舰试飞，已单列在详情注记。坐标按公开地理资料整理为场区代表点，海上平台与空射起飞地有明显位置代表性限制，不用于精密定位。运行状态按最近轨道发射年判定：2025—2026 现役 25 座，2020—2024 低频 8 座，早于 2020 停用 13 座。构建脚本 _g/build_world_rocket_launch_sites.py。",
+    "updated": "2026-11-30",
+    "viewport": "全球取景：renderWorldCopies=true，可横向连续拖动，标注按 lng+k*360 投影三个副本；桌面 minZoom=1.5 / 初始 center=[-6,25] zoom=1.5；竖屏 minZoom=0 / 初始 zoom=0.15，center=[10,26]。时间轴 1957—2026 共 70 年，逐 year 切换国界 choropleth 与点位启用状态；环半径 ∝ √历史累计发射次数，口径固定在全历史，时间轴只控制「该场截至当年是否已启用」，不回放逐年发射量。面积大的版图用低饱和暗蓝铺底，只有头部国家进金色；视觉冲击交给环形节点与赤道线。默认不设右侧图例。",
+    "data": [
+      {
+        "file": "maps/world-rocket-launch-sites/data/sites.json",
+        "features": 46,
+        "desc": "发射场目录：46 座场（中文名、英文名、国家/地区、大洲、WGS84 代表点、首次与最近轨道发射日期、历史累计次数、2025 年次数、运行状态、主要火箭、注记），21 个国家与地区汇总，70 年逐年新增与累计启用索引；驱动左侧排行、状态/国家/纬度筛选、搜索、时间轴横幅与详情卡"
+      },
+      {
+        "file": "maps/world-rocket-launch-sites/data/sites.geojson",
+        "features": 46,
+        "desc": "发射场点（WGS84）：属性含 id / 中文名 / 英文名 / 国家 / 大洲 / firstYear / lastYear / launches / n2025 / status / rockets / note；环半径按 √历史累计次数或 √2025 次数切换，描边颜色按运行状态（现役金 / 低频青 / 停用灰）"
+      },
+      {
+        "file": "maps/world-rocket-launch-sites/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：构建期注入 g0—g69 逐年新增场数与 c0—c69 累计启用场数；运行期再补 y25（各国 2025 年发射次数），按口径与年份 setPaintProperty 切换字段，无需 setData。跨反子午线要素已切割"
+      }
+    ]
+  },
+  {
+    "slug": "world-rocket-launch-ranking",
+    "entry": "/maps/world-rocket-launch-ranking/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（国家与区域代表点用于排名节点与飞行定位，欧洲按区域代表点落在法国附近；与 Esri 全球底图直接对齐，无偏移。国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "2025 自然年。发射次数取《国际太空》2026-02-10《2025年全球航天发射统计分析》图 5，按火箭研制国归并，美国含其火箭在新西兰执行的 17 次：美国 198、中国 93、俄罗斯 17、欧洲 8、印度 5、日本 4、韩国 2、以色列 1、伊朗 1、澳大利亚 1，合计 330 次。入轨质量同图给出美国 2818 吨、中国 318 吨；其余国家质量为读图估算，并用 Jonathan McDowell / planet4589 的 2025 分组数据校验量级（RU 61.1、USA 2712、PRC 315.9、EUR 40.9、OTHER 64.2 吨，合计 3194 吨），估算项在界面标黄提示，只用于量级比较。质量指入轨载荷，不是火箭起飞质量。构建脚本 _g/build_world_rocket_launch_ranking.py。",
+    "updated": "2026-11-30",
+    "viewport": "全球取景：renderWorldCopies=true，可横向连续拖动，桌面 center=[-6,25] zoom=1.6，竖屏 center=[70,26] zoom=0.85；标注层按 lng+k*360（k=-1..1）投影三个世界副本。默认深色底图叠国界分级设色，环半径随当前指标增大（√量级近似），只有头部国家进金色。指标切换用 setPaintProperty 换字段，不重建图层。",
+    "data": [
+      {
+        "file": "maps/world-rocket-launch-ranking/data/countries.json",
+        "features": 10,
+        "desc": "国家与地区排名：中英文名、大洲、2025 发射次数、入轨质量、两项排名与占比、单次平均载荷、估算标记、代表点、成员国家与口径注记；驱动左侧双指标排行、搜索、详情卡与环节点"
+      },
+      {
+        "file": "maps/world-rocket-launch-ranking/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：构建期注入 rid（排名实体）、rl（发射次数）、rm（入轨质量）、rk / rkm（两项排名），欧洲实体覆盖法国、德国、意大利等成员国；指标切换只换 fill-color 表达式字段"
+      }
+    ]
   }
 ]
 }

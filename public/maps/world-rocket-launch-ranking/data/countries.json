@@ -1,0 +1,230 @@
+{
+ "meta": {
+  "year": 2025,
+  "totalLaunches": 330,
+  "totalMass": 3261,
+  "source": "《国际太空》2026-02-10《2025年全球航天发射统计分析》图5；planet4589 2025 年度数据",
+  "updated": "2026-11-30"
+ },
+ "countries": [
+  {
+   "id": "us",
+   "name": "美国",
+   "en": "United States",
+   "continent": "北美洲",
+   "launches": 198,
+   "mass": 2818,
+   "estimated": false,
+   "launchRank": 1,
+   "massRank": 1,
+   "launchShare": 60.0,
+   "massShare": 86.4,
+   "avgMass": 14.2,
+   "lng": -98.0,
+   "lat": 39.0,
+   "members": [
+    "美国"
+   ],
+   "note": "含美国火箭在新西兰执行的 17 次发射。猎鹰系列 165 次。"
+  },
+  {
+   "id": "cn",
+   "name": "中国",
+   "en": "China",
+   "continent": "亚洲",
+   "launches": 93,
+   "mass": 318,
+   "estimated": false,
+   "launchRank": 2,
+   "massRank": 2,
+   "launchShare": 28.2,
+   "massShare": 9.8,
+   "avgMass": 3.4,
+   "lng": 104.0,
+   "lat": 35.0,
+   "members": [
+    "中国"
+   ],
+   "note": "长征系列 69 次；海南商业航天发射场 9 次。"
+  },
+  {
+   "id": "ru",
+   "name": "俄罗斯",
+   "en": "Russia",
+   "continent": "欧洲",
+   "launches": 17,
+   "mass": 60,
+   "estimated": true,
+   "launchRank": 3,
+   "massRank": 3,
+   "launchShare": 5.2,
+   "massShare": 1.8,
+   "avgMass": 3.5,
+   "lng": 92.0,
+   "lat": 61.0,
+   "members": [
+    "俄罗斯"
+   ],
+   "note": "质量为读图估算；planet4589 同口径约 61.1 t。"
+  },
+  {
+   "id": "eu",
+   "name": "欧洲",
+   "en": "Europe",
+   "continent": "欧洲",
+   "launches": 8,
+   "mass": 20,
+   "estimated": true,
+   "launchRank": 4,
+   "massRank": 4,
+   "launchShare": 2.4,
+   "massShare": 0.6,
+   "avgMass": 2.5,
+   "lng": 2.0,
+   "lat": 48.0,
+   "members": [
+    "法国",
+    "德国",
+    "意大利",
+    "西班牙",
+    "荷兰",
+    "瑞典",
+    "挪威",
+    "芬兰",
+    "丹麦",
+    "波兰",
+    "奥地利",
+    "瑞士",
+    "比利时",
+    "葡萄牙",
+    "希腊",
+    "捷克",
+    "匈牙利",
+    "罗马尼亚",
+    "爱尔兰",
+    "卢森堡"
+   ],
+   "note": "区域合计。法国 7 次、德国 1 次；质量为读图估算。"
+  },
+  {
+   "id": "in",
+   "name": "印度",
+   "en": "India",
+   "continent": "亚洲",
+   "launches": 5,
+   "mass": 15,
+   "estimated": true,
+   "launchRank": 5,
+   "massRank": 5,
+   "launchShare": 1.5,
+   "massShare": 0.5,
+   "avgMass": 3.0,
+   "lng": 79.0,
+   "lat": 22.0,
+   "members": [
+    "印度"
+   ],
+   "note": "质量为读图估算。"
+  },
+  {
+   "id": "jp",
+   "name": "日本",
+   "en": "Japan",
+   "continent": "亚洲",
+   "launches": 4,
+   "mass": 15,
+   "estimated": true,
+   "launchRank": 6,
+   "massRank": 6,
+   "launchShare": 1.2,
+   "massShare": 0.5,
+   "avgMass": 3.8,
+   "lng": 138.0,
+   "lat": 37.0,
+   "members": [
+    "日本"
+   ],
+   "note": "质量为读图估算。H3 进入稳定发射阶段。"
+  },
+  {
+   "id": "kr",
+   "name": "韩国",
+   "en": "South Korea",
+   "continent": "亚洲",
+   "launches": 2,
+   "mass": 6,
+   "estimated": true,
+   "launchRank": 7,
+   "massRank": 7,
+   "launchShare": 0.6,
+   "massShare": 0.2,
+   "avgMass": 3.0,
+   "lng": 128.0,
+   "lat": 36.0,
+   "members": [
+    "韩国"
+   ],
+   "note": "质量为读图估算。含海外发射。"
+  },
+  {
+   "id": "il",
+   "name": "以色列",
+   "en": "Israel",
+   "continent": "亚洲",
+   "launches": 1,
+   "mass": 3,
+   "estimated": true,
+   "launchRank": 9,
+   "massRank": 9,
+   "launchShare": 0.3,
+   "massShare": 0.1,
+   "avgMass": 3.0,
+   "lng": 35.0,
+   "lat": 31.0,
+   "members": [
+    "以色列"
+   ],
+   "note": "质量为读图估算。"
+  },
+  {
+   "id": "ir",
+   "name": "伊朗",
+   "en": "Iran",
+   "continent": "亚洲",
+   "launches": 1,
+   "mass": 3,
+   "estimated": true,
+   "launchRank": 10,
+   "massRank": 10,
+   "launchShare": 0.3,
+   "massShare": 0.1,
+   "avgMass": 3.0,
+   "lng": 54.0,
+   "lat": 32.0,
+   "members": [
+    "伊朗"
+   ],
+   "note": "质量为读图估算。"
+  },
+  {
+   "id": "au",
+   "name": "澳大利亚",
+   "en": "Australia",
+   "continent": "大洋洲",
+   "launches": 1,
+   "mass": 3,
+   "estimated": true,
+   "launchRank": 8,
+   "massRank": 8,
+   "launchShare": 0.3,
+   "massShare": 0.1,
+   "avgMass": 3.0,
+   "lng": 134.0,
+   "lat": -25.0,
+   "members": [
+    "澳大利亚"
+   ],
+   "note": "质量为读图估算。本国火箭首次发射。"
+  }
+ ]
+}
