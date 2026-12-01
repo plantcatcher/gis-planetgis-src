@@ -72,6 +72,10 @@ const BANNER_300X250_1 = `<script>
 // SocialBar_1（32602733）：吸底条，直接注入主页面（不进 iframe）
 const SOCIAL_BAR_1 = `<script data-cfasync="false" src="https://bauval.org/14/2faadb9a864d07166ad67a209f50fe37"></script>`;
 
+// Smartlink_1（32602734）：伪装成站内卡片的"赞助商内容"链接，点进新页签跳广告落地页。
+// 放在知识库 / 资料下载列表页的第 7 个位置，明确标注广告。
+export const SMARTLINK_URL = 'https://araplhn.org/4/b634bba96203d0df5993c2bdb4121fb6';
+
 export const SLOTS: Record<SlotId, SlotUnit> = {
   // 知识库 / 互动地图详情页：正文结束、相关推荐之前（原生横幅）
   'detail-end': {

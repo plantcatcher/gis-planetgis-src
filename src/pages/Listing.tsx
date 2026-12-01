@@ -2,7 +2,8 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink, Compass, Globe, Search, Calendar, LayoutGrid, List, Flame, SlidersHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, ExternalLink, Compass, Globe, Search, Calendar, LayoutGrid, List, Flame, SlidersHorizontal, ChevronDown, ChevronUp, Megaphone } from 'lucide-react';
+import { SMARTLINK_URL } from '@/config/slots';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
@@ -43,12 +44,17 @@ import { useSearchTracking } from '@/hooks/use-search-tracking';
 import { SubjectIcon } from '@/lib/subjectIcons';
 import KnowledgeCard from '@/components/knowledge/KnowledgeCard';
 import SectionLabel from '@/components/knowledge/SectionLabel';
+import SponsoredCard from '@/components/common/SponsoredCard';
 import subdomainsZh from '@/data/subdomains.json';
 import subdomainsEn from '@/data/subdomains.en.json';
 import { useI18n } from '@/i18n/LocaleContext';
 import { localizeLabel, facetLabel, FACET_ALL } from '@/i18n/labels';
 
 type ListingType = 'work' | 'tool' | 'subdomain' | 'learn' | 'resource';
+
+// "赞助商内容"卡片插入位置：第 8 张卡的位置（索引 7）。
+// 太靠前挤内容，太靠后没人看；每页只出现一张。
+const SPONSORED_INDEX = 7;
 
 // 浏览量格式化：1200 -> 1.2k
 const fmtHeat = (n: number) =>
@@ -548,10 +554,17 @@ const LearnGrid = () => {
           <p className="text-muted-foreground">{t('list.empty.learn')}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {pageItems.map(({ item }) => (
-              <CardAnim key={item.slug} delay={0}>
-                <KnowledgeCard item={item} />
-              </CardAnim>
+            {pageItems.map(({ item }, i) => (
+              <React.Fragment key={item.slug}>
+                {i === SPONSORED_INDEX && (
+                  <CardAnim delay={0}>
+                    <SponsoredCard variant="learn" />
+                  </CardAnim>
+                )}
+                <CardAnim delay={0}>
+                  <KnowledgeCard item={item} />
+                </CardAnim>
+              </React.Fragment>
             ))}
           </div>
         )}
@@ -1318,7 +1331,13 @@ const ResourceGrid = () => {
         ) : view === 'grid' ? (
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pageItems.map((r, i) => (
-              <CardAnim key={r.slug} delay={i * 0.05} className="h-full">
+              <React.Fragment key={r.slug}>
+                {i === SPONSORED_INDEX && (
+                  <CardAnim delay={i * 0.05} className="h-full">
+                    <SponsoredCard variant="resource" />
+                  </CardAnim>
+                )}
+                <CardAnim delay={i * 0.05} className="h-full">
                 <Link
                   to={`/downloads/${r.slug}`}
                   className="group flex flex-col overflow-hidden rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-300 h-full"
@@ -1345,12 +1364,50 @@ const ResourceGrid = () => {
                   </div>
                 </Link>
               </CardAnim>
+              </React.Fragment>
             ))}
           </div>
         ) : (
           <div className="space-y-2">
             {pageItems.map((r, i) => (
-              <CardAnim key={r.slug} delay={i * 0.04}>
+              <React.Fragment key={r.slug}>
+                {i === SPONSORED_INDEX && (
+                  <CardAnim delay={i * 0.04}>
+                    <a
+                      href={SMARTLINK_URL}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className="group flex gap-3 p-2.5 rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 h-full"
+                    >
+                      <div className="relative w-20 sm:w-28 aspect-[3/4] rounded-lg shrink-0 overflow-hidden bg-gradient-to-br from-primary/15 via-primary/10 to-secondary/20 flex items-center justify-center">
+                        <Megaphone className="w-7 h-7 text-primary/70" />
+                        <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-foreground/80 text-background backdrop-blur-sm">
+                          {t('ad.sponsored')}
+                        </span>
+                      </div>
+                      <div className="flex flex-col flex-1 min-w-0 py-0.5">
+                        <div className="mb-1.5 flex min-h-[1.375rem] items-center gap-2">
+                          <span className="px-2 py-0.5 rounded-md bg-muted text-muted-foreground text-xs">
+                            {t('ad.sponsored')}
+                          </span>
+                        </div>
+                        <h3 className="min-h-[2.5rem] font-serif text-sm font-semibold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                          {t('ad.cardTitle')}
+                        </h3>
+                        <p className="mt-1.5 min-h-[2.5rem] text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                          {t('ad.cardLead')}
+                        </p>
+                        <div className="mt-auto pt-2 flex items-center gap-3 text-xs text-muted-foreground">
+                          <span className="inline-flex items-center gap-1">
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            {t('ad.opensExternally')}
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  </CardAnim>
+                )}
+                <CardAnim delay={i * 0.04}>
                 <Link
                   to={`/downloads/${r.slug}`}
                   className="group flex gap-3 p-2.5 rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 h-full"
@@ -1376,6 +1433,7 @@ const ResourceGrid = () => {
                   </div>
                 </Link>
               </CardAnim>
+              </React.Fragment>
             ))}
           </div>
         )}
