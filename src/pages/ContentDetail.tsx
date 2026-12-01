@@ -581,9 +581,6 @@ export default function ContentDetail({ type }: Props) {
         />
       )}
 
-      {/* 广告位：正文与赞赏卡之后、相关推荐之前，不打断阅读（仅知识库 / 文章 / 互动地图详情页） */}
-      {showAds && <InlineSlot slot="detail-end" className="mt-12 pt-8 border-t border-border/50" />}
-
         </article>
         {/* 侧栏：FactBox 随页面滚走，其下的「本文大纲 + 相关推荐」吸顶。
             sticky 生效的前提是父级 aside 被拉满整行高度（故 grid 不设 items-start），
@@ -607,6 +604,10 @@ export default function ContentDetail({ type }: Props) {
           </div>
         </aside>
       </div>
+
+      {/* 广告位：正文与赞赏卡之后、相关推荐之前，不打断阅读（仅知识库 / 文章 / 互动地图详情页）。
+          与相关推荐同宽全宽铺满，原生横幅才能横向排多张（Adsterra 按容器宽度决定一排几个） */}
+      {showAds && <InlineSlot slot="detail-end" className="mt-12 pt-8 border-t border-border/50" />}
 
       {/* 相关学习：跨「正文列 + 侧栏列」全宽（容器 ≈1216px），左边界用 lg:pl-32(128px) 对齐正文左边界，向右一直铺到容器右缘，吃掉右侧空白；宽屏单行 6 张、窄屏降级 2-3 列。仅文章/学习长文页 */}
       {(type === 'article' || type === 'learn') && related.length > 0 && (
