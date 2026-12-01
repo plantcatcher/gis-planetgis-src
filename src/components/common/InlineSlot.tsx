@@ -110,23 +110,29 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
 
   return (
     <div className={className}>
-      <p className="mb-1.5 text-[11px] tracking-wide text-muted-foreground/70">{t('ad.label')}</p>
-      <div
-        ref={boxRef}
-        className={isBanner ? 'mx-auto' : 'w-full'}
-        style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
-      >
-        {visible && (
-          <iframe
-            src={`${SLOT_PAGE}?slot=${encodeURIComponent(slot)}&id=${frameId}`}
-            title={t('ad.frameTitle')}
-            width={isBanner ? unit.width : '100%'}
-            height={boxHeight}
-            scrolling="no"
-            className="block border-0"
-            style={{ width: isBanner ? unit.width : '100%', height: boxHeight, colorScheme: 'normal' }}
-          />
-        )}
+      {/* 广告位外框做成站内同款卡片（参考文末赞赏卡 / 资料信息卡的样式），
+          广告本身在 iframe 里渲染改不了样式，能动的只有这张外卡 */}
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/60">
+        {t('ad.label')}
+      </p>
+      <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-sm overflow-hidden">
+        <div
+          ref={boxRef}
+          className={isBanner ? 'mx-auto' : 'w-full'}
+          style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
+        >
+          {visible && (
+            <iframe
+              src={`${SLOT_PAGE}?slot=${encodeURIComponent(slot)}&id=${frameId}`}
+              title={t('ad.frameTitle')}
+              width={isBanner ? unit.width : '100%'}
+              height={boxHeight}
+              scrolling="no"
+              className="block border-0 rounded-xl"
+              style={{ width: isBanner ? unit.width : '100%', height: boxHeight, colorScheme: 'normal' }}
+            />
+          )}
+        </div>
       </div>
     </div>
   );
