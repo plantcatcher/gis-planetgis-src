@@ -118,7 +118,7 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
       >
         {visible && (
           <iframe
-            src={`${SLOT_PAGE}#slot=${encodeURIComponent(slot)}&id=${frameId}`}
+            src={`${SLOT_PAGE}?slot=${encodeURIComponent(slot)}&id=${frameId}`}
             title={t('ad.frameTitle')}
             width={isBanner ? unit.width : '100%'}
             height={boxHeight}
