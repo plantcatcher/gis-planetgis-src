@@ -606,8 +606,9 @@ export default function ContentDetail({ type }: Props) {
       </div>
 
       {/* 广告位：正文与赞赏卡之后、相关推荐之前，不打断阅读（仅知识库 / 文章 / 互动地图详情页）。
-          与相关推荐同宽全宽铺满，原生横幅才能横向排多张（Adsterra 按容器宽度决定一排几个） */}
-      {showAds && <InlineSlot slot="detail-end" className="mt-12 pt-8 border-t border-border/50" />}
+          与相关推荐同宽全宽铺满，原生横幅才能横向排多张（Adsterra 按容器宽度决定一排几个）；
+          lg:pl-32 与下方「相关学习」同一缩进，左右边界视觉对齐 */}
+      {showAds && <InlineSlot slot="detail-end" className="mt-12 pt-8 border-t border-border/50 lg:pl-32" />}
 
       {/* 相关学习：跨「正文列 + 侧栏列」全宽（容器 ≈1216px），左边界用 lg:pl-32(128px) 对齐正文左边界，向右一直铺到容器右缘，吃掉右侧空白；宽屏单行 6 张、窄屏降级 2-3 列。仅文章/学习长文页 */}
       {(type === 'article' || type === 'learn') && related.length > 0 && (
