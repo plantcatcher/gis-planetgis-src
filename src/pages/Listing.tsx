@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink, Compass, Globe, Search, Calendar, LayoutGrid, List, Flame, SlidersHorizontal, ChevronDown, ChevronUp, Megaphone } from 'lucide-react';
+import { ArrowRight, ExternalLink, Compass, Globe, Search, Calendar, LayoutGrid, List, Flame, SlidersHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
 import { SMARTLINK_URL } from '@/config/slots';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
@@ -1379,8 +1379,8 @@ const ResourceGrid = () => {
                       rel="sponsored noopener noreferrer"
                       className="group flex gap-3 p-2.5 rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 h-full"
                     >
-                      <div className="relative w-20 sm:w-28 aspect-[3/4] rounded-lg shrink-0 overflow-hidden bg-gradient-to-br from-primary/15 via-primary/10 to-secondary/20 flex items-center justify-center">
-                        <Megaphone className="w-7 h-7 text-primary/70" />
+                      <div className="relative w-20 sm:w-28 aspect-[3/4] rounded-lg shrink-0 overflow-hidden bg-muted">
+                        <CoverImage title={t('ad.cardTitle')} lazy className="h-full w-full object-cover" />
                         <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-foreground/80 text-background backdrop-blur-sm">
                           {t('ad.sponsored')}
                         </span>

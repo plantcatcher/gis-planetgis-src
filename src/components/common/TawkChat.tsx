@@ -62,6 +62,7 @@ const TawkChat: React.FC<TawkChatProps> = ({ hidden = false }) => {
     const api = (window.Tawk_API = window.Tawk_API || {});
     // Social Bar 吸底时会盖住客服气泡，把整个 widget 沿底边上抬一段距离。
     // 必须在脚本加载前设好 customStyle，Tawk 初始化时才读。
+    // （该广告位当前停用，code 留空后这段恒为 false，逻辑保留。）
     if (isSlotEnabled('social-bar') && !api.customStyle) {
       api.customStyle = { zIndex: 'long(1000)', xOffset: '15', yOffset: '64' };
     }

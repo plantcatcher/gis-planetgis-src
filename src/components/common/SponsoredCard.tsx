@@ -1,5 +1,6 @@
 import React from 'react';
-import { ExternalLink, Megaphone } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import CoverImage from '@/components/common/CoverImage';
 import { SMARTLINK_URL } from '@/config/slots';
 import { useI18n } from '@/i18n/LocaleContext';
 
@@ -29,12 +30,16 @@ const SponsoredCard: React.FC<SponsoredCardProps> = ({ variant }) => {
         rel="sponsored noopener noreferrer"
         className="group flex flex-col overflow-hidden rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-300 h-full"
       >
-        <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-primary/15 via-primary/10 to-secondary/20 flex items-center justify-center">
-          <Megaphone className="w-9 h-9 text-primary/70" />
+        <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+          <CoverImage
+            title={t('ad.cardTitle')}
+            lazy
+            className="group-hover:scale-105 transition-transform duration-700"
+          />
           <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-foreground/80 text-background backdrop-blur-sm">
             {t('ad.sponsored')}
           </span>
-          <span className="absolute bottom-2.5 right-2.5 flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="absolute bottom-2.5 right-2.5 flex items-center gap-1 text-[11px] text-white/80 drop-shadow">
             <ExternalLink className="w-3 h-3" />
             {t('ad.opensExternally')}
           </span>
@@ -65,8 +70,12 @@ const SponsoredCard: React.FC<SponsoredCardProps> = ({ variant }) => {
       rel="sponsored noopener noreferrer"
       className="group flex flex-col overflow-hidden rounded-xl bg-background border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-300 h-full"
     >
-      <div className="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-primary/15 via-primary/10 to-secondary/20 flex items-center justify-center">
-        <Megaphone className="w-9 h-9 text-primary/70" />
+      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+        <CoverImage
+          title={t('ad.cardTitle')}
+          lazy
+          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+        />
         <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-foreground/80 text-background backdrop-blur-sm">
           {t('ad.sponsored')}
         </span>
