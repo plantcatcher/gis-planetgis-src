@@ -55,13 +55,13 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
   const unit = SLOTS[slot];
   const { t } = useI18n();
   const frameId = `s-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const boxRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [height, setHeight] = useState<number | null>(null);
   const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
-    const el = boxRef.current;
+    const el = slotRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') {
       setVisible(true);
@@ -82,8 +82,7 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
 
   // iframe 内容高度由 /embed/slot 通过 postMessage 回报（原生 / 横幅都会回报）。
   // Adsterra 广告是异步渲染的，容器起初是空的（高度≈0）：
-  // 小于 MIN_FILLED 的回报一律忽略，保持预留高度，避免先塌陷再撑开的跳动；
-  // 原生横幅据回报高度撑开，固定尺寸横幅只用它判断「已填充」。
+  // 小于 MIN_FILLED 的回报一律忽略；出内容才把卡片显示出来，没出广告则全程隐身。
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
@@ -96,7 +95,7 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
     return () => window.removeEventListener('message', onMsg);
   }, [frameId]);
 
-  // 原生与固定尺寸横幅同样适用：无填充 / 被拦截时不留空白框（160×600 空框尤其显眼）
+  // 原生与固定尺寸横幅同样适用：无填充 / 被拦截时不留空白框
   useEffect(() => {
     if (!visible || height !== null) return;
     const timer = window.setTimeout(() => setEmpty(true), FILL_TIMEOUT);
@@ -106,18 +105,19 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
   if (empty) return null;
 
   const isBanner = unit.kind === 'banner';
-  const boxHeight = isBanner ? unit.height : (height ?? unit.reserve);
+  const filled = height !== null;
+  // 广告出来前完全隐身（无卡片、无预留空位）；出来后才显形，高度按广告内容撑开。
+  const boxHeight = isBanner ? unit.height : (height ?? 0);
 
   return (
-    <div className={className}>
-      {/* 广告位外框做成站内同款卡片（参考文末赞赏卡 / 资料信息卡的样式），
-          广告本身在 iframe 里渲染改不了样式，能动的只有这张外卡 */}
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/60">
-        {t('ad.label')}
-      </p>
-      <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-sm overflow-hidden">
+    <div ref={slotRef} className={filled ? className : 'h-px'}>
+      {filled && (
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/60">
+          {t('ad.label')}
+        </p>
+      )}
+      <div className={filled ? 'rounded-2xl border border-border/60 bg-card p-3 shadow-sm overflow-hidden' : 'h-0 overflow-hidden'}>
         <div
-          ref={boxRef}
           className={isBanner ? 'mx-auto' : 'w-full'}
           style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
         >

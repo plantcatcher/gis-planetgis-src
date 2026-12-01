@@ -24,7 +24,7 @@ export interface SlotUnit {
   kind: 'native' | 'banner';
   width?: number;
   height?: number;
-  /** 原生横幅加载前预留的高度（px），避免加载后页面跳动（CLS） */
+  /** 原生横幅加载前预留的高度（px）；当前已改为「先隐身、出广告才显形」，仅作记录 */
   reserve?: number;
 }
 
@@ -32,36 +32,36 @@ export interface SlotUnit {
 const NATIVE_BANNER_1 = `<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0dc7b493303c5a334ff942413db23107"></script>
 <div id="container-0dc7b493303c5a334ff942413db23107"></div>`;
 
-// Banner 160x600_1（32602737）
-const BANNER_160X600_1 = `<script>
+// Banner 160x300_1（32602738）
+const BANNER_160X300_1 = `<script>
   atOptions = {
-    'key' : 'b74e230f415b4e121357cde5863112a0',
+    'key' : '7814842ae7e660f4715c6f8b528955cb',
     'format' : 'iframe',
-    'height' : 600,
+    'height' : 300,
     'width' : 160,
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/b74e230f415b4e121357cde5863112a0"></script>`;
+<script data-cfasync="false" src="https://bauval.org/22/7814842ae7e660f4715c6f8b528955cb"></script>`;
 
 export const SLOTS: Record<SlotId, SlotUnit> = {
   // 知识库 / 互动地图详情页：正文结束、相关推荐之前（原生横幅）
   'detail-end': {
     kind: 'native',
-    reserve: 260,
+    reserve: 180,
     code: NATIVE_BANNER_1,
   },
-  // 知识库 / 互动地图详情页：桌面端右侧栏，信息卡下方（160×600 竖幅）
+  // 知识库 / 互动地图详情页：桌面端右侧栏，信息卡下方（160×300 竖幅）
   'detail-sidebar': {
     kind: 'banner',
     width: 160,
-    height: 600,
-    code: BANNER_160X600_1,
+    height: 300,
+    code: BANNER_160X300_1,
   },
   // 资料下载详情页：下载区之后、「相关资料」之前（原生横幅）
   'download-end': {
     kind: 'native',
-    reserve: 260,
+    reserve: 180,
     code: NATIVE_BANNER_1,
   },
 };
