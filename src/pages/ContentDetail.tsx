@@ -10,6 +10,7 @@ import LearningTracker from '@/components/learning/LearningTracker';
 import FavoriteButton from '@/components/learning/FavoriteButton';
 import ShareButton from '@/components/common/ShareButton';
 import RewardCallout from '@/components/common/RewardCallout';
+import InlineSlot from '@/components/common/InlineSlot';
 import { useJsonLd, localizeCanonical, AUTHOR } from '@/lib/seo';
 import { useI18n, type LocaleValue } from '@/i18n/LocaleContext';
 import { HTML_LANG } from '@/i18n/config';
@@ -358,6 +359,7 @@ export default function ContentDetail({ type }: Props) {
   const contentKey = buildContentKey(type, item.slug);
   const related = getRelated(type, item.slug, 6);
   const toc = type === 'article' || type === 'learn' ? extractHeadings(body) : [];
+  const showAds = type === 'article' || type === 'learn' || type === 'map';
   const infobox = buildInfobox(item, t, lang);
   const seeAlso = getSeeAlso(item, 5);
   const readingTime = type === 'article' || type === 'learn' ? getReadingTime(item) : 0;
@@ -579,6 +581,9 @@ export default function ContentDetail({ type }: Props) {
         />
       )}
 
+      {/* 广告位：正文与赞赏卡之后、相关推荐之前，不打断阅读（仅知识库 / 文章 / 互动地图详情页） */}
+      {showAds && <InlineSlot slot="detail-end" className="mt-12 pt-8 border-t border-border/50" />}
+
         </article>
         {/* 侧栏：FactBox 随页面滚走，其下的「本文大纲 + 相关推荐」吸顶。
             sticky 生效的前提是父级 aside 被拉满整行高度（故 grid 不设 items-start），
@@ -587,6 +592,9 @@ export default function ContentDetail({ type }: Props) {
           <div className="mb-6">
             <FactBox title={t('detail.info.title')} rows={infobox} />
           </div>
+          {/* 侧栏广告：放在吸顶区之外，不挤占目录的可视高度。
+              侧栏在移动端 display:none，IntersectionObserver 不会触发，故移动端不加载 */}
+          {showAds && <InlineSlot slot="detail-sidebar" className="mb-6" />}
           {/* 不用 overscroll-contain：目录滚到底后继续滚轮应带动页面，而不是卡住 */}
           <div className="sticky top-24 max-h-[calc(100vh-7rem)] space-y-6 overflow-y-auto pr-1 pb-4">
             {toc.length > 1 && (

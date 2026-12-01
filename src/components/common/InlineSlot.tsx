@@ -1,0 +1,135 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { SLOTS, isSlotEnabled, type SlotId } from '@/config/slots';
+import { useI18n } from '@/i18n/LocaleContext';
+
+// 把广告代码挂到 window 上，供同源的 /embed/slot 读取（parent.__pgSlots[slot]）。
+// 只挂启用了的广告位；SSR / 预渲染阶段没有 window，自然跳过。
+declare global {
+  interface Window {
+    __pgSlots?: Record<string, string>;
+  }
+}
+if (typeof window !== 'undefined') {
+  const codes: Record<string, string> = {};
+  for (const [id, unit] of Object.entries(SLOTS)) {
+    if (unit.code.trim()) codes[id] = unit.code;
+  }
+  window.__pgSlots = codes;
+}
+
+interface InlineSlotProps {
+  slot: SlotId;
+  className?: string;
+}
+
+/** 原生广告内容高度低于此值视为「尚未渲染 / 空容器」 */
+const MIN_FILLED = 40;
+/** iframe 创建后这么久仍无内容，判定为无填充，隐藏广告位 */
+const FILL_TIMEOUT = 8000;
+/**
+ * 承载广告代码的同源页面（public/embed/slot.html）。
+ * - 路径与文件名刻意中性：ad-frame / adframe / ads 这类名字会被常见拦截规则直接屏蔽，
+ *   iframe 被拦，里面 Adsterra 的反拦截脚本也就没机会运行；
+ * - 线上 Cloudflare Pages 会把 *.html 308 到无后缀地址，直接请求 /embed/slot 省一次跳转；
+ *   本地 Vite 不认无后缀地址（会回落成 SPA 首页），开发环境仍用 .html。
+ */
+const SLOT_PAGE = import.meta.env.DEV ? '/embed/slot.html' : '/embed/slot';
+
+/**
+ * 广告位。
+ *
+ * - 未配置代码 → 返回 null，页面与接入广告前完全一致；
+ * - 预渲染 HTML 里只有一个预留高度的占位框（服务端与客户端首帧一致，不产生 hydration 差异），
+ *   进入视口附近（提前 300px）才创建 iframe 加载广告，不拖慢首屏；
+ * - 路由切换时随 pathname 重建 iframe，换一条新广告。
+ */
+const InlineSlot: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
+  const enabled = isSlotEnabled(slot);
+  const { pathname } = useLocation();
+  if (!enabled) return null;
+  return <SlotFrame key={pathname} slot={slot} className={className} />;
+};
+
+const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
+  const unit = SLOTS[slot];
+  const { t } = useI18n();
+  const frameId = `s-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [height, setHeight] = useState<number | null>(null);
+  const [empty, setEmpty] = useState(false);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // iframe 内容高度由 /embed/slot 通过 postMessage 回报（原生 / 横幅都会回报）。
+  // Adsterra 广告是异步渲染的，容器起初是空的（高度≈0）：
+  // 小于 MIN_FILLED 的回报一律忽略，保持预留高度，避免先塌陷再撑开的跳动；
+  // 原生横幅据回报高度撑开，固定尺寸横幅只用它判断「已填充」。
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      const d = e.data as { pgSlot?: string; height?: number } | null;
+      if (d && d.pgSlot === frameId && typeof d.height === 'number' && d.height >= MIN_FILLED) {
+        setHeight(d.height);
+      }
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [frameId]);
+
+  // 原生与固定尺寸横幅同样适用：无填充 / 被拦截时不留空白框（160×600 空框尤其显眼）
+  useEffect(() => {
+    if (!visible || height !== null) return;
+    const timer = window.setTimeout(() => setEmpty(true), FILL_TIMEOUT);
+    return () => window.clearTimeout(timer);
+  }, [visible, height]);
+
+  if (empty) return null;
+
+  const isBanner = unit.kind === 'banner';
+  const boxHeight = isBanner ? unit.height : (height ?? unit.reserve);
+
+  return (
+    <div className={className}>
+      <p className="mb-1.5 text-[11px] tracking-wide text-muted-foreground/70">{t('ad.label')}</p>
+      <div
+        ref={boxRef}
+        className={isBanner ? 'mx-auto' : 'w-full'}
+        style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
+      >
+        {visible && (
+          <iframe
+            src={`${SLOT_PAGE}#slot=${encodeURIComponent(slot)}&id=${frameId}`}
+            title={t('ad.frameTitle')}
+            width={isBanner ? unit.width : '100%'}
+            height={boxHeight}
+            scrolling="no"
+            className="block border-0"
+            style={{ width: isBanner ? unit.width : '100%', height: boxHeight, colorScheme: 'normal' }}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default InlineSlot;

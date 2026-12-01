@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ad</title>
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style>
+</head>
+<body>
+<!--
+  广告容器页（由 src/components/common/InlineSlot.tsx 以 iframe 加载）。
+  地址形如 /embed/slot#slot=detail-end&id=s-xxx（本地开发为 /embed/slot.html）：
+  - 广告代码不写在这里，统一由主站 src/config/slots.ts 配置，经 parent.__pgSlots 读取（同源）；
+  - 用 document.write 在解析阶段写入，Adsterra 代码（atOptions + invoke.js）按其原本预期的方式执行；
+  - 内容高度变化时 postMessage 给父页面，原生横幅据此自动撑开 iframe 高度。
+-->
+<script>
+(function () {
+  var q = {};
+  location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
+    var p = kv.split('=');
+    if (p[0]) q[p[0]] = decodeURIComponent(p[1] || '');
+  });
+  var code = '';
+  try { code = (parent.__pgSlots || {})[q.slot] || ''; } catch (e) {}
+  if (code) document.write(code);
+  window.__pgSlotId = q.id;
+})();
+</script>
+<script>
+(function () {
+  if (!window.__pgSlotId || parent === window) return;
+  var last = -1;
+  function report() {
+    var h = document.body.scrollHeight;
+    if (h === last) return;
+    last = h;
+    parent.postMessage({ pgSlot: window.__pgSlotId, height: h }, location.origin);
+  }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  window.addEventListener('load', report);
+  report();
+})();
+</script>
+</body>
+</html>

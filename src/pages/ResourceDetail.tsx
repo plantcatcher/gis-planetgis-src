@@ -15,6 +15,7 @@ import { useContentBody } from '@/hooks/useContentBody';
 import { PageViewCount } from '@/lib/busuanzi';
 import StandardTimeline from '@/components/common/StandardTimeline';
 import ShareButton from '@/components/common/ShareButton';
+import InlineSlot from '@/components/common/InlineSlot';
 import NotFound from './NotFound';
 
 // ── 公众号信息（板牙按需修改） ─────────────────────────────────────────────
@@ -710,6 +711,9 @@ const ResourceDetail: React.FC = () => {
             </section>
           </main>
         </div>
+
+        {/* 广告位：放在下载区之后，不靠近下载按钮 / 公众号解锁面板，避免误点与抢转化 */}
+        <InlineSlot slot="download-end" className="mt-12 pt-8 border-t border-border/50" />
 
         {related.length > 0 && (
           <section className="mt-12 pt-8 border-t border-border/50">

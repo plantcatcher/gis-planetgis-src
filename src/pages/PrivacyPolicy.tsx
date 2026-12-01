@@ -83,6 +83,11 @@ const PrivacyPolicy = () => {
                 <li><strong>{t('privacy.s5.li1.strong')}</strong>{t('privacy.s5.li1.text')}</li>
                 <li><strong>{t('privacy.s5.li2.strong')}</strong>{t('privacy.s5.li2.text')}</li>
                 <li>
+                  <strong>{t('privacy.s5.li4.strong')}</strong>
+                  {t('privacy.s5.li4.text')}
+                  <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noreferrer" className="text-primary hover:underline">{t('privacy.s5.li4.link')}</a>{t('privacy.s5.li4.suffix')}
+                </li>
+                <li>
                   <strong>{t('privacy.s5.li3.strong')}</strong>
                   {t('privacy.s5.li3.text')}
                   <a href="https://tawk.to/privacy-policy" target="_blank" rel="noreferrer" className="text-primary hover:underline">{t('privacy.s5.li3.link')}</a>{t('privacy.s5.li3.suffix')}
