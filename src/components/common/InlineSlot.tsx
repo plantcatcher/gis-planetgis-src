@@ -48,7 +48,31 @@ const InlineSlot: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
   const enabled = isSlotEnabled(slot);
   const { pathname } = useLocation();
   if (!enabled) return null;
+  if (SLOTS[slot].kind === 'script') return <ScriptSlot slot={slot} />;
   return <SlotFrame key={pathname} slot={slot} className={className} />;
+};
+
+/**
+ * kind=script 的广告位（Social Bar 这类直接作用在视口的代码）：
+ * 把 code 里的 <script src=…> 原样注入页面 head。不进 iframe——
+ * 吸底/弹层类广告必须运行在主文档里才有意义。
+ * 用 src 去重，StrictMode 双执行和路由切换都不会重复注入。
+ */
+const ScriptSlot: React.FC<InlineSlotProps> = ({ slot }) => {
+  useEffect(() => {
+    const code = SLOTS[slot].code;
+    const srcs = Array.from(code.matchAll(/<script[^>]*\ssrc=["']([^"']+)["']/g), (m) => m[1]);
+    for (const src of srcs) {
+      if (document.querySelector(`script[src="${src}"]`)) continue;
+      const el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.setAttribute('data-cfasync', 'false');
+      el.setAttribute('data-pg-script', slot);
+      document.head.appendChild(el);
+    }
+  }, [slot]);
+  return null;
 };
 
 const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {

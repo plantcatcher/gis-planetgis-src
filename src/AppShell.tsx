@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import AppRoutes from './AppRoutes';
 import TawkChat from '@/components/common/TawkChat';
 import LangBanner from '@/components/common/LangBanner';
+import InlineSlot from '@/components/common/InlineSlot';
 
 // 游戏内嵌页（/geoquiz /geoshape /geotype /chinapuzzle）占满视口、隐藏站点
 // Navbar/Footer，由 iframe 全屏承载游戏本身，避免游戏自带全局样式污染主站。
@@ -40,6 +41,8 @@ const AppShell: React.FC = () => {
       {!isFullscreen && <Footer />}
       {/* TawkChat 只注入第三方脚本、返回 null，不参与 SSG/hydration 的 DOM 对比。 */}
       <TawkChat hidden={isFullscreen} />
+      {/* Social Bar 吸底条：全屏页（地图/游戏）不放，和 Tawk 一样规避遮挡画面。 */}
+      {!isFullscreen && <InlineSlot slot="social-bar" />}
       {!isFullscreen && <LangBanner />}
     </div>
   );

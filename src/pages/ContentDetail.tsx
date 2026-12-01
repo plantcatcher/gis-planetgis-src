@@ -499,6 +499,10 @@ export default function ContentDetail({ type }: Props) {
         </aside>
       ) : null}
 
+      {/* 移动端广告位：要点速览之后、正文之前；md:hidden 保证只在小屏出现，
+          桌面端有侧栏横幅不再重复 */}
+      {showAds && <InlineSlot slot="mobile-detail" className="mb-8 md:hidden" />}
+
       {item.tableSearch && (
         <TableSearch bodyRef={bodyRef} body={body} placeholder={item.tableSearchPlaceholder} />
       )}

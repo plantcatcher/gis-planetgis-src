@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isSlotEnabled } from '@/config/slots';
 
 /**
  * Tawk.to 在线客服（可选）
@@ -35,6 +36,11 @@ type TawkApi = {
   onLoad?: () => void;
   hideWidget?: () => void;
   showWidget?: () => void;
+  customStyle?: {
+    zIndex?: number | string;
+    xOffset?: string;
+    yOffset?: string;
+  };
 };
 
 declare global {
@@ -54,6 +60,11 @@ const TawkChat: React.FC<TawkChatProps> = ({ hidden = false }) => {
     if (!TAWK_ENABLED) return;
 
     const api = (window.Tawk_API = window.Tawk_API || {});
+    // Social Bar 吸底时会盖住客服气泡，把整个 widget 沿底边上抬一段距离。
+    // 必须在脚本加载前设好 customStyle，Tawk 初始化时才读。
+    if (isSlotEnabled('social-bar') && !api.customStyle) {
+      api.customStyle = { zIndex: 'long(1000)', xOffset: '15', yOffset: '64' };
+    }
     api.onLoad = () => {
       if (hidden) api.hideWidget?.();
       else api.showWidget?.();

@@ -12,7 +12,7 @@
  * 后台建议：站点类型选 Mainstream（非成人），并屏蔽成人 / 博彩类素材。
  */
 
-export type SlotId = 'detail-end' | 'detail-sidebar' | 'download-end';
+export type SlotId = 'detail-end' | 'detail-sidebar' | 'download-end' | 'map-panel' | 'mobile-detail' | 'social-bar';
 
 export interface SlotUnit {
   /** Adsterra 后台给出的整段广告代码；留空即关闭此广告位 */
@@ -21,7 +21,7 @@ export interface SlotUnit {
    * native：原生横幅，宽度跟随容器，高度由 iframe 内容自动撑开；
    * banner：固定尺寸横幅，按 width × height 渲染。
    */
-  kind: 'native' | 'banner';
+  kind: 'native' | 'banner' | 'script';
   width?: number;
   height?: number;
   /** 原生横幅加载前预留的高度（px）；当前已改为「先隐身、出广告才显形」，仅作记录 */
@@ -44,6 +44,34 @@ const BANNER_160X300_1 = `<script>
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/7814842ae7e660f4715c6f8b528955cb"></script>`;
 
+
+// Banner 320x50_1（32602739）：互动地图「图层与显示」面板底部
+const BANNER_320X50_1 = `<script>
+  atOptions = {
+    'key' : 'ad512205d8a863d84ae6be31ec74c9bf',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/ad512205d8a863d84ae6be31ec74c9bf"></script>`;
+
+// Banner 300x250_1（32602736）：移动端详情页，要点速览之后
+const BANNER_300X250_1 = `<script>
+  atOptions = {
+    'key' : '8bf53b77e2714627c2bad9b158150e0b',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8bf53b77e2714627c2bad9b158150e0b"></script>`;
+
+// SocialBar_1（32602733）：吸底条，直接注入主页面（不进 iframe）
+const SOCIAL_BAR_1 = `<script data-cfasync="false" src="https://bauval.org/14/2faadb9a864d07166ad67a209f50fe37"></script>`;
+
 export const SLOTS: Record<SlotId, SlotUnit> = {
   // 知识库 / 互动地图详情页：正文结束、相关推荐之前（原生横幅）
   'detail-end': {
@@ -63,6 +91,28 @@ export const SLOTS: Record<SlotId, SlotUnit> = {
     kind: 'native',
     reserve: 180,
     code: NATIVE_BANNER_1,
+  },
+  // 互动地图「图层与显示」面板底部（320×50）。
+  // 渲染不在主站：public/shared/slot.js 在每个地图 app 里注入 /embed/slot iframe，
+  // 广告代码经 top.__pgSlots 读取（地图在主站 iframe 内，同源）。
+  'map-panel': {
+    kind: 'banner',
+    width: 320,
+    height: 50,
+    code: BANNER_320X50_1,
+  },
+  // 移动端详情页：要点速览之后（300×250），桌面端不显示
+  'mobile-detail': {
+    kind: 'banner',
+    width: 300,
+    height: 250,
+    code: BANNER_300X250_1,
+  },
+  // 吸底条：kind=script，由 InlineSlot 直接把 <script> 注入页面 head，
+  // 不进 iframe（吸底必须粘在顶层视口），AppShell 里全屏页不渲染。
+  'social-bar': {
+    kind: 'script',
+    code: SOCIAL_BAR_1,
   },
 };
 
