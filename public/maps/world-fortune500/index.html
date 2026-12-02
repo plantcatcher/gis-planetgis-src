@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球500强企业版图 · 互动地图</title>
+  <meta name="description" content="2026年《财富》世界500强企业分布图：500家企业、35个国家。切换全部500、前200、前100、前50口径，按企业数量或营收规模看全球大公司版图如何变化。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <h1>全球500强企业版图</h1>
+    <p class="sub">2026《财富》世界500强 · 依据 2025 财年营收 · 500 家企业 · 35 个国家</p>
+  </div>
+
+  <!-- 当前口径榜首 -->
+  <div class="champ-banner" id="champ-banner">
+    <span class="cb-trophy">★</span>
+    <div class="cb-text">
+      <div class="cb-line1"><b>2026 财富500</b> · 当前口径 <b id="cb-mode">全部500</b> · <b id="cb-metric">企业数量</b></div>
+      <div class="cb-line2">榜首 <span id="cb-champion">美国</span><i id="cb-detail">141 家</i></div>
+    </div>
+    <span class="cb-apps" id="cb-apps">35 国上榜</span>
+  </div>
+
+  <!-- 左侧国家目录（移动端为底部抽屉） -->
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起目录" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <h2 id="panel-title">企业数量榜 / 国家目录</h2>
+      <button class="panel-close" id="panel-close" aria-label="收起目录">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-nations">–</b><span>上榜国家</span></div>
+      <div><b id="stat-unis">–</b><span>口径内企业</span></div>
+      <div><b id="stat-total">–</b><span>全球总数</span></div>
+      <div><b>2026</b><span>榜单年份</span></div>
+    </div>
+    <div class="panel-tools">
+      <div class="pt-group">
+        <span class="pt-label">统计指标</span>
+        <div class="metric-seg" id="metric-seg">
+          <button class="metric-btn active" data-metric="0" type="button">企业数量</button>
+          <button class="metric-btn" data-metric="1" type="button">营收规模</button>
+        </div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">排名口径</span>
+        <div class="mode-seg grid6" id="mode-seg">
+          <button class="mode-btn active" data-mode="a" type="button">全部500</button>
+          <button class="mode-btn" data-mode="t200" type="button">前200</button>
+          <button class="mode-btn" data-mode="t100" type="button">前100</button>
+          <button class="mode-btn" data-mode="t50" type="button">前50</button>
+        </div>
+        <div class="era-filter" id="era-filter"><!-- JS 渲染图例 --></div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">大洲筛选</span>
+        <select class="prov-select" id="prov-select"><!-- JS 渲染 --></select>
+      </div>
+    </div>
+    <div class="city-list" id="city-list"><!-- JS 渲染 --></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-fortune500" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开国家目录" aria-expanded="true">目录</button>
+
+  <!-- 右上角：搜索 + 底图/叠加设置 -->
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜索国家 / 英文 / 代码" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>地形晕渲</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleProv" aria-pressed="true">国家版图</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">国家标注</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">数据口径</span>
+        <span style="font-size:11px;color:var(--text-muted);line-height:1.6">数据源：财富中文网 2026 年《财富》世界 500 强排行榜，依据 2025 财年营业收入。按企业总部所属国家统计，台湾地区企业已并入中国。营收、利润单位为百万美元，界面按亿美元 / 万亿美元显示。国界源 Natural Earth 110m，台湾已并入中国。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部口径条 -->
+  <div class="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="切换到下一档" title="切换到下一档">›</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top"><span class="tl-year" id="tl-year">全部500 · 500 家企业</span><span class="tl-cum" id="tl-cum">榜首 <b>美国 · 141 家</b></span></div>
+      <input type="range" class="tl-slider" id="tl-slider" min="0" max="3" step="1" value="0" />
+      <div class="tl-scale"><span>全部500</span><span>前200</span><span>前100</span><span>前50</span></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

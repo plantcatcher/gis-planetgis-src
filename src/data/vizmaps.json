@@ -3241,6 +3241,102 @@
     ]
   },
   {
+    "slug": "world-qs-universities",
+    "entry": "/maps/world-qs-universities/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（国家代表点由国界多边形面积加权质心求得，非首都点；与 Esri 全球底图直接对齐。国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "逐校统计梦奇大学排名整理的 2027 QS 世界大学排名完整榜单：1504 所大学、105 个高等教育体系，每校按榜单所属国家标签归属。全国数量前十为美国 184、英国 93、中国内地 85、德国 60、印度 52、西班牙 48、意大利 47、韩国 43、日本 41、法国 38，与 QS 官方发布一致。按中国立场将中国内地 85、中国香港 10、中国台湾 27、中国澳门 4 合并为中国 126 所，详情卡保留分项；合并后共 102 个国家。六档口径为全部上榜 / 前1000 / 前500 / 前300 / 前200 / 前100，并列名次计入，故档内数量可能略多于门槛值。国界源为 Natural Earth 110m（truesize/countries.geojson），台湾已并入中国，跨反子午线要素已切割。",
+    "updated": "2026-12-02",
+    "viewport": "全球取景：renderWorldCopies=true，可横向无限拖动、跨 180° 看另一半地球；桌面 minZoom=1.5 / 初始 center=[-4,25] zoom=1.5；竖屏 minZoom=0 / 初始 zoom=0.15，center=[10,30]。底部档位条切换六档排名口径，国界面色阶与环形节点半径（∝√数量）同步重算；顶部横幅显示当前档榜首（含并列）与覆盖国家数。",
+    "data": [
+      {
+        "file": "maps/world-qs-universities/data/stores.geojson",
+        "features": 102,
+        "desc": "国家代表点（WGS84，国界面积加权质心；新加坡、巴林、马耳他为固定点）：含 id / name / nameEn / cont / a（全部）与 t100、t200、t300、t500、t1000 六档数量；半径按 √数量 分档，青蓝环与亮核。港澳台不单独立点，统一落入中国"
+      },
+      {
+        "file": "maps/world-qs-universities/data/countries.json",
+        "features": 102,
+        "desc": "国家目录：102 个国家的六档数量、全球名次、大洲、代表点坐标、中国地区分项 parts 与上榜前五大学 top；驱动左侧排行、搜索、大洲筛选、横幅与详情卡"
+      },
+      {
+        "file": "maps/world-qs-universities/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：注入 k 与 a / t100 / t200 / t300 / t500 / t1000 六档数量，港澳台数值并入中国面；切档时用 setPaintProperty 换字段，无需 setData。跨反子午线要素已切割"
+      }
+    ]
+  },
+  {
+    "slug": "world-fortune500",
+    "entry": "/maps/world-fortune500/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（国家代表点由国界多边形面积加权质心求得，非首都点；与 Esri 全球底图直接对齐。国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "逐家统计财富中文网 2026 年 7 月 28 日发布的《财富》世界 500 强排行榜，依据 2025 财年营业收入：500 家企业、35 个国家。国家列为美国 141、中国 122（已含台湾地区企业）、日本 40、德国 28、法国 24、英国 21。营收、利润原值单位为百万美元，前端换算为亿美元 / 万亿美元。四档口径为全部 500 / 前 200 / 前 100 / 前 50，按榜单名次取企业；双指标为企业数量与营收规模（各档营收独立求和）。国界源为 Natural Earth 110m（truesize/countries.geojson），台湾已并入中国，跨反子午线要素已切割。",
+    "updated": "2026-12-02",
+    "viewport": "全球取景：renderWorldCopies=true，可横向无限拖动；桌面 minZoom=1.5 / 初始 center=[-4,25] zoom=1.5，竖屏 minZoom=0 / 初始 zoom=0.15，center=[10,30]。底部档位条切换四档口径，左侧切换企业数量 / 营收规模双指标；国界面色阶与环形节点半径（∝√归一化数值）同步重算。顶部横幅显示当前指标与口径的榜首和覆盖国家数。",
+    "data": [
+      {
+        "file": "maps/world-fortune500/data/stores.geojson",
+        "features": 35,
+        "desc": "国家代表点（WGS84，国界面积加权质心；新加坡为固定点）：含 id / name / nameEn / cont / a（全部企业数）、rev（全部营收）与 t50 / t100 / t200、rev50 / rev100 / rev200 各档字段；半径按 √(归一化数值) 分档，青蓝环与亮核"
+      },
+      {
+        "file": "maps/world-fortune500/data/countries.json",
+        "features": 35,
+        "desc": "国家目录：35 个国家的上榜企业数、营收总额、利润总额、四档数量与四档营收、全球名次、大洲、代表点坐标、上榜前六企业 top；驱动左侧排行、搜索、大洲筛选、横幅与详情卡。meta.maxByMode 存各档 count / rev 最大值用于前端归一化"
+      },
+      {
+        "file": "maps/world-fortune500/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：注入 k 与 a / rev / t50 / t100 / t200 / rev50 / rev100 / rev200；切档或切指标时只换 fill-color 表达式字段，无需 setData。跨反子午线要素已切割"
+      }
+    ]
+  },
+  {
+    "slug": "world-hdi-catchup",
+    "entry": "/maps/world-hdi-catchup/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（全球图不转 GCJ-02；国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界四档 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "UNDP《2026 年人类发展报告》统计附表 1/2（2026-12-01 发布）：195 国/地区 1990—2025 逐年 HDI、2025 分组与排名。极高门槛 HDI≥0.800；四档为低<0.550 / 中0.550-0.699 / 高0.700-0.799 / 极高≥0.800。2025 年 81 国入极高组；1990 年低组 47 国里中国是唯一到 2025 进入极高组的国家（1990=0.492→2025=0.813，全球第 74 位）。中国官方口径为 2025 年首次入极高组（2022 年三位小数值虽为 0.800，本图按官方口径处理）。中国香港数据单列于 UNDP，按主权口径并入中国；国界源为 Natural Earth 110m（truesize/countries.geojson），台湾已并入中国，跨反子午线要素已切割。构建脚本 _g/build_world_hdi.py。",
+    "updated": "2026-12-02",
+    "viewport": "全球取景：renderWorldCopies=true，可横向无限拖动、跨 180° 看另一半地球；桌面 minZoom=1.5 / 初始 center=[-4,25] zoom=1.5，竖屏 minZoom=0 / 初始 zoom=0.15，center=[-20,28]。底部 1990—2025 时间轴逐年回放四档分布，国界面预置 h<年>/g<年> 字段，切年只换 fill-color 表达式字段名、不逐帧 setData；左侧榜单按当年 HDI 排序，可筛极高组 / 高组 / 追平者；顶部横幅固定显示中国 0.492→0.813 的追平叙事。",
+    "data": [
+      {
+        "file": "maps/world-hdi-catchup/data/countries.json",
+        "features": 194,
+        "desc": "国家目录：194 国/地区（香港并入中国后）的 1990—2025 逐年 HDI 序列 groups、2025 HDI 与排名、分组、首次入极高组年份；驱动左侧排行、搜索、分组筛选、时间轴与详情卡。meta 含 nVH=81、nLow1990=47、catchups=[CHN]"
+      },
+      {
+        "file": "maps/world-hdi-catchup/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：预置 h1990..h2025 逐年 HDI 与 g1990..g2025 四档码（0/1/2/3），切年只换 fill-color 表达式字段名、无需 setData；跨反子午线要素已切割"
+      },
+      {
+        "file": "maps/world-hdi-catchup/data/stores.geojson",
+        "features": 28,
+        "desc": "无国界面的微型国家/地区代表点（WGS84 首都或地理中心）：含 id / name / hdi / rank / group / firstVH；金色环形节点与柔光，供放大后点击查看详情"
+      }
+    ]
+  },
+  {
     "slug": "world-nobel-literature",
     "entry": "/maps/world-nobel-literature/index.html",
     "bbox": [
