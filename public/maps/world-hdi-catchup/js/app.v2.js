@@ -184,6 +184,8 @@
 
   // ---------- 国家标注（DOM，按 ±360 世界副本投影） ----------
   var LBL_MIN_DIST = isMobile ? 52 : 74;
+  // 顶部 UI（标题 / 副标题 / 追平横幅）会遮挡标注，按实际高度让位
+  var LBL_TOP_EDGE = isMobile ? 138 : 118;
   function updateLabels() {
     if (!labelOn) { labelsEl.innerHTML = ""; return; }
     var z = map.getZoom();
@@ -201,7 +203,7 @@
       var c = ensurePoint(r);
       for (var k = -1; k <= 1; k++) {
         var p = map.project([c[0] + k * 360, c[1]]);
-        if (p.x < leftEdge || p.x > w - 50 || p.y < 30 || p.y > h - 30) continue;
+        if (p.x < leftEdge || p.x > w - 50 || p.y < Math.min(LBL_TOP_EDGE, h * 0.34) || p.y > h - 30) continue;
         cands.push({ r: r, x: p.x, y: p.y, p: priority });
       }
     }
