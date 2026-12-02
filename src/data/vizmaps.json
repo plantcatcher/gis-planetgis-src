@@ -2,6 +2,38 @@
   "_comment": "可视化互动地图 · 数据资产登记册。职责单一：只记录每张地图的『数据与技术信息』（入口、坐标系、数据源、数据文件清单、要素数）。标题 / 封面 / 摘要 / 介绍页一律来自 content/works/<slug>.md，此处不再重复维护，避免两处不同步。新增地图 = public/maps/<slug>/ 放源码 + 这里加一条 + content/works/<slug>.md（series: map）写介绍页。data[].file 为 public/ 下的相对路径，便于审计体积与共享情况。",
   "maps": [
     {
+      "slug": "world-developed-countries",
+      "entry": "/maps/world-developed-countries/index.html",
+      "bbox": [
+        -180.0,
+        -60.0,
+        180.0,
+        84.0
+      ],
+      "crs": "WGS84 / EPSG:4326（全球图不转 GCJ-02；国家代表点由国界多边形面积加权质心求得，110m 国界未收录的微型国家用世行首都坐标补点；国界数据已将台湾并入中国）",
+      "basemap": "深色无底图（默认，叠 Natural Earth 国界分类填色）/ Esri World Imagery 卫星影像；全球尺度不用高德瓦片（境外空白）",
+      "source": "三套官方口径交叉对照。①IMF《世界经济展望》2026 年 10 月列 43 个发达经济体；按中国立场把中国香港、中国澳门、中国台湾并入中国，把波多黎各并入美国，主权国家口径 39 个。②世界银行 FY2027 收入分组（2026-07-01 生效，有效期至 2027-06-30）：低收入 ≤1175、中等偏下 1176-4635、中等偏上 4636-14375、高收入 >14375 美元；本轮 6 国升级（约旦、密克罗尼西亚、菲律宾、斯里兰卡、越南升中等偏上，多哥升中等偏下），中国 2025 年人均 GNI 14,230 美元仍列中等偏上，距高收入门槛 145 美元。③联合国最不发达国家名单，截至 2026-11-30 共 43 国（非洲 32 / 亚洲 7 / 加勒比 1 / 太平洋 3），老挝 2026-11-24 毕业，名单由 44 国减为 43 国。GNI / 人口 / GDP 取世行 WDI 各国最新可得值（多数为 2025 年），数据滞后的国家在界面标出实际年份（列支敦士登 2009、厄立特里亚 2011、南苏丹 2015、古巴 2019、叙利亚 2022、圣马力诺 2023）。国界源为 Natural Earth 110m（truesize/countries.geojson），跨反子午线要素已切割；科索沃按塞尔维亚、北塞浦路斯按塞浦路斯、索马里兰按索马里着色，格陵兰随丹麦、新喀里多尼亚随法国、波多黎各随美国，均不单独上榜。构建脚本 _g/build_world_developed.py。",
+      "updated": "2026-12-03",
+      "viewport": "全球取景：renderWorldCopies=true，可横向无限拖动、跨 180° 看另一半地球；桌面初始 center=[22,18] zoom=1.22、minZoom=1.05，setPadding 左 316 让陆地避开左侧目录；竖屏初始 center=[25,20] zoom=0.45、minZoom=0.2，取欧亚重心，横向拖动看美洲。底部口径条切换四种视图：IMF 二分、世行四档、联合国最不发达、高收入非发达分歧国；切档只换 fill-color 的 match 表达式，不 setData。环形节点半径 ∝ √GDP，只画 GDP ≥ 2000 亿美元的国家与 27 个补位微型国家。",
+      "data": [
+        {
+          "file": "maps/world-developed-countries/data/country-fills.geojson",
+          "features": 174,
+          "desc": "Natural Earth 110m 国界（南极洲与法属南部领地已剔除）：属性含 name_zh / iso3 / wb（HIC 等四档）/ imf / ldc / gap / gni / pop / gdp / cont，切档时按属性换 match 表达式着色；港澳台并入中国面，科索沃、北塞浦路斯、索马里兰按母国着色"
+        },
+        {
+          "file": "maps/world-developed-countries/data/countries.json",
+          "features": 193,
+          "desc": "国家目录：193 个主权经济体的世行分组、人口、GDP、各年 GNI 与实际年份、IMF 发达标记、LDC 标记、高收入非发达标记、面积加权质心坐标；meta 含三套口径的统计值（发达 39 国占全球 GDP 58.2% / 人口 13.2%，LDC 43 国占人口 14.8% / GDP 1.4%）"
+        },
+        {
+          "file": "maps/world-developed-countries/data/nodes.geojson",
+          "features": 193,
+          "desc": "国家代表点（WGS84，国界面积加权质心；新加坡、马耳他、安道尔等 27 个微型国家为世行首都坐标）：属性 k / name / imf / wb / ldc / gap / gdp / gni / pop，金色环形节点半径按 √GDP 分档，只渲染 GDP ≥ 2000 亿美元与补位小国"
+        }
+      ]
+    },
+    {
       "slug": "nearest",
       "entry": "/maps/nearest/index.html",
       "bbox": [
