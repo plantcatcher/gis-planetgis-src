@@ -62,6 +62,28 @@
       ]
     },
     {
+      "slug": "cn-city-flowers",
+      "entry": "/maps/cn-city-flowers/index.html",
+      "bbox": [
+        73.0,
+        17.0,
+        136.0,
+        54.5
+      ],
+      "crs": "CGCS2000 ≈ WGS84（省级边界取 DataV.GeoAtlas）；城市点取站内 437 城中心点与县级边界质心，口径近似高德 GCJ-02，与边界约 500 m 系统偏移；港澳台城市点另补 WGS84 中心点",
+      "basemap": "高德瓦片：卫星影像 style=6（默认，压暗）/ 矢量路网 style=7 / 深色无底图；可叠省花填色、城市点、省界、名称标注与 2° 经纬网格",
+      "source": "市花取百度百科《市花》词条（https://baike.baidu.com/item/市花/8505843，2026-12-03 抓取），收录其中有明确花名的 396 条，含县级市与中国台湾地区城市；省花取百度百科《省花》词条「中国省区列表」34 条（https://baike.baidu.com/item/省花/10840009），部分省份为通行说法而非正式确立，详情卡逐条标注。原始表 _g/city_flowers_raw.md，构建脚本 scripts/maps/build_city_flowers.py；统计时把茶花/山茶花、映山红/杜鹃、荷花/莲花、三角梅/叶子花等同义写法合并。",
+      "updated": "2026-12-03",
+      "data": [
+        {
+          "file": "maps/cn-city-flowers/data/flowers.json",
+          "features": 430,
+          "unit": "条花名记录",
+          "desc": "396 座城市（名称 / 省份 / 市花原文 / 归并花种 key / 中心点 / 行政级别）+ 34 个省级行政区（adcode / 省花或区花 / 通行口径备注 / 中心点）；同义名归并只处理来源页里明显同一植物的写法差异"
+        }
+      ]
+    },
+    {
       "slug": "cn-adcode",
       "entry": "/maps/cn-adcode/index.html",
       "bbox": [
