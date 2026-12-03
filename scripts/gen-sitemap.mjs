@@ -68,6 +68,9 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 
+// XML 转义：URL 里的中文走 UTF-8 原样输出是允许的，但 & < > 必须转义。
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 const vite = await createServer({
   server: { middlewareMode: true },
   appType: 'custom',
@@ -86,6 +89,20 @@ try {
   // 与 prerender 同源的薄内容清单：这些页已被标 noindex, follow，
   // sitemap 里绝不能再出现（否则是「请收录我」与「别收录我」的矛盾信号）。
   const thinDetailPaths = getThinDetailPaths();
+  // hreflang 注解与页面 head 共用同一套白名单（hasEnglishVersion），
+  // 不复制逻辑：英文详情页不存在时绝不声明 en，与 check-seo 的死链校验同源。
+  const { hasEnglishVersion, withLang } = await vite.ssrLoadModule('/src/i18n/config.ts');
+  const alternatesXml = (bare) => {
+    const zhHref = esc(SITE + bare);
+    const lines = [
+      `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhHref}" />`,
+    ];
+    if (hasEnglishVersion(bare)) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${esc(SITE + withLang(bare, 'en'))}" />`);
+    }
+    lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${zhHref}" />`);
+    return lines.join('\n') + '\n';
+  };
   const entries = [];
   let thinSkipped = 0;
 
@@ -138,18 +155,18 @@ try {
     const lastmod = lastmodMap[bare] || today;
     const changefreq = isDetail ? 'monthly' : 'weekly';
     entries.push(
-      `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
+      `  <url>\n    <loc>${esc(SITE + u)}</loc>\n${alternatesXml(bare)}    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
     );
   }
 
   const mapPages = collectMapContentPages();
   for (const m of mapPages) {
     entries.push(
-      `  <url>\n    <loc>${SITE}${m.url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
+      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
     );
   }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
 
   writeFileSync(join(DIST, 'sitemap.xml'), xml, 'utf-8');
   console.log(
