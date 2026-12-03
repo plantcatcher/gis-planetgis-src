@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, hasEnglishContent, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
 import LearningTracker from '@/components/learning/LearningTracker';
@@ -229,7 +229,8 @@ const ArticleJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ ite
     ...(item.summary ? { description: item.summary } : {}),
     ...(item.cover ? { image: [item.cover] } : {}),
     ...(item.date ? { datePublished: item.date, dateModified: item.updated || item.date } : {}),
-    ...(item.takeaways?.length ? { abstract: item.takeaways.join('；') } : {}),
+    // abstract 的分隔符随语言：中文用全角分号，英文用 ASCII（takeaways 本身已按语言取）
+    ...(item.takeaways?.length ? { abstract: item.takeaways.join(lang === 'en' ? '; ' : '；') } : {}),
     author: AUTHOR,
     publisher: {
       '@type': 'Organization',
@@ -347,9 +348,13 @@ export default function ContentDetail({ type }: Props) {
   const { slug } = useParams();
   const { t, lang } = useI18n();
   const { lightbox, onImageClick, closeLightbox, navLightbox } = useImageLightbox();
-  const item = slug ? getItem(type, slug) : undefined;
   // 正文懒加载：首屏（hydration）前已由 main.tsx 预载，站内跳转时异步补载。
+  // body 已按当前语言取（英文站下是 content/en/ 的正文，无英文版时为空）。
   const { body, loading } = useContentBody(type, slug);
+  // /en 路由下用英文 frontmatter（title/summary/takeaways/tags…）覆盖中文同名字段、
+  // 正文替换为英文版；无英文版或中文站下原样返回。结构性数据（日期、封面）两版共用。
+  const rawItem = slug ? getItem(type, slug) : undefined;
+  const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
   // .md-body 容器：tableSearch 页的行级筛选作用域（见 components/knowledge/TableSearch）
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -466,8 +471,9 @@ export default function ContentDetail({ type }: Props) {
         </div>
       </header>
 
-      {/* 英文站提示：正文为中文内容层，翻译未就绪前给出明确预期 */}
-      {lang === 'en' && (
+      {/* 英文站提示：仅在「这篇没有英文版」时出现（手动拼 /en URL 到达的场景）。
+          有英文版的篇目正文本身就是英文，不再需要翻译预告。 */}
+      {lang === 'en' && !hasEnglishContent(type, item.slug) && (
         <p className="mb-6 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           {t('detail.langNote')}
         </p>

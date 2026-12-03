@@ -183,7 +183,7 @@ function pageRoutes(base, total, size) {
  */
 export async function collectRoutes(vite) {
   patchSsrLoadModuleTimeout(vite);
-  const { getAllDetailPaths, getAllTagPaths, getLearns, getResources, getMaps, getGames, getWorks } =
+  const { getAllDetailPaths, getAllTagPaths, getEnDetailPaths, getLearns, getResources, getMaps, getGames, getWorks } =
     await vite.ssrLoadModule('/src/lib/content.ts');
   // 互动地图全屏壳页也需预渲染，否则直接访问 /maps/<slug> 会落到 404.html
   const { getVizMapPaths } = await vite.ssrLoadModule('/src/lib/vizmaps.ts');
@@ -201,10 +201,12 @@ export async function collectRoutes(vite) {
     ...getAllTagPaths(),
     ...getVizMapPaths(),
   ];
-  // 英文版目前只预渲染静态页与列表页：内容详情页的英文版要等 content/en/ 建好
-  // 才有实际内容，提前预渲染只会产出「英文外壳 + 中文正文」的重复页面。
-  // 分页页跟列表页同命运：列表页有英文版，它的分页就有（见 hasEnglishVersion）。
-  const enStatic = [...staticRoutes, ...pagedRoutes];
+  // 英文版 = 静态页 + 列表页（含分页）+ 有英文正文的详情页。
+  // 详情页按篇放开：getEnDetailPaths() 只列出 content/en/ 下真实存在的 md，
+  // 没有英文正文的篇目不预渲染 /en 版——那会产出「英文外壳 + 空正文」的废页面。
+  // 这份清单与 hreflang 白名单（hasEnglishVersion）同源于 content-index.en.json，
+  // 两边不可能漂移；check-seo 逐页校验 hreflang 目标可落地，双重兜底。
+  const enStatic = [...staticRoutes, ...pagedRoutes, ...getEnDetailPaths()];
   const all = [...zhRoutes, ...enRoutes(enStatic)];
   return [...new Set(all)];
 }

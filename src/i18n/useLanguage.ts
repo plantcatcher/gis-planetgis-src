@@ -10,10 +10,11 @@ import { hasEnglishVersion, stripLang, withLang } from './config';
 /**
  * 计算切到 target 语言后该去哪个地址。
  *
- * 英文站目前只有静态页与列表页（见 config.ts 的 hasEnglishVersion）。
- * 对没有英文版的路径（详情页 /learn/xxx、标签页 /tag/xxx、地图壳页 /maps/x/full），
+ * 有没有英文版一律问 hasEnglishVersion()：静态页与列表页整目录放开，
+ * 详情页按「content/en/ 下是否真有同 slug 的 md」逐篇判断（见 config.ts）。
+ * 对没有英文版的路径（未翻译的详情页、标签页 /tag/xxx、地图壳页 /maps/x/full），
  * 直接加前缀会落到 404，因此回退到该板块的英文列表页（/en/learn）——
- * 总比把人扔进死链好。等 content/en/ 建好，只需改 hasEnglishVersion 一处。
+ * 总比把人扔进死链好。新翻一篇只需加 content/en/ 下的 md，这里自动生效。
  */
 export function switchTarget(currentPath: string, target: Lang): string {
   const base = stripLang(currentPath || '/');

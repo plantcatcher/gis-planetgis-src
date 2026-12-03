@@ -22,6 +22,11 @@ const HEAT: Record<string, number> = (heatRaw as unknown as Record<string, numbe
 // 出版信息等）不常驻，改由 loadBody() 拉正文时从同一篇 md 的 frontmatter 补上（见 detailFields）。
 import contentIndexRaw from '../data/content-index.client.json';
 
+// 英文内容索引：content/en/<folder>/<slug>.md 的元数据（完整 frontmatter，量小不瘦身）。
+// 英文正文与中文同 slug 对齐；详情页在 /en 路由下用这里的 title / summary / takeaways
+// 覆盖中文同名字段（见 localizeItem），正文由 loadBody(type, slug, 'en') 按篇懒加载。
+import enContentIndexRaw from '../data/content-index.en.json';
+
 export type ContentType = 'work' | 'map' | 'game' | 'tool' | 'article' | 'learn' | 'resource';
 
 /**
@@ -172,6 +177,9 @@ const CONTENT_INDEX = contentIndexRaw as unknown as IndexRow[];
 
 // 正文按篇懒加载：非 eager 的 glob 让每个 .md 成为独立 chunk，仅在需要时拉取。
 // key 形如 `../../content/<folder>/<filename>.md`，loadBody 用它取到对应 loader。
+// content/en/<folder>/<filename>.md（英文正文）也在 `**` 覆盖范围内，同样是懒加载
+// chunk——中文 loader 按两段式 key 查找（folder 无 en），英文按三段式 key（en/folder/file），
+// 同一 glob 两套键空间，互不干扰。
 const bodyGlob = import.meta.glob('../../content/**/*.md', {
   query: '?raw',
   import: 'default',
@@ -250,6 +258,58 @@ const folderToType = (folder: string): ContentType =>
               ? 'resource'
               : 'article';
 
+// ===== 英文内容（content/en/）=====
+// 英文版与中文版同 slug 对齐：content/en/learn/china-ancient-capitals.md 就是
+// /learn/china-ancient-capitals 的英文正文。有没有英文版的唯一判据是文件存在与否，
+// 不需要 frontmatter 开关；索引由 gen-content-index.mjs 生成（完整 frontmatter，量小）。
+interface EnIndexRow {
+  folder: string;
+  filename: string;
+  fm: Record<string, string>;
+}
+const EN_CONTENT_INDEX = (enContentIndexRaw as unknown as EnIndexRow[]) || [];
+
+/** `type:slug` -> 英文索引行（folder/filename/完整 frontmatter） */
+const enIndexByKey: Record<string, EnIndexRow> = {};
+for (const row of EN_CONTENT_INDEX) {
+  const slug = row.fm.slug || row.filename;
+  enIndexByKey[`${folderToType(row.folder)}:${slug}`] = row;
+}
+
+/** 该篇是否有英文版（content/en/ 下存在同 slug 的 md） */
+export const hasEnglishContent = (type: ContentType, slug: string): boolean =>
+  `${type}:${slug}` in enIndexByKey;
+
+/** 取该篇的英文 frontmatter（无英文版时 undefined）。值为 frontmatter 原始字符串。 */
+export const getEnFrontmatter = (type: ContentType, slug: string): Record<string, string> | undefined =>
+  enIndexByKey[`${type}:${slug}`]?.fm;
+
+/** 供预渲染枚举所有英文详情页路径（形如 /learn/<slug>，不带 /en 前缀） */
+export const getEnDetailPaths = (): string[] =>
+  EN_CONTENT_INDEX.map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
+
+/**
+ * 英文 frontmatter 覆盖中文同名字段后的展示用副本（详情页在 /en 路由下使用）。
+ * 只覆盖「有语言」的字段：标题 / 摘要 / 导语 / 要点 / 标签 / 分类等；
+ * 日期、封面、下载链接等语言中性的字段沿用中文原版，英文 md 不需要重复填写。
+ * 无英文版或 lang 为 zh 时原样返回（不做拷贝）。
+ */
+export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: string): ContentItem {
+  if (lang !== 'en') return item;
+  const row = enIndexByKey[`${item.type}:${item.slug}`];
+  if (!row) return item;
+  const fm = row.fm;
+  const merged: ContentItem = { ...item };
+  if (fm.title) merged.title = fm.title;
+  if (fm.summary) merged.summary = fm.summary;
+  if (fm.category) merged.category = fm.category;
+  if (fm.subject) merged.subject = fm.subject;
+  if (fm.tags) merged.tags = fm.tags.split(',').map((s) => s.trim()).filter(Boolean);
+  if (fm.takeaways) merged.takeaways = fm.takeaways.split('|').map((s) => s.trim()).filter(Boolean);
+  if (enBody) merged.body = enBody;
+  return merged;
+}
+
 /** `type:slug` -> 该篇正文的 loader（供 loadBody 按篇拉取） */
 const loaderByKey: Record<string, () => Promise<string>> = {};
 
@@ -305,9 +365,41 @@ for (const row of CONTENT_INDEX) {
 // 这样首屏渲染拿到的正文与服务端完全一致；只有站内客户端跳转到另一篇时才走异步补载。
 const bodyLoading = new Map<string, Promise<void>>();
 
-/** 载入某篇正文到 item.body（幂等；并发调用复用同一 Promise）。 */
-export function loadBody(type: ContentType, slug: string): Promise<void> {
+// 英文正文缓存：`type:slug` -> { body, fm }。不进 item.body——item 是中英共享的
+// 单例，英文正文写进去会污染中文路由（同一 item 对象两个语言版本都要渲染）。
+const enBodyCache = new Map<string, { body: string }>();
+
+/** 已缓存的英文正文（未加载时 undefined；无英文版时也 undefined，用 hasEnglishContent 区分） */
+export const getEnBody = (type: ContentType, slug: string): string | undefined =>
+  enBodyCache.get(`${type}:${slug}`)?.body;
+
+/**
+ * 载入某篇正文（幂等；并发调用复用同一 Promise）。
+ * lang='zh'：写入共享 item.body（中文是默认语言，原有行为）。
+ * lang='en'：写入 enBodyCache，前提是 content/en/ 下确有该篇英文 md。
+ */
+export function loadBody(type: ContentType, slug: string, lang: 'zh' | 'en' = 'zh'): Promise<void> {
   const key = `${type}:${slug}`;
+
+  if (lang === 'en') {
+    if (enBodyCache.has(key)) return Promise.resolve();
+    const row = enIndexByKey[key];
+    if (!row) return Promise.resolve();
+    const cacheKey = `en:${key}`;
+    const existing = bodyLoading.get(cacheKey);
+    if (existing) return existing;
+    const loader = bodyGlob[`../../content/en/${row.folder}/${row.filename}.md`];
+    if (!loader) return Promise.resolve();
+    const p = loader()
+      .then((raw) => {
+        const { content } = parseFrontmatter(raw);
+        enBodyCache.set(key, { body: content.trim() });
+      })
+      .finally(() => bodyLoading.delete(cacheKey));
+    bodyLoading.set(cacheKey, p);
+    return p;
+  }
+
   const item = items.find((i) => i.type === type && i.slug === slug);
   if (!item || item.body) return Promise.resolve();
   const existing = bodyLoading.get(key);
@@ -328,9 +420,14 @@ export function loadBody(type: ContentType, slug: string): Promise<void> {
 /**
  * 按 URL 路径预载正文——仅详情页路径会命中（`/<板块>/<slug>`，如 /learn/xxx）。
  * 列表页 / 首页 / 多级路径（/maps/x/full 等）不需要正文，直接返回。
+ * 带 /en 前缀的路径预载英文正文（content/en/），其余预载中文正文；
+ * 英文 md 不存在时安静跳过（那种 /en 详情页本就不会被预渲染，只会出现在
+ * 客户端手动拼 URL 的场景，由页面按无英文版处理）。
  */
 export async function preloadRoute(pathname: string): Promise<void> {
-  const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(pathname);
+  const isEn = pathname === '/en' || pathname.startsWith('/en/');
+  const bare = isEn ? pathname.slice(3) || '/' : pathname;
+  const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return;
   let slug = m[2];
   try {
@@ -338,7 +435,7 @@ export async function preloadRoute(pathname: string): Promise<void> {
   } catch {
     /* 非法编码则按原样查 */
   }
-  await loadBody(folderToType(m[1]), slug);
+  await loadBody(folderToType(m[1]), slug, isEn ? 'en' : 'zh');
 }
 
 export const getWorks = (): ContentItem[] =>

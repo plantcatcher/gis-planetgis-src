@@ -61,13 +61,20 @@ function readManifest() {
   return null;
 }
 
-/** manifest -> 「content/<folder>/<filename>.md」到产物 chunk 的映射 */
+/** manifest -> 「content/<folder>/<filename>.md」到产物 chunk 的映射。
+ *  英文正文（content/en/<folder>/<filename>.md）单独一段键空间，前缀 en/。 */
 function buildBodyChunkMap(manifest) {
   const map = new Map();
   for (const [key, entry] of Object.entries(manifest || {})) {
     if (!entry || !entry.file) continue;
+    const file = `/${String(entry.file).replace(/^\/+/, '')}`;
+    const en = /(?:^|\/)content\/en\/([^/]+)\/([^/]+)\.md(?:\?raw)?$/.exec(key);
+    if (en) {
+      map.set(`en/${en[1]}/${en[2]}`, file);
+      continue;
+    }
     const m = /(?:^|\/)content\/([^/]+)\/([^/]+)\.md(?:\?raw)?$/.exec(key);
-    if (m) map.set(`${m[1]}/${m[2]}`, `/${String(entry.file).replace(/^\/+/, '')}`);
+    if (m) map.set(`${m[1]}/${m[2]}`, file);
   }
   return map;
 }
@@ -123,8 +130,10 @@ function modulePreloadTag(url, pageSrc) {
 
 /** 详情页正文 chunk 的 modulepreload */
 function bodyPreloadTag(url) {
-  // 英文详情页带 /en 前缀，先剥掉再匹配——正文 chunk 映射是按中文档案名建的，与语言无关
-  const bare = url === '/en' ? '/' : url.startsWith('/en/') ? url.slice(3) : url;
+  // 英文详情页带 /en 前缀：剥掉前缀匹配路由，但正文 chunk 要查英文档案
+  // （content/en/<folder>/<filename>.md，键空间带 en/ 前缀），两者与中文互不相同。
+  const isEn = url.startsWith('/en/');
+  const bare = url === '/en' ? '/' : isEn ? url.slice(3) : url;
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return '';
   let slug = m[2];
@@ -134,7 +143,10 @@ function bodyPreloadTag(url) {
     /* 非法编码按原样查 */
   }
   const fileKey = slugToFileMap.get(`${m[1]}/${slug}`);
-  const file = fileKey && bodyChunkMap.get(fileKey);
+  // 英文版文件名与中文同 slug 对齐（content/en/<folder>/<filename>.md 同名存放），
+  // 因此复用中文的 slug->filename 映射，只是键空间加 en/ 前缀。
+  const lookupKey = fileKey && (isEn ? `en/${fileKey}` : fileKey);
+  const file = lookupKey && bodyChunkMap.get(lookupKey);
   if (!file) return '';
   preloadCount++;
   return `<link rel="modulepreload" href="${file}" />`;

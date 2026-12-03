@@ -173,3 +173,33 @@ const clientRows = rows.map(({ folder, filename, fm, words, lead }) => {
 const CLIENT_OUT = join(ROOT, 'src', 'data', 'content-index.client.json');
 writeFileSync(CLIENT_OUT, JSON.stringify(clientRows), 'utf-8');
 console.log(`[content-index] 客户端瘦身索引 -> src/data/content-index.client.json`);
+
+// ===== 英文内容索引（content-index.en.json）=====
+//
+// 英文详情页的正文与中文同 slug 对齐，存放在 content/en/<folder>/<filename>.md。
+// 「某篇有没有英文版」的唯一判据就是这个文件存在与否——不需要 frontmatter 开关。
+// 英文内容刚起步（一次几篇），量小，所以索引直接保留完整 frontmatter（不做瘦身），
+// 详情页渲染时用它的 title / summary / takeaways / tags 覆盖中文同名字段。
+//
+// 这份索引同时是三件事的唯一数据源：
+//   1. src/i18n/config.ts 的 hasEnglishVersion() —— 详情页要不要声明 hreflang="en"；
+//   2. scripts/site-routes.mjs 的 collectRoutes() —— 要不要预渲染 /en/<板块>/<slug>；
+//   3. src/lib/content.ts 的英文正文/元数据解析 —— 英文页展示什么。
+// 目录或文件不存在时输出空数组，构建照常进行（英文站退回只有静态页的状态）。
+const EN_CONTENT = join(CONTENT, 'en');
+const enRows = [];
+if (existsSync(EN_CONTENT)) {
+  for (const folder of readdirSync(EN_CONTENT, { withFileTypes: true })) {
+    if (!folder.isDirectory() || !FOLDERS.includes(folder.name)) continue;
+    const dir = join(EN_CONTENT, folder.name);
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.md')) continue;
+      const raw = readFileSync(join(dir, f), 'utf-8');
+      const { fm } = parseFrontmatter(raw);
+      enRows.push({ folder: folder.name, filename: f.replace(/\.md$/, ''), fm });
+    }
+  }
+}
+enRows.sort((a, b) => `${a.folder}/${a.filename}`.localeCompare(`${b.folder}/${b.filename}`));
+writeFileSync(join(ROOT, 'src', 'data', 'content-index.en.json'), JSON.stringify(enRows), 'utf-8');
+console.log(`[content-index] 英文内容索引 ${enRows.length} 条 -> src/data/content-index.en.json`);

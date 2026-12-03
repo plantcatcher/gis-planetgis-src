@@ -58,6 +58,29 @@ export function withLang(pathname: string, lang: Lang): string {
 /** 是否为英文路径（含 /en 本身） */
 export const isEnPath = (pathname: string): boolean => langFromPath(pathname) === 'en';
 
+// 英文内容索引（src/data/content-index.en.json）：由 gen-content-index.mjs 扫描
+// content/en/<folder>/<slug>.md 生成。「某篇详情页有没有英文版」的唯一判据就是
+// 这份索引里有没有同 slug 的记录 —— 与预渲染清单（site-routes.mjs）、英文正文
+// 加载（content.ts）同源，三处不可能漂移。文件缺失（首次 clone 尚未 gen）时按空处理。
+import enContentIndexRaw from '../data/content-index.en.json';
+
+interface EnIndexRow {
+  folder: string;
+  filename: string;
+  fm: Record<string, string>;
+}
+const EN_CONTENT_INDEX = (enContentIndexRaw as unknown as EnIndexRow[]) || [];
+
+/** `<板块路径前缀>/<slug>` -> true，如 `learn/china-ancient-capitals`。 */
+const EN_DETAIL_KEYS = new Set(
+  EN_CONTENT_INDEX.map((r) => `${r.folder}/${r.fm.slug || r.filename}`),
+);
+
+/** 该板块 + slug 是否有英文正文（content/en/ 下存在对应 md） */
+export function hasEnglishDetail(folder: string, slug: string): boolean {
+  return EN_DETAIL_KEYS.has(`${folder}/${slug}`);
+}
+
 /**
  * 拥有英文版的**固定路由**清单。
  *
@@ -66,7 +89,8 @@ export const isEnPath = (pathname: string): boolean => langFromPath(pathname) ==
  *    两边不同步 → hreflang 指向 dist 里不存在的 /en 地址（死链声明）。
  *    为此 check-seo.mjs 会逐页校验 hreflang 目标可落地，漂移会让构建失败。
  *
- * 目前英文版只有「静态页 + 列表页」：内容详情页要等 content/en/ 建好才有真实内容。
+ * 静态页与列表页整目录放开；内容详情页按「该 slug 是否真有 content/en/ 下的 md」
+ * 逐篇判断（见 hasEnglishVersion），有多少篇英文内容就放开多少篇。
  */
 const EN_STATIC_ROUTES = new Set([
   '/',
@@ -104,5 +128,17 @@ export function hasEnglishVersion(pathname: string): boolean {
   // 而中文分页页也不声明英文版，两边互相看不见。
   const stripped = p.replace(/\/page\/\d+\/?$/, '') || '/';
   const base = stripped === '/' ? '/' : stripped.replace(/\/+$/, '');
-  return EN_STATIC_ROUTES.has(base);
+  if (EN_STATIC_ROUTES.has(base)) return true;
+  // 内容详情页（/learn/xxx 等单级路径）：只有 content/en/ 下真实存在同 slug 的
+  // 英文 md 才有英文版。有英文正文才预渲染 /en 详情页（site-routes.mjs 同源判断），
+  // 因此 hreflang="en" 永不指向死链。多级路径（/maps/x/full、/tag/x）天然落空。
+  const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+)$/.exec(base);
+  if (!m) return false;
+  let slug = m[2];
+  try {
+    slug = decodeURIComponent(slug);
+  } catch {
+    /* 非法编码按原样查，查不到即无英文版 */
+  }
+  return hasEnglishDetail(m[1], slug);
 }
