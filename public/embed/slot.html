@@ -23,20 +23,26 @@
     if (p[0]) q[p[0]] = decodeURIComponent(p[1] || '');
   });
   var code = '';
-  try { code = (parent.__pgSlots || {})[q.slot] || ''; } catch (e) {}
+  // 主站详情页里 iframe 的直接父级就是主页面；地图 app 内的 iframe 父级是地图页，
+  // 代码统一存放在顶层主站窗口，两级都试。
+  var host = null;
+  try { host = (parent.__pgSlots && parent) || (top.__pgSlots && top) || null; } catch (e) {}
+  try { code = host ? (host.__pgSlots || {})[q.slot] || '' : ''; } catch (e) {}
   if (code) document.write(code);
   window.__pgSlotId = q.id;
+  window.__pgSlotHost = host;
 })();
 </script>
 <script>
 (function () {
   if (!window.__pgSlotId || parent === window) return;
+  var host = window.__pgSlotHost || parent;
   var last = -1;
   function report() {
     var h = document.body.scrollHeight;
     if (h === last) return;
     last = h;
-    parent.postMessage({ pgSlot: window.__pgSlotId, height: h }, location.origin);
+    try { host.postMessage({ pgSlot: window.__pgSlotId, height: h }, location.origin); } catch (e) {}
   }
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener('load', report);
