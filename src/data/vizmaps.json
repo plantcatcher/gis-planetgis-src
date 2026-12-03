@@ -62,6 +62,64 @@
       ]
     },
     {
+      "slug": "cn-ancient-capitals",
+      "entry": "/maps/cn-ancient-capitals/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "GCJ-02（古都点位与高德瓦片对齐）。用现代城市中心点定位，登封、临漳、阿城、巴林左旗 4 处县级古都用近似坐标。省级边界沿用站内统一合规数据（含台湾省与九段线），与高德瓦片存在约 500 m 系统偏移。",
+      "basemap": "高德瓦片：卫星影像 style=6（默认，压暗）/ 矢量路网 style=7 / 深色无底图；始终叠加站内统一合规省级行政区边界",
+      "source": "以「政权 + 都城 + 起止年」为一条记录，同一政权迁都拆成多条。先秦（夏商周）年代为约数，前 841 年共和元年以后纪年确切；建都时长按起止年份直接相减，为约数；并立政权（三国、南北朝、辽金西夏、南宋）同期并存。共 43 段、16 座古都。来源：维基教科书《中国朝代简表》《中国朝代及政权全表》、《中国历代都城极简史》、凤凰历史《七大古都哪一个建都时间最长》。构建脚本 scripts/maps/build_ancient_capitals.py，输出 data/capitals.json。",
+      "updated": "2026-12-03",
+      "viewport": "全国取景 center=[108,35] zoom=3.9，minZoom=3 / maxZoom=11；环节点半径 = 2.6 + √(累计年数/最大年数) × 6.2，六期配色按时代区分；时间轴 -2070 至 1912 年，最右一档 1913 为全览，播放步长 25 年；缩放分级标注 4 级出朝代+古都、6 级加今址、7 级加起止年，全览按城市聚合避免同址重叠；点选出建都时长与同城时段，#c/城市 与 #d/政权代码 可分享。",
+      "data": [
+        {
+          "file": "maps/cn-ancient-capitals/data/capitals.json",
+          "features": 43,
+          "unit": "段建都史",
+          "desc": "43 段政权建都记录（洛阳 874 年、西安 871 年、北京 657 年居前三），含政权、古都、今址、起止年、时长、时代、类别与来源说明；附 16 城聚合与六个时代分组"
+        },
+        {
+          "file": "maps/_shared/china-provinces.json",
+          "features": 35,
+          "unit": "个省级行政区",
+          "desc": "跨地图复用的合规省级边界（GCJ-02，含台湾省与九段线），作底图参考"
+        }
+      ]
+    },
+    {
+      "slug": "cn-city-elevation",
+      "entry": "/maps/cn-city-elevation/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "GCJ-02（城市点位与高德瓦片对齐）。城市中心点先反解到 WGS84，再采样 Open-Meteo Elevation API；中国香港、中国澳门、中国台湾 4 城直接用 WGS84 中心点，不再反解。省级边界沿用站内统一合规数据（含台湾省与九段线），与高德瓦片存在约 500 m 系统偏移。",
+      "basemap": "高德瓦片：卫星影像 style=6（默认，压暗）/ 矢量路网 style=7 / 深色无底图；始终叠加站内统一合规省级行政区边界",
+      "source": "海拔取 Open-Meteo Elevation API（Copernicus DEM GLO-90，约 90 米网格），按城市中心点采样，是近似值，不是官方公布值，也不代表全市平均海拔。城市坐标取站内 nearest.json 的 437 城中心点表，剔除省份名条目与行政区简称重复后补入中国香港、中国澳门、中国台湾 4 城，共 418 座，覆盖 34 个省级行政区。省域均高为本图已收录城市中心点海拔的平均值，样本少的直辖市不宜与样本多的省直接比较。构建脚本 scripts/maps/build_city_elevation.py，输出 data/elevations.json。",
+      "updated": "2026-12-03",
+      "viewport": "全国取景 center=[104.5,35.8] zoom=3.9，minZoom=3 / maxZoom=11；环节点半径 = 2.2 + √(max(0, 海拔)) × 0.24，六档颜色由青绿到橙红；缩放分级标注 4 级出省名与均高、6 级出城市名、7 级出城市名与海拔；点城市出全国排名、省内排名与省内城市，#c/城市@省份 与 #p/省份 可分享。",
+      "data": [
+        {
+          "file": "maps/cn-city-elevation/data/elevations.json",
+          "features": 418,
+          "unit": "座城市",
+          "desc": "418 座城市中心点海拔（那曲 4512 米居首，天津 −4 米最低），含名称、省份、GCJ-02 坐标、海拔、六档分级；updated / crs / source / note 说明口径"
+        },
+        {
+          "file": "maps/_shared/china-provinces.json",
+          "features": 35,
+          "unit": "个省级行政区",
+          "desc": "跨地图复用的合规省级边界（GCJ-02，含台湾省与九段线），按已收录城市计算省域均高并填色"
+        }
+      ]
+    },
+    {
       "slug": "cn-city-flowers",
       "entry": "/maps/cn-city-flowers/index.html",
       "bbox": [

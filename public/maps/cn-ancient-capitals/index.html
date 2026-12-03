@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国历代都城变迁地图 · 43 段建都史</title>
+  <meta name="description" content="从夏商周到明清，43 段政权建都史在一张地图上随时间轴变迁。拖动时间轴看每个朝代的都城，查建都时长与古都今址。" />
+  <meta name="keywords" content="历代都城,都城变迁,七大古都,洛阳,西安,北京,南京,开封,杭州,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/classic.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/cn-ancient-capitals" target="_top"><i>&#8249;</i> 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>&#9673;</i> 全国总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>中国历代都城变迁地图</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> ANCIENT CAPITALS · CHINA</small>
+      <h1><span>历代都城</span><b>变迁地图</b></h1>
+      <p class="lead">从阳城到大都，四千年政治中心如何移动。<b>拖动下方时间轴，看每个年份有哪些都城并存</b>——43 段建都史，16 座古都，按朝代、都城或今址都能搜。</p>
+
+      <div class="facts">
+        <span><small>建都时段</small><b><span class="v"><em id="fCity">—</em></span><i>段</i></b></span>
+        <span><small>古都城市</small><b><span class="v"><em id="fProv">—</em></span><i>座</i></b></span>
+        <span><small>历史时代</small><b><span class="v"><em id="fKind">—</em></span><i>期</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small>按朝代、都城或今址搜索</small><small class="hint-n" id="searchHint">如 洛阳 或 北宋</small></header>
+        <div class="searchbox">
+          <input type="search" id="searchInput" placeholder="输入朝代、古都或今址…" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="block">
+        <header><small>古都建都时长 · 前 12</small><small class="hint-n">点击定位</small></header>
+        <div class="flower-legend" id="flowerLegend"></div>
+      </section>
+
+      <section class="block">
+        <header><small>按时代浏览</small><small class="hint-n" id="listHint">点击跳到该时代起点</small></header>
+        <div class="unit-list" id="unitList"></div>
+      </section>
+
+      <section class="block src">
+        <p><b>数据口径</b>：以「政权 + 都城 + 起止年」为一条记录，同一政权迁都拆成多条。先秦（夏商周）年代为约数，前 841 年共和元年以后纪年确切。建都时长按起止年份直接相减，为约数；并立政权同期并存，时间轴上会同时显示多个都城。古都用现代城市中心点定位（GCJ-02），登封、临漳、阿城、巴林左旗 4 处县级古都用近似坐标。默认底图是程序生成的羊皮纸纹理；切到卫星影像或矢量路网时用高德瓦片（GCJ-02），与 CGCS2000 边界有约 500 米系统偏移；正式用途以自然资源部标准地图为准。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/maps/cn-ancient-capitals" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtLevel">—</small>
+      <div class="dt-actions"><button type="button" id="dtClose" title="关闭">✕</button></div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+
+    <div class="dt-flower" id="dtFlowerBox">
+      <small id="dtFlowerLabel">建都时长</small>
+      <b id="dtFlower">—</b>
+    </div>
+
+    <section class="dt-desc">
+      <small id="dtListLabel">同城其他政权</small>
+      <div class="county-list" id="flowerList"></div>
+    </section>
+
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head">
+      <span>图层与底图</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起（Esc）">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckCity" checked /><span>都城点位</span></label>
+      <label class="row"><input type="checkbox" id="ckRoute" checked /><span>政治中心迁移示意线</span></label>
+      <label class="row"><input type="checkbox" id="ckBorder" checked /><span>省界</span></label>
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>缩放自动标注</span></label>
+      <div class="row-sub">4 级起：朝代 + 古都；6 级：加今址；7 级：加起止年。</div>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>2° 经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt"><input type="radio" name="basemap" value="parchment" checked /><span>羊皮纸</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">圆点按古都累计建都时长定大小，颜色按时代区分。拖动时间轴，只看该年存在的都城；点选后地址栏带 <b>#c/城市</b> 或 <b>#d/政权代码</b>，可直接分享。<b>Esc</b> 回到全国总览。</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="播放都城变迁时间轴">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top"><span class="tl-year" id="tl-year">前 2070 年</span><span class="tl-cum" id="tl-cum">—</span></div>
+      <input type="range" class="tl-slider" id="tl-slider" min="-2070" max="1913" step="1" value="1913" />
+      <div class="tl-scale"><span>前2070</span><span>前221</span><span>618</span><span>960</span><span>1368</span><span>1912</span></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

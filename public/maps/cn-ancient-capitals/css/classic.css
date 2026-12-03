@@ -1,0 +1,333 @@
+/* 中国历代都城变迁地图 · 古典纸本皮肤
+   在 style.css 之后加载，只做覆盖：米黄纸底、褐墨线条、宋楷字体、书页双线框。
+   底图纹理由 js/app.js 用 canvas 程序生成后写入 MapLibre 的 background-pattern。 */
+
+:root {
+  --bg: #ece0c6;
+  --panel: rgba(248, 240, 223, 0.93);
+  --panel-solid: rgba(248, 240, 223, 0.97);
+  --line: rgba(122, 90, 52, 0.32);
+  --line-strong: rgba(122, 90, 52, 0.55);
+  --text: #382714;
+  --muted: #5b4324;
+  --dim: #7a6040;
+  --accent: #8d5a1c;
+  --accent-light: #a8702a;
+  --accent-dark: #6a4212;
+  --accent-soft: rgba(141, 90, 28, 0.13);
+  --radius: 6px;
+  --shadow: 0 8px 26px rgba(78, 52, 22, 0.20);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
+  --paper-fiber:
+    repeating-linear-gradient(0deg, rgba(120, 88, 48, 0.022) 0 1px, transparent 1px 4px);
+}
+
+html, body, #map { background: var(--bg); }
+html, body {
+  font-family: var(--serif);
+  color: var(--text);
+  -webkit-font-smoothing: auto;
+}
+
+/* 地图边缘暗角：像纸被灯照着，中间亮四角略沉 */
+#map::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(120% 100% at 50% 44%, rgba(255, 250, 236, 0) 55%, rgba(126, 88, 44, 0.16) 100%);
+  mix-blend-mode: multiply;
+}
+body.bm-img #map::after, body.bm-vec #map::after { opacity: .55; }
+
+/* ── 纸卡通用：书页双线框 + 纤维底 ─────────────────────── */
+.intro, .detail, #panel, .timeline {
+  background-color: var(--panel-solid);
+  background-image:
+    radial-gradient(130% 90% at 28% -10%, rgba(255, 253, 245, 0.85), rgba(255, 253, 245, 0) 62%),
+    var(--paper-fiber);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 3px rgba(255, 252, 242, 0.62),
+    inset 0 0 0 4px rgba(122, 90, 52, 0.15);
+  backdrop-filter: none;
+}
+
+/* ── 左侧介绍栏 ────────────────────────────────────────── */
+.intro-bar { border-bottom: 1px solid var(--line); }
+.intro-bar b { font-family: var(--kai); font-size: 14.5px; letter-spacing: .04em; color: var(--text); }
+.intro-bar span { color: var(--dim); }
+
+.btn-back, .btn-overview {
+  border-radius: 4px;
+  background: rgba(255, 252, 244, 0.55);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+.btn-back:hover, .btn-overview:hover { color: var(--accent-dark); border-color: var(--line-strong); background: rgba(255, 252, 244, 0.9); }
+.btn-overview { color: var(--accent); border-color: rgba(141, 90, 28, .38); background: var(--accent-soft); }
+.btn-overview:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--serif); font-size: 9.5px; letter-spacing: .26em;
+  color: var(--accent); opacity: .92;
+}
+.intro h1 { font-family: var(--kai); letter-spacing: .06em; }
+.intro h1 span { color: var(--text); }
+.intro h1 b {
+  background: linear-gradient(96deg, #7d4f16 0%, #a8601f 48%, #8a2f2b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.intro .lead { color: var(--muted); line-height: 1.85; }
+.intro .lead b { color: var(--accent-dark); }
+
+.facts > span + span { border-left: 1px solid var(--line); }
+.facts small { color: var(--dim); letter-spacing: .05em; }
+.facts .v { color: var(--muted); }
+.facts em { color: var(--accent-dark); font-family: var(--serif); }
+.facts i { color: var(--dim); }
+
+.block { margin-bottom: 18px; }
+.block > header > small {
+  font-family: var(--serif); color: #4a3620; font-weight: 600;
+  letter-spacing: .08em;
+}
+.block > header > small + small, .hint-n { color: var(--dim); font-weight: 400; }
+
+.note {
+  background: rgba(141, 90, 28, .06);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+  color: var(--muted);
+}
+.note b { color: var(--accent-dark); }
+
+/* 搜索框：像纸上的墨线栏 */
+.searchbox input {
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 252, 244, 0.72);
+  color: var(--text);
+  font-family: var(--serif);
+  letter-spacing: .02em;
+}
+.searchbox input::placeholder { color: var(--dim); }
+.searchbox input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(141, 90, 28, .12); }
+
+/* 行列表 */
+.sr-row, .unit-row, .county-row {
+  background: rgba(120, 88, 48, 0.045);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: var(--serif);
+}
+.sr-row:hover, .unit-row:hover, .county-row:hover { background: rgba(120, 88, 48, 0.12); color: var(--text); }
+.sr-row .code, .unit-row .code, .county-row .code {
+  font-family: Georgia, "Times New Roman", var(--serif);
+  color: var(--accent);
+  letter-spacing: .04em;
+}
+.sr-row .lv { background: rgba(120, 88, 48, .10); color: var(--dim); border-radius: 2px; }
+.sr-more { color: var(--dim); }
+
+.unit-prov {
+  color: var(--muted); border-radius: 3px;
+  font-family: var(--serif); font-size: 11.5px; letter-spacing: .1em; font-weight: 600;
+}
+.unit-prov:hover { color: var(--accent-dark); background: var(--accent-soft); border-color: var(--line); }
+.unit-prov.active { color: var(--accent-dark); background: var(--accent-soft); border-color: var(--accent); }
+/* 原样式把年代写成 #fbbf24，纸底上刺眼 */
+.unit-prov em { color: var(--accent); font-family: Georgia, "Times New Roman", var(--serif); }
+.unit-prov.active em { color: var(--accent-dark); }
+.unit-prov i { opacity: .82; }
+
+/* 本图每行只有「政权 · 古都」与「今址」两列，原三列模板会把第一列压到 62px 并截断 */
+.unit-row { grid-template-columns: 1fr auto; }
+.unit-row.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.unit-row.direct .code { color: #8a2f2b; }
+
+/* 榜单 */
+.flower-legend { gap: 3px; }
+.fl-row { background: rgba(120, 88, 48, 0.05); border-radius: 3px; color: var(--muted); }
+.fl-row b { color: var(--accent-dark); font-family: Georgia, "Times New Roman", var(--serif); }
+.fl-dot { box-shadow: 0 0 0 1px rgba(255, 252, 242, .8); }
+.rk-no { font-family: Georgia, "Times New Roman", var(--serif); color: var(--dim); }
+
+/* 数据口径段：像页脚小注 */
+.src p {
+  color: var(--dim); font-size: 10.5px; line-height: 1.9;
+  padding-left: 10px; border-left: 2px solid rgba(122, 90, 52, .30);
+}
+.src p b { color: var(--muted); }
+
+.intro-nav { border-top: 1px solid var(--line); }
+.intro-nav a {
+  border: 1px solid var(--line); border-radius: 3px;
+  background: rgba(255, 252, 244, .55); color: var(--muted);
+  font-family: var(--serif); letter-spacing: .05em;
+}
+.intro-nav a:hover { color: var(--accent-dark); border-color: var(--line-strong); background: rgba(255, 252, 244, .92); }
+
+/* ── 详情卡 ───────────────────────────────────────────── */
+.detail header small { color: var(--accent); letter-spacing: .16em; }
+.detail h2 { font-family: var(--kai); color: var(--text); letter-spacing: .04em; }
+.detail > p { color: var(--muted); }
+.dt-actions button {
+  background: rgba(255, 252, 244, .6); border: 1px solid var(--line);
+  color: var(--muted); border-radius: 3px;
+}
+.dt-actions button:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+.prov-link { color: var(--accent); border-bottom-color: rgba(141, 90, 28, .45); }
+.prov-link:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+
+/* 建都时长块：从原粉色渐变改为赭石印泥 */
+.dt-flower {
+  border: 1px solid rgba(141, 90, 28, .32);
+  border-radius: 3px;
+  background: linear-gradient(110deg, rgba(141, 90, 28, .13), rgba(160, 111, 20, .05));
+}
+.dt-flower small { color: var(--dim); letter-spacing: .12em; }
+.dt-flower b { font-family: var(--kai); color: #7a4d18; }
+.dt-flower.is-prov { border-color: rgba(138, 47, 43, .34); background: linear-gradient(110deg, rgba(138, 47, 43, .12), rgba(160, 111, 20, .05)); }
+.dt-flower.is-prov b { color: #8a2f2b; }
+
+.detail footer { border-top: 1px solid var(--line); color: var(--dim); }
+.detail::-webkit-scrollbar-thumb, .intro-body::-webkit-scrollbar-thumb,
+#panel .panel-body::-webkit-scrollbar-thumb { background: rgba(122, 90, 52, .28); }
+
+/* ── 图层面板 ─────────────────────────────────────────── */
+.panel-head { border-bottom: 1px solid var(--line); }
+.panel-head span { font-family: var(--kai); letter-spacing: .08em; color: var(--text); }
+.panel-close {
+  background: rgba(255, 252, 244, .6); border: 1px solid var(--line);
+  color: var(--muted); border-radius: 3px;
+}
+.panel-close:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+#panel .row { color: var(--muted); font-family: var(--serif); }
+#panel .row input { accent-color: var(--accent); }
+.row-sub { color: var(--dim); }
+.divider { background: var(--line); }
+.bm-title { color: var(--dim); letter-spacing: .14em; font-family: var(--serif); }
+#panel .bm-opt span {
+  border-radius: 3px; border: 1px solid var(--line);
+  background: rgba(255, 252, 244, .5); color: var(--muted);
+  font-family: var(--serif);
+}
+#panel .bm-opt input:checked + span {
+  background: var(--accent-soft); color: var(--accent-dark);
+  border-color: var(--accent); font-weight: 700;
+}
+.panel-note { color: var(--dim); }
+.panel-note b { color: var(--muted); }
+
+.panel-gear {
+  background-color: var(--panel-solid);
+  background-image: var(--paper-fiber);
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  color: var(--muted);
+  box-shadow: 0 6px 18px rgba(78, 52, 22, .18), inset 0 0 0 2px rgba(255, 252, 242, .55);
+}
+.panel-gear:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── 时间轴：卷轴式长条 ────────────────────────────────── */
+.timeline { padding: 10px 16px 9px; }
+.tl-slider-wrap { gap: 5px; }
+/* 共享样式里 `.timeline button` 是「类 + 元素」，特异性高于 `.tl-play`，必须带父级选择器 */
+.timeline .tl-play {
+  background: var(--accent);
+  color: #fdf6e6;
+  border: 1px solid var(--accent-dark);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 232, .35);
+}
+.timeline .tl-play:hover { background: var(--accent-dark); color: #fdf6e6; transform: none; }
+.timeline .tl-play.playing { background: #8a2f2b; border-color: #6d2320; color: #fdf1e8; }
+.tl-year { color: var(--text); font-family: var(--kai); font-size: 15px; letter-spacing: .04em; }
+.tl-cum { color: var(--dim); }
+.tl-cum b { color: var(--accent-dark); font-family: Georgia, "Times New Roman", var(--serif); }
+.tl-slider {
+  background: linear-gradient(90deg,
+    #6f559c 0%, #2e6f96 18%, #2a8069 38%, #a06f14 58%, #b25c28 78%, #a53a35 100%);
+  box-shadow: inset 0 0 0 1px rgba(90, 62, 30, .18);
+  height: 4px; margin: 2px 0 1px;
+}
+.tl-slider::-webkit-slider-thumb {
+  background: #fdf8ec; border: 2px solid var(--accent-dark);
+  box-shadow: 0 1px 3px rgba(78, 52, 22, .35);
+}
+.tl-slider::-moz-range-thumb { background: #fdf8ec; border: 2px solid var(--accent-dark); }
+.tl-scale { color: var(--dim); font-family: var(--serif); letter-spacing: .04em; }
+
+/* ── 地图标注：纸签 ───────────────────────────────────── */
+.tlabel {
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-weight: 600; letter-spacing: .04em;
+  color: #4a3320;
+  background: rgba(252, 246, 232, 0.93);
+  border: 1px solid rgba(122, 90, 52, 0.46);
+  text-shadow: none;
+  box-shadow: 0 1px 4px rgba(78, 52, 22, .18);
+  backdrop-filter: none;
+}
+.tlabel::before { box-shadow: 0 0 0 1px rgba(255, 252, 242, .85); }
+.tlabel.is-tag { color: #4a3320; background: rgba(252, 246, 232, 0.93); }
+.tlabel.is-active {
+  color: #fdf6e6; background: #7a4d18; border-color: #5d3a10;
+  box-shadow: 0 2px 8px rgba(60, 38, 14, .35);
+}
+.tlabel.is-active::before { box-shadow: none; }
+
+/* 切到影像 / 路网底图时，标注回到深色玻璃，保证压在照片上可读 */
+body.bm-img .tlabel, body.bm-vec .tlabel {
+  color: #e6edf7; background: rgba(10, 16, 26, 0.78);
+  border-color: rgba(148, 178, 214, 0.28);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+  box-shadow: none;
+}
+body.bm-img .tlabel.is-active, body.bm-vec .tlabel.is-active {
+  color: #fff; background: rgba(10, 16, 26, 0.94); border-color: rgba(255, 255, 255, .8);
+}
+
+/* ── MapLibre 控件（thematic.css 用了 !important，这里必须同级覆盖） ── */
+.maplibregl-ctrl-group {
+  background: var(--panel-solid) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(78, 52, 22, .18) !important;
+  backdrop-filter: none !important;
+}
+.maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
+.maplibregl-ctrl-group button:hover { background: var(--accent-soft); }
+/* 共享皮肤把图标反相成白色；纸底上要恢复原色墨线 */
+.maplibregl-ctrl-group button span { filter: none; }
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-attrib.maplibregl-compact,
+.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background: rgba(247, 239, 222, .92) !important;
+  color: var(--dim) !important;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.maplibregl-ctrl-attrib a { color: var(--muted) !important; }
+.maplibregl-ctrl-attrib-button { background-color: transparent !important; }
+.maplibregl-ctrl-scale {
+  background: rgba(247, 239, 222, .80) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--muted) !important;
+  font-family: var(--serif);
+}
+
+/* 选中态、焦点框统一用褐墨 */
+::selection { background: rgba(141, 90, 28, .22); color: var(--text); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid rgba(141, 90, 28, .45); outline-offset: 1px; }
+
+@media (max-width: 760px) {
+  /* 手机端详情卡最大 56vh，时间轴要再让出一点，否则卡面上沿会压住滑块 */
+  .timeline { padding: 8px 12px; bottom: calc(58vh + 16px); }
+  .tl-year { font-size: 14px; }
+  .tl-scale { font-size: 8px; }
+}

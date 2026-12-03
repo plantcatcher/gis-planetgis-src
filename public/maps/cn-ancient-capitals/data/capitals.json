@@ -1,0 +1,992 @@
+{
+ "updated": "2026-12-03",
+ "minYear": -2070,
+ "maxYear": 1912,
+ "eras": [
+  {
+   "id": "preqin",
+   "name": "先秦",
+   "range": "约前 2070 — 前 221",
+   "color": "#6f559c",
+   "ink": "#5d4785"
+  },
+  {
+   "id": "qinhan",
+   "name": "秦汉",
+   "range": "前 221 — 220",
+   "color": "#2e6f96",
+   "ink": "#255c7d"
+  },
+  {
+   "id": "weijin",
+   "name": "魏晋南北朝",
+   "range": "220 — 581",
+   "color": "#2a8069",
+   "ink": "#216a57"
+  },
+  {
+   "id": "suitang",
+   "name": "隋唐五代",
+   "range": "581 — 960",
+   "color": "#a06f14",
+   "ink": "#875c10"
+  },
+  {
+   "id": "songjin",
+   "name": "宋辽金西夏",
+   "range": "907 — 1279",
+   "color": "#b25c28",
+   "ink": "#954c20"
+  },
+  {
+   "id": "yuanqing",
+   "name": "元明清",
+   "range": "1271 — 1912",
+   "color": "#a53a35",
+   "ink": "#8a2f2b"
+  }
+ ],
+ "capitals": [
+  {
+   "id": "夏-登封--2070",
+   "dynasty": "夏",
+   "capital": "阳城",
+   "city": "登封",
+   "lng": 113.024,
+   "lat": 34.45,
+   "start": -2070,
+   "end": -1600,
+   "years": 470,
+   "era": "preqin",
+   "category": "先秦",
+   "label": "前 2070 年 — 前 1600 年",
+   "coordApprox": true,
+   "note": "夏代早期都城之一。夏代多次迁都，阳城、斟鄩、老丘等并存，年代为约数。"
+  },
+  {
+   "id": "商-商丘--1600",
+   "dynasty": "商",
+   "capital": "亳",
+   "city": "商丘",
+   "lng": 115.752331,
+   "lat": 34.301904,
+   "start": -1600,
+   "end": -1300,
+   "years": 300,
+   "era": "preqin",
+   "category": "先秦",
+   "label": "前 1600 年 — 前 1300 年",
+   "coordApprox": false,
+   "note": "商代早期都城。商代「前八后五」多次迁都，亳的地望有商丘、偃师等说。"
+  },
+  {
+   "id": "商-安阳--1300",
+   "dynasty": "商",
+   "capital": "殷",
+   "city": "安阳",
+   "lng": 114.33484,
+   "lat": 36.011292,
+   "start": -1300,
+   "end": -1046,
+   "years": 254,
+   "era": "preqin",
+   "category": "先秦",
+   "label": "前 1300 年 — 前 1046 年",
+   "coordApprox": false,
+   "note": "盘庚迁殷后商代晚期都城，即殷墟所在地。"
+  },
+  {
+   "id": "西周-西安--1046",
+   "dynasty": "西周",
+   "capital": "镐京",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": -1046,
+   "end": -771,
+   "years": 275,
+   "era": "preqin",
+   "category": "先秦",
+   "label": "前 1046 年 — 前 771 年",
+   "coordApprox": false,
+   "note": "西周都城，与丰京合称丰镐。前 841 年共和元年中国始有确切纪年。"
+  },
+  {
+   "id": "东周-洛阳--770",
+   "dynasty": "东周",
+   "capital": "洛邑",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": -770,
+   "end": -256,
+   "years": 514,
+   "era": "preqin",
+   "category": "先秦",
+   "label": "前 770 年 — 前 256 年",
+   "coordApprox": false,
+   "note": "周平王东迁后的都城，春秋战国两期共 515 年。"
+  },
+  {
+   "id": "秦-咸阳--221",
+   "dynasty": "秦",
+   "capital": "咸阳",
+   "city": "咸阳",
+   "lng": 108.529787,
+   "lat": 34.520094,
+   "start": -221,
+   "end": -207,
+   "years": 14,
+   "era": "qinhan",
+   "category": "统一",
+   "label": "前 221 年 — 前 207 年",
+   "coordApprox": false,
+   "note": "秦统一六国后的都城。前 206 年秦亡。"
+  },
+  {
+   "id": "西汉-西安--202",
+   "dynasty": "西汉",
+   "capital": "长安",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": -202,
+   "end": 8,
+   "years": 210,
+   "era": "qinhan",
+   "category": "统一",
+   "label": "前 202 年 — 8 年",
+   "coordApprox": false,
+   "note": "汉高祖刘邦定都长安，汉长安城在今西安西北。"
+  },
+  {
+   "id": "新-西安-9",
+   "dynasty": "新",
+   "capital": "常安",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": 9,
+   "end": 23,
+   "years": 14,
+   "era": "qinhan",
+   "category": "统一",
+   "label": "9 年 — 23 年",
+   "coordApprox": false,
+   "note": "王莽新朝改长安为常安，仍以长安城为都。"
+  },
+  {
+   "id": "东汉-洛阳-25",
+   "dynasty": "东汉",
+   "capital": "洛阳",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 25,
+   "end": 220,
+   "years": 195,
+   "era": "qinhan",
+   "category": "统一",
+   "label": "25 年 — 220 年",
+   "coordApprox": false,
+   "note": "汉光武帝刘秀定都洛阳，汉魏洛阳城在今洛阳东。"
+  },
+  {
+   "id": "魏-洛阳-220",
+   "dynasty": "魏",
+   "capital": "洛阳",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 220,
+   "end": 265,
+   "years": 45,
+   "era": "weijin",
+   "category": "并立",
+   "label": "220 年 — 265 年",
+   "coordApprox": false,
+   "note": "曹魏都城，三国之一。"
+  },
+  {
+   "id": "蜀-成都-221",
+   "dynasty": "蜀",
+   "capital": "成都",
+   "city": "成都",
+   "lng": 104.032875,
+   "lat": 30.608188,
+   "start": 221,
+   "end": 263,
+   "years": 42,
+   "era": "weijin",
+   "category": "并立",
+   "label": "221 年 — 263 年",
+   "coordApprox": false,
+   "note": "蜀汉都城，三国之一。"
+  },
+  {
+   "id": "吴-南京-229",
+   "dynasty": "吴",
+   "capital": "建业",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 229,
+   "end": 280,
+   "years": 51,
+   "era": "weijin",
+   "category": "并立",
+   "label": "229 年 — 280 年",
+   "coordApprox": false,
+   "note": "东吴都城，三国之一。南京建都之始。"
+  },
+  {
+   "id": "西晋-洛阳-265",
+   "dynasty": "西晋",
+   "capital": "洛阳",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 265,
+   "end": 316,
+   "years": 51,
+   "era": "weijin",
+   "category": "统一",
+   "label": "265 年 — 316 年",
+   "coordApprox": false,
+   "note": "西晋都城。晋愍帝时曾迁长安。"
+  },
+  {
+   "id": "东晋-南京-317",
+   "dynasty": "东晋",
+   "capital": "建康",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 317,
+   "end": 420,
+   "years": 103,
+   "era": "weijin",
+   "category": "并立",
+   "label": "317 年 — 420 年",
+   "coordApprox": false,
+   "note": "东晋都城，衣冠南渡后南方政治中心。"
+  },
+  {
+   "id": "北魏-大同-386",
+   "dynasty": "北魏",
+   "capital": "平城",
+   "city": "大同",
+   "lng": 113.291369,
+   "lat": 40.030952,
+   "start": 386,
+   "end": 493,
+   "years": 107,
+   "era": "weijin",
+   "category": "统一",
+   "label": "386 年 — 493 年",
+   "coordApprox": false,
+   "note": "北魏早期都城，孝文帝太和十七年迁洛阳。"
+  },
+  {
+   "id": "北魏-洛阳-493",
+   "dynasty": "北魏",
+   "capital": "洛阳",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 493,
+   "end": 534,
+   "years": 41,
+   "era": "weijin",
+   "category": "统一",
+   "label": "493 年 — 534 年",
+   "coordApprox": false,
+   "note": "孝文帝迁都后的北魏都城。"
+  },
+  {
+   "id": "东魏-临漳-534",
+   "dynasty": "东魏",
+   "capital": "邺",
+   "city": "临漳",
+   "lng": 114.601,
+   "lat": 36.335,
+   "start": 534,
+   "end": 550,
+   "years": 16,
+   "era": "weijin",
+   "category": "并立",
+   "label": "534 年 — 550 年",
+   "coordApprox": true,
+   "note": "东魏都城，邺城在今河北临漳。"
+  },
+  {
+   "id": "西魏-西安-535",
+   "dynasty": "西魏",
+   "capital": "长安",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": 535,
+   "end": 557,
+   "years": 22,
+   "era": "weijin",
+   "category": "并立",
+   "label": "535 年 — 557 年",
+   "coordApprox": false,
+   "note": "西魏都城。"
+  },
+  {
+   "id": "北齐-临漳-550",
+   "dynasty": "北齐",
+   "capital": "邺",
+   "city": "临漳",
+   "lng": 114.601,
+   "lat": 36.335,
+   "start": 550,
+   "end": 577,
+   "years": 27,
+   "era": "weijin",
+   "category": "并立",
+   "label": "550 年 — 577 年",
+   "coordApprox": true,
+   "note": "北齐都城，沿袭东魏邺城。"
+  },
+  {
+   "id": "北周-西安-557",
+   "dynasty": "北周",
+   "capital": "长安",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": 557,
+   "end": 581,
+   "years": 24,
+   "era": "weijin",
+   "category": "并立",
+   "label": "557 年 — 581 年",
+   "coordApprox": false,
+   "note": "北周都城。"
+  },
+  {
+   "id": "南朝宋-南京-420",
+   "dynasty": "南朝宋",
+   "capital": "建康",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 420,
+   "end": 479,
+   "years": 59,
+   "era": "weijin",
+   "category": "并立",
+   "label": "420 年 — 479 年",
+   "coordApprox": false,
+   "note": "刘宋都城，南朝第一朝。"
+  },
+  {
+   "id": "南朝齐-南京-479",
+   "dynasty": "南朝齐",
+   "capital": "建康",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 479,
+   "end": 502,
+   "years": 23,
+   "era": "weijin",
+   "category": "并立",
+   "label": "479 年 — 502 年",
+   "coordApprox": false,
+   "note": "南齐都城。"
+  },
+  {
+   "id": "南朝梁-南京-502",
+   "dynasty": "南朝梁",
+   "capital": "建康",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 502,
+   "end": 557,
+   "years": 55,
+   "era": "weijin",
+   "category": "并立",
+   "label": "502 年 — 557 年",
+   "coordApprox": false,
+   "note": "梁朝都城。"
+  },
+  {
+   "id": "南朝陈-南京-557",
+   "dynasty": "南朝陈",
+   "capital": "建康",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 557,
+   "end": 589,
+   "years": 32,
+   "era": "weijin",
+   "category": "并立",
+   "label": "557 年 — 589 年",
+   "coordApprox": false,
+   "note": "陈朝都城，南朝最后一朝。"
+  },
+  {
+   "id": "隋-西安-581",
+   "dynasty": "隋",
+   "capital": "大兴",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": 581,
+   "end": 618,
+   "years": 37,
+   "era": "suitang",
+   "category": "统一",
+   "label": "581 年 — 618 年",
+   "coordApprox": false,
+   "note": "隋文帝建大兴城。炀帝时以洛阳为东都，行两京制。"
+  },
+  {
+   "id": "唐-西安-618",
+   "dynasty": "唐",
+   "capital": "长安",
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "start": 618,
+   "end": 907,
+   "years": 289,
+   "era": "suitang",
+   "category": "统一",
+   "label": "618 年 — 907 年",
+   "coordApprox": false,
+   "note": "唐长安城为当时世界最大城市之一。洛阳为东都。"
+  },
+  {
+   "id": "武周-洛阳-690",
+   "dynasty": "武周",
+   "capital": "神都",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 690,
+   "end": 705,
+   "years": 15,
+   "era": "suitang",
+   "category": "统一",
+   "label": "690 年 — 705 年",
+   "coordApprox": false,
+   "note": "武则天改洛阳为神都并迁都于此，唐中宗复辟后还都长安。"
+  },
+  {
+   "id": "后梁-开封-907",
+   "dynasty": "后梁",
+   "capital": "汴",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 907,
+   "end": 923,
+   "years": 16,
+   "era": "suitang",
+   "category": "并立",
+   "label": "907 年 — 923 年",
+   "coordApprox": false,
+   "note": "五代第一朝，朱温定都汴州（开封）。"
+  },
+  {
+   "id": "后唐-洛阳-923",
+   "dynasty": "后唐",
+   "capital": "洛阳",
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "start": 923,
+   "end": 936,
+   "years": 13,
+   "era": "suitang",
+   "category": "并立",
+   "label": "923 年 — 936 年",
+   "coordApprox": false,
+   "note": "后唐都城，沿袭唐洛阳。"
+  },
+  {
+   "id": "后晋-开封-936",
+   "dynasty": "后晋",
+   "capital": "汴",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 936,
+   "end": 947,
+   "years": 11,
+   "era": "suitang",
+   "category": "并立",
+   "label": "936 年 — 947 年",
+   "coordApprox": false,
+   "note": "后晋都城。"
+  },
+  {
+   "id": "后汉-开封-947",
+   "dynasty": "后汉",
+   "capital": "汴",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 947,
+   "end": 951,
+   "years": 4,
+   "era": "suitang",
+   "category": "并立",
+   "label": "947 年 — 951 年",
+   "coordApprox": false,
+   "note": "后汉都城，五代最短。"
+  },
+  {
+   "id": "后周-开封-951",
+   "dynasty": "后周",
+   "capital": "汴",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 951,
+   "end": 960,
+   "years": 9,
+   "era": "suitang",
+   "category": "并立",
+   "label": "951 年 — 960 年",
+   "coordApprox": false,
+   "note": "后周都城，为北宋统一奠基。"
+  },
+  {
+   "id": "北宋-开封-960",
+   "dynasty": "北宋",
+   "capital": "汴京",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 960,
+   "end": 1127,
+   "years": 167,
+   "era": "songjin",
+   "category": "统一",
+   "label": "960 年 — 1127 年",
+   "coordApprox": false,
+   "note": "北宋都城，又称东京汴梁。"
+  },
+  {
+   "id": "南宋-杭州-1127",
+   "dynasty": "南宋",
+   "capital": "临安",
+   "city": "杭州",
+   "lng": 120.169809,
+   "lat": 30.273552,
+   "start": 1127,
+   "end": 1279,
+   "years": 152,
+   "era": "songjin",
+   "category": "并立",
+   "label": "1127 年 — 1279 年",
+   "coordApprox": false,
+   "note": "宋室南渡，1138 年正式定都临安府（杭州）。此处按南宋政权起止年计。"
+  },
+  {
+   "id": "辽-巴林左旗-907",
+   "dynasty": "辽",
+   "capital": "上京",
+   "city": "巴林左旗",
+   "lng": 119.352,
+   "lat": 43.983,
+   "start": 907,
+   "end": 1125,
+   "years": 218,
+   "era": "songjin",
+   "category": "并立",
+   "label": "907 年 — 1125 年",
+   "coordApprox": true,
+   "note": "辽上京临潢府，在今内蒙古赤峰巴林左旗。"
+  },
+  {
+   "id": "西夏-银川-1038",
+   "dynasty": "西夏",
+   "capital": "兴庆府",
+   "city": "银川",
+   "lng": 106.253793,
+   "lat": 38.440289,
+   "start": 1038,
+   "end": 1227,
+   "years": 189,
+   "era": "songjin",
+   "category": "并立",
+   "label": "1038 年 — 1227 年",
+   "coordApprox": false,
+   "note": "西夏都城，今宁夏银川。"
+  },
+  {
+   "id": "金-阿城-1115",
+   "dynasty": "金",
+   "capital": "会宁",
+   "city": "阿城",
+   "lng": 126.958,
+   "lat": 45.767,
+   "start": 1115,
+   "end": 1153,
+   "years": 38,
+   "era": "songjin",
+   "category": "并立",
+   "label": "1115 年 — 1153 年",
+   "coordApprox": true,
+   "note": "金上京会宁府，在今黑龙江哈尔滨阿城区。"
+  },
+  {
+   "id": "金-北京-1153",
+   "dynasty": "金",
+   "capital": "中都",
+   "city": "北京",
+   "lng": 116.357461,
+   "lat": 39.919118,
+   "start": 1153,
+   "end": 1214,
+   "years": 61,
+   "era": "songjin",
+   "category": "并立",
+   "label": "1153 年 — 1214 年",
+   "coordApprox": false,
+   "note": "金海陵王迁都燕京，改称中都。北京作为王朝都城之始。"
+  },
+  {
+   "id": "金-开封-1214",
+   "dynasty": "金",
+   "capital": "汴京",
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "start": 1214,
+   "end": 1234,
+   "years": 20,
+   "era": "songjin",
+   "category": "并立",
+   "label": "1214 年 — 1234 年",
+   "coordApprox": false,
+   "note": "金末为避蒙古兵锋迁都汴京。"
+  },
+  {
+   "id": "元-北京-1271",
+   "dynasty": "元",
+   "capital": "大都",
+   "city": "北京",
+   "lng": 116.357461,
+   "lat": 39.919118,
+   "start": 1271,
+   "end": 1368,
+   "years": 97,
+   "era": "yuanqing",
+   "category": "统一",
+   "label": "1271 年 — 1368 年",
+   "coordApprox": false,
+   "note": "元世祖忽必烈建大都，北京成为统一王朝都城。"
+  },
+  {
+   "id": "明-南京-1368",
+   "dynasty": "明",
+   "capital": "应天府",
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "start": 1368,
+   "end": 1421,
+   "years": 53,
+   "era": "yuanqing",
+   "category": "统一",
+   "label": "1368 年 — 1421 年",
+   "coordApprox": false,
+   "note": "明太祖朱元璋定都应天府（南京）。"
+  },
+  {
+   "id": "明-北京-1421",
+   "dynasty": "明",
+   "capital": "顺天府",
+   "city": "北京",
+   "lng": 116.357461,
+   "lat": 39.919118,
+   "start": 1421,
+   "end": 1644,
+   "years": 223,
+   "era": "yuanqing",
+   "category": "统一",
+   "label": "1421 年 — 1644 年",
+   "coordApprox": false,
+   "note": "明成祖朱棣迁都北平，改称顺天府（北京）。"
+  },
+  {
+   "id": "清-北京-1636",
+   "dynasty": "清",
+   "capital": "北京",
+   "city": "北京",
+   "lng": 116.357461,
+   "lat": 39.919118,
+   "start": 1636,
+   "end": 1912,
+   "years": 276,
+   "era": "yuanqing",
+   "category": "统一",
+   "label": "1636 年 — 1912 年",
+   "coordApprox": false,
+   "note": "1636 年建国号大清，1644 年入关定都北京。此处按政权起止年计。"
+  }
+ ],
+ "cities": [
+  {
+   "city": "洛阳",
+   "lng": 112.307765,
+   "lat": 34.541323,
+   "dynasties": [
+    "东周",
+    "东汉",
+    "魏",
+    "西晋",
+    "北魏",
+    "武周",
+    "后唐"
+   ],
+   "eras": [
+    "preqin",
+    "qinhan",
+    "weijin",
+    "suitang"
+   ],
+   "totalYears": 874,
+   "count": 7
+  },
+  {
+   "city": "西安",
+   "lng": 108.865336,
+   "lat": 34.230933,
+   "dynasties": [
+    "西周",
+    "西汉",
+    "新",
+    "西魏",
+    "北周",
+    "隋",
+    "唐"
+   ],
+   "eras": [
+    "preqin",
+    "qinhan",
+    "weijin",
+    "suitang"
+   ],
+   "totalYears": 871,
+   "count": 7
+  },
+  {
+   "city": "北京",
+   "lng": 116.357461,
+   "lat": 39.919118,
+   "dynasties": [
+    "金",
+    "元",
+    "明",
+    "清"
+   ],
+   "eras": [
+    "songjin",
+    "yuanqing"
+   ],
+   "totalYears": 657,
+   "count": 4
+  },
+  {
+   "city": "登封",
+   "lng": 113.024,
+   "lat": 34.45,
+   "dynasties": [
+    "夏"
+   ],
+   "eras": [
+    "preqin"
+   ],
+   "totalYears": 470,
+   "count": 1
+  },
+  {
+   "city": "南京",
+   "lng": 118.714436,
+   "lat": 32.024598,
+   "dynasties": [
+    "吴",
+    "东晋",
+    "南朝宋",
+    "南朝齐",
+    "南朝梁",
+    "南朝陈",
+    "明"
+   ],
+   "eras": [
+    "weijin",
+    "yuanqing"
+   ],
+   "totalYears": 376,
+   "count": 7
+  },
+  {
+   "city": "商丘",
+   "lng": 115.752331,
+   "lat": 34.301904,
+   "dynasties": [
+    "商"
+   ],
+   "eras": [
+    "preqin"
+   ],
+   "totalYears": 300,
+   "count": 1
+  },
+  {
+   "city": "安阳",
+   "lng": 114.33484,
+   "lat": 36.011292,
+   "dynasties": [
+    "商"
+   ],
+   "eras": [
+    "preqin"
+   ],
+   "totalYears": 254,
+   "count": 1
+  },
+  {
+   "city": "开封",
+   "lng": 114.434167,
+   "lat": 34.745164,
+   "dynasties": [
+    "后梁",
+    "后晋",
+    "后汉",
+    "后周",
+    "北宋",
+    "金"
+   ],
+   "eras": [
+    "suitang",
+    "songjin"
+   ],
+   "totalYears": 227,
+   "count": 6
+  },
+  {
+   "city": "巴林左旗",
+   "lng": 119.352,
+   "lat": 43.983,
+   "dynasties": [
+    "辽"
+   ],
+   "eras": [
+    "songjin"
+   ],
+   "totalYears": 218,
+   "count": 1
+  },
+  {
+   "city": "银川",
+   "lng": 106.253793,
+   "lat": 38.440289,
+   "dynasties": [
+    "西夏"
+   ],
+   "eras": [
+    "songjin"
+   ],
+   "totalYears": 189,
+   "count": 1
+  },
+  {
+   "city": "杭州",
+   "lng": 120.169809,
+   "lat": 30.273552,
+   "dynasties": [
+    "南宋"
+   ],
+   "eras": [
+    "songjin"
+   ],
+   "totalYears": 152,
+   "count": 1
+  },
+  {
+   "city": "大同",
+   "lng": 113.291369,
+   "lat": 40.030952,
+   "dynasties": [
+    "北魏"
+   ],
+   "eras": [
+    "weijin"
+   ],
+   "totalYears": 107,
+   "count": 1
+  },
+  {
+   "city": "临漳",
+   "lng": 114.601,
+   "lat": 36.335,
+   "dynasties": [
+    "东魏",
+    "北齐"
+   ],
+   "eras": [
+    "weijin"
+   ],
+   "totalYears": 43,
+   "count": 2
+  },
+  {
+   "city": "成都",
+   "lng": 104.032875,
+   "lat": 30.608188,
+   "dynasties": [
+    "蜀"
+   ],
+   "eras": [
+    "weijin"
+   ],
+   "totalYears": 42,
+   "count": 1
+  },
+  {
+   "city": "阿城",
+   "lng": 126.958,
+   "lat": 45.767,
+   "dynasties": [
+    "金"
+   ],
+   "eras": [
+    "songjin"
+   ],
+   "totalYears": 38,
+   "count": 1
+  },
+  {
+   "city": "咸阳",
+   "lng": 108.529787,
+   "lat": 34.520094,
+   "dynasties": [
+    "秦"
+   ],
+   "eras": [
+    "qinhan"
+   ],
+   "totalYears": 14,
+   "count": 1
+  }
+ ],
+ "sources": [
+  "维基教科书《中国朝代简表》",
+  "维基教科书《中国朝代及政权全表》",
+  "《中国历代都城极简史》(zxls.com PDF)",
+  "凤凰历史《七大古都哪一个建都时间最长》"
+ ],
+ "note": "先秦年代为约数；前 841 年共和元年以后纪年确切。建都时长按起止年份直接相减，为约数。并立政权同期并存，时间轴上会同时显示多个都城。"
+}
