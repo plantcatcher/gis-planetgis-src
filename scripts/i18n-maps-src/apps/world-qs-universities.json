@@ -60,7 +60,7 @@
   "QS 榜单含并列名次；中国内地、香港、台湾、澳门合并为中国统计。": "QS ranks include ties. Mainland China, Hong Kong, Taiwan and Macao are merged into China.",
   "数据源：梦奇大学排名整理的 2027 QS 世界大学排名完整榜单，1504 所大学、105 个高等教育体系。按大学所属国家统计上榜数量。中国内地、中国香港、中国台湾、中国澳门合并为中国，共 126 所；详情卡保留分项。前 100 等口径含并列名次，实际数量可能略多于门槛值。国界源 Natural Earth 110m，台湾已并入中国。": "Source: Menggy comprehensive list of the 2027 QS World University Rankings, 1,504 universities across 105 higher-education systems. Counts are grouped by the country listed for each university. Mainland China, Hong Kong, Taiwan and Macao are merged into China (126 universities); the detail card keeps the breakdown. Top-N filters include tied ranks, so counts may exceed the threshold. Boundaries: Natural Earth 110m; Taiwan is merged into China.",
   "美国": "United States",
-  "中国": "Hongkong CN",
+  "中国": "China",
   "英国": "United Kingdom",
   "德国": "Germany",
   "印度": "India",
@@ -169,6 +169,7 @@
   "大洋洲": "Oceania"
  },
  "sub": {
+  "全部大洲（": "All continents (",
   " · 全部 ": " · All: ",
   " · 前100 ": " · Top 100: ",
   "国 · ": "countries · ",

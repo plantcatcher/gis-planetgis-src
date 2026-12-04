@@ -1,7 +1,46 @@
 {
  "exact": {
   "搜索地点，或输入坐标 22.54,114.06": "Search a place, or enter coordinates 22.54,114.06",
-  "粘贴天地图 Key（32 位字符）": "Paste a Tianditu key (32 characters)"
+  "粘贴天地图 Key（32 位字符）": "Paste a Tianditu key (32 characters)",
+  "历史影像查看器 · 卫星影像时间轴": "Historical Imagery Viewer · Satellite Imagery Timeline",
+  "基于 Esri World Imagery Wayback 的卫星历史影像查看器：196 期影像时间轴，支持卷帘对比，覆盖 2014–2026 年。": "A satellite historical imagery viewer built on Esri World Imagery Wayback: a timeline of 196 releases with swipe comparison, covering 2014-2026.",
+  "历史影像查看器": "Historical Imagery Viewer",
+  "Satellite Imagery Wayback · 196 期 · 2014–2026": "Satellite Imagery Wayback · 196 releases · 2014-2026",
+  "单期浏览": "Single view",
+  "卷帘对比": "Swipe compare",
+  "局部对比": "Lens compare",
+  "注记": "Labels",
+  "注记开": "Labels on",
+  "叠加中文注记与路网（高德免 Key）": "Overlay Chinese annotations and road network (Amap, no key required)",
+  "基准期": "Reference",
+  "当前期": "Current",
+  "移动鼠标查看坐标": "Move the mouse to inspect coordinates",
+  "影像 © Esri · Maxar · Earthstar Geographics｜存档 World Imagery Wayback": "Imagery © Esri · Maxar · Earthstar Geographics | Archive: World Imagery Wayback",
+  "影像从哪来": "Where the imagery comes from",
+  "基准期上一期": "Previous reference release",
+  "基准期下一期": "Next reference release",
+  "上一期": "Previous release",
+  "下一期": "Next release",
+  "正在接入历史影像存档…": "Connecting to the historical imagery archive…",
+  "拖动中间把手，对比两个时期": "Drag the centre handle to compare the two releases",
+  "拖动方框移动，右下圆点调整大小": "Drag the box to move it; drag the dot at bottom right to resize",
+  "已切换为单期浏览": "Switched to single-release view",
+  "已开启中文注记（高德路网）": "Chinese annotations enabled (Amap road network)",
+  "已关闭注记层": "Annotation layer turned off",
+  "左侧基准期 · 右侧当前期，拖动中间把手对比": "Reference release on the left, current release on the right - drag the centre handle to compare",
+  "坐标定位": "Locate by coordinates",
+  "在线搜索": "Online search",
+  "搜索中…": "Searching…",
+  "在线搜索无结果": "No online search results",
+  "未找到匹配地点。可直接输入坐标，例如 22.54,114.06": "No matching place found. You can enter coordinates directly, e.g. 22.54,114.06",
+  "清空": "Clear",
+  "拖动改变大小": "Drag to resize",
+  "拖拽调整大小": "Drag to resize",
+  "天地图": "Tianditu"
  },
- "sub": {}
+ "sub": {
+  "跳转到 ": "Jump to ",
+  "第 ": "Release ",
+  "期": " releases"
+ }
 }
