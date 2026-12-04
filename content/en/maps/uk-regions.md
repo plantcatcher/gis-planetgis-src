@@ -41,7 +41,7 @@ Constituent-country and second-level division boundaries come from **GADM 4.1** 
 
 If you are making your own maps or analysis, download this official vector dataset directly — **five levels: national boundary, constituent countries, counties/districts, and civil parishes**:
 
-👉 **[GADM 4.1 UK Vector Data Download](https://planetgis.cn/downloads/gadm41-gbr-shp)**
+👉 **[GADM 4.1 UK Vector Data Download](/downloads/gadm41-gbr-shp)**
 
 Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QGIS / ArcGIS. The geometry of this very interactive map was converted from it (using level 1 constituent countries and level 2 second-level divisions).
 

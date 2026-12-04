@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import PageMeta from '@/components/common/PageMeta';
-import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, rewriteInternalLinksForEn, type ContentItem } from '@/lib/content';
 import { recordDownload } from '@/services/learningService';
 import { trackResourceDownload, trackResourceUnlock } from '@/lib/analytics';
 import { renderMarkdown, extractFaq, type FaqEntry } from '@/lib/markdown';
@@ -325,7 +325,11 @@ const ResourceDetail: React.FC = () => {
   // 正文懒加载：首屏 hydration 前由 main.tsx 预载，站内跳转时异步补载。
   const { body, loading } = useContentBody('resource', slug);
 
-  const item = slug ? getItem('resource', slug) : undefined;
+  // /en 路由下用英文 frontmatter 覆盖中文同名字段、正文替换为英文版（同 ContentDetail）。
+  const rawItem = slug ? getItem('resource', slug) : undefined;
+  const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
+  // 英文站渲染时重写站内链接（指向已有英文版的补 /en 前缀）。
+  const mdOpts = lang === 'en' ? { preprocess: rewriteInternalLinksForEn } : undefined;
 
   // 进入页面（含切换资料）时：按当前 slug 的专属 key 同步解锁状态。
   // 必须显式归位：否则从已解锁的 A 切到未解锁的 B 时，unlocked 会残留为 true。
@@ -548,7 +552,7 @@ const ResourceDetail: React.FC = () => {
               <div
                 className="md-body"
                 onClick={onImageClick}
-                dangerouslySetInnerHTML={{ __html: renderMarkdown(body) }}
+                dangerouslySetInnerHTML={{ __html: renderMarkdown(body, mdOpts) }}
               />
             )}
             <ImageLightbox state={lightbox} onClose={closeLightbox} onNav={navLightbox} />

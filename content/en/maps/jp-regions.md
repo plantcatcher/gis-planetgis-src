@@ -47,7 +47,7 @@ The original GADM 4.1 data, following the Japanese position, incorporates the Di
 
 If you are making your own maps or analysis, download this official vector dataset directly — **three levels: national boundary, 47 prefectures, 1,811 municipalities, with Japanese kanji names**:
 
-👉 **[GADM 4.1 Japan Vector Data Download](https://planetgis.cn/downloads/gadm41-jpn-shp)**
+👉 **[GADM 4.1 Japan Vector Data Download](/downloads/gadm41-jpn-shp)**
 
 Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QGIS / ArcGIS. The geometry of this very interactive map was converted from it.
 

@@ -1,7 +1,7 @@
 ---
 slug: cn-dem-sandbox
 title: China 3D DEM Sandbox · Real-Elevation Interactive 3D Map
-cover: https://planetgis.cn/maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg
+cover: /maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg
 summary: China's real elevation stacked into a 3D sandbox floating in a starfield. Five themes — classic hillshade, hypsometric tinting, brown-relief, grayscale elevation, satellite imagery — switch in one click; middle-mouse panning, adjustable vertical exaggeration; click anywhere to read its longitude, latitude and altitude.
 link: /maps/cn-dem-sandbox/full
 order: 7
@@ -42,7 +42,7 @@ The extent covers the Chinese mainland plus the main islands of Taiwan and Haina
 - **Fly to a specific terrain region**: the preset shots in "快速定位" (quick locate) on the left swing smoothly to each region and zoom in — try "塔里木盆地" (Tarim Basin) to see the depression of China's largest inland basin.
 - **Adjust display items**: sliders in the left card change the relief intensity in real time; you can also turn off "国界轮廓" (national boundary outline), "标注" (labels) and "自动旋转" (auto-rotation).
 
-![mo_1](https://planetgis.cn/maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg)
+![mo_1](/maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg)
 
 ## FAQ
 

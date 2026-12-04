@@ -41,7 +41,7 @@ State/territory and LGA boundaries come from **GADM 4.1** (dataset `gadm41_AUS_s
 
 If you are making your own maps or analysis, download this official vector dataset directly — **three levels: national boundary, states/territories, and local government areas**:
 
-👉 **[GADM 4.1 Australia Vector Data Download](https://planetgis.cn/downloads/gadm41-aus-shp)**
+👉 **[GADM 4.1 Australia Vector Data Download](/downloads/gadm41-aus-shp)**
 
 Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QGIS / ArcGIS. The geometry of this very interactive map was converted from it.
 
