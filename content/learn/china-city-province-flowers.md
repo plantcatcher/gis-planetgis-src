@@ -115,40 +115,40 @@ note: 这里统计的是来源词条里有明确市花的城市，不是该省�
 <table>
 <thead><tr><th>省级行政区</th><th>省花 / 区花 / 市花</th><th>省内首选花</th><th>收录城市数</th><th>备注</th></tr></thead>
 <tbody>
-<tr><td>北京市</td><td>月季、菊花</td><td>月季花</td><td>1</td><td>—</td></tr>
-<tr><td>天津市</td><td>月季</td><td>月季花</td><td>1</td><td>—</td></tr>
-<tr><td>上海市</td><td>白玉兰</td><td>白玉兰</td><td>1</td><td>—</td></tr>
-<tr><td>重庆市</td><td>山茶花</td><td>山茶花</td><td>1</td><td>—</td></tr>
-<tr><td>香港特别行政区</td><td>洋紫荆</td><td>洋紫荆</td><td>1</td><td>—</td></tr>
-<tr><td>澳门特别行政区</td><td>荷花</td><td>荷花</td><td>1</td><td>—</td></tr>
-<tr><td>河北省</td><td>太平花</td><td>月季花</td><td>13</td><td>—</td></tr>
-<tr><td>山西省</td><td>榆叶梅</td><td>月季花</td><td>9</td><td>—</td></tr>
-<tr><td>内蒙古自治区</td><td>马兰</td><td>丁香</td><td>8</td><td>—</td></tr>
-<tr><td>辽宁省</td><td>天女花</td><td>月季花</td><td>13</td><td>—</td></tr>
-<tr><td>吉林省</td><td>君子兰</td><td>君子兰</td><td>10</td><td>—</td></tr>
-<tr><td>黑龙江省</td><td>丁香</td><td>杜鹃花</td><td>8</td><td>—</td></tr>
-<tr><td>山东省</td><td>牡丹</td><td>月季花</td><td>22</td><td>—</td></tr>
-<tr><td>江苏省</td><td>茉莉</td><td>月季花</td><td>27</td><td>—</td></tr>
-<tr><td>安徽省</td><td>紫薇、黄山杜鹃</td><td>月季花</td><td>22</td><td>—</td></tr>
-<tr><td>浙江省</td><td>兰花</td><td>桂花</td><td>25</td><td>—</td></tr>
-<tr><td>江西省</td><td>映山红</td><td>杜鹃花</td><td>11</td><td>—</td></tr>
-<tr><td>福建省</td><td>水仙</td><td>三角梅</td><td>17</td><td>—</td></tr>
-<tr><td>台湾省</td><td>蝴蝶兰</td><td>杜鹃花</td><td>16</td><td>—</td></tr>
-<tr><td>河南省</td><td>腊梅</td><td>月季花</td><td>26</td><td>—</td></tr>
-<tr><td>湖北省</td><td>梅花</td><td>紫薇</td><td>27</td><td>—</td></tr>
+<tr><td>北京市</td><td>月季、菊花</td><td>月季花</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>天津市</td><td>月季</td><td>月季花</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>上海市</td><td>白玉兰</td><td>白玉兰</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>重庆市</td><td>山茶花</td><td>山茶花</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>香港特别行政区</td><td>洋紫荆</td><td>洋紫荆</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>澳门特别行政区</td><td>荷花</td><td>荷花</td><td>1</td><td class="td-empty"></td></tr>
+<tr><td>河北省</td><td>太平花</td><td>月季花</td><td>13</td><td class="td-empty"></td></tr>
+<tr><td>山西省</td><td>榆叶梅</td><td>月季花</td><td>9</td><td class="td-empty"></td></tr>
+<tr><td>内蒙古自治区</td><td>马兰</td><td>丁香</td><td>8</td><td class="td-empty"></td></tr>
+<tr><td>辽宁省</td><td>天女花</td><td>月季花</td><td>13</td><td class="td-empty"></td></tr>
+<tr><td>吉林省</td><td>君子兰</td><td>君子兰</td><td>10</td><td class="td-empty"></td></tr>
+<tr><td>黑龙江省</td><td>丁香</td><td>杜鹃花</td><td>8</td><td class="td-empty"></td></tr>
+<tr><td>山东省</td><td>牡丹</td><td>月季花</td><td>22</td><td class="td-empty"></td></tr>
+<tr><td>江苏省</td><td>茉莉</td><td>月季花</td><td>27</td><td class="td-empty"></td></tr>
+<tr><td>安徽省</td><td>紫薇、黄山杜鹃</td><td>月季花</td><td>22</td><td class="td-empty"></td></tr>
+<tr><td>浙江省</td><td>兰花</td><td>桂花</td><td>25</td><td class="td-empty"></td></tr>
+<tr><td>江西省</td><td>映山红</td><td>杜鹃花</td><td>11</td><td class="td-empty"></td></tr>
+<tr><td>福建省</td><td>水仙</td><td>三角梅</td><td>17</td><td class="td-empty"></td></tr>
+<tr><td>台湾省</td><td>蝴蝶兰</td><td>杜鹃花</td><td>16</td><td class="td-empty"></td></tr>
+<tr><td>河南省</td><td>腊梅</td><td>月季花</td><td>26</td><td class="td-empty"></td></tr>
+<tr><td>湖北省</td><td>梅花</td><td>紫薇</td><td>27</td><td class="td-empty"></td></tr>
 <tr><td>湖南省</td><td>芙蓉</td><td>杜鹃花</td><td>17</td><td>来源页另记 2017 年曾推选杜鹃花为候选，表中仍列芙蓉</td></tr>
-<tr><td>广东省</td><td>木棉</td><td>三角梅</td><td>23</td><td>—</td></tr>
-<tr><td>广西壮族自治区</td><td>桂花</td><td>三角梅</td><td>13</td><td>—</td></tr>
-<tr><td>陕西省</td><td>百合</td><td>紫薇</td><td>11</td><td>—</td></tr>
-<tr><td>青海省</td><td>郁金香</td><td>丁香</td><td>2</td><td>—</td></tr>
+<tr><td>广东省</td><td>木棉</td><td>三角梅</td><td>23</td><td class="td-empty"></td></tr>
+<tr><td>广西壮族自治区</td><td>桂花</td><td>三角梅</td><td>13</td><td class="td-empty"></td></tr>
+<tr><td>陕西省</td><td>百合</td><td>紫薇</td><td>11</td><td class="td-empty"></td></tr>
+<tr><td>青海省</td><td>郁金香</td><td>丁香</td><td>2</td><td class="td-empty"></td></tr>
 <tr><td>四川省</td><td>木芙蓉</td><td>桂花</td><td>22</td><td>来源页另记 2016 年省花评选中杜鹃花投票领先，表中仍列木芙蓉</td></tr>
 <tr><td>海南省</td><td>三角梅</td><td>三角梅</td><td>3</td><td>2013 年经公众投票、省政府批准确定</td></tr>
-<tr><td>甘肃省</td><td>郁金香</td><td>月季花</td><td>6</td><td>—</td></tr>
-<tr><td>贵州省</td><td>杜鹃</td><td>杜鹃花</td><td>9</td><td>—</td></tr>
+<tr><td>甘肃省</td><td>郁金香</td><td>月季花</td><td>6</td><td class="td-empty"></td></tr>
+<tr><td>贵州省</td><td>杜鹃</td><td>杜鹃花</td><td>9</td><td class="td-empty"></td></tr>
 <tr><td>新疆维吾尔自治区</td><td>雪莲花</td><td>玫瑰</td><td>8</td><td>来源页正文记为尚未正式确立，雪莲花为通行代表花卉</td></tr>
-<tr><td>西藏自治区</td><td>龙胆、报春花</td><td>格桑花</td><td>2</td><td>—</td></tr>
-<tr><td>云南省</td><td>山茶花</td><td>杜鹃花</td><td>18</td><td>—</td></tr>
-<tr><td>宁夏回族自治区</td><td>马兰花</td><td>玫瑰</td><td>2</td><td>—</td></tr>
+<tr><td>西藏自治区</td><td>龙胆、报春花</td><td>格桑花</td><td>2</td><td class="td-empty"></td></tr>
+<tr><td>云南省</td><td>山茶花</td><td>杜鹃花</td><td>18</td><td class="td-empty"></td></tr>
+<tr><td>宁夏回族自治区</td><td>马兰花</td><td>玫瑰</td><td>2</td><td class="td-empty"></td></tr>
 </tbody>
 </table>
 </div>

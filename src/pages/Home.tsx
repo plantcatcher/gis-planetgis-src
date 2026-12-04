@@ -322,7 +322,7 @@ const Home = () => {
               </p>
               <div className="byline mt-4 flex items-center gap-3">
                 <span>{t('home.profile.byline1')}</span>
-                <span className="opacity-40">·</span>
+                <span className="meta-dot" aria-hidden="true" />
                 <span>{t('home.profile.byline2', { year: new Date().getFullYear() })}</span>
               </div>
             </div>

@@ -64,7 +64,7 @@ ITU 把全球号码规划成九个编号区，**区号首位数字就是编号�
     <tr><td><code>7 区</code> 前苏联编号区</td><td>前苏联地区，俄罗斯与哈萨克斯坦共用 +7</td><td>+7 俄罗斯、哈萨克斯坦</td><td>2</td></tr>
     <tr><td><code>8 区</code> 东亚与特殊服务编号区</td><td>东亚，日本、韩国、中国等</td><td>+81 日本、+86 中国</td><td>8</td></tr>
     <tr><td><code>9 区</code> 中东、南亚与其余亚洲编号区</td><td>中东、南亚与其余亚洲，土耳其、印度、阿联酋等</td><td>+90 土耳其、+91 印度</td><td>29</td></tr>
-    <tr><td>无编号区</td><td>南极洲无常住居民，不分配国家呼叫代码</td><td>—</td><td>1</td></tr>
+    <tr><td>无编号区</td><td>南极洲无常住居民，不分配国家呼叫代码</td><td class="td-empty"></td><td>1</td></tr>
   </tbody>
 </table>
 </div>
@@ -90,173 +90,173 @@ ITU 把全球号码规划成九个编号区，**区号首位数字就是编号�
     <tr><td><code>+1</code></td><td>美国</td><td>United States of America</td><td><code>US</code></td><td>1 区</td><td>多国共用，见第五节</td></tr>
     <tr><td><code>+7</code></td><td>俄罗斯</td><td>Russia</td><td><code>RU</code></td><td>7 区</td><td>多国共用，见第五节</td></tr>
     <tr><td><code>+7</code></td><td>哈萨克斯坦</td><td>Kazakhstan</td><td><code>KZ</code></td><td>7 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+20</code></td><td>埃及</td><td>Egypt</td><td><code>EG</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+27</code></td><td>南非</td><td>South Africa</td><td><code>ZA</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+30</code></td><td>希腊</td><td>Greece</td><td><code>GR</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+31</code></td><td>荷兰</td><td>Netherlands</td><td><code>NL</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+32</code></td><td>比利时</td><td>Belgium</td><td><code>BE</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+33</code></td><td>法国</td><td>France</td><td><code>FR</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+34</code></td><td>西班牙</td><td>Spain</td><td><code>ES</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+36</code></td><td>匈牙利</td><td>Hungary</td><td><code>HU</code></td><td>3 区</td><td>—</td></tr>
+    <tr><td><code>+20</code></td><td>埃及</td><td>Egypt</td><td><code>EG</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+27</code></td><td>南非</td><td>South Africa</td><td><code>ZA</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+30</code></td><td>希腊</td><td>Greece</td><td><code>GR</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+31</code></td><td>荷兰</td><td>Netherlands</td><td><code>NL</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+32</code></td><td>比利时</td><td>Belgium</td><td><code>BE</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+33</code></td><td>法国</td><td>France</td><td><code>FR</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+34</code></td><td>西班牙</td><td>Spain</td><td><code>ES</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+36</code></td><td>匈牙利</td><td>Hungary</td><td><code>HU</code></td><td>3 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+39</code></td><td>意大利</td><td>Italy</td><td><code>IT</code></td><td>3 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+40</code></td><td>罗马尼亚</td><td>Romania</td><td><code>RO</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+41</code></td><td>瑞士</td><td>Switzerland</td><td><code>CH</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+43</code></td><td>奥地利</td><td>Austria</td><td><code>AT</code></td><td>4 区</td><td>—</td></tr>
+    <tr><td><code>+40</code></td><td>罗马尼亚</td><td>Romania</td><td><code>RO</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+41</code></td><td>瑞士</td><td>Switzerland</td><td><code>CH</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+43</code></td><td>奥地利</td><td>Austria</td><td><code>AT</code></td><td>4 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+44</code></td><td>英国</td><td>United Kingdom</td><td><code>GB</code></td><td>4 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+45</code></td><td>丹麦</td><td>Denmark</td><td><code>DK</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+46</code></td><td>瑞典</td><td>Sweden</td><td><code>SE</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+47</code></td><td>挪威</td><td>Norway</td><td><code>NO</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+48</code></td><td>波兰</td><td>Poland</td><td><code>PL</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+49</code></td><td>德国</td><td>Germany</td><td><code>DE</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+51</code></td><td>秘鲁</td><td>Peru</td><td><code>PE</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+52</code></td><td>墨西哥</td><td>Mexico</td><td><code>MX</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+53</code></td><td>古巴</td><td>Cuba</td><td><code>CU</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+54</code></td><td>阿根廷</td><td>Argentina</td><td><code>AR</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+55</code></td><td>巴西</td><td>Brazil</td><td><code>BR</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+56</code></td><td>智利</td><td>Chile</td><td><code>CL</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+57</code></td><td>哥伦比亚</td><td>Colombia</td><td><code>CO</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+58</code></td><td>委内瑞拉</td><td>Venezuela</td><td><code>VE</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+60</code></td><td>马来西亚</td><td>Malaysia</td><td><code>MY</code></td><td>6 区</td><td>—</td></tr>
+    <tr><td><code>+45</code></td><td>丹麦</td><td>Denmark</td><td><code>DK</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+46</code></td><td>瑞典</td><td>Sweden</td><td><code>SE</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+47</code></td><td>挪威</td><td>Norway</td><td><code>NO</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+48</code></td><td>波兰</td><td>Poland</td><td><code>PL</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+49</code></td><td>德国</td><td>Germany</td><td><code>DE</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+51</code></td><td>秘鲁</td><td>Peru</td><td><code>PE</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+52</code></td><td>墨西哥</td><td>Mexico</td><td><code>MX</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+53</code></td><td>古巴</td><td>Cuba</td><td><code>CU</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+54</code></td><td>阿根廷</td><td>Argentina</td><td><code>AR</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+55</code></td><td>巴西</td><td>Brazil</td><td><code>BR</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+56</code></td><td>智利</td><td>Chile</td><td><code>CL</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+57</code></td><td>哥伦比亚</td><td>Colombia</td><td><code>CO</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+58</code></td><td>委内瑞拉</td><td>Venezuela</td><td><code>VE</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+60</code></td><td>马来西亚</td><td>Malaysia</td><td><code>MY</code></td><td>6 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+61</code></td><td>澳大利亚</td><td>Australia</td><td><code>AU</code></td><td>6 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+62</code></td><td>印度尼西亚</td><td>Indonesia</td><td><code>ID</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+63</code></td><td>菲律宾</td><td>Philippines</td><td><code>PH</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+64</code></td><td>新西兰</td><td>New Zealand</td><td><code>NZ</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+66</code></td><td>泰国</td><td>Thailand</td><td><code>TH</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+81</code></td><td>日本</td><td>Japan</td><td><code>JP</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+82</code></td><td>韩国</td><td>South Korea</td><td><code>KR</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+84</code></td><td>越南</td><td>Vietnam</td><td><code>VN</code></td><td>8 区</td><td>—</td></tr>
+    <tr><td><code>+62</code></td><td>印度尼西亚</td><td>Indonesia</td><td><code>ID</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+63</code></td><td>菲律宾</td><td>Philippines</td><td><code>PH</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+64</code></td><td>新西兰</td><td>New Zealand</td><td><code>NZ</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+66</code></td><td>泰国</td><td>Thailand</td><td><code>TH</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+81</code></td><td>日本</td><td>Japan</td><td><code>JP</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+82</code></td><td>韩国</td><td>South Korea</td><td><code>KR</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+84</code></td><td>越南</td><td>Vietnam</td><td><code>VN</code></td><td>8 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+86</code></td><td>中国</td><td>China</td><td><code>CN</code></td><td>8 区</td><td>中国大陆使用 +86；另有 +852（中国香港）、+853（中国澳门）、+886（中国台湾）</td></tr>
     <tr><td><code>+90</code></td><td>北塞浦路斯</td><td>N. Cyprus</td><td><code>CY</code></td><td>9 区</td><td>多国共用，见第五节</td></tr>
     <tr><td><code>+90</code></td><td>土耳其</td><td>Turkey</td><td><code>TR</code></td><td>9 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+91</code></td><td>印度</td><td>India</td><td><code>IN</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+92</code></td><td>巴基斯坦</td><td>Pakistan</td><td><code>PK</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+93</code></td><td>阿富汗</td><td>Afghanistan</td><td><code>AF</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+94</code></td><td>斯里兰卡</td><td>Sri Lanka</td><td><code>LK</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+95</code></td><td>缅甸</td><td>Myanmar</td><td><code>MM</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+98</code></td><td>伊朗</td><td>Iran</td><td><code>IR</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+211</code></td><td>南苏丹</td><td>S. Sudan</td><td><code>SS</code></td><td>2 区</td><td>—</td></tr>
+    <tr><td><code>+91</code></td><td>印度</td><td>India</td><td><code>IN</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+92</code></td><td>巴基斯坦</td><td>Pakistan</td><td><code>PK</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+93</code></td><td>阿富汗</td><td>Afghanistan</td><td><code>AF</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+94</code></td><td>斯里兰卡</td><td>Sri Lanka</td><td><code>LK</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+95</code></td><td>缅甸</td><td>Myanmar</td><td><code>MM</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+98</code></td><td>伊朗</td><td>Iran</td><td><code>IR</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+211</code></td><td>南苏丹</td><td>S. Sudan</td><td><code>SS</code></td><td>2 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+212</code></td><td>摩洛哥</td><td>Morocco</td><td><code>MA</code></td><td>2 区</td><td>多国共用，见第五节</td></tr>
     <tr><td><code>+212</code></td><td>西撒哈拉</td><td>W. Sahara</td><td><code>EH</code></td><td>2 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+213</code></td><td>阿尔及利亚</td><td>Algeria</td><td><code>DZ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+216</code></td><td>突尼斯</td><td>Tunisia</td><td><code>TN</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+218</code></td><td>利比亚</td><td>Libya</td><td><code>LY</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+220</code></td><td>冈比亚</td><td>Gambia</td><td><code>GM</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+221</code></td><td>塞内加尔</td><td>Senegal</td><td><code>SN</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+222</code></td><td>毛里塔尼亚</td><td>Mauritania</td><td><code>MR</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+223</code></td><td>马里</td><td>Mali</td><td><code>ML</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+224</code></td><td>几内亚</td><td>Guinea</td><td><code>GN</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+225</code></td><td>Côte d'Ivoire</td><td>Côte d'Ivoire</td><td><code>CI</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+226</code></td><td>布基纳法索</td><td>Burkina Faso</td><td><code>BF</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+227</code></td><td>尼日尔</td><td>Niger</td><td><code>NE</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+228</code></td><td>多哥</td><td>Togo</td><td><code>TG</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+229</code></td><td>贝宁</td><td>Benin</td><td><code>BJ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+231</code></td><td>利比里亚</td><td>Liberia</td><td><code>LR</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+232</code></td><td>塞拉利昂</td><td>Sierra Leone</td><td><code>SL</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+233</code></td><td>加纳</td><td>Ghana</td><td><code>GH</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+234</code></td><td>尼日利亚</td><td>Nigeria</td><td><code>NG</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+235</code></td><td>乍得</td><td>Chad</td><td><code>TD</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+236</code></td><td>中非共和国</td><td>Central African Rep.</td><td><code>CF</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+237</code></td><td>喀麦隆</td><td>Cameroon</td><td><code>CM</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+240</code></td><td>赤道几内亚</td><td>Eq. Guinea</td><td><code>GQ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+241</code></td><td>加蓬</td><td>Gabon</td><td><code>GA</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+242</code></td><td>刚果（布）</td><td>Congo</td><td><code>CG</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+243</code></td><td>刚果（金）</td><td>Dem. Rep. Congo</td><td><code>CD</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+244</code></td><td>安哥拉</td><td>Angola</td><td><code>AO</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+245</code></td><td>几内亚比绍</td><td>Guinea-Bissau</td><td><code>GW</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+249</code></td><td>苏丹</td><td>Sudan</td><td><code>SD</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+250</code></td><td>卢旺达</td><td>Rwanda</td><td><code>RW</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+251</code></td><td>埃塞俄比亚</td><td>Ethiopia</td><td><code>ET</code></td><td>2 区</td><td>—</td></tr>
+    <tr><td><code>+213</code></td><td>阿尔及利亚</td><td>Algeria</td><td><code>DZ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+216</code></td><td>突尼斯</td><td>Tunisia</td><td><code>TN</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+218</code></td><td>利比亚</td><td>Libya</td><td><code>LY</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+220</code></td><td>冈比亚</td><td>Gambia</td><td><code>GM</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+221</code></td><td>塞内加尔</td><td>Senegal</td><td><code>SN</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+222</code></td><td>毛里塔尼亚</td><td>Mauritania</td><td><code>MR</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+223</code></td><td>马里</td><td>Mali</td><td><code>ML</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+224</code></td><td>几内亚</td><td>Guinea</td><td><code>GN</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+225</code></td><td>Côte d'Ivoire</td><td>Côte d'Ivoire</td><td><code>CI</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+226</code></td><td>布基纳法索</td><td>Burkina Faso</td><td><code>BF</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+227</code></td><td>尼日尔</td><td>Niger</td><td><code>NE</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+228</code></td><td>多哥</td><td>Togo</td><td><code>TG</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+229</code></td><td>贝宁</td><td>Benin</td><td><code>BJ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+231</code></td><td>利比里亚</td><td>Liberia</td><td><code>LR</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+232</code></td><td>塞拉利昂</td><td>Sierra Leone</td><td><code>SL</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+233</code></td><td>加纳</td><td>Ghana</td><td><code>GH</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+234</code></td><td>尼日利亚</td><td>Nigeria</td><td><code>NG</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+235</code></td><td>乍得</td><td>Chad</td><td><code>TD</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+236</code></td><td>中非共和国</td><td>Central African Rep.</td><td><code>CF</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+237</code></td><td>喀麦隆</td><td>Cameroon</td><td><code>CM</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+240</code></td><td>赤道几内亚</td><td>Eq. Guinea</td><td><code>GQ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+241</code></td><td>加蓬</td><td>Gabon</td><td><code>GA</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+242</code></td><td>刚果（布）</td><td>Congo</td><td><code>CG</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+243</code></td><td>刚果（金）</td><td>Dem. Rep. Congo</td><td><code>CD</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+244</code></td><td>安哥拉</td><td>Angola</td><td><code>AO</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+245</code></td><td>几内亚比绍</td><td>Guinea-Bissau</td><td><code>GW</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+249</code></td><td>苏丹</td><td>Sudan</td><td><code>SD</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+250</code></td><td>卢旺达</td><td>Rwanda</td><td><code>RW</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+251</code></td><td>埃塞俄比亚</td><td>Ethiopia</td><td><code>ET</code></td><td>2 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+252</code></td><td>索马里</td><td>Somalia</td><td><code>SO</code></td><td>2 区</td><td>多国共用，见第五节</td></tr>
     <tr><td><code>+252</code></td><td>索马里兰</td><td>Somaliland</td><td><code>SO</code></td><td>2 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+253</code></td><td>吉布提</td><td>Djibouti</td><td><code>DJ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+254</code></td><td>肯尼亚</td><td>Kenya</td><td><code>KE</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+255</code></td><td>坦桑尼亚</td><td>Tanzania</td><td><code>TZ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+256</code></td><td>乌干达</td><td>Uganda</td><td><code>UG</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+257</code></td><td>布隆迪</td><td>Burundi</td><td><code>BI</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+258</code></td><td>莫桑比克</td><td>Mozambique</td><td><code>MZ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+260</code></td><td>赞比亚</td><td>Zambia</td><td><code>ZM</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+261</code></td><td>马达加斯加</td><td>Madagascar</td><td><code>MG</code></td><td>2 区</td><td>—</td></tr>
+    <tr><td><code>+253</code></td><td>吉布提</td><td>Djibouti</td><td><code>DJ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+254</code></td><td>肯尼亚</td><td>Kenya</td><td><code>KE</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+255</code></td><td>坦桑尼亚</td><td>Tanzania</td><td><code>TZ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+256</code></td><td>乌干达</td><td>Uganda</td><td><code>UG</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+257</code></td><td>布隆迪</td><td>Burundi</td><td><code>BI</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+258</code></td><td>莫桑比克</td><td>Mozambique</td><td><code>MZ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+260</code></td><td>赞比亚</td><td>Zambia</td><td><code>ZM</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+261</code></td><td>马达加斯加</td><td>Madagascar</td><td><code>MG</code></td><td>2 区</td><td class="td-empty"></td></tr>
     <tr><td><code>+262</code></td><td>法属南部领地</td><td>Fr. S. Antarctic Lands</td><td><code>TF</code></td><td>2 区</td><td>多国共用，见第五节</td></tr>
-    <tr><td><code>+263</code></td><td>津巴布韦</td><td>Zimbabwe</td><td><code>ZW</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+264</code></td><td>纳米比亚</td><td>Namibia</td><td><code>NA</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+265</code></td><td>马拉维</td><td>Malawi</td><td><code>MW</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+266</code></td><td>莱索托</td><td>Lesotho</td><td><code>LS</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+267</code></td><td>博茨瓦纳</td><td>Botswana</td><td><code>BW</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+268</code></td><td>斯威士兰</td><td>eSwatini</td><td><code>SZ</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+291</code></td><td>厄立特里亚</td><td>Eritrea</td><td><code>ER</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+299</code></td><td>格陵兰</td><td>Greenland</td><td><code>GL</code></td><td>2 区</td><td>—</td></tr>
-    <tr><td><code>+351</code></td><td>葡萄牙</td><td>Portugal</td><td><code>PT</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+352</code></td><td>卢森堡</td><td>Luxembourg</td><td><code>LU</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+353</code></td><td>爱尔兰</td><td>Ireland</td><td><code>IE</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+354</code></td><td>冰岛</td><td>Iceland</td><td><code>IS</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+355</code></td><td>阿尔巴尼亚</td><td>Albania</td><td><code>AL</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+357</code></td><td>塞浦路斯</td><td>Cyprus</td><td><code>CY</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+358</code></td><td>芬兰</td><td>Finland</td><td><code>FI</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+359</code></td><td>保加利亚</td><td>Bulgaria</td><td><code>BG</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+370</code></td><td>立陶宛</td><td>Lithuania</td><td><code>LT</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+371</code></td><td>拉脱维亚</td><td>Latvia</td><td><code>LV</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+372</code></td><td>爱沙尼亚</td><td>Estonia</td><td><code>EE</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+373</code></td><td>摩尔多瓦</td><td>Moldova</td><td><code>MD</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+374</code></td><td>亚美尼亚</td><td>Armenia</td><td><code>AM</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+375</code></td><td>白俄罗斯</td><td>Belarus</td><td><code>BY</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+380</code></td><td>乌克兰</td><td>Ukraine</td><td><code>UA</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+381</code></td><td>塞尔维亚</td><td>Serbia</td><td><code>RS</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+382</code></td><td>黑山</td><td>Montenegro</td><td><code>ME</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+383</code></td><td>科索沃</td><td>Kosovo</td><td><code>XK</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+385</code></td><td>克罗地亚</td><td>Croatia</td><td><code>HR</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+386</code></td><td>斯洛文尼亚</td><td>Slovenia</td><td><code>SI</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+387</code></td><td>波斯尼亚和黑塞哥维那</td><td>Bosnia and Herz.</td><td><code>BA</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+389</code></td><td>北马其塞?</td><td>Macedonia</td><td><code>MK</code></td><td>3 区</td><td>—</td></tr>
-    <tr><td><code>+420</code></td><td>捷克</td><td>Czechia</td><td><code>CZ</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+421</code></td><td>斯洛伐克</td><td>Slovakia</td><td><code>SK</code></td><td>4 区</td><td>—</td></tr>
-    <tr><td><code>+500</code></td><td>福克兰群岛</td><td>Falkland Is.</td><td><code>FK</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+501</code></td><td>伯利兹</td><td>Belize</td><td><code>BZ</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+502</code></td><td>危地马拉</td><td>Guatemala</td><td><code>GT</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+503</code></td><td>萨尔瓦多</td><td>El Salvador</td><td><code>SV</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+504</code></td><td>洪都拉斯</td><td>Honduras</td><td><code>HN</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+505</code></td><td>尼加拉瓜</td><td>Nicaragua</td><td><code>NI</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+506</code></td><td>哥斯达黎加</td><td>Costa Rica</td><td><code>CR</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+507</code></td><td>巴拿马</td><td>Panama</td><td><code>PA</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+509</code></td><td>海地</td><td>Haiti</td><td><code>HT</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+591</code></td><td>玻利维亚</td><td>Bolivia</td><td><code>BO</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+592</code></td><td>圭亚那</td><td>Guyana</td><td><code>GY</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+593</code></td><td>厄瓜多尔</td><td>Ecuador</td><td><code>EC</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+595</code></td><td>巴拉圭</td><td>Paraguay</td><td><code>PY</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+597</code></td><td>苏里南</td><td>Suriname</td><td><code>SR</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+598</code></td><td>乌拉圭</td><td>Uruguay</td><td><code>UY</code></td><td>5 区</td><td>—</td></tr>
-    <tr><td><code>+670</code></td><td>东帝汶</td><td>Timor-Leste</td><td><code>TL</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+673</code></td><td>文莱</td><td>Brunei</td><td><code>BN</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+675</code></td><td>巴布亚新几内亚</td><td>Papua New Guinea</td><td><code>PG</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+677</code></td><td>所罗门群岛</td><td>Solomon Is.</td><td><code>SB</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+678</code></td><td>瓦努阿图</td><td>Vanuatu</td><td><code>VU</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+679</code></td><td>斐济</td><td>Fiji</td><td><code>FJ</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+687</code></td><td>新喀里多尼亚</td><td>New Caledonia</td><td><code>NC</code></td><td>6 区</td><td>—</td></tr>
-    <tr><td><code>+850</code></td><td>朝鲜</td><td>North Korea</td><td><code>KP</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+855</code></td><td>柬埔寨</td><td>Cambodia</td><td><code>KH</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+856</code></td><td>老挝</td><td>Laos</td><td><code>LA</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+880</code></td><td>孟加拉国</td><td>Bangladesh</td><td><code>BD</code></td><td>8 区</td><td>—</td></tr>
-    <tr><td><code>+961</code></td><td>黎巴嫩</td><td>Lebanon</td><td><code>LB</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+962</code></td><td>约旦</td><td>Jordan</td><td><code>JO</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+963</code></td><td>叙利亚</td><td>Syria</td><td><code>SY</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+964</code></td><td>伊拉克</td><td>Iraq</td><td><code>IQ</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+965</code></td><td>科威特</td><td>Kuwait</td><td><code>KW</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+966</code></td><td>沙特阿拉伯</td><td>Saudi Arabia</td><td><code>SA</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+967</code></td><td>也门</td><td>Yemen</td><td><code>YE</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+968</code></td><td>阿曼</td><td>Oman</td><td><code>OM</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+970</code></td><td>巴勒斯坦</td><td>Palestine</td><td><code>PS</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+971</code></td><td>阿拉伯联合酋长国</td><td>United Arab Emirates</td><td><code>AE</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+972</code></td><td>以色列</td><td>Israel</td><td><code>IL</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+974</code></td><td>卡塔尔</td><td>Qatar</td><td><code>QA</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+975</code></td><td>不丹</td><td>Bhutan</td><td><code>BT</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+976</code></td><td>蒙古</td><td>Mongolia</td><td><code>MN</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+977</code></td><td>尼泊尔</td><td>Nepal</td><td><code>NP</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+992</code></td><td>塔吉克斯坦</td><td>Tajikistan</td><td><code>TJ</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+993</code></td><td>土库曼斯坦</td><td>Turkmenistan</td><td><code>TM</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+994</code></td><td>阿塞拜疆</td><td>Azerbaijan</td><td><code>AZ</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+995</code></td><td>格鲁吉亚</td><td>Georgia</td><td><code>GE</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+996</code></td><td>吉尔吉斯斯坦</td><td>Kyrgyzstan</td><td><code>KG</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>+998</code></td><td>乌兹别克斯坦</td><td>Uzbekistan</td><td><code>UZ</code></td><td>9 区</td><td>—</td></tr>
-    <tr><td><code>—</code></td><td>南极洲</td><td>Antarctica</td><td><code>AQ</code></td><td>—</td><td>无常住居民，无国家呼叫代码</td></tr>
+    <tr><td><code>+263</code></td><td>津巴布韦</td><td>Zimbabwe</td><td><code>ZW</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+264</code></td><td>纳米比亚</td><td>Namibia</td><td><code>NA</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+265</code></td><td>马拉维</td><td>Malawi</td><td><code>MW</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+266</code></td><td>莱索托</td><td>Lesotho</td><td><code>LS</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+267</code></td><td>博茨瓦纳</td><td>Botswana</td><td><code>BW</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+268</code></td><td>斯威士兰</td><td>eSwatini</td><td><code>SZ</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+291</code></td><td>厄立特里亚</td><td>Eritrea</td><td><code>ER</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+299</code></td><td>格陵兰</td><td>Greenland</td><td><code>GL</code></td><td>2 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+351</code></td><td>葡萄牙</td><td>Portugal</td><td><code>PT</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+352</code></td><td>卢森堡</td><td>Luxembourg</td><td><code>LU</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+353</code></td><td>爱尔兰</td><td>Ireland</td><td><code>IE</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+354</code></td><td>冰岛</td><td>Iceland</td><td><code>IS</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+355</code></td><td>阿尔巴尼亚</td><td>Albania</td><td><code>AL</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+357</code></td><td>塞浦路斯</td><td>Cyprus</td><td><code>CY</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+358</code></td><td>芬兰</td><td>Finland</td><td><code>FI</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+359</code></td><td>保加利亚</td><td>Bulgaria</td><td><code>BG</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+370</code></td><td>立陶宛</td><td>Lithuania</td><td><code>LT</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+371</code></td><td>拉脱维亚</td><td>Latvia</td><td><code>LV</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+372</code></td><td>爱沙尼亚</td><td>Estonia</td><td><code>EE</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+373</code></td><td>摩尔多瓦</td><td>Moldova</td><td><code>MD</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+374</code></td><td>亚美尼亚</td><td>Armenia</td><td><code>AM</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+375</code></td><td>白俄罗斯</td><td>Belarus</td><td><code>BY</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+380</code></td><td>乌克兰</td><td>Ukraine</td><td><code>UA</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+381</code></td><td>塞尔维亚</td><td>Serbia</td><td><code>RS</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+382</code></td><td>黑山</td><td>Montenegro</td><td><code>ME</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+383</code></td><td>科索沃</td><td>Kosovo</td><td><code>XK</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+385</code></td><td>克罗地亚</td><td>Croatia</td><td><code>HR</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+386</code></td><td>斯洛文尼亚</td><td>Slovenia</td><td><code>SI</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+387</code></td><td>波斯尼亚和黑塞哥维那</td><td>Bosnia and Herz.</td><td><code>BA</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+389</code></td><td>北马其塞?</td><td>Macedonia</td><td><code>MK</code></td><td>3 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+420</code></td><td>捷克</td><td>Czechia</td><td><code>CZ</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+421</code></td><td>斯洛伐克</td><td>Slovakia</td><td><code>SK</code></td><td>4 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+500</code></td><td>福克兰群岛</td><td>Falkland Is.</td><td><code>FK</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+501</code></td><td>伯利兹</td><td>Belize</td><td><code>BZ</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+502</code></td><td>危地马拉</td><td>Guatemala</td><td><code>GT</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+503</code></td><td>萨尔瓦多</td><td>El Salvador</td><td><code>SV</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+504</code></td><td>洪都拉斯</td><td>Honduras</td><td><code>HN</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+505</code></td><td>尼加拉瓜</td><td>Nicaragua</td><td><code>NI</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+506</code></td><td>哥斯达黎加</td><td>Costa Rica</td><td><code>CR</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+507</code></td><td>巴拿马</td><td>Panama</td><td><code>PA</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+509</code></td><td>海地</td><td>Haiti</td><td><code>HT</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+591</code></td><td>玻利维亚</td><td>Bolivia</td><td><code>BO</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+592</code></td><td>圭亚那</td><td>Guyana</td><td><code>GY</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+593</code></td><td>厄瓜多尔</td><td>Ecuador</td><td><code>EC</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+595</code></td><td>巴拉圭</td><td>Paraguay</td><td><code>PY</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+597</code></td><td>苏里南</td><td>Suriname</td><td><code>SR</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+598</code></td><td>乌拉圭</td><td>Uruguay</td><td><code>UY</code></td><td>5 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+670</code></td><td>东帝汶</td><td>Timor-Leste</td><td><code>TL</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+673</code></td><td>文莱</td><td>Brunei</td><td><code>BN</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+675</code></td><td>巴布亚新几内亚</td><td>Papua New Guinea</td><td><code>PG</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+677</code></td><td>所罗门群岛</td><td>Solomon Is.</td><td><code>SB</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+678</code></td><td>瓦努阿图</td><td>Vanuatu</td><td><code>VU</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+679</code></td><td>斐济</td><td>Fiji</td><td><code>FJ</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+687</code></td><td>新喀里多尼亚</td><td>New Caledonia</td><td><code>NC</code></td><td>6 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+850</code></td><td>朝鲜</td><td>North Korea</td><td><code>KP</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+855</code></td><td>柬埔寨</td><td>Cambodia</td><td><code>KH</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+856</code></td><td>老挝</td><td>Laos</td><td><code>LA</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+880</code></td><td>孟加拉国</td><td>Bangladesh</td><td><code>BD</code></td><td>8 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+961</code></td><td>黎巴嫩</td><td>Lebanon</td><td><code>LB</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+962</code></td><td>约旦</td><td>Jordan</td><td><code>JO</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+963</code></td><td>叙利亚</td><td>Syria</td><td><code>SY</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+964</code></td><td>伊拉克</td><td>Iraq</td><td><code>IQ</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+965</code></td><td>科威特</td><td>Kuwait</td><td><code>KW</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+966</code></td><td>沙特阿拉伯</td><td>Saudi Arabia</td><td><code>SA</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+967</code></td><td>也门</td><td>Yemen</td><td><code>YE</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+968</code></td><td>阿曼</td><td>Oman</td><td><code>OM</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+970</code></td><td>巴勒斯坦</td><td>Palestine</td><td><code>PS</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+971</code></td><td>阿拉伯联合酋长国</td><td>United Arab Emirates</td><td><code>AE</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+972</code></td><td>以色列</td><td>Israel</td><td><code>IL</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+974</code></td><td>卡塔尔</td><td>Qatar</td><td><code>QA</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+975</code></td><td>不丹</td><td>Bhutan</td><td><code>BT</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+976</code></td><td>蒙古</td><td>Mongolia</td><td><code>MN</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+977</code></td><td>尼泊尔</td><td>Nepal</td><td><code>NP</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+992</code></td><td>塔吉克斯坦</td><td>Tajikistan</td><td><code>TJ</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+993</code></td><td>土库曼斯坦</td><td>Turkmenistan</td><td><code>TM</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+994</code></td><td>阿塞拜疆</td><td>Azerbaijan</td><td><code>AZ</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+995</code></td><td>格鲁吉亚</td><td>Georgia</td><td><code>GE</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+996</code></td><td>吉尔吉斯斯坦</td><td>Kyrgyzstan</td><td><code>KG</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>+998</code></td><td>乌兹别克斯坦</td><td>Uzbekistan</td><td><code>UZ</code></td><td>9 区</td><td class="td-empty"></td></tr>
+    <tr><td><code>—</code></td><td>南极洲</td><td>Antarctica</td><td><code>AQ</code></td><td class="td-empty"></td><td>无常住居民，无国家呼叫代码</td></tr>
     <tr><td><code>+852</code></td><td>中国香港</td><td>Hong Kong, China</td><td><code>HK</code></td><td>8 区</td><td>中国的地区号，不是独立国家代码</td></tr>
     <tr><td><code>+853</code></td><td>中国澳门</td><td>Macao, China</td><td><code>MO</code></td><td>8 区</td><td>中国的地区号，不是独立国家代码</td></tr>
     <tr><td><code>+886</code></td><td>中国台湾</td><td>Taiwan, China</td><td><code>TW</code></td><td>8 区</td><td>中国的地区号，不是独立国家代码</td></tr>

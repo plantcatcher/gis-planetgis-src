@@ -372,7 +372,7 @@ function ActivityRow({ entry }: { entry: ActivityFeedEntry }) {
         <div className="text-sm font-medium truncate">{entry.title}</div>
         <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
           <span className="text-primary/70">{t(`my.kind.${entry.kind}` as 'my.kind.read')}</span>
-          <span className="opacity-40">·</span>
+          <span className="meta-dot" aria-hidden="true" />
           <span className="truncate">{entry.subtitle}</span>
         </div>
       </div>

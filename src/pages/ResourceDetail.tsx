@@ -533,7 +533,7 @@ const ResourceDetail: React.FC = () => {
                       <Calendar className="w-3.5 h-3.5" />
                       {item.date}
                     </span>
-                    <span className="opacity-40">·</span>
+                    <span className="meta-dot" aria-hidden="true" />
                   </>
                 )}
                 <PageViewCount className="inline-flex items-center gap-1" label={t('detail.views')} />
@@ -678,14 +678,14 @@ const ResourceDetail: React.FC = () => {
                           <p className="text-sm font-semibold leading-snug text-foreground">{item.title}</p>
                           <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
                             {item.format && <span>{item.format}</span>}
-                            {item.format && (isResourceViewOnly(item) ? item.pages : item.size) && <span className="opacity-50">·</span>}
+                            {item.format && (isResourceViewOnly(item) ? item.pages : item.size) && <span className="meta-dot" aria-hidden="true" />}
                             {/* 仅在线阅读类不展示文件大小（下载不了，展示体积会误导），改展示标准页数 */}
                             {isResourceViewOnly(item)
                               ? item.pages && <span>{item.pages}</span>
                               : item.size && <span>{item.size}</span>}
                             {item.source && (
                               <>
-                                <span className="opacity-50">·</span>
+                                <span className="meta-dot" aria-hidden="true" />
                                 <span>{t('res.sourceLabel', { v: item.source })}</span>
                               </>
                             )}

@@ -109,7 +109,7 @@ note: 纵轴从 1498 起，放大三年间的微小差异。数据来自梦奇�
 <tr><td>62</td><td>伦敦政治经济学院</td><td>英国</td><td>56</td><td>-6</td></tr>
 <tr><td>63</td><td>法赫德国王石油矿产大学</td><td>沙特</td><td>67</td><td>+4</td></tr>
 <tr><td>64</td><td>京都大学</td><td>日本</td><td>57</td><td>-7</td></tr>
-<tr><td>65</td><td>韩国高等科学技术院</td><td>韩国</td><td>—</td><td>—</td></tr>
+<tr><td>65</td><td>韩国高等科学技术院</td><td>韩国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>66</td><td>布朗大学</td><td>美国</td><td>69</td><td>+3</td></tr>
 <tr><td>67</td><td>奥克兰大学，新西兰</td><td>新西兰</td><td>65</td><td>-2</td></tr>
 <tr><td>68（并列）</td><td>伯明翰大学</td><td>英国</td><td>76</td><td>+8</td></tr>
@@ -134,19 +134,19 @@ note: 纵轴从 1498 起，放大三年间的微小差异。数据来自梦奇�
 <tr><td>87（并列）</td><td>乌普萨拉大学</td><td>瑞典</td><td>93</td><td>+6</td></tr>
 <tr><td>87（并列）</td><td>悉尼科技大学</td><td>澳大利亚</td><td>96</td><td>+9</td></tr>
 <tr><td>87（并列）</td><td>米兰理工大学</td><td>意大利</td><td>98</td><td>+11</td></tr>
-<tr><td>90（并列）</td><td>南京大学</td><td>中国</td><td>—</td><td>—</td></tr>
-<tr><td>90（并列）</td><td>哥本哈根大学</td><td>丹麦</td><td>—</td><td>—</td></tr>
+<tr><td>90（并列）</td><td>南京大学</td><td>中国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
+<tr><td>90（并列）</td><td>哥本哈根大学</td><td>丹麦</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>92（并列）</td><td>华盛顿大学-西雅图</td><td>美国</td><td>81</td><td>-11</td></tr>
 <tr><td>92（并列）</td><td>宾夕法尼亚州立大学-大学城</td><td>美国</td><td>82</td><td>-10</td></tr>
 <tr><td>94</td><td>波士顿大学</td><td>美国</td><td>88</td><td>-6</td></tr>
 <tr><td>95</td><td>大阪大学</td><td>日本</td><td>91</td><td>-4</td></tr>
 <tr><td>96</td><td>阿尔伯塔大学</td><td>加拿大</td><td>94</td><td>-2</td></tr>
-<tr><td>97</td><td>东京科学大学</td><td>日本</td><td>—</td><td>—</td></tr>
+<tr><td>97</td><td>东京科学大学</td><td>日本</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>97</td><td>诺丁汉大学</td><td>英国</td><td>97</td><td>0</td></tr>
 <tr><td>98（并列）</td><td>柏林自由大学</td><td>德国</td><td>88</td><td>-10</td></tr>
 <tr><td>98（并列）</td><td>苏黎世大学</td><td>瑞士</td><td>100</td><td>+2</td></tr>
 <tr><td>100（并列）</td><td>普渡大学-西拉法叶</td><td>美国</td><td>88</td><td>-12</td></tr>
-<tr><td>100（并列）</td><td>都柏林大学</td><td>爱尔兰</td><td>—</td><td>—</td></tr>
+<tr><td>100（并列）</td><td>都柏林大学</td><td>爱尔兰</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 </tbody>
 </table>
 </div>

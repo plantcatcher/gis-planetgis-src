@@ -77,7 +77,7 @@ const Footer = () => {
               className="text-primary font-semibold"
               dangerouslySetInnerHTML={{ __html: '—' }}
             />
-            <span className="opacity-40 mx-1">·</span>
+            <span className="meta-dot mx-1" aria-hidden="true" />
             {t('common.pageViews')}{' '}
             <span
               id="busuanzi_value_site_pv"

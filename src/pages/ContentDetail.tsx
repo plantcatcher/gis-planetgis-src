@@ -466,14 +466,14 @@ export default function ContentDetail({ type }: Props) {
           ) : (
             <span>{t('brand.name')}</span>
           )}
-          {item.date && (<><span className="opacity-40">·</span><span>{item.date}</span></>)}
+          {item.date && (<><span className="meta-dot" aria-hidden="true" /><span>{item.date}</span></>)}
           {item.updated && item.updated !== item.date && (
-            <><span className="opacity-40">·</span><span>{t('detail.updatedAt', { d: item.updated })}</span></>
+            <><span className="meta-dot" aria-hidden="true" /><span>{t('detail.updatedAt', { d: item.updated })}</span></>
           )}
           {(type === 'article' || type === 'learn') && (
-            <><span className="opacity-40">·</span><span>{t('detail.minRead', { n: readingTime })}</span><span className="opacity-40">·</span><span>{t('card.chars', { n: wordCount })}</span></>
+            <><span className="meta-dot" aria-hidden="true" /><span>{t('detail.minRead', { n: readingTime })}</span><span className="meta-dot" aria-hidden="true" /><span>{t('card.chars', { n: wordCount })}</span></>
           )}
-          <span className="opacity-40">·</span>
+          <span className="meta-dot" aria-hidden="true" />
           <PageViewCount className="inline-flex items-center gap-1" label={t('detail.views')} />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">

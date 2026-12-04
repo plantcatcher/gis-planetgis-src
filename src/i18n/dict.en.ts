@@ -116,8 +116,7 @@ export const en: Record<keyof Dict, string> = {
   'games.myScores': 'My scores',
 
   // ===== 页脚 =====
-  'footer.slogan':
-    'Making geography accessible and exploring the secrets of our planet — a self-guided knowledge base across physical, human, regional and GIS geography.',
+  'footer.slogan': 'A self-guided geography knowledge base across physical, human, regional and GIS topics.',
   'footer.about': 'About',
   'footer.aboutUs': 'About us',
   'footer.privacy': 'Privacy Policy',
@@ -125,8 +124,7 @@ export const en: Record<keyof Dict, string> = {
   'footer.terms': 'Terms of Service',
   'footer.contact': 'Contact',
   'footer.supportTitle': 'Support the creator',
-  'footer.supportDesc':
-    'Keeping Planet Catcher online costs time and money every month. If the geography here helped you, you can buy the author a coffee via WeChat Pay.',
+  'footer.supportDesc': 'If the geography here helped you, you can buy the author a coffee.',
   'footer.rewardAlt': 'WeChat reward QR code',
   'footer.rewardTip': 'Scan with WeChat · Tip',
   'footer.copyright': '© 2026 Planet Catcher. All rights reserved.',

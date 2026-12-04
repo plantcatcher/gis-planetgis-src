@@ -328,6 +328,31 @@ h1, h2, h3, .font-serif {
 .md-body .admin-table-wrapper .level-city {
   font-weight: 500;
 }
+/* 空值占位：「—」不进 HTML 文本（速查大表单页可达数百个噪音 token），
+   由生成脚本 / renderMarkdown 把占位单元格落成 td.td-empty，视觉在这里补回。 */
+.md-body td.td-empty::before {
+  content: "—";
+  color: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* ============================================================
+   装饰性文字 CSS 化：分隔符 / 标签前缀 / HOT 徽标。
+   这些字符无语义、不可交互，留在 HTML 里只会稀释页面词频
+   并给文本抽取工具制造噪音，统一改用 ::before 绘制。
+   均为 aria-hidden 空元素，无障碍语义不受影响。
+   ============================================================ */
+.meta-dot::before {
+  content: "·";
+  margin: 0 0.25em;
+  opacity: 0.4;
+}
+.tag-prefix::before {
+  content: "#";
+  opacity: 0.55;
+}
+.hot-badge::before {
+  content: "HOT";
+}
 
 /* ============================================================
    杂志长读式 知识排版（编辑式）

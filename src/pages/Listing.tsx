@@ -528,7 +528,7 @@ const LearnGrid = () => {
                 onClick={() => toggleTag(tag)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
               >
-                #{tag} ✕
+                <span className="tag-prefix" aria-hidden="true" />{tag} ✕
               </button>
             ))}
             <button
@@ -594,7 +594,8 @@ const LearnGrid = () => {
                   onClick={() => toggleTag(tag.tag)}
                   className="px-3 py-1.5 rounded-full text-sm bg-muted/60 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
                 >
-                  #{tag.tag} <span className="ml-1 text-xs opacity-70">{tag.count}</span>
+                  <span className="tag-prefix" aria-hidden="true" />{tag.tag}
+                  <span className="ml-1 text-xs opacity-70">{tag.count}</span>
                 </button>
               ))}
             </div>
@@ -1229,7 +1230,8 @@ const ResourceGrid = () => {
                     : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
               >
-                #{tag.tag} <span className="ml-1 text-xs opacity-70">{tag.count}</span>
+                <span className="tag-prefix" aria-hidden="true" />{tag.tag}
+                <span className="ml-1 text-xs opacity-70">{tag.count}</span>
               </button>
             ))}
           </div>

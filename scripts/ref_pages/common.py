@@ -35,7 +35,13 @@ def table(headers, rows, row_class=None, raw_cols=()) -> str:
            '  </thead>', '  <tbody>']
     for i, r in enumerate(rows):
         cls = row_class(r) if row_class else None
-        tds = ''.join(f'<td>{c if j in raw_cols else esc(c)}</td>' for j, c in enumerate(r))
+        # 空值占位「—」不写入 HTML（速查大表一单页可达数百个，是纯噪音 token），
+        # 改为空 td + class，由 CSS ::before 补出视觉占位（src/index.css .td-empty）。
+        def cell(j, c):
+            if str(c).strip() == '—':
+                return '<td class="td-empty"></td>'
+            return f'<td>{c if j in raw_cols else esc(c)}</td>'
+        tds = ''.join(cell(j, c) for j, c in enumerate(r))
         out.append(f'    <tr class="{cls}">{tds}</tr>' if cls else f'    <tr>{tds}</tr>')
     out += ['  </tbody>', '</table>', '</div>', '']
     return '\n'.join(out)

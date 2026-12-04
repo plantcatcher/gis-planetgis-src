@@ -113,7 +113,7 @@ note: 纵轴从 1498 起，放大三年间的微小差异。数据来自梦奇�
 <tr><td>63（并列）</td><td>香港城市大学</td><td>中国</td><td>62</td><td>-1</td></tr>
 <tr><td>65</td><td>奥克兰大学，新西兰</td><td>新西兰</td><td>65</td><td>0</td></tr>
 <tr><td>66</td><td>加州大学-圣地亚哥</td><td>美国</td><td>72</td><td>+6</td></tr>
-<tr><td>67</td><td>法赫德国王石油矿产大学</td><td>沙特</td><td>—</td><td>—</td></tr>
+<tr><td>67</td><td>法赫德国王石油矿产大学</td><td>沙特</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>68</td><td>德克萨斯州大学-奥斯汀</td><td>美国</td><td>66</td><td>-2</td></tr>
 <tr><td>69</td><td>布朗大学</td><td>美国</td><td>79</td><td>+10</td></tr>
 <tr><td>70（并列）</td><td>伊利诺伊大学厄巴纳-香槟分校</td><td>美国</td><td>69</td><td>-1</td></tr>
@@ -136,17 +136,17 @@ note: 纵轴从 1498 起，放大三年间的微小差异。数据来自梦奇�
 <tr><td>87</td><td>南安普顿大学</td><td>英国</td><td>80</td><td>-7</td></tr>
 <tr><td>88（并列）</td><td>普渡大学-西拉法叶</td><td>美国</td><td>89</td><td>+1</td></tr>
 <tr><td>88（并列）</td><td>柏林自由大学</td><td>德国</td><td>97</td><td>+9</td></tr>
-<tr><td>88（并列）</td><td>波士顿大学</td><td>美国</td><td>—</td><td>—</td></tr>
+<tr><td>88（并列）</td><td>波士顿大学</td><td>美国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>91</td><td>大阪大学</td><td>日本</td><td>86</td><td>-5</td></tr>
-<tr><td>92</td><td>谢菲尔德大学</td><td>英国</td><td>—</td><td>—</td></tr>
-<tr><td>93</td><td>乌普萨拉大学</td><td>瑞典</td><td>—</td><td>—</td></tr>
+<tr><td>92</td><td>谢菲尔德大学</td><td>英国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
+<tr><td>93</td><td>乌普萨拉大学</td><td>瑞典</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 <tr><td>94（并列）</td><td>杜伦大学</td><td>英国</td><td>89</td><td>-5</td></tr>
 <tr><td>94（并列）</td><td>阿尔伯塔大学</td><td>加拿大</td><td>96</td><td>+2</td></tr>
 <tr><td>96</td><td>悉尼科技大学</td><td>澳大利亚</td><td>88</td><td>-8</td></tr>
-<tr><td>97</td><td>诺丁汉大学</td><td>英国</td><td>—</td><td>—</td></tr>
-<tr><td>98（并列）</td><td>卡尔斯鲁厄理工学院</td><td>德国</td><td>—</td><td>—</td></tr>
-<tr><td>98（并列）</td><td>米兰理工大学</td><td>意大利</td><td>—</td><td>—</td></tr>
-<tr><td>100</td><td>苏黎世大学</td><td>瑞士</td><td>—</td><td>—</td></tr>
+<tr><td>97</td><td>诺丁汉大学</td><td>英国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
+<tr><td>98（并列）</td><td>卡尔斯鲁厄理工学院</td><td>德国</td><td class="td-empty"></td><td class="td-empty"></td></tr>
+<tr><td>98（并列）</td><td>米兰理工大学</td><td>意大利</td><td class="td-empty"></td><td class="td-empty"></td></tr>
+<tr><td>100</td><td>苏黎世大学</td><td>瑞士</td><td class="td-empty"></td><td class="td-empty"></td></tr>
 </tbody>
 </table>
 </div>

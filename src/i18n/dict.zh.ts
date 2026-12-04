@@ -110,8 +110,7 @@ export const zh = {
   'games.myScores': '查看我的战绩',
 
   // ===== 页脚 =====
-  'footer.slogan':
-    '致力于普及地理知识，探索地球奥秘——自然、人文、区域、GIS 四大方向的自助知识库。',
+  'footer.slogan': '自然、人文、区域、GIS 四大方向的自助地理知识库。',
   'footer.about': '关于',
   'footer.aboutUs': '关于我们',
   'footer.privacy': '隐私政策',
@@ -119,8 +118,7 @@ export const zh = {
   'footer.terms': '服务条款',
   'footer.contact': '联系我们',
   'footer.supportTitle': '支持创作者',
-  'footer.supportDesc':
-    '星球小捕手维护网站运行需要持续的成本投入。如果这里的地理内容帮到了你，欢迎用微信赞赏请作者喝杯咖啡。',
+  'footer.supportDesc': '如果这里的地理内容帮到了你，欢迎请作者喝杯咖啡。',
   'footer.rewardAlt': '微信赞赏码',
   'footer.rewardTip': '微信扫一扫 · 赞赏',
   'footer.copyright': '© 2026 星球小捕手. 保留所有权利.',

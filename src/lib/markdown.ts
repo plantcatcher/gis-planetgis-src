@@ -177,7 +177,7 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
       continue;
     }
 
-    // 原生 <div> 块：用于截图网格等需要自定义 HTML 结构的场景。
+    // 原生 <div> 块：用于截图网格、速查表（admin-table-wrapper）等自定义 HTML 结构。
     // 内容原样输出，不做二次 markdown 解析。
     if (/^\s*<div\b/.test(line)) {
       closeList();
@@ -191,7 +191,10 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
         buf.push(cur);
         i++;
       }
-      html.push(buf.join('\n'));
+      // 速查表空值占位「—」不留在 HTML 文本里：大表一单页可有数百个，是纯噪音
+      // token。渲染层统一换成空单元格 + class，由 CSS ::before 补视觉占位，
+      // 这样生成脚本 / 手写内容无论哪条路进来的表格都被覆盖。
+      html.push(buf.join('\n').replace(/<td>—<\/td>/g, '<td class="td-empty"></td>'));
       continue;
     }
 
