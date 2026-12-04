@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
-import {
+import { localizedView,
   getWorks,
   getMaps,
   getGames,
@@ -407,7 +407,9 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {mapsTop.map((m, index) => (
+              {mapsTop.map((m0, index) => {
+                const { view: m } = localizedView(m0, lang);
+                return (
                 <CardAnim key={m.slug} delay={index * 0.05}>
                   <Link
                     to={m.link || `/maps/${m.slug}/full`}
@@ -431,7 +433,8 @@ const Home = () => {
                     </div>
                   </Link>
                 </CardAnim>
-              ))}
+                );
+              })}
             </div>
           </SectionWrapper>
         );
@@ -491,7 +494,9 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="space-y-3">
-              {downloadTop.map((r, index) => (
+              {downloadTop.map((r0, index) => {
+                const { view: r } = localizedView(r0, lang);
+                return (
                 <CardAnim key={r.slug} delay={index * 0.04}>
                   <Link
                     to={`/downloads/${r.slug}`}
@@ -543,7 +548,8 @@ const Home = () => {
                     </div>
                   </Link>
                 </CardAnim>
-              ))}
+                );
+              })}
             </div>
           </SectionWrapper>
         );

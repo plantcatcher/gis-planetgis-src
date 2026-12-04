@@ -6,7 +6,8 @@ import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
 import { useI18n } from '@/i18n/LocaleContext';
-import { getItemsByTag, BASE_PATH, type ContentType } from '@/lib/content';
+import { getItemsByTag, localizedView, BASE_PATH, type ContentType } from '@/lib/content';
+import { localizeLabel } from '@/i18n/labels';
 
 const basePath: Record<ContentType, string> = { ...BASE_PATH };
 
@@ -51,7 +52,9 @@ const TagPage: React.FC = () => {
             <p className="text-muted-foreground">{t('tag.empty')}</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {items.map((a, i) => (
+              {items.map((a0, i) => {
+                const { view: a } = localizedView(a0, lang);
+                return (
                 <CardAnim key={`${a.type}-${a.slug}`} delay={i * 0.06}>
                   <Link
                     to={`/${basePath[a.type]}/${a.slug}`}
@@ -66,7 +69,7 @@ const TagPage: React.FC = () => {
                       />
                       {a.category && (
                         <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-zinc-800/90 text-primary backdrop-blur-sm">
-                          {a.category}
+                          {localizeLabel(a.category, lang)}
                         </span>
                       )}
                     </div>
@@ -91,7 +94,8 @@ const TagPage: React.FC = () => {
                     </div>
                   </Link>
                 </CardAnim>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

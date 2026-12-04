@@ -37,6 +37,9 @@ import {
   DL_DOC_TYPES,
   DL_STD_LEVELS,
   DL_PLAN_LEVELS,
+  localizeItem,
+  hasEnglishContent,
+  localizedView,
   type ContentItem,
 } from '@/lib/content';
 import { searchAll } from '@/lib/knowledge';
@@ -244,7 +247,7 @@ const WorkGrid = () => {
 };
 
 const ToolGrid = () => {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页、其它列表页一致；可切回手动序。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
   const sorted = [...getTools()].sort((a, b) =>
@@ -273,7 +276,9 @@ const ToolGrid = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* 注意：map 形参不能叫 t —— 会遮蔽上面的翻译函数 t()，导致卡片内取不到词典 */}
-        {sorted.map((item, i) => (
+        {sorted.map((item0, i) => {
+          const { view: item } = localizedView(item0, lang);
+          return (
           <CardAnim key={item.slug} delay={i * 0.08}>
             <Link
               to={`/tools/${item.slug}`}
@@ -294,7 +299,8 @@ const ToolGrid = () => {
               </div>
             </Link>
           </CardAnim>
-        ))}
+          );
+        })}
       </div>
     </>
   );
@@ -1330,7 +1336,9 @@ const ResourceGrid = () => {
           </div>
         ) : view === 'grid' ? (
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pageItems.map((r, i) => (
+            {pageItems.map((r0, i) => {
+              const { view: r } = localizedView(r0, lang);
+              return (
               <React.Fragment key={r.slug}>
                 {i === SPONSORED_INDEX && (
                   <CardAnim delay={i * 0.05} className="h-full">
@@ -1365,11 +1373,14 @@ const ResourceGrid = () => {
                 </Link>
               </CardAnim>
               </React.Fragment>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="space-y-2">
-            {pageItems.map((r, i) => (
+            {pageItems.map((r0, i) => {
+              const { view: r } = localizedView(r0, lang);
+              return (
               <React.Fragment key={r.slug}>
                 {i === SPONSORED_INDEX && (
                   <CardAnim delay={i * 0.04}>
@@ -1434,7 +1445,8 @@ const ResourceGrid = () => {
                 </Link>
               </CardAnim>
               </React.Fragment>
-            ))}
+              );
+            })}
           </div>
         )}
         <Pagination page={currentPage} pageCount={totalPages} onChange={goPage} />

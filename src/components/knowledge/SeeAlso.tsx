@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Link2 } from 'lucide-react';
 import { SubjectIcon } from '@/lib/subjectIcons';
-import { SUBJECT_META } from '@/lib/content';
+import { SUBJECT_META, localizedView } from '@/lib/content';
 import { TYPE_BASE } from '@/lib/knowledge';
 import { useI18n } from '@/i18n/LocaleContext';
 import { localizeLabel } from '@/i18n/labels';
@@ -19,7 +19,8 @@ const SeeAlso = ({ items }: { items: ContentItem[] }) => {
         {t('detail.seeAlso')}
       </h4>
       <ul className="space-y-2">
-        {items.map((i) => {
+        {items.map((i0) => {
+          const { view: i } = localizedView(i0, lang);
           const typeLabel = t(`detail.type.${i.type}` as const);
           const categoryLabel = i.category ? localizeLabel(i.category, lang) : '';
           return (

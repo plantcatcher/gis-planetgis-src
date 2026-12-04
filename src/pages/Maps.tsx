@@ -9,7 +9,7 @@ import Pagination from '@/components/common/Pagination';
 import SectionLabel from '@/components/knowledge/SectionLabel';
 import { Input } from '@/components/ui/input';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
-import { getMaps, getWorkTopics, getWorkScopes, type ContentItem } from '@/lib/content';
+import { getMaps, getWorkTopics, getWorkScopes, localizedView, type ContentItem } from '@/lib/content';
 import { getVizMap, type VizMap } from '@/lib/vizmaps';
 import { useI18n } from '@/i18n/LocaleContext';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
@@ -400,7 +400,8 @@ const Maps: React.FC = () => {
           ) : mode === 'list' ? (
             /* 列表模式 */
             <div className="space-y-3">
-              {pageItems.map(({ work: w, asset: m }, i) => {
+              {pageItems.map(({ work: w0, asset: m }, i) => {
+                const { view: w } = localizedView(w0, lang);
                 const totalFeatures = m?.data.reduce((s, d) => s + d.features, 0) ?? 0;
                 const rawUnit = m?.data[0]?.unit;
                 const unit = rawUnit ? localizeUnit(rawUnit, lang) : t('maps.unit.default');
@@ -456,7 +457,8 @@ const Maps: React.FC = () => {
           ) : (
             /* 卡片模式（simple / detail） */
             <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {pageItems.map(({ work: w, asset: m }, i) => {
+              {pageItems.map(({ work: w0, asset: m }, i) => {
+                const { view: w } = localizedView(w0, lang);
                 const totalFeatures = m?.data.reduce((s, d) => s + d.features, 0) ?? 0;
                 const rawUnit = m?.data[0]?.unit;
                 const unit = rawUnit ? localizeUnit(rawUnit, lang) : t('maps.unit.default');

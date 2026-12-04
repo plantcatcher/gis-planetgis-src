@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, Type, Flame } from 'lucide-react';
 import CoverImage from '@/components/common/CoverImage';
 import { SubjectIcon } from '@/lib/subjectIcons';
-import { SUBJECT_META } from '@/lib/content';
+import { SUBJECT_META, localizedView } from '@/lib/content';
 import { getReadingTime, getWordCount, TYPE_BASE } from '@/lib/knowledge';
 import type { ContentItem } from '@/lib/content';
 import { useI18n } from '@/i18n/LocaleContext';
@@ -31,9 +31,13 @@ const KnowledgeCard = ({
   showSubject?: boolean;
   showDescription?: boolean;
 }) => {
-  const base = TYPE_BASE[item.type];
-  const lead = leadOf(item);
   const { lang, t } = useI18n();
+  // 英文站：有英文版的条目用英文 frontmatter 渲染卡片，并把链接指向 /en 详情页；
+  // 无英文版的保持中文卡片 + 中文链接（列表页全量混合渲染，未译条目不藏，
+  // 藏了等于中英文列表内容量不一致）。与 Listing/Maps 共用 localizedView。
+  const { view } = localizedView(item, lang);
+  const base = TYPE_BASE[item.type];
+  const lead = leadOf(view);
   return (
     <Link
       to={`/${base}/${item.slug}`}
@@ -41,56 +45,56 @@ const KnowledgeCard = ({
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">
         <CoverImage
-          cover={item.cover}
-          title={item.title}
+          cover={view.cover}
+          title={view.title}
           lazy
           className="group-hover:scale-105 transition-transform duration-700"
         />
-        {showSubject && item.subject && (
+        {showSubject && view.subject && (
           <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-white/90 dark:bg-zinc-800/90 text-primary backdrop-blur-sm">
-            <SubjectIcon name={SUBJECT_META[item.subject]?.icon || 'Globe'} className="w-3 h-3" />
-            {localizeLabel(item.subject, lang)}
+            <SubjectIcon name={SUBJECT_META[view.subject]?.icon || 'Globe'} className="w-3 h-3" />
+            {localizeLabel(view.subject, lang)}
           </span>
         )}
-        {item.category && (
+        {view.category && (
           <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-xs font-medium bg-foreground/80 text-background backdrop-blur-sm">
-            {localizeLabel(item.category, lang)}
+            {localizeLabel(view.category, lang)}
           </span>
         )}
       </div>
       <div className="flex flex-col flex-1 p-5">
         <h3 className="font-serif text-lg font-semibold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-          {item.title}
+          {view.title}
         </h3>
         {showDescription && (
           <>
             <div className="mt-2 h-px w-8 bg-primary/40 group-hover:w-14 transition-all" />
             <p className="mt-3 text-sm text-muted-foreground line-clamp-3 leading-relaxed">{lead}</p>
             <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
-              {item.date && (
+              {view.date && (
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
-                  {item.date}
+                  {view.date}
                 </span>
               )}
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                {getReadingTime(item)}′
+                {getReadingTime(view)}′
               </span>
               <span className="inline-flex items-center gap-1">
                 <Type className="w-3 h-3" />
-                {t('card.chars', { n: getWordCount(item) })}
+                {t('card.chars', { n: getWordCount(view) })}
               </span>
-              {(item.heat || 0) > 0 && (
+              {(view.heat || 0) > 0 && (
                 <span className="inline-flex items-center gap-1 text-orange-500 ml-auto">
                   <Flame className="w-3 h-3" />
-                  {fmtHeat(item.heat ?? 0)}
+                  {fmtHeat(view.heat ?? 0)}
                 </span>
               )}
             </div>
-            {item.tags && item.tags.length > 0 && (
+            {view.tags && view.tags.length > 0 && (
               <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {item.tags.slice(0, 4).map((t) => (
+                {view.tags.slice(0, 4).map((t) => (
                   <span
                     key={t}
                     className="px-2 py-0.5 rounded-md bg-muted text-muted-foreground text-xs"

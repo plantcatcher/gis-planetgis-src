@@ -341,6 +341,25 @@ export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: stri
   return merged;
 }
 
+
+/**
+ * 列表卡片的语言本地化视图（列表页 / 首页卡片共用）：
+ * 条目有英文版时，卡片文字用英文 frontmatter；无英文版保持中文卡片。
+ * zh 站下恒等于原样返回。
+ *
+ * ⚠️ react-router 的 <Link> **不要**手动拼 hrefPrefix——英文站整体挂在
+ *    basename /en 之下（见 App.tsx），Router 会自动补前缀，再拼一次会变成 /en/en/xx。
+ *    hrefPrefix 只服务于「绕过 Router 的原生 <a>」场景（目前无此用法）。
+ * 注意：仅用于展示层；item 本体仍是中英共享单例，不要改写它。
+ */
+export function localizedView(item: ContentItem, lang: 'zh' | 'en'): { view: ContentItem; hrefPrefix: string } {
+  const isEn = lang === 'en' && hasEnglishContent(item.type, item.slug);
+  return {
+    view: isEn ? localizeItem(item, 'en') : item,
+    hrefPrefix: isEn ? '/en' : '',
+  };
+}
+
 /** `type:slug` -> 该篇正文的 loader（供 loadBody 按篇拉取） */
 const loaderByKey: Record<string, () => Promise<string>> = {};
 

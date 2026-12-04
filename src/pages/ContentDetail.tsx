@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, localizeItem, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, localizedView, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
 import LearningTracker from '@/components/learning/LearningTracker';
@@ -641,7 +641,8 @@ export default function ContentDetail({ type }: Props) {
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
-            {related.map((r) => {
+            {related.map((r0) => {
+              const { view: r } = localizedView(r0, lang);
               const RelIcon = REL_ICON[type];
               return (
                 <Link
