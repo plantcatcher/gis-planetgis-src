@@ -69,6 +69,4 @@ Boundaries come from **GADM 4.1** (public data, WGS84). GADM data is for non-com
 
 ## A Reading
 
-America's population map is one of "dense east, sparse west": California, Texas and Florida alone account for nearly thirty percent of the national population, while the small dense states of New England in the northeast merge into continuous urban fabric; Alaska, meanwhile, is bigger than Texas yet holds fewer than 750,000 people. Switch to "类型" (type) and only the District of Columbia, seat of the capital, stands apart from every state.
-
-(Note: the map interface itself is in Chinese.)
+America's population map is one of "dense east, sparse west": California, Texas and Florida alone account for nearly thirty percent of the national population, while the small dense states of New England in the northeast merge into continuous urban fabric; Alaska, meanwhile, is bigger than Texas yet holds fewer than 750,000 people. Switch to "类型" (type) and only the District of Columbia, seat of the capital, stands apart from every state. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

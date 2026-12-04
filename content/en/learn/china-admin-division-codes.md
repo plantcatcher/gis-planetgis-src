@@ -13,7 +13,7 @@ tableSearchPlaceholder: Enter a code or place name, e.g. 440300 / Shenzhen / Nan
 
 > Data updated: **2026-11-15**. The current codes are based on the **2025 county-level-and-above administrative division codes** published by the Ministry of Civil Affairs / National Geographical Names Information Database (as of December 31, 2025), plus the newly created Cenling County and Caohu City announced in 2026. The search box at the top filters instantly by code or name — try `440300` or `Shenzhen`.
 >
-> 🗺️ The same code table on a map: → [Administrative division code map](/maps/cn-adcode) — click a prefecture-level city for the county-level codes beneath it, also searchable by code or name. (Map interface in Chinese.)
+> 🗺️ The same code table on a map: → [Administrative division code map](/maps/cn-adcode) — click a prefecture-level city for the county-level codes beneath it, also searchable by code or name. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## 1. What This Is
 
@@ -3895,7 +3895,7 @@ When divisions are adjusted, old codes are retired and their territory merges in
 2. **Deriving parents**: take the first 4 digits of a county-level code and pad with `00` for its prefecture-level code, or the first 2 digits padded with `0000` for the province-level code — handy for hierarchical aggregation.
 3. **Match the vintage of old data**: joining 2016-era data with 2025 codes will leave a hundred-plus rows unmatched. Map the old codes to the new ones with the change table in section 5 first, then join.
 4. For matching vector data, download the [administrative division point dataset (province / prefecture / county / township)](/downloads/xzqh-point), or use the [boundary download tool](/tools/boundary) to fetch boundaries directly.
-5. **Look up codes and see where they are**: the same code table on a map lives at the [administrative division code map](/maps/cn-adcode) — click a prefecture-level city to expand its county-level boundaries, or search a code or name to fly straight to it. (Map interface in Chinese.)
+5. **Look up codes and see where they are**: the same code table on a map lives at the [administrative division code map](/maps/cn-adcode) — click a prefecture-level city to expand its county-level boundaries, or search a code or name to fly straight to it. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## FAQ
 

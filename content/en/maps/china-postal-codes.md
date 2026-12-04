@@ -79,6 +79,4 @@ Provincial boundaries are drawn for people — they govern household registratio
 
 Those mismatches are not noise; they are clues. Inner Mongolia straddles 0, 1 and 7 because its east-west span is so vast that mail enters it from three directions — North China, the Northeast and the Northwest. Southern Hebei starts with 2 because its plains connect more smoothly into the mail routes of Shandong and Henan. The boundaries of postal regions quietly record the real connections of mountains, railways and city clusters.
 
-Next time you ship a parcel, glance at those 6 digits: they are not just a code — they are the road that letter is about to travel.
-
-(Note: the map interface itself is in Chinese.)
+Next time you ship a parcel, glance at those 6 digits: they are not just a code — they are the road that letter is about to travel. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

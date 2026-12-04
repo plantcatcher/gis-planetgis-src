@@ -11,7 +11,7 @@ tags: rivers, river codes, drainage systems, geographic codes, GIS data, hydrolo
 cover: https://blogphoto.planetgis.cn/PicGo/2026-09-25-river_cover.jpg
 ---
 
-> Open this map first — clicking as you read makes everything clearer: **[Map of China's Major Rivers (interactive)](/maps/cn-rivers)** — 1,681 rivers and canals color-coded by level (1st through 5th). Hover over any river segment and a popup shows its **name, level, parent stem, aliases and length** — you can start exploring without memorizing any of the rules below. (Note: the map interface is in Chinese.)
+> Open this map first — clicking as you read makes everything clearer: **[Map of China's Major Rivers (interactive)](/maps/cn-rivers)** — 1,681 rivers and canals color-coded by level (1st through 5th). Hover over any river segment and a popup shows its **name, level, parent stem, aliases and length** — you can start exploring without memorizing any of the rules below. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 Ever wondered: among China's tens of thousands of rivers — the Yangtze, the Yellow River, the Han River, some nameless creek — how does a database tell them apart? Names repeat, lengths change, basins cross borders. Every river needs a **unique, uniform code**, like a citizen's ID number. That is exactly the problem the national standard river code solves.
 

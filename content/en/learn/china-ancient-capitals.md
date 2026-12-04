@@ -211,4 +211,4 @@ The dataset ends in 1912 with the fall of the Qing. The Republican era saw rapid
 
 ## Further Reading
 
-- [Map of China's Ancient Capitals Through the Ages](/maps/cn-ancient-capitals): drag the timeline through 43 capital reigns, search by dynasty, capital or modern city, and click through for durations and coexisting regimes. (Map interface in Chinese.)
+- [Map of China's Ancient Capitals Through the Ages](/maps/cn-ancient-capitals): drag the timeline through 43 capital reigns, search by dynasty, capital or modern city, and click through for durations and coexisting regimes. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

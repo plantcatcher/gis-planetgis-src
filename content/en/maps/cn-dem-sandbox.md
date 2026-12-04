@@ -82,6 +82,4 @@ In a flat hillshade, the Qinghai-Tibet Plateau is just a brown patch. Stand it u
 
 You will also discover that **China is actually flatter than it looks**. Zero out the vertical exaggeration, spread the continent out, and the height difference between the eastern plains and the western plateaus nearly vanishes against thousands of kilometers of horizontal span. The "high west, low east, three steps" we memorized as children is an intuition bought with vertical exaggeration; in the real world it is an exceedingly slow tilt diluted by horizontal scale.
 
-Then switch to the satellite imagery for a cross-check: elevation hillshade tells you "where it is high," imagery tells you "what it looks like there" — the sands of the Taklamakan, the forests of the Hengduan Mountains, the desert of the Qinghai-Tibet Plateau line up one by one with the three steps. The mismatch and overlap of the two layers is exactly where terrain maps get interesting.
-
-(Note: the map interface itself is in Chinese.)
+Then switch to the satellite imagery for a cross-check: elevation hillshade tells you "where it is high," imagery tells you "what it looks like there" — the sands of the Taklamakan, the forests of the Hengduan Mountains, the desert of the Qinghai-Tibet Plateau line up one by one with the three steps. The mismatch and overlap of the two layers is exactly where terrain maps get interesting. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

@@ -13,7 +13,7 @@ On December 1, the UN Development Programme released the 2026 Human Development 
 
 0.813 sits only 0.013 above the 0.800 threshold. It looks like a squeaker. But spread the 35-year series out, and crossing that line was anything but easy.
 
-> Start with the map: [Global HDI Catch-Up Map](/maps/world-hdi-catchup). A year-by-year replay from 1990 to 2025, four color tiers, with a sidebar list that can filter down to just the "catch-up countries." (Note: the map interface is currently in Chinese.)
+> Start with the map: [Global HDI Catch-Up Map](/maps/world-hdi-catchup). A year-by-year replay from 1990 to 2025, four color tiers, with a sidebar list that can filter down to just the "catch-up countries."
 
 ## 1. How the 0.800 Line Is Drawn
 
@@ -182,7 +182,7 @@ The report lists 82 very-high-group countries/regions by statistical unit, which
 
 ## 9. Further Reading
 
-- [Global HDI Catch-Up Map](/maps/world-hdi-catchup): a year-by-year replay of the four-tier world map from 1990 to 2025, filterable to the very high group, the high group and the catch-up countries; click a country for its 35-year series. (Map interface in Chinese.)
+- [Global HDI Catch-Up Map](/maps/world-hdi-catchup): a year-by-year replay of the four-tier world map from 1990 to 2025, filterable to the very high group, the high group and the catch-up countries; click a country for its 35-year series.
 - [2026 Human Development Report (full English PDF, 246 pages)](/downloads/hdr-2026-thriving-together): the original source of every number in this article, with direct links to the statistical tables and overview versions.
 - [Global QS University Map](/maps/world-qs-universities): another global map of the education dimension — the country distribution of listed universities.
 - [China Population Migration Map](/maps/cn-pop-migration): the spatial mechanism behind the income dimension — where labor moves from and to.

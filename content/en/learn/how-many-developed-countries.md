@@ -17,7 +17,7 @@ Qatar is no exception. Saudi Arabia is at $36,070, Poland at $25,520, Russia at 
 
 Three international organizations, three lists, three numbers. One planet, three ways of counting it.
 
-> Start with the map: [Map of the World's Developed Economies](/maps/world-developed-countries). 193 economies, with four switchable lenses — the IMF binary, the World Bank's four tiers, the UN least-developed list, and high-income-but-not-developed. Click any country for its classification under all three systems. (Note: the map interface is currently in Chinese.)
+> Start with the map: [Map of the World's Developed Economies](/maps/world-developed-countries). 193 economies, with four switchable lenses — the IMF binary, the World Bank's four tiers, the UN least-developed list, and high-income-but-not-developed. Click any country for its classification under all three systems.
 
 ## 1. Three Lists, Three Ways of Drawing the Line
 
@@ -132,7 +132,7 @@ That is the conclusion of stacking the three lists: whether a country is develop
 
 ## Further Reading
 
-- [Map of the World's Developed Economies](/maps/world-developed-countries): the interactive version of this article. 193 economies, four switchable lenses, with each country's IMF classification, World Bank tier, UN grouping and GNI per capita. (Map interface in Chinese.)
+- [Map of the World's Developed Economies](/maps/world-developed-countries): the interactive version of this article. 193 economies, four switchable lenses, with each country's IMF classification, World Bank tier, UN grouping and GNI per capita.
 - [The 0.800 Line: In 35 Years, Only China Climbed from Low to Very High Human Development](/learn/hdi-0800-line): the UNDP's fourth classification system, combining health, education and income into the HDI.
 - [Global HDI Catch-Up Map](/maps/world-hdi-catchup): the world map of the four HDI tiers, replayed year by year from 1990 to 2025.
 - [2025 Global Rocket Launch Rankings by Country](/maps/world-rocket-launch-ranking): the same set of countries sorted by a different capability — launch counts and payload mass.

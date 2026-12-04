@@ -99,6 +99,4 @@ Finally, the **negative space** is worth a word. On this map Africa shows only t
 ## Related Resources
 
 - [Global Nuclear Power Plant Distribution Map](/maps/world-nuclear): another world map that "reads humanity's energy landscape through points" — compare it with this one.
-- [World Ports Distribution Map](/maps/world-ports): the coastal concentration of human activity, seen again through shipping.
-
-(Note: the map interface itself is in Chinese.)
+- [World Ports Distribution Map](/maps/world-ports): the coastal concentration of human activity, seen again through shipping. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

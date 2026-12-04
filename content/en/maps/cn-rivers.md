@@ -131,4 +131,4 @@ The newly added third-grade rivers add another layer of information: the Wei and
 
 In other words, no line on this map runs where it does by accident. Behind each one is where the mountains are, where the rain falls, how soft or hard the strata are. **Read the river systems, and you have read half of China's terrain.**
 
-If you want to run your own analysis, download the [original SHP data](/downloads/cn-zhuyao-shuixi-shp); for more geographic interaction, try the [China Map Puzzle Challenge](/games/chinapuzzle). (Note: the map interface itself is in Chinese.)
+If you want to run your own analysis, download the [original SHP data](/downloads/cn-zhuyao-shuixi-shp); for more geographic interaction, try the [China Map Puzzle Challenge](/games/chinapuzzle). (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, localizeItem, hasEnglishContent, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
 import LearningTracker from '@/components/learning/LearningTracker';
@@ -355,6 +355,9 @@ export default function ContentDetail({ type }: Props) {
   // 正文替换为英文版；无英文版或中文站下原样返回。结构性数据（日期、封面）两版共用。
   const rawItem = slug ? getItem(type, slug) : undefined;
   const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
+  // 英文站渲染时重写站内链接：指向已有英文版详情页的链接补 /en 前缀，
+  // 让英文读者留在英文站（见 content.ts rewriteInternalLinksForEn）。
+  const mdOpts = lang === 'en' ? { preprocess: rewriteInternalLinksForEn } : undefined;
   // .md-body 容器：tableSearch 页的行级筛选作用域（见 components/knowledge/TableSearch）
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -527,14 +530,14 @@ export default function ContentDetail({ type }: Props) {
           <div
             className="md-body"
             onClick={onImageClick}
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyBefore) }}
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyBefore, mdOpts) }}
           />
           <SeriesCtaCard cfg={boardCfg} item={item} />
           {bodyAfter && (
             <div
               className="md-body"
               onClick={onImageClick}
-              dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyAfter) }}
+              dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyAfter, mdOpts) }}
             />
           )}
         </>
@@ -542,7 +545,7 @@ export default function ContentDetail({ type }: Props) {
         <div
           className="md-body"
           onClick={onImageClick}
-          dangerouslySetInnerHTML={{ __html: renderMarkdown(body) }}
+          dangerouslySetInnerHTML={{ __html: renderMarkdown(body, mdOpts) }}
         />
       )}
       </div>

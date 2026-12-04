@@ -90,6 +90,4 @@ Spread 1,081 ports across one map and several things emerge that no ranking tabl
 ## Related Resources
 
 - [Full Table of the World's 1,081 Major Ports](/learn/world-ports-list): the article version of this map's data. All ports in a searchable table organized by tier and country, with the port counts and hub counts of 122 countries and regions.
-- [World Ports Distribution SHP Data (Natural Earth)](/downloads/world-ports-shp): the original vector data behind this map, downloadable for per-country statistics, tiered cartography and WebGIS overlay.
-
-(Note: the map interface itself is in Chinese.)
+- [World Ports Distribution SHP Data (Natural Earth)](/downloads/world-ports-shp): the original vector data behind this map, downloadable for per-country statistics, tiered cartography and WebGIS overlay. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

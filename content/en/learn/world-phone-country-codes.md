@@ -13,7 +13,7 @@ tableSearchPlaceholder: "Enter a code or country, e.g. 86 / +86 / China"
 
 > Data updated: **2026-11-28**. This page lists international mobile country codes for **176** countries and regions, plus the three regional codes of Hong Kong (China), Macao (China) and Taiwan (China). The search box above accepts `86`, `+86`, `0086`, `China` or any country name directly.
 
-> Prefer a map? Open the [Interactive Map of World Phone Country Codes](/maps/world-phone-codes): borders are colored by the ITU's nine numbering zones, click a country to read its code, or type `+86` to jump straight to China. (Map interface in Chinese.)
+> Prefer a map? Open the [Interactive Map of World Phone Country Codes](/maps/world-phone-codes): borders are colored by the ITU's nine numbering zones, click a country to read its code, or type `+86` to jump straight to China. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## 1. What Does the +86 in Front of a Mobile Number Mean?
 
@@ -320,7 +320,7 @@ The digits after `+` are the **country calling code**; domestic area codes start
 
 ## Further Reading
 
-- [Interactive Map of World Phone Country Codes](/maps/world-phone-codes): the map version of this article's data. The nine numbering zones are color-coded; click a country for its large-print code and sharing notes, or type `86` or `China` to jump straight to it. (Map interface in Chinese.)
+- [Interactive Map of World Phone Country Codes](/maps/world-phone-codes): the map version of this article's data. The nine numbering zones are color-coded; click a country for its large-print code and sharing notes, or type `86` or `China` to jump straight to it. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## Geographic Code Lookup Series
 

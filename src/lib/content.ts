@@ -289,6 +289,37 @@ export const getEnDetailPaths = (): string[] =>
   EN_CONTENT_INDEX.map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
 
 /**
+ * 英文正文渲染前的站内链接重写：把指向「确有英文版详情页」的链接补上 /en 前缀，
+ * 让英文读者留在英文站。
+ *
+ * 为什么在这里而不是写死在 md 文件里：英文内容是增量建设的——A 文翻译时 B 文可能还没有
+ * 英文版，链接只能先指中文版；等 B 有了英文版，所有指向它的链接理应自动升级，
+ * 不可能回头逐篇改旧文。渲染期重写一次到位，源文件永远写与语言无关的裸路径。
+ *
+ * 只重写 /learn|maps|tools|works|downloads/<slug> 单段详情路径：
+ * /maps/<slug>/full（全屏壳）、/catalog、/tag/x 等本就没有 /en 版本，不动；
+ * 没有英文版的篇目保持指向中文版（读者能看到内容，只是界面是中文）。
+ * Markdown 链接 [t](path) 与手写 HTML href="path" 两种形态都处理；图片 ![..](..) 不匹配。
+ *
+ * 注入给 renderMarkdown 使用（markdown.ts 不反向依赖本模块，避免循环引用）。
+ */
+export function rewriteInternalLinksForEn(md: string): string {
+  const rewrite = (path: string): string => {
+    const m = path.match(/^\/(learn|maps|tools|works|downloads)\/([^/?#\s]+)([?#].*)?$/);
+    if (!m) return path;
+    const type = folderToType(m[1]);
+    const slug = m[2];
+    if (!type || !hasEnglishContent(type, decodeURIComponent(slug))) return path;
+    return `/en/${m[1]}/${slug}${m[3] || ''}`;
+  };
+  // Markdown 链接（排除前面有 ! 的图片语法：用 (?<!!) 逆序否定）
+  let out = md.replace(/(?<!!)\]\(\s*(\/[^)\s]+)\s*\)/g, (_m, p) => `](${rewrite(p)})`);
+  // 手写 HTML 链接
+  out = out.replace(/href="(\/[^"\s]+)"/g, (_m, p) => `href="${rewrite(p)}"`);
+  return out;
+}
+
+/**
  * 英文 frontmatter 覆盖中文同名字段后的展示用副本（详情页在 /en 路由下使用）。
  * 只覆盖「有语言」的字段：标题 / 摘要 / 导语 / 要点 / 标签 / 分类等；
  * 日期、封面、下载链接等语言中性的字段沿用中文原版，英文 md 不需要重复填写。

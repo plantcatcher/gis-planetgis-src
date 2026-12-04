@@ -144,5 +144,3 @@ China sits between the two tables: per-capita GNI of $14,230, $145 short of the 
 - [Global QS University Map](/maps/world-qs-universities): another global choropleth tiered by country, on the national distribution of higher-education resources.
 - [2025 Global Rocket Launch Country Ranking](/maps/world-rocket-launch-ranking): the same advanced-versus-developing gap, seen through space-launch capability.
 - [McDonald's Global Distribution Map](/maps/world-mcdonalds): a commercial-geography view of the developed world — store density coincides strongly with per-capita income.
-
-(Note: the map interface itself is in Chinese.)

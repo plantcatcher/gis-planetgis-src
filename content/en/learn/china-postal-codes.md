@@ -13,7 +13,7 @@ tableSearchPlaceholder: Enter a postcode, county or city, e.g. 518000 / Nanshan 
 
 > Data updated: **2026-11-15**. This page indexes **37,026** postal codes covering **2,857** county-level divisions across **31** province-level divisions (including the districts of the direct-administered municipalities and the province-administered county-level cities). The search box at the top accepts a postcode (such as `518000`) or a place name (such as `Nanshan`) directly.
 
-> Prefer a map? Open the [interactive map of China's postal codes](/maps/china-postal-codes): the 2,857 county-level divisions are colored into nine postal zones by first digit, and typing any 6-digit postcode locates it on the map. (Map interface in Chinese.)
+> Prefer a map? Open the [interactive map of China's postal codes](/maps/china-postal-codes): the 2,857 county-level divisions are colored into nine postal zones by first digit, and typing any 6-digit postcode locates it on the map. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## 1. How to Read a Chinese Postal Code
 

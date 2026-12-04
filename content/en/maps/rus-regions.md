@@ -69,6 +69,4 @@ Boundaries come from **GADM 4.1** (public data, WGS84). GADM data is for non-com
 
 ## A Reading
 
-Russia is the extreme specimen of "vast land, sparse people": the Sakha (Yakutia) Republic alone covers more than 3 million square kilometers — larger than India — with a population under one million, while the city of Moscow and Moscow Oblast crowd into a corner of the northwest with over 21 million combined. Switch to "类型" (type) and the geographic distribution of the six kinds of federal subjects is interesting too — republics concentrate in the Caucasus and the Volga basin, while krais and oblasts carpet Siberia.
-
-(Note: the map interface itself is in Chinese.)
+Russia is the extreme specimen of "vast land, sparse people": the Sakha (Yakutia) Republic alone covers more than 3 million square kilometers — larger than India — with a population under one million, while the city of Moscow and Moscow Oblast crowd into a corner of the northwest with over 21 million combined. Switch to "类型" (type) and the geographic distribution of the six kinds of federal subjects is interesting too — republics concentrate in the Caucasus and the Volga basin, while krais and oblasts carpet Siberia. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

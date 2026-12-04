@@ -102,7 +102,13 @@ function detailsBody(text: string): string {
   return out.join('\n');
 }
 
-export function renderMarkdown(md: string): string {
+/**
+ * 渲染正文。opts.preprocess 在解析前对原始 Markdown 做一次整体变换——
+ * 目前唯一的用途是英文站重写站内链接（见 content.ts 的 rewriteInternalLinksForEn），
+ * 用注入而不是反向 import 避免 markdown <-> content 循环引用。
+ */
+export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) => string }): string {
+  if (opts?.preprocess) md = opts.preprocess(md);
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const html: string[] = [];
   const makeId = createIdMaker();

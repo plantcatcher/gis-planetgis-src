@@ -11,7 +11,7 @@ tableSearch: true
 takeaways: Listing counts measure system size, not education quality | Only 21 countries appear in the top 100, and the top ten hold 84.3% | Of Hong Kong's 10 listed universities, 5 sit in the top 100
 ---
 
-> To open this ranking country by country, launch the [Global QS University Map](/maps/world-qs-universities): six count tiers at one click, 1,504 universities colored by national boundary, and any country clicked shows its top five listed universities. This article lays those numbers out and explains how to read them. (Note: the map interface is currently in Chinese.)
+> To open this ranking country by country, launch the [Global QS University Map](/maps/world-qs-universities): six count tiers at one click, 1,504 universities colored by national boundary, and any country clicked shows its top five listed universities. This article lays those numbers out and explains how to read them.
 
 Look at a university ranking as a map and what you see is not schools but countries. Every listed university is first assigned to its country; a few, a few dozen, a hundred-odd add up into a map of higher education scale. The 2027 QS World University Rankings cover 1,504 universities from 105 higher education systems. Counted by country, they span 102 countries. The shape of this map is not quite what most people imagine.
 
@@ -221,6 +221,6 @@ The Natural Earth 110m boundary dataset does not include small states such as Si
 
 ## 7. Further Reading
 
-- [Global QS University Map](/maps/world-qs-universities): the mapped version of all this article's data. Six switchable tiers, boundaries colored by count, ring nodes scaled by the square root of the count, click a country for its top five universities. (Map interface in Chinese.)
+- [Global QS University Map](/maps/world-qs-universities): the mapped version of all this article's data. Six switchable tiers, boundaries colored by count, ring nodes scaled by the square root of the count, click a country for its top five universities.
 - [2027 QS World University Rankings](/learn/qs-world-rankings-2027): the annual-edition version of the same list, laying out the top 100 ranks and year-on-year movement at school level.
 - [2026 QS World University Rankings](/learn/qs-world-rankings-2026): the previous volume. The 2026 top 100 was exactly 100 universities, MIT first again, Stanford up from 6th to 3rd.

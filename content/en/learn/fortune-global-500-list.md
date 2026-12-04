@@ -12,7 +12,7 @@ tableSearchPlaceholder: Enter a rank, company or country — e.g. 1 / Amazon / C
 takeaways: The 500 companies combine for $43.1 trillion in revenue | United States 141, China 122, Japan 40 | The count ranking and the revenue ranking are not the same list
 ---
 
-> To browse this list country by country, open the [Global 500 Companies Map](/maps/world-fortune500): four rank tiers to switch, company counts comparable against revenue scale, click any country for its listed companies. This article is the data draft behind that map, laying out all 500 companies row by row. (Note: the map interface is currently in Chinese.)
+> To browse this list country by country, open the [Global 500 Companies Map](/maps/world-fortune500): four rank tiers to switch, company counts comparable against revenue scale, click any country for its listed companies. This article is the data draft behind that map, laying out all 500 companies row by row.
 
 ## 1. First, Level the Yardsticks
 
@@ -692,5 +692,5 @@ The Natural Earth 110m boundary dataset does not include small states such as Si
 
 ## 7. Further Reading
 
-- [Global 500 Companies Map](/maps/world-fortune500): the mapped version of this article's data. Switch between company count and revenue scale, slide through four rank tiers, click a country for its top six listed companies. (Map interface in Chinese.)
+- [Global 500 Companies Map](/maps/world-fortune500): the mapped version of this article's data. Switch between company count and revenue scale, slide through four rank tiers, click a country for its top six listed companies.
 - [Global QS University Map](/maps/world-qs-universities): another global map aggregated by country. Compare how higher education and large corporations distribute differently.

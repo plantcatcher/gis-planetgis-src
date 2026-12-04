@@ -12,7 +12,7 @@ tableSearchPlaceholder: Enter an area code or city name, e.g. 0755 / Shenzhen
 
 > Data updated: **2026-11-15**. This page covers the **320** trunk area codes of mainland China's 31 province-level divisions, plus the recent network-merger changes. The search box at the top accepts an area code (such as `0755`) or a city name (such as `Shenzhen`) directly.
 
-> Prefer a map? Open the [interactive map of China's telephone area codes](/maps/china-telephone-codes): the 320 codes are laid out in eight groups by first digit, click a city to read its code, and even a retired code like `0634` traces back to Jinan. (Map interface in Chinese.)
+> Prefer a map? Open the [interactive map of China's telephone area codes](/maps/china-telephone-codes): the 320 codes are laid out in eight groups by first digit, click a city to read its code, and even a retired code like `0634` traces back to Jinan. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## 1. How to Dial with Area Codes
 

@@ -11,7 +11,7 @@ tableSearch: true
 takeaways: MIT stays first, Stanford rises into a tie for second | The top 100 holds 102 universities — ties add 2 extra | China has 126 universities listed, up 15 from 2026
 ---
 
-> To browse this ranking country by country, open the [Global QS University Map](/maps/world-qs-universities): switch between six count tiers with one click and tap any country to see its top five listed universities. If you only care about the count distribution, see [1,504 Universities in a Line](/learn/qs-universities-by-country-2027). This article follows the annual-edition format and lays out the rankings themselves. (Note: the map interface is currently in Chinese.)
+> To browse this ranking country by country, open the [Global QS University Map](/maps/world-qs-universities): switch between six count tiers with one click and tap any country to see its top five listed universities. If you only care about the count distribution, see [1,504 Universities in a Line](/learn/qs-universities-by-country-2027). This article follows the annual-edition format and lays out the rankings themselves.
 
 Every year's world university ranking reshuffles the same batch of schools. Rising and falling positions seem to belong to individual universities, but behind them lie shifts in whole higher education systems. The 2027 QS World University Rankings cover 1,504 universities from 105 higher education systems across 102 countries. Lay the full table out, align it school by school with 2026, and you can see which systems are expanding and which are contracting.
 
@@ -205,7 +205,7 @@ This article arranges universities by rank, answering "which school ranks where,
 
 ## 6. Further Reading
 
-- [Global QS University Map](/maps/world-qs-universities): the mapped version of this article's data. Six count tiers, click a country for its top five universities, searchable in Chinese, English and country codes. (Map interface in Chinese.)
+- [Global QS University Map](/maps/world-qs-universities): the mapped version of this article's data. Six count tiers, click a country for its top five universities, searchable in Chinese, English and country codes.
 - [1,504 Universities in a Line: US 184, China 126 — Who Wins on Scale, Who Wins at the Top](/learn/qs-universities-by-country-2027): the country-count version of the same list, with the full six-tier table for 102 countries and four statistical charts.
 - [2026 QS World University Rankings](/learn/qs-world-rankings-2026): the previous year's edition. MIT first again, Stanford up from 6th to 3rd, a top 100 of exactly 100 universities across 20 countries, with school-by-school comparison against 2025.
 
