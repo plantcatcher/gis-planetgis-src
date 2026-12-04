@@ -22,8 +22,8 @@ This map overlays the two lists: **province-level color fills are provincial flo
 
 ## Data and Methodology
 
-- Cities: 396 in total, taken from the entries with definite flower names in Baidu Baike's "市花" (city flowers) article, covering prefecture-level cities, county-level cities, direct-administered municipalities, and cities in Taiwan China. Cities marked "undetermined" in the source are not plotted.
-- Province level: 34 province-level divisions, taken from the "China province list" in Baidu Baike's "省花" (provincial flowers) article, including 4 municipalities, 5 autonomous regions, 2 special administrative regions, and Taiwan Province.
+- Cities: 396 in total, taken from the entries with definite flower names in Baidu Baike's city flowers article, covering prefecture-level cities, county-level cities, direct-administered municipalities, and cities in Taiwan China. Cities marked "undetermined" in the source are not plotted.
+- Province level: 34 province-level divisions, taken from the "China province list" in Baidu Baike's provincial flowers article, including 4 municipalities, 5 autonomous regions, 2 special administrative regions, and Taiwan Province.
 - Flower names: detail cards keep the source table's exact wording, with aliases in parentheses (e.g. "camellia (山茶花)"). For statistics, synonymous names are merged — 茶花/山茶花 (camellia), 映山红/杜鹃 (azalea), 荷花/莲花 (lotus), 三角梅/叶子花/宝巾花 (bougainvillea).
 - Coordinates: city points come from the site's 437-city center-point table and county-boundary centroids; Hong Kong, Macao, and Taiwan cities were supplemented separately. Amap basemap tiles use GCJ-02, carrying a systematic offset of about 500 m against CGCS2000 boundaries — a normal methodological difference.
 - A note on provincial flowers: some provinces' flowers are common sayings rather than formally established designations. Where the source text explicitly records this, the detail cards note it entry by entry — no verdict is passed on the reader's behalf.
@@ -46,7 +46,7 @@ This map overlays the two lists: **province-level color fills are provincial flo
 3. Click a province-level color fill: the card shows the provincial flower, the number of cities in the province, and the province's most common flower.
 4. Type a flower name in the search box — say "桂花" (osmanthus) — and the results mix cities, provinces, and same-flower cities; clicking any entry flies you there.
 5. Click a province or city name in the left directory to locate it directly; the selected row highlights.
-6. Click "全国总览" (national overview) or press `Esc` to return to the national view. The gear at lower left switches basemaps and layers.
+6. Click national overview or press `Esc` to return to the national view. The gear at lower left switches basemaps and layers.
 
 ## FAQ
 
@@ -60,7 +60,7 @@ Only cities with definite flower names in the source entries are included. Citie
 <details>
 <summary>Q: Are provincial flowers, municipal city flowers, and autonomous-region flowers the same thing?</summary>
 
-On this map they are handled as one layer: the province-level fill is uniformly labeled "省花 / 区花" (provincial / regional flower). Beijing, Tianjin, Shanghai, and Chongqing are municipality city flowers; Inner Mongolia, Guangxi, Tibet, Ningxia, and Xinjiang are autonomous-region flowers; Hong Kong and Macao are special-administrative-region flowers. The detail cards state which kind of designation each entry is.
+On this map they are handled as one layer: the province-level fill is uniformly labeled provincial / regional flower. Beijing, Tianjin, Shanghai, and Chongqing are municipality city flowers; Inner Mongolia, Guangxi, Tibet, Ningxia, and Xinjiang are autonomous-region flowers; Hong Kong and Macao are special-administrative-region flowers. The detail cards state which kind of designation each entry is.
 
 </details>
 

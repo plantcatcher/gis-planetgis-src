@@ -18,29 +18,29 @@ Most terrain maps of China are flat hillshades "looked down on from above." This
 
 It is not a sphere with an elevation texture pasted on, but a mesh genuinely stacked by altitude: every vertex height comes from real elevation in a WGS84 longitude-latitude DEM (about 370 m per pixel). The Qinghai-Tibet Plateau is pushed thousands of meters high, the four great basins sink down, and the coastline closes along the true shoreline. The tray region outside China's terrain sinks uniformly into a dark base, so the whole landform sits like a relief model lifted out of deep space. Combined with a sliding **vertical exaggeration** factor, you can either amplify the relief or dial back toward true proportions — and feel how "China is actually flatter than intuition suggests."
 
-The extent covers the Chinese mainland plus the main islands of Taiwan and Hainan. Five themes — **classic hillshade / hypsometric tinting / brown-relief / grayscale elevation / satellite imagery** — switch with one click in the "配色主题" (color theme) dropdown at upper left. The satellite imagery comes from Tianditu tiles, sharing the same Mercator coordinate system as the terrain, so the texture hugs the mountains exactly. All static assets are self-hosted with zero external dependencies (except the satellite imagery) — it even runs offline.
+The extent covers the Chinese mainland plus the main islands of Taiwan and Hainan. Five themes — **classic hillshade / hypsometric tinting / brown-relief / grayscale elevation / satellite imagery** — switch with one click in the color theme dropdown at upper left. The satellite imagery comes from Tianditu tiles, sharing the same Mercator coordinate system as the terrain, so the texture hugs the mountains exactly. All static assets are self-hosted with zero external dependencies (except the satellite imagery) — it even runs offline.
 
 ## Features
 
 - **3D terrain stacked from real elevation**: every vertex takes its true DEM height, and vertex colors are hypsometrically tinted by altitude (elevation hillshade).
 - **Five themes familiar from terrain maps**: classic hillshade (the international green–yellow–brown–white) / hypsometric tinting (atlas style) / brown-relief (the sepia family of topographic maps) / grayscale elevation (monochrome relief) / satellite imagery (Tianditu) — switch from the dropdown and the legend updates in sync.
-- **Satellite imagery overlay**: switch to the "卫星影像" (satellite imagery) theme and Tianditu global imagery is draped tile by tile onto the terrain surface in Web Mercator (about 99 tiles, loaded with concurrency limiting); the terrain keeps its lit hillshade depth.
+- **Satellite imagery overlay**: switch to the satellite imagery theme and Tianditu global imagery is draped tile by tile onto the terrain surface in Web Mercator (about 99 tiles, loaded with concurrency limiting); the terrain keeps its lit hillshade depth.
 - **Vertical exaggeration slider (1–45×, default 16×)**: at true scale on screen the relief ratio is about 1:6000 — far too flat; amplify it to read the mountain skeleton, dial it down to approach true proportions.
 - **Free camera**: left-drag to rotate, **middle-drag to pan**, scroll wheel or pinch to zoom; click any point on the terrain and the upper-right detail card reads out its **longitude, latitude and altitude**.
 - **Eight preset camera shots for terrain regions**: national panorama / Qinghai-Tibet Plateau / Yunnan-Guizhou Plateau / Tarim Basin / Northeast Plain / southeast coast / Himalayas / North China & Loess — one click flies smoothly to each region.
 - **21 famous landmarks labeled**: peaks (Everest, K2, Gongga, Meili, Tai Shan, Hua Shan, Huang Shan, Emei, Changbai's Baitou Peak, Kunlun) / basins (Turpan, Tarim, Junggar, Qaidam, Sichuan) / plateaus (Qinghai-Tibet, Yunnan-Guizhou, Inner Mongolia) / plains (North China, Northeast, Middle-Lower Yangtze) — click for coordinates and explanation.
 - **National boundary and coastline naturally fitted**: everything outside China sinks into the dark tray, so China's terrain sits like a model rising out of the base — borders no longer float in empty space.
-- **Adaptive layout**: on desktop the introduction and "图层与显示" (layers & display) merge into one left-hand column; on mobile the intro collapses into a bottom drawer and controls switch to touch.
+- **Adaptive layout**: on desktop the introduction and layers & display merge into one left-hand column; on mobile the intro collapses into a bottom drawer and controls switch to touch.
 
 ## How to Use
 
-- **See the whole**: the default opening view is the national panorama. Left-drag to rotate, **hold the middle mouse button and drag to pan**, scroll to zoom in and out; "回到全景" (back to panorama) at upper right resets anytime.
-- **Change colors**: left panel "图层与显示" (layers & display) → "配色主题" (color theme) dropdown — five themes switch on click. Pick grayscale elevation for reading altitudes, satellite imagery for the real look of the land.
-- **Drape satellite imagery**: switch the theme to "卫星影像" (satellite imagery) and real terrain imagery is pasted onto the mountains; switching back to any hillshade theme restores the color scheme. Imagery requires a network connection; the first activation pulls tiles for the whole country and may take several seconds.
+- **See the whole**: the default opening view is the national panorama. Left-drag to rotate, **hold the middle mouse button and drag to pan**, scroll to zoom in and out; back to panorama at upper right resets anytime.
+- **Change colors**: left panel layers & display → color theme dropdown — five themes switch on click. Pick grayscale elevation for reading altitudes, satellite imagery for the real look of the land.
+- **Drape satellite imagery**: switch the theme to satellite imagery and real terrain imagery is pasted onto the mountains; switching back to any hillshade theme restores the color scheme. Imagery requires a network connection; the first activation pulls tiles for the whole country and may take several seconds.
 - **Read the altitude of any point**: just click the terrain surface — the upper right shows that point's longitude, latitude and DEM-sampled altitude.
 - **Compare the three topographic steps**: push vertical exaggeration past 20× and the west-high-east-low skeleton is clearest — brown-red plateaus in the west, yellow-orange basins and plateaus in the middle, green plains in the east.
-- **Fly to a specific terrain region**: the preset shots in "快速定位" (quick locate) on the left swing smoothly to each region and zoom in — try "塔里木盆地" (Tarim Basin) to see the depression of China's largest inland basin.
-- **Adjust display items**: sliders in the left card change the relief intensity in real time; you can also turn off "国界轮廓" (national boundary outline), "标注" (labels) and "自动旋转" (auto-rotation).
+- **Fly to a specific terrain region**: the preset shots in quick locate on the left swing smoothly to each region and zoom in — try Tarim Basin to see the depression of China's largest inland basin.
+- **Adjust display items**: sliders in the left card change the relief intensity in real time; you can also turn off national boundary outline, labels and auto-rotation.
 
 ![mo_1](/maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg)
 
@@ -70,7 +70,7 @@ The tray region outside China takes no part in terrain reconstruction and sinks 
 <details>
 <summary>Q: The satellite imagery won't open, or looks blurry?</summary>
 
-The satellite imagery comes from Tianditu global imagery tiles and loading requires a network connection; the first switch to the "卫星影像" (satellite imagery) theme pulls tiles for the whole country to stitch into a texture, which may take several seconds. If loading fails under restricted networks, the page silently keeps the elevation hillshade colors without erroring. The sandbox's elevation and coloring functions do not depend on it at all.
+The satellite imagery comes from Tianditu global imagery tiles and loading requires a network connection; the first switch to the satellite imagery theme pulls tiles for the whole country to stitch into a texture, which may take several seconds. If loading fails under restricted networks, the page silently keeps the elevation hillshade colors without erroring. The sandbox's elevation and coloring functions do not depend on it at all.
 
 </details>
 

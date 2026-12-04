@@ -39,12 +39,12 @@ It does not aim for "scientific-grade precision"; it is closer to a **hands-on l
 
 ## How to Use
 
-1. After opening, the Moon rotates slowly; drag once to stop it (check "自动旋转" (auto-rotate) at lower left to resume). Drag with the mouse (single finger on mobile) to rotate the Moon: on the near side look at the Imbrium–Serenitatis–Tranquillitatis region, on the far side the Korolev and Tsiolkovskiy craters — "the maria are almost all on the near side" becomes obvious at a glance.
+1. After opening, the Moon rotates slowly; drag once to stop it (check auto-rotate at lower left to resume). Drag with the mouse (single finger on mobile) to rotate the Moon: on the near side look at the Imbrium–Serenitatis–Tranquillitatis region, on the far side the Korolev and Tsiolkovskiy craters — "the maria are almost all on the near side" becomes obvious at a glance.
 2. Zoom in on the edge of Mare Imbrium with the wheel, or double-click the surface to fly closer. Look at Copernicus: its bright rays spread in every direction, evidence that a relatively late impact excavated deep material onto the surface; then look at Tycho, whose rays are even sharper.
-3. Click "探测记录" (exploration records) in the category index on the left. The Apollo landing sites cluster around Mare Tranquillitatis, Mare Serenitatis and the highlands on the near side; Chang'e 4 sits in the Von Kármán crater inside the South Pole–Aitken Basin on the far side; Chang'e 6 sampled and returned from within the Aitken Basin. The layout of lunar exploration is, at bottom, also a choice of "which terrains are worth going to".
+3. Click exploration records in the category index on the left. The Apollo landing sites cluster around Mare Tranquillitatis, Mare Serenitatis and the highlands on the near side; Chang'e 4 sits in the Von Kármán crater inside the South Pole–Aitken Basin on the far side; Chang'e 6 sampled and returned from within the Aitken Basin. The layout of lunar exploration is, at bottom, also a choice of "which terrains are worth going to".
 4. Click any empty spot on the surface and a popup reads out the IAU coordinates of that point; to get to know a particular mare or crater, click it directly or click its label.
-5. Click "图层与显示" (layers & display) at lower left to turn on the graticule. The Moon has no national borders — the graticule is its global reference frame; try projecting your terrestrial longitude instincts onto the Moon and see what the terrain looks like on either side of lunar central meridian 0°.
-6. To return to the initial view, click "回到正面全景" (back to near-side panorama) at upper left or in the panel.
+5. Click layers & display at lower left to turn on the graticule. The Moon has no national borders — the graticule is its global reference frame; try projecting your terrestrial longitude instincts onto the Moon and see what the terrain looks like on either side of lunar central meridian 0°.
+6. To return to the initial view, click back to near-side panorama at upper left or in the panel.
 
 ## FAQ
 

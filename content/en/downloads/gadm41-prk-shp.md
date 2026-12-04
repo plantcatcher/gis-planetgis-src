@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM朝鲜
 keywordAliases: 朝鲜行政区划,朝鲜行政区shp,朝鲜SHP
 code: NSH-GIS-050
-format: SHP（ZIP 压缩包）
-size: 2.8 MB（2,833,209 字节）
+format: SHP (ZIP archive)
+size: 2.8 MB (2,833,209 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-prk-shp-cover.jpg
 ---
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
 import { motion } from 'framer-motion';
@@ -9,7 +9,14 @@ import Pagination from '@/components/common/Pagination';
 import SectionLabel from '@/components/knowledge/SectionLabel';
 import { Input } from '@/components/ui/input';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
-import { getMaps, getWorkTopics, getWorkScopes, localizedView, type ContentItem } from '@/lib/content';
+import {
+  getMaps,
+  getWorkTopics,
+  getWorkScopes,
+  englishPool,
+  canonical,
+  type ContentItem,
+} from '@/lib/content';
 import { getVizMap, type VizMap } from '@/lib/vizmaps';
 import { useI18n } from '@/i18n/LocaleContext';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
@@ -66,10 +73,16 @@ const MODES: {
  */
 const Maps: React.FC = () => {
   const { lang, t } = useI18n();
-  const maps = getMaps().map((w: ContentItem) => ({
-    work: w,
-    asset: getVizMap(w.slug) as VizMap | undefined,
-  }));
+  // 英文站只收有英文正文的地图，卡片文字直接是英文视图；中文站维持全量。
+  const pool = useMemo(() => (lang === 'en' ? englishPool(getMaps()) : getMaps()), [lang]);
+  const maps = useMemo(
+    () =>
+      pool.map((w: ContentItem) => ({
+        work: w,
+        asset: getVizMap(w.slug) as VizMap | undefined,
+      })),
+    [pool],
+  );
   const [mode, setMode] = useState<ViewMode>('simple');
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页一致；可切回最新。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
@@ -82,13 +95,14 @@ const Maps: React.FC = () => {
 
   // 细分筛选：主题（topic）+ 地域（scope），两维正交，均由 content/maps/<slug>.md
   // 的 frontmatter（topics / scope）驱动——写什么就筛什么，新增地图不用改本页。
-  const topics = getWorkTopics('map');
-  const scopes = getWorkScopes('map');
+  const topics = getWorkTopics('map', pool);
+  const scopes = getWorkScopes('map', pool);
   const [topic, setTopic] = useState('全部');
   const [scope, setScope] = useState('全部');
 
   const hitTopic = (w: ContentItem, t: string) => t === '全部' || (w.topics || []).includes(t);
-  const hitScope = (w: ContentItem, s: string) => s === '全部' || w.scope === s;
+  // scope chip 值是中文规范名（getWorkScopes 折回），英文条目的 scope 是英文，先折回再比。
+  const hitScope = (w: ContentItem, s: string) => s === '全部' || canonical(w.scope) === s;
   // 关键词命中：标题 / 简介 / 分类 / 地域 / 主题 / 标签 / 数据源，任一包含即命中（不区分大小写）。
   const hitSearch = (w: ContentItem, m: VizMap | undefined, q: string) => {
     const needle = q.trim().toLowerCase();
@@ -400,8 +414,7 @@ const Maps: React.FC = () => {
           ) : mode === 'list' ? (
             /* 列表模式 */
             <div className="space-y-3">
-              {pageItems.map(({ work: w0, asset: m }, i) => {
-                const { view: w } = localizedView(w0, lang);
+              {pageItems.map(({ work: w, asset: m }, i) => {
                 const totalFeatures = m?.data.reduce((s, d) => s + d.features, 0) ?? 0;
                 const rawUnit = m?.data[0]?.unit;
                 const unit = rawUnit ? localizeUnit(rawUnit, lang) : t('maps.unit.default');
@@ -457,8 +470,7 @@ const Maps: React.FC = () => {
           ) : (
             /* 卡片模式（simple / detail） */
             <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {pageItems.map(({ work: w0, asset: m }, i) => {
-                const { view: w } = localizedView(w0, lang);
+              {pageItems.map(({ work: w, asset: m }, i) => {
                 const totalFeatures = m?.data.reduce((s, d) => s + d.features, 0) ?? 0;
                 const rawUnit = m?.data[0]?.unit;
                 const unit = rawUnit ? localizeUnit(rawUnit, lang) : t('maps.unit.default');

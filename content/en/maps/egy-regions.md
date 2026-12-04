@@ -18,15 +18,15 @@ Egypt is a country of extreme "misalignment": nearly **1 million km²** of terri
 
 This map spreads Egypt's governorates on a single map: **click any governorate and its fact card pops up on the right** — Chinese translated name, Arabic original, capital, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1's Egyptian administrative boundaries, colored by **population** in graded shades — darker means more people. The top bar switches between **人口 (population) / 面积 (area) / 区域 (region)**: area coloring instantly reveals the fact that "New Valley alone takes forty percent of the country"; pick "region" and the nation splits into four blocks — Greater Cairo, Lower Egypt, Upper Egypt and the desert frontier — the spatial skeleton of Egypt at a glance.
+The map body is built on GADM 4.1's Egyptian administrative boundaries, colored by **population** in graded shades — darker means more people. The top bar switches between **population / area / region**: area coloring instantly reveals the fact that "New Valley alone takes forty percent of the country"; pick "region" and the nation splits into four blocks — Greater Cairo, Lower Egypt, Upper Egypt and the desert frontier — the spatial skeleton of Egypt at a glance.
 
-Not satisfied with the governorate level? Check "区 (Markaz)" (districts) in the lower left to see the administrative boundaries below the governorates.
+Not satisfied with the governorate level? Check districts (Markaz) in the lower left to see the administrative boundaries below the governorates.
 
 ## Features
 
 - **Three metrics, switchable coloring**: population and area use log-scale sand-gold grading; pick "region" for categorical coloring by the four regions.
 - **Click a governorate, get its fact card**: the selected block turns transparent to reveal the basemap, ringed by a colored outline.
-- **Three basemaps**: Esri satellite imagery (default, dimmed for thematic work) / terrain hillshade / dark no-basemap. Against the desert backdrop, "深色" (dark) gives the clearest contrast.
+- **Three basemaps**: Esri satellite imagery (default, dimmed for thematic work) / terrain hillshade / dark no-basemap. Against the desert backdrop, dark gives the clearest contrast.
 - **Chinese and Arabic names side by side**: each governorate's Chinese translation is shown alongside GADM's Arabic original (NL_NAME_1).
 - **Expandable districts (Markaz)**: the boundaries of 342 districts form an overlay layer; once enabled, click any district to see its governorate.
 - **Graticule and share links**: a 5° graticule can be overlaid; once a governorate is selected the address bar carries the location state — share the link and it opens on that governorate.
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any governorate floats its name, population and capital.
-2. Click "人口 / 面积 / 区域" (population / area / region) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / region in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a governorate**: the fact card pops up on the right, the map zooms to that governorate's extent and rings it with color. Arabic original, region, capital, population, area and highlight are right in the card.
-4. To see below the governorate level: check "区 (Markaz)" (districts) in the lower left; once the boundaries appear, click any district to see its governorate.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the governorate level: check districts (Markaz) in the lower left; once the boundaries appear, click any district to see its governorate.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

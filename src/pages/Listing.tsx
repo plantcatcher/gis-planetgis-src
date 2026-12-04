@@ -39,7 +39,8 @@ import {
   DL_PLAN_LEVELS,
   localizeItem,
   hasEnglishContent,
-  localizedView,
+  englishPool,
+  canonical,
   type ContentItem,
 } from '@/lib/content';
 import { searchAll } from '@/lib/knowledge';
@@ -120,12 +121,16 @@ const CardAnim: React.FC<{ children: React.ReactNode; delay?: number; className?
 const WorkGrid = () => {
   const { lang, t } = useI18n();
   const [searchParams] = useSearchParams();
-  const all = getWorks();
-  const categories = useMemo(() => getWorkCategories(), []);
+  // 英文站只收有英文正文的作品，且卡片文字直接是英文视图；
+  // 中文站维持全量中文。分面聚合也按同一个池统计，计数才与筛选结果对得上。
+  const all = useMemo(() => (lang === 'en' ? englishPool(getWorks()) : getWorks()), [lang]);
+  const categories = useMemo(() => getWorkCategories(all), [all]);
   const [active, setActive] = useState(FACET_ALL);
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页一致；可切回最新。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
   const list = active === FACET_ALL ? all : all.filter((w) => (w.category || '未分类') === active);
+  // 卡片视图已由 englishPool 预先换成英文，这里取原样（不再重复 localize）。
+  // zh 站下 all 是中文单例，同样原样使用。
 
   // 排序：最新=上线日期倒序；热度=近 30 天 GA4 浏览量降序。两者以日期做并列回退。
   const sorted = [...list].sort((a, b) =>
@@ -192,7 +197,8 @@ const WorkGrid = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {pageItems.map((w, i) => (
+        {pageItems.map((w, i) => {
+          return (
           <CardAnim key={w.slug} delay={i * 0.08}>
             {/* 卡片分工：封面与标题 → 作品本体（站外，新窗口），底部链接 → /works/<slug> 详情页 */}
             <div className="group overflow-hidden rounded-xl bg-muted/50 hover:bg-muted border border-transparent hover:border-primary/30 hover:shadow-lg transition-all duration-300">
@@ -239,7 +245,8 @@ const WorkGrid = () => {
               </div>
             </div>
           </CardAnim>
-        ))}
+          );
+        })}
       </div>
       <Pagination page={currentPage} pageCount={totalPages} onChange={goPage} />
     </>
@@ -250,7 +257,8 @@ const ToolGrid = () => {
   const { lang, t } = useI18n();
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页、其它列表页一致；可切回手动序。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
-  const sorted = [...getTools()].sort((a, b) =>
+  const pool = lang === 'en' ? englishPool(getTools()) : getTools();
+  const sorted = [...pool].sort((a, b) =>
     sortMode === 'heat' ? (b.heat || 0) - (a.heat || 0) || a.order - b.order : a.order - b.order,
   );
   return (
@@ -276,8 +284,7 @@ const ToolGrid = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* 注意：map 形参不能叫 t —— 会遮蔽上面的翻译函数 t()，导致卡片内取不到词典 */}
-        {sorted.map((item0, i) => {
-          const { view: item } = localizedView(item0, lang);
+        {sorted.map((item, i) => {
           return (
           <CardAnim key={item.slug} delay={i * 0.08}>
             <Link
@@ -342,9 +349,9 @@ const SubdomainGrid = () => {
 const LearnGrid = () => {
   const { lang, t } = useI18n();
   const [searchParams] = useSearchParams();
-  const all = getLearns();
-  const subjects = getLearnSubjects();
-  const categories = getLearnCategories();
+  const all = useMemo(() => (lang === 'en' ? englishPool(getLearns()) : getLearns()), [lang]);
+  const subjects = getLearnSubjects(all);
+  const categories = getLearnCategories(all);
   // 标签：只统计本板块（科普文章）内的出现次数，数字与点击筛选结果一致
   const allTags = useMemo(() => countTags(all).slice(0, 14), [all]);
 
@@ -378,7 +385,8 @@ const LearnGrid = () => {
 
   // 三级过滤：学科 → 专题 → 标签，最后正文检索
   let base = all;
-  if (activeSubject !== '全部') base = base.filter((i) => i.subject === activeSubject);
+  // 学科 chip 的值是中文规范名（英文条目写 Human Geography），比较前折回。
+  if (activeSubject !== '全部') base = base.filter((i) => canonical(i.subject) === activeSubject);
   if (activeCategory !== '全部') base = base.filter((i) => i.category === activeCategory);
   if (activeTags.length) base = base.filter((i) => (i.tags || []).some((t) => activeTags.includes(t)));
   const q = query.trim();
@@ -672,7 +680,8 @@ const FacChip: React.FC<{ label: string; count?: number; active: boolean; onClic
 
 const ResourceGrid = () => {
   const { lang, t } = useI18n();
-  const all = getResources();
+  // 英文站只收有英文版的资料，卡片与各筛选轴都基于同一个池，计数才不会虚高。
+  const all = useMemo(() => (lang === 'en' ? englishPool(getResources()) : getResources()), [lang]);
   const [searchParams] = useSearchParams();
   // 与知识库页一致：支持从 URL ?q= 进入（「我的学习」的搜索历史点回来能直接带出关键词）
   const [query, setQuery] = useState(searchParams.get('q') || '');
@@ -1336,8 +1345,7 @@ const ResourceGrid = () => {
           </div>
         ) : view === 'grid' ? (
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pageItems.map((r0, i) => {
-              const { view: r } = localizedView(r0, lang);
+            {pageItems.map((r, i) => {
               return (
               <React.Fragment key={r.slug}>
                 {i === SPONSORED_INDEX && (
@@ -1378,8 +1386,7 @@ const ResourceGrid = () => {
           </div>
         ) : (
           <div className="space-y-2">
-            {pageItems.map((r0, i) => {
-              const { view: r } = localizedView(r0, lang);
+            {pageItems.map((r, i) => {
               return (
               <React.Fragment key={r.slug}>
                 {i === SPONSORED_INDEX && (

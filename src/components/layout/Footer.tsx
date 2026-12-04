@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Globe, Heart } from 'lucide-react';
-import { useT } from '@/i18n/LocaleContext';
+import { useI18n } from '@/i18n/LocaleContext';
 
 const Footer = () => {
-  const t = useT();
+  const { t, lang } = useI18n();
   return (
     <footer className="bg-muted border-t mt-16">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
@@ -24,14 +24,21 @@ const Footer = () => {
             <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <Link to="/about" className="hover:text-primary transition-colors">{t('footer.aboutUs')}</Link>
               <Link to="/privacy-policy" className="hover:text-primary transition-colors">{t('footer.privacy')}</Link>
-              <Link to="/changelog" className="hover:text-primary transition-colors">{t('footer.changelog')}</Link>
+              {/* 英文站不挂更新日志：/changelog 正文只有中文（见 Navbar 同名说明） */}
+              {lang !== 'en' && (
+                <Link to="/changelog" className="hover:text-primary transition-colors">{t('footer.changelog')}</Link>
+              )}
               <Link to="/terms" className="hover:text-primary transition-colors">{t('footer.terms')}</Link>
               <Link to="/contact" className="hover:text-primary transition-colors">{t('footer.contact')}</Link>
               {/* 子站导航 / GIS 资源导航原先只在导航栏「更多」下拉里，而下拉是点开才挂载的
                   （moreOpen 为 false 时根本不渲染），所以这两页在全站静态 HTML 里**零入链**：
                   爬虫只读 HTML、不点按钮，于是 sitemap 里有、站内却找不到路进去。
                   页脚是全站每页都渲染的，放这里才是真正的静态入口。 */}
-              <Link to="/wiki" className="hover:text-primary transition-colors">{t('nav.wiki')}</Link>
+              {/* /wiki 与 /changelog 同理：英文站不预渲染（EN_EXCLUDE），/en/wiki 会 301 回中文，
+                  所以英文页脚不给这个入口。中文页脚照旧，爬虫的静态入口不受影响。 */}
+              {lang !== 'en' && (
+                <Link to="/wiki" className="hover:text-primary transition-colors">{t('nav.wiki')}</Link>
+              )}
               <Link to="/subdomains" className="hover:text-primary transition-colors">{t('nav.subdomains')}</Link>
             </div>
           </div>

@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM以色列
 keywordAliases: 以色列行政区划,以色列行政区shp,以色列SHP
 code: NSH-GIS-048
-format: SHP（ZIP 压缩包）
-size: 0.1 MB（86,880 字节）
+format: SHP (ZIP archive)
+size: 0.1 MB (86,880 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-isr-shp-cover.jpg
 ---
 

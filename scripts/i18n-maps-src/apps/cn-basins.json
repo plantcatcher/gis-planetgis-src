@@ -1,7 +1,14 @@
 {
  "exact": {
   "我国主要盆地分布图 · 互动地图": "Major Basins of China · Interactive Map",
-  "打开图层与盆地盘点": "Open layers & basin inventory"
+  "我国主要盆地分布图": "Major Basins of China",
+  "四大盆地 + 8 个主要盆地 · 真实地质边界盘点 · 点击盆地查看详情": "4 Great Basins + 8 major basins · real geological boundaries · click a basin for details",
+  "图层与盆地盘点": "Layers & Basin Inventory",
+  "打开图层与盆地盘点": "Open layers & basin inventory",
+  "盆地范围": "Basin Extent",
+  "盆地名称标注": "Basin Name Labels",
+  "关于范围：盆地多边形取自 USGS《中国及邻近海域构造沉积盆地》数据集（Open-File 00-047，1:500 万，据 1992 年能源矿产图数字化），是真实的沉积盆地地质边界，已转为 GCJ-02 坐标对齐高德底图；该数据在地理尺度上做了概化，且不同文献对盆地面积口径差异较大，弹窗中的面积取常见说法，请勿用于地质分析。四大盆地：塔里木、准噶尔、柴达木、四川——中学地理的经典组合；前三个是内陆盆地，四川盆地是外流盆地。底图：三选一 —— 卫星影像（默认，高德纯影像、免 key、无标注）/ 矢量路网 / 无底图（深色背景，只看盆地，做专题图很好用）。": "<b>About the Extent</b>: basin polygons come from the USGS dataset <b>“Tectonic and Sedimentary Basins of China and Adjacent Seas”</b> (Open-File 00-047, 1:5,000,000, digitized from the 1992 energy and mineral resources map). These are real geological boundaries of sedimentary basins, reprojected to GCJ-02 to align with the Amap basemap. The dataset is generalized at geographic scale, and published figures for basin area vary widely; the areas in the popups use common values and should not be used for geological analysis.<br/><br/><b>Four Great Basins</b>: Tarim, Junggar, Qaidam and Sichuan — the classic set from school geography. The first three are inland basins; the Sichuan Basin drains to the sea.<br/><br/><b>Basemap</b>: choose one of three — satellite imagery (default, pure Amap imagery, no key, no labels) / vector roads / no basemap (dark background, basins only — great for thematic maps).",
+  "高德地图": "Amap"
  },
  "sub": {}
 }

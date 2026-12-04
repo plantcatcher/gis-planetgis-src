@@ -8,7 +8,7 @@ import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { useJsonLd, AUTHOR, SITE } from '@/lib/seo';
-import { getTools, getMaps, getWorks, getLearns, getResources } from '@/lib/content';
+import { getTools, getMaps, getWorks, getLearns, getResources, englishPool, type ContentItem } from '@/lib/content';
 
 // 社交渠道的稳定 id：平台名与描述走词典（中英切换），id 用于二维码弹窗判定。
 type SocialId = 'wechat' | 'official' | 'weibo' | 'bilibili' | 'xiaohongshu' | 'youtube' | 'blog' | 'email';
@@ -24,12 +24,14 @@ const About = () => {
   });
   const [wechatOpen, setWechatOpen] = useState(false);
   const [officialOpen, setOfficialOpen] = useState(false);
-  // 工具数量从 content/tools/*.md 实时统计，避免手工维护的数字过时
-  const toolCount = getTools().length;
-  const learnCount = getLearns().length;
-  const mapCount = getMaps().length;
-  const workCount = getWorks().length;
-  const resourceCount = getResources().length;
+  // 工具数量从 content/tools/*.md 实时统计，避免手工维护的数字过时。
+  // 英文站只统计有英文正文的条目，与首页 / 各列表页的数字口径一致。
+  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : list);
+  const toolCount = pick(getTools()).length;
+  const learnCount = pick(getLearns()).length;
+  const mapCount = pick(getMaps()).length;
+  const workCount = pick(getWorks()).length;
+  const resourceCount = pick(getResources()).length;
   // 数据条与首页完全一致：全部由内容库实时统计
   const siteStats = [
     { value: String(learnCount), label: t('about.stat.learn') },

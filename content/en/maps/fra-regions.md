@@ -16,14 +16,14 @@ tags: France, administrative divisions, population, area, type, interactive map,
 
 A core country of Western Europe: 13 metropolitan regions plus a number of overseas territories, an administrative pattern where centralization and regional devolution coexist. This map spreads France's regions and overseas territories on a single map: **click any region or overseas territory and a card pops up on the right** — its Chinese name, capital, population, area (computed geometrically) and division type, plus a one-line highlight.
 
-The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **人口 (population) / 面积 (area) / 类型 (type)** — pick "type" for categorical coloring by division type, laying out the country's structural DNA at a glance.
+The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **population / area / type** — pick "type" for categorical coloring by division type, laying out the country's structural DNA at a glance.
 
-Not satisfied with the first level? Check "省/市镇" (departments/communes) in the lower left to expand **96 departments/communes** — the administrative divisions below the regions.
+Not satisfied with the first level? Check departments/communes in the lower left to expand **96 departments/communes** — the administrative divisions below the regions.
 
 
 ## Features
 
-- **Three metrics, switchable coloring**: population uses a log scale (darker means more); area is computed geometrically; pick "类型" (type) for categorical coloring by division type.
+- **Three metrics, switchable coloring**: population uses a log scale (darker means more); area is computed geometrically; pick type for categorical coloring by division type.
 - **Click for an instant card**: the selected block turns transparent to reveal the basemap, ringed by a colored outline; the card shows Chinese name / capital / population / area / highlight.
 - **Area computed geometrically**: each region and overseas territory's area is computed on the sphere from its geometry (approximate), independent of external statistics.
 - **Three basemaps**: Esri satellite imagery (default, dimmed) / terrain hillshade / dark no-basemap.
@@ -45,10 +45,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any region or overseas territory floats its name, type and area.
-2. Click "人口 / 面积 / 类型" (population / area / type) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / type in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a region or overseas territory**: a card pops up on the right, the map zooms to that unit's extent and rings it with color. Chinese name, capital, population, area and highlight are right in the card.
-4. To see below the first level: check "省/市镇" (departments/communes) in the lower left; once the boundaries appear, click any unit to see which region or overseas territory it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the first level: check departments/communes in the lower left; once the boundaries appear, click any unit to see which region or overseas territory it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ
@@ -69,4 +69,4 @@ Region/overseas-territory and department/commune boundaries come from **GADM 4.1
 
 ## A Reading
 
-Color France's 13 metropolitan regions by population and Île-de-France (Paris) stands out like a supernova, the surrounding regions cooling off rapidly. Switch to "类型" (type) and beyond the metropolitan regions there are the overseas territories (Corsica, the overseas departments and the like) — equally French, yet sitting at the far ends of the Earth. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
+Color France's 13 metropolitan regions by population and Île-de-France (Paris) stands out like a supernova, the surrounding regions cooling off rapidly. Switch to type and beyond the metropolitan regions there are the overseas territories (Corsica, the overseas departments and the like) — equally French, yet sitting at the far ends of the Earth. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

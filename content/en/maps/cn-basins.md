@@ -35,10 +35,10 @@ One caveat: basins have no authoritative boundary standard the way administrativ
 
 1. Open the map — default is the whole-country view over the satellite basemap, with all 12 basin blocks and name labels directly visible.
 2. Sweep the mouse over any basin: its outline turns white and the profile card pops up; click to pin the card, click blank space to release it.
-3. In the left "图层与盆地盘点" (layers & basin inventory) panel, click any basin and the map flies there with its details.
-4. Want a clean thematic basin map: switch the basemap to "无底图" (no basemap) and turn off provincial boundaries — pure basin distribution on a dark background.
+3. In the left layers & basin inventory panel, click any basin and the map flies there with its details.
+4. Want a clean thematic basin map: switch the basemap to no basemap and turn off provincial boundaries — pure basin distribution on a dark background.
 5. All 12 basin names are always shown: dark badge labels for the big four, plain text for the rest; when crowded they nudge apart automatically to avoid overlap.
-6. The "×" at the panel's upper right closes the panel for a full view; once closed, a "图层与盆地盘点" button appears at upper left — click it to reopen the panel.
+6. The "×" at the panel's upper right closes the panel for a full view; once closed, a "layers & basin inventory" button appears at upper left — click it to reopen the panel.
 
 ## FAQ
 
@@ -73,7 +73,7 @@ Ayding Lake at the basin floor — its surface **154 meters** below sea level, t
 <details>
 <summary>Q: Where is the Ordos Basin? Why doesn't it look much like a "basin" on the map?</summary>
 
-It covers a broad area where Shaanxi, Gansu, Ningxia and Inner Mongolia meet — its main body is the Loess Plateau and the Ordos Plateau. It is a **structural basin**: the "basin" shape lives in the form of underground strata, while the surface is filled fairly flat with loess, so the eye cannot easily make out a basin shape. The Yellow River loops around its west, north and east sides, tracing the great "几"-shaped bend.
+It covers a broad area where Shaanxi, Gansu, Ningxia and Inner Mongolia meet — its main body is the Loess Plateau and the Ordos Plateau. It is a **structural basin**: the "basin" shape lives in the form of underground strata, while the surface is filled fairly flat with loess, so the eye cannot easily make out a basin shape. The Yellow River loops around its west, north and east sides, tracing the great 几-shaped bend.
 
 </details>
 

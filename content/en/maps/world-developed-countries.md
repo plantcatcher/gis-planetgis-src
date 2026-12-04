@@ -42,9 +42,9 @@ Those 24 countries are the most interesting part of this map. Qatar's per-capita
 
 1. Open the map — default is the IMF binary framework. Gold marks the 39 advanced economies, cyan the emerging-market and developing economies.
 2. Read the top banner: 39 countries hold 58.2% of world GDP and 13.2% of population. Switch to the World Bank's four brackets and the banner changes to 63 high-income economies holding 64.5% of GDP.
-3. Click "分歧国家" (divergent countries) on the left, and only 24 lit points remain on the map: 7 in Asia, 7 in North America, 4 in Europe, 3 in South America, 2 in Oceania, 1 in Africa.
+3. Click divergent countries on the left, and only 24 lit points remain on the map: 7 in Asia, 7 in North America, 4 in Europe, 3 in South America, 2 in Oceania, 1 in Africa.
 4. Click Saudi Arabia. The detail card explains: per-capita GNI $36,070, high-income for the World Bank, still emerging-and-developing for the IMF.
-5. Click "最不发达" (least developed) on the left and all 43 countries light up: 32 in Africa, 7 in Asia, Haiti, and 3 Pacific island states.
+5. Click least developed on the left and all 43 countries light up: 32 in Africa, 7 in Asia, Haiti, and 3 Pacific island states.
 6. Search "中国" (China). The detail card shows per-capita GNI of $14,230 — upper-middle income, $145 short of the high-income threshold.
 7. Use the continent dropdown to filter — say, only the 31 advanced economies of Europe.
 8. Use the gear at upper right to switch to satellite imagery, or turn off country fills to see only the nodes.

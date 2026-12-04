@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM荷兰
 keywordAliases: 荷兰行政区划,荷兰行政区shp,荷兰SHP
 code: NSH-GIS-049
-format: SHP（ZIP 压缩包）
-size: 1.0 MB（977,996 字节）
+format: SHP (ZIP archive)
+size: 1.0 MB (977,996 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-nld-shp-cover.jpg
 ---
 

@@ -14,7 +14,7 @@ keywordAliases: 埃及行政区划, 埃及SHP, 埃及行政区shp
 code: NSH-GIS-026
 download: https://downloads.planetgis.cn/GIS/gadm41_EGY_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-egy-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 1.8 MB
 ---
 

@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM芬兰
 keywordAliases: 芬兰行政区划,芬兰行政区shp,芬兰SHP
 code: NSH-GIS-046
-format: SHP（ZIP 压缩包）
-size: 7.2 MB（7,247,820 字节）
+format: SHP (ZIP archive)
+size: 7.2 MB (7,247,820 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-fin-shp-cover.jpg
 ---
 

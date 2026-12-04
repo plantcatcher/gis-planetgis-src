@@ -16,9 +16,9 @@ tags: Brazil, administrative divisions, states, Federal District, population, ca
 
 The largest country in South America: 26 states plus one Federal District, the Amazon rainforest covering its northern half. This map spreads Brazil's states and Federal District on a single map: **click any state and a card pops up on the right** — its Chinese name, capital, population, area (computed geometrically), division type and ISO code.
 
-The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **人口 (population) / 面积 (area) / 类型 (type)** — pick "type" to color by division type and read the country's structural DNA at a glance.
+The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **population / area / type** — pick "type" to color by division type and read the country's structural DNA at a glance.
 
-Not satisfied with the first level? Check "市镇" (municipalities) in the lower left to expand **5,572 municipalities** — the administrative divisions below the states.
+Not satisfied with the first level? Check municipalities in the lower left to expand **5,572 municipalities** — the administrative divisions below the states.
 
 ## Features
 
@@ -45,10 +45,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any region floats its name and value.
-2. Click "人口 / 面积 / 类型" (population / area / type) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / type in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a state**: a card pops up on the right, the map zooms to that unit's extent and rings it with color. Capital, population, area and type are right in the card.
-4. To see below the first level: check "市镇" (municipalities) in the lower left; once the boundaries appear, click any unit to see which state or the Federal District it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the first level: check municipalities in the lower left; once the boundaries appear, click any unit to see which state or the Federal District it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ
@@ -69,4 +69,4 @@ Boundaries come from **GADM 4.1** (public data, WGS84). GADM data is for non-com
 
 ## A Reading
 
-Color Brazil's 27 first-level divisions by population and a pattern of "green sea in the north, density in the southeast" emerges — the Amazonian states of the northern half take up most of the national territory, while population and industry are all pressed into the three southeastern coastal states of São Paulo, Minas Gerais and Rio de Janeiro. Switch to "类型" (type) and only the Federal District holding Brasília stands apart — everything else is uniformly states. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
+Color Brazil's 27 first-level divisions by population and a pattern of "green sea in the north, density in the southeast" emerges — the Amazonian states of the northern half take up most of the national territory, while population and industry are all pressed into the three southeastern coastal states of São Paulo, Minas Gerais and Rio de Janeiro. Switch to type and only the Federal District holding Brasília stands apart — everything else is uniformly states. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

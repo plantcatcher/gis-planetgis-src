@@ -18,7 +18,7 @@ Mongolia is one of the least densely populated countries on Earth: **1.56 millio
 
 This map spreads Mongolia's provincial divisions on a single map: **click any province or city and a card pops up on the right** — Chinese translated name, provincial capital, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1 administrative boundaries, colored by **population** in steppe-green grading. The top bar switches between **人口 (population) / 面积 (area) / 自然区域 (natural regions)**: area coloring showcases the vastness of Ömnögovi's 160,000 km²; pick "natural regions" and the nation splits into four blocks — the western mountains, the Khangai center, the Gobi belt and the eastern steppe — the zonation of the nomadic economy at a glance.
+The map body is built on GADM 4.1 administrative boundaries, colored by **population** in steppe-green grading. The top bar switches between **population / area / natural regions**: area coloring showcases the vastness of Ömnögovi's 160,000 km²; pick "natural regions" and the nation splits into four blocks — the western mountains, the Khangai center, the Gobi belt and the eastern steppe — the zonation of the nomadic economy at a glance.
 
 Not satisfied with the provincial level? Check "苏木 (Sum)" in the lower left to expand **327 sums** and see the most basic administrative divisions.
 
@@ -47,10 +47,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any province or city floats its name, population and capital.
-2. Click "人口 / 面积 / 自然区域" (population / area / natural regions) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / natural regions in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a province or city**: the card pops up on the right, the map zooms to that unit's extent and rings it with color.
 4. To see the most basic administration: check "苏木 (Sum)" in the lower left; once the boundaries appear, click any sum to see its province and Cyrillic original name.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

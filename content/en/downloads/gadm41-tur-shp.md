@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM土耳其
 keywordAliases: 土耳其行政区划,土耳其行政区shp,土耳其SHP
 code: NSH-GIS-054
-format: SHP（ZIP 压缩包）
-size: 4.3 MB（4,254,320 字节）
+format: SHP (ZIP archive)
+size: 4.3 MB (4,254,320 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-tur-shp-cover.jpg
 ---
 

@@ -15,8 +15,8 @@ panCode: 573x
 trigger: GADM
 keywordAliases: GADM,全球行政区SHP,行政区划SHP,全球行政区划数据,GADM数据
 code: NSH-GADM-999
-format: SHP（ZIP 压缩包）
-size: 49.3 MB（49,263,746 字节）
+format: SHP (ZIP archive)
+size: 49.3 MB (49,263,746 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-14-gadm41-zaf-shp-cover.jpg
 ---
 

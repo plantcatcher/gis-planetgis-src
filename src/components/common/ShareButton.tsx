@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Share2, Check } from 'lucide-react';
 import { trackShare, withRef } from '@/lib/analytics';
+import { useI18n } from '@/i18n/LocaleContext';
 
 interface Props {
   /** 分享标题（用于系统分享面板） */
@@ -24,6 +25,7 @@ interface Props {
  * 仅在点击时访问 window/navigator，SSR/SSG 预渲染安全。
  */
 const ShareButton: React.FC<Props> = ({ title, path, contentType, contentSlug, text, className = '' }) => {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -52,11 +54,11 @@ const ShareButton: React.FC<Props> = ({ title, path, contentType, contentSlug, t
     <button
       type="button"
       onClick={handleShare}
-      aria-label="分享"
+      aria-label={t('detail.share')}
       className={`inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-primary/5 ${className}`}
     >
       {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Share2 className="w-4 h-4" />}
-      {copied ? '链接已复制' : '分享'}
+      {copied ? t('detail.copied') : t('detail.share')}
     </button>
   );
 };

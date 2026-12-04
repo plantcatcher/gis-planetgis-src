@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
 import { motion } from 'framer-motion';
@@ -8,7 +8,14 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import FilterChips from '@/components/common/FilterChips';
 import Pagination from '@/components/common/Pagination';
 import SectionLabel from '@/components/knowledge/SectionLabel';
-import { getGames, getWorkTopics, getWorkScopes, type ContentItem } from '@/lib/content';
+import {
+  getGames,
+  getWorkTopics,
+  getWorkScopes,
+  englishPool,
+  canonical,
+  type ContentItem,
+} from '@/lib/content';
 import { useI18n } from '@/i18n/LocaleContext';
 import { localizeLabel } from '@/i18n/labels';
 
@@ -71,12 +78,13 @@ const ACCENTS = [
 // 下方筛选卡 + 双列横向游戏卡；底部成绩同步提示。筛选/排序/分页逻辑不变。
 const Games: React.FC = () => {
   const { lang, t } = useI18n();
-  const games = getGames();
+  // 英文站只收有英文正文的游戏，卡片文字直接是英文视图；中文站维持全量。
+  const games = useMemo(() => (lang === 'en' ? englishPool(getGames()) : getGames()), [lang]);
 
   // 细分筛选：玩法主题（topics）+ 地域题材（scope），与 /maps 同一套组件与数据口径，
   // 均来自 content/games/<slug>.md 的 frontmatter，新增游戏改 md 即生效。
-  const topics = getWorkTopics('game');
-  const scopes = getWorkScopes('game');
+  const topics = getWorkTopics('game', games);
+  const scopes = getWorkScopes('game', games);
   const [topic, setTopic] = useState('全部');
   const [scope, setScope] = useState('全部');
   const [searchParams] = useSearchParams();
@@ -86,7 +94,9 @@ const Games: React.FC = () => {
   // 形参不能叫 t —— 会遮蔽上面的翻译函数
   const hitTopic = (g: ContentItem, topicValue: string) =>
     topicValue === '全部' || (g.topics || []).includes(topicValue);
-  const hitScope = (g: ContentItem, scopeValue: string) => scopeValue === '全部' || g.scope === scopeValue;
+  // scope chip 值是中文规范名（getWorkScopes 折回），英文条目的 scope 是英文，先折回再比。
+  const hitScope = (g: ContentItem, scopeValue: string) =>
+    scopeValue === '全部' || canonical(g.scope) === scopeValue;
   const filtered = games.filter((g) => hitTopic(g, topic) && hitScope(g, scope));
 
   // 排序：最新=上线日期倒序（date 写在 content/games/<slug>.md 的 frontmatter）；

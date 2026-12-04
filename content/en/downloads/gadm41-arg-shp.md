@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM阿根廷
 keywordAliases: 阿根廷行政区划,阿根廷行政区shp,阿根廷SHP
 code: NSH-GIS-044
-format: SHP（ZIP 压缩包）
-size: 8.6 MB（8,579,989 字节）
+format: SHP (ZIP archive)
+size: 8.6 MB (8,579,989 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-arg-shp-cover.jpg
 ---
 

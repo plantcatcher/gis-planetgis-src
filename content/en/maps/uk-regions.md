@@ -18,15 +18,15 @@ To talk about how the UK is administered, the word "country" needs an asterisk: 
 
 This map spreads the four constituent countries on a single map: **click any one of them and its fact card pops up on the right** — where its capital sits, how many people live there, how large it is, whether it has a devolved parliament, plus a one-line "highlight."
 
-The map body is built on GADM 4.1 boundaries of the UK, colored by **population** in graded shades — darker means more people. The top bar switches between **人口 (population) / 面积 (area)** — same map, different metric, and you see two entirely different Britains: population is pressed into the southeastern corner of England, while area is carried by the Scottish Highlands.
+The map body is built on GADM 4.1 boundaries of the UK, colored by **population** in graded shades — darker means more people. The top bar switches between **population / area** — same map, different metric, and you see two entirely different Britains: population is pressed into the southeastern corner of England, while area is carried by the Scottish Highlands.
 
-If the constituent-country level is not enough, check "二级行政区" (second-level divisions) in the lower left to see the most basic administrative units: the UK is cut into **183 second-level divisions** (counties / unitary authorities / metropolitan boroughs / districts, etc.) — click any one to see which constituent country governs it.
+If the constituent-country level is not enough, check second-level divisions in the lower left to see the most basic administrative units: the UK is cut into **183 second-level divisions** (counties / unitary authorities / metropolitan boroughs / districts, etc.) — click any one to see which constituent country governs it.
 
 ## Features
 
 - **Two metrics, switchable coloring**: population (ONS mid-2022 estimate) and area (km²) switch with one click in the top bar; colors use a log scale, avoiding the effect of "England crushing the other three into a single pale shade."
 - **Click a country, get its fact card**: the selected block turns transparent to reveal the basemap, ringed by a glowing blue outline — no hunting through dense borders for the one you just clicked.
-- **Three basemaps**: Esri satellite imagery (default, dimmed for thematic work) / terrain hillshade / dark no-basemap. Switch to "深色" (dark) for pure data distribution.
+- **Three basemaps**: Esri satellite imagery (default, dimmed for thematic work) / terrain hillshade / dark no-basemap. Switch to dark for pure data distribution.
 - **Names drawn in-page**: the names of the 4 constituent countries are positioned and drawn by the page itself — no extra label tiles or external fonts are requested.
 - **Expandable second-level divisions**: the boundaries of 183 second-level divisions form an overlay layer; once enabled, click any one for its constituent country and type.
 - **Graticule and share links**: a 5° graticule can be overlaid; once a constituent country is selected the address bar carries the location state — share the link and it opens on that region.
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any constituent country floats its name, population and capital.
-2. Click "人口 / 面积" (population / area) in the top bar to switch the statistic; read the exact magnitudes behind the color depth in the lower-right legend.
+2. Click population / area in the top bar to switch the statistic; read the exact magnitudes behind the color depth in the lower-right legend.
 3. **Click a constituent country**: the fact card pops up on the right, the map zooms to that region's extent and outlines it in blue. Capital, population, area, devolution status and highlight are right in the card.
-4. To see the most basic administration: check "二级行政区" (second-level divisions) in the lower left; once the boundaries appear, click any division to see its constituent country and type.
-5. To see data without imagery: switch the basemap to "深色" (dark) — the block contrast is clearest.
+4. To see the most basic administration: check second-level divisions in the lower left; once the boundaries appear, click any division to see its constituent country and type.
+5. To see data without imagery: switch the basemap to dark — the block contrast is clearest.
 6. To clear the selection: click the close button at the card's upper right, press `Esc`, or click blank space on the map.
 
 ## FAQ

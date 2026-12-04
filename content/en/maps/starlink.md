@@ -18,7 +18,7 @@ tags: Starlink, satellites, low Earth orbit, 3D, interactive map, space debris, 
 
 Open this map and you see a complete 3D Earth — a real daytime texture as its base, a fixed sun direction drawing the day-night terminator across its surface, the planet slowly rotating. Even more eye-catching is the thin net flying around it: thousands of glowing points streaming through low Earth orbit (LEO) on real orbital parameters. They are not scattered at random but arranged in the signature lattice of **three shells at 53°, 70°, and 97.6°** — this is the geometric origin of the "satellite trains" you can photograph in the night sky.
 
-The biggest difference from an ordinary satellite map is the **timeline**: drag the left slider from 2019 to 2026, or click "播放部署" (play deployment), and you watch with your own eyes the largest satellite constellation in human history grow from a few dozen satellites into a sky-obliterating net. Behind it lies a clear logic: why low orbit of all places, why thousands of satellites are needed, and the controversies over light pollution and space debris that come with it. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
+The biggest difference from an ordinary satellite map is the **timeline**: drag the left slider from 2019 to 2026, or click play deployment, and you watch with your own eyes the largest satellite constellation in human history grow from a few dozen satellites into a sky-obliterating net. Behind it lies a clear logic: why low orbit of all places, why thousands of satellites are needed, and the controversies over light pollution and space debris that come with it. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
 
 ## First, the Ground Rules
 
@@ -31,7 +31,7 @@ The biggest difference from an ordinary satellite map is the **timeline**: drag 
 
 - **Real 3D Earth + live constellation**: native Three.js rendering; Earth daytime texture + atmospheric glow + optional graticule, a fixed sun direction forming the terminator; thousands of satellites orbit at relative speeds following Kepler's third law (lower orbits are faster), with time acceleration up to "1 second ≈ 10 minutes".
 - **Three real shells, color-coded**: the 53° main shell (blue, low-to-mid-latitude broadband coverage), the 70° augmentation shell (purple, high-latitude gap-filling), the 97.6° polar shell (pink, polar sun-synchronous). Each shell consists of several orbital planes, satellites evenly spaced within planes and phase-shifted between them — a Walker constellation forming the lattice grid.
-- **2019→2026 launch timeline**: the slider or "播放部署" (play deployment) reveals satellites cumulatively deployed by year, approximating the real rhythm along an S-curve; the readout shows the current year and model in-orbit count in real time.
+- **2019→2026 launch timeline**: the slider or play deployment reveals satellites cumulatively deployed by year, approximating the real rhythm along an S-curve; the readout shows the current year and model in-orbit count in real time.
 - **Shell controls**: three shells, the graticule, Earth's rotation, and auto-rotation — toggles freely combinable; orbital speed switchable between 0.5×–4×.
 - **Click a satellite for its parameters**: any satellite pops up its shell's real altitude, inclination, orbital plane, period and speed (about 7.6 km/s, period about 95 minutes).
 - **Zero external dependencies**: textures, runtime libraries, and constellation data all self-hosted.
@@ -39,8 +39,8 @@ The biggest difference from an ordinary satellite map is the **timeline**: drag 
 ## How to Use
 
 1. After opening, the Earth rotates slowly and the satellite layer drifts gently. Drag to rotate freely; use the wheel or pinch to zoom into the satellite grid's details.
-2. Click the presets on the left — "全球全景 / 北美 / 欧洲 / 赤道侧视 / 极地俯视" (global panorama / North America / Europe / equatorial side view / polar top view) — and the camera glides to the corresponding angle; double-click anywhere on Earth to fly in directly.
-3. Drag the launch timeline back to 2019, then click "▶ 播放部署" (play deployment) — in 9 seconds, watch the constellation grow from empty sky to a full-screen grid. Note that the growth is not uniform: slow at first, explosive around 2022, flattening later — exactly the rhythm of the real deployment.
+2. Click the presets on the left — global panorama / North America / Europe / equatorial side view / polar top view — and the camera glides to the corresponding angle; double-click anywhere on Earth to fly in directly.
+3. Drag the launch timeline back to 2019, then click play deployment — in 9 seconds, watch the constellation grow from empty sky to a full-screen grid. Note that the growth is not uniform: slow at first, explosive around 2022, flattening later — exactly the rhythm of the real deployment.
 4. Uncheck a shell (say the 97.6° polar shell) to see its lattice appear or vanish on its own; compare the structural difference between the dense 53° main shell and the sparse polar shell.
 5. Click any satellite to see its shell's altitude (≈550 km), inclination, period (≈95 minutes) and speed (≈7.6 km/s) — keep these in mind and the "why so many" section below becomes intuitive.
 

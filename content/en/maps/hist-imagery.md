@@ -16,7 +16,7 @@ tags: geography, geographic visualization, interactive map, satellite imagery, u
 
 The satellite view on any map website is always "the latest" — it tells you what a place looks like now, never how it came to look that way.
 
-This map exists to fix that. It spreads **196 archived satellite imagery releases** along a timeline running from **February 2014 to August 2026**. Drag the bottom slider and the same patch of ground morphs through the years; switch to "卷帘对比" (swipe compare) and the screen splits along a draggable handle, the base year pinned on the left, the current year following you on the right — two years of the same land, pressed side by side.
+This map exists to fix that. It spreads **196 archived satellite imagery releases** along a timeline running from **February 2014 to August 2026**. Drag the bottom slider and the same patch of ground morphs through the years; switch to swipe compare and the screen splits along a draggable handle, the base year pinned on the left, the current year following you on the right — two years of the same land, pressed side by side.
 
 All imagery comes from the **Esri World Imagery Wayback** public archive, at roughly 0.3–1 m resolution — enough to see whether a building has topped out, whether a runway has been filled in, whether a solar farm has been laid out.
 
@@ -38,10 +38,10 @@ All imagery comes from the **Esri World Imagery Wayback** public archive, at rou
 ## How to Use
 
 1. Open the map; it starts in **single-release browsing**, showing the latest release (2026-08-05), centered on Shenzhen.
-2. Drag the bottom "当前期" (current release) slider to change years, or step release by release with `←` `→`. The slider only updates the text while dragging — tiles are fetched when you let go, so feel free to scrub fast.
-3. To compare two years: click "卷帘对比" (swipe compare) in the top bar. A "基准期" (base release) slider appears at the bottom; drag the center handle to split the view.
-4. To jump somewhere "with a story": click "观察点" (observation points) in the top bar and pick from the 23 curated locations.
-5. To see national boundaries and Chinese place names: click "注记" (annotations) in the top bar — the first time, you will be asked for a Tianditu API key.
+2. Drag the bottom current release slider to change years, or step release by release with `←` `→`. The slider only updates the text while dragging — tiles are fetched when you let go, so feel free to scrub fast.
+3. To compare two years: click swipe compare in the top bar. A base release slider appears at the bottom; drag the center handle to split the view.
+4. To jump somewhere "with a story": click observation points in the top bar and pick from the 23 curated locations.
+5. To see national boundaries and Chinese place names: click annotations in the top bar — the first time, you will be asked for a Tianditu API key.
 6. To see only the raw imagery: turn annotations off, and you have an unlabeled satellite photograph.
 
 ## FAQ

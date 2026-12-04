@@ -15,8 +15,8 @@ panCode: 9asi
 trigger: GADM
 keywordAliases: GADM,全球行政区SHP,行政区划SHP,全球行政区划数据,GADM数据
 code: NSH-GADM-999
-format: SHP（ZIP 压缩包）
-size: 61.5 MB（61,513,701 字节）
+format: SHP (ZIP archive)
+size: 61.5 MB (61,513,701 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-15-gadm41-prt-shp-cover.jpg
 ---
 

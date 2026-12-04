@@ -14,7 +14,7 @@ keywordAliases: 越南行政区划, 越南SHP, 越南行政区shp
 code: NSH-GIS-027
 download: https://downloads.planetgis.cn/GIS/gadm41_VNM_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-vnm-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 8.8 MB
 ---
 

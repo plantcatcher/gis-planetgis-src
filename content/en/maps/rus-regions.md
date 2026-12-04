@@ -16,9 +16,9 @@ tags: Russia, administrative divisions, federal subjects, republics, krais, popu
 
 The largest country in the world by area, divided into 83 federal subjects (republics, krais, oblasts, autonomous okrugs, federal cities). This map spreads Russia's federal subjects on a single map: **click any subject and a card pops up on the right** — its Chinese name, capital, population, area (computed geometrically) and division type.
 
-The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **人口 (population) / 面积 (area) / 类型 (type)** — pick "type" and the subjects are colored by their six categories: republic / krai / oblast / autonomous okrug / autonomous oblast / federal city.
+The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **population / area / type** — pick "type" and the subjects are colored by their six categories: republic / krai / oblast / autonomous okrug / autonomous oblast / federal city.
 
-Not satisfied with the first level? Check "区市" (districts/cities) in the lower left to expand **2,445 districts and cities** — the administrative divisions below the federal subjects.
+Not satisfied with the first level? Check districts/cities in the lower left to expand **2,445 districts and cities** — the administrative divisions below the federal subjects.
 
 ## Features
 
@@ -45,10 +45,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any region floats its name and value.
-2. Click "人口 / 面积 / 类型" (population / area / type) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / type in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a federal subject**: a card pops up on the right, the map zooms to that unit's extent and rings it with color. Capital, population, area and type are right in the card.
-4. To see below the first level: check "区 / 市" (districts/cities) in the lower left; once the boundaries appear, click any unit to see which federal subject it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the first level: check districts/cities in the lower left; once the boundaries appear, click any unit to see which federal subject it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ
@@ -69,4 +69,4 @@ Boundaries come from **GADM 4.1** (public data, WGS84). GADM data is for non-com
 
 ## A Reading
 
-Russia is the extreme specimen of "vast land, sparse people": the Sakha (Yakutia) Republic alone covers more than 3 million square kilometers — larger than India — with a population under one million, while the city of Moscow and Moscow Oblast crowd into a corner of the northwest with over 21 million combined. Switch to "类型" (type) and the geographic distribution of the six kinds of federal subjects is interesting too — republics concentrate in the Caucasus and the Volga basin, while krais and oblasts carpet Siberia. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
+Russia is the extreme specimen of "vast land, sparse people": the Sakha (Yakutia) Republic alone covers more than 3 million square kilometers — larger than India — with a population under one million, while the city of Moscow and Moscow Oblast crowd into a corner of the northwest with over 21 million combined. Switch to type and the geographic distribution of the six kinds of federal subjects is interesting too — republics concentrate in the Caucasus and the Volga basin, while krais and oblasts carpet Siberia. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/18NhUtsWDOHcH1HqSQ7TafQ?pwd=xei2
 downloadType: baidu
 panCode: xei2
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-deu-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 50.6 MB
 ---
 

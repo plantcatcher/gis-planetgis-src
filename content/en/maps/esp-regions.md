@@ -18,9 +18,9 @@ Spain is the most thoroughly decentralized country in Europe: after the 1978 con
 
 This map spreads Spain's autonomous communities on a single map: **click any community and a card pops up on the right** — Chinese translated name, original name, capital, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades. The top bar switches between **人口 (population) / 面积 (area) / 区域 (region)**: area coloring highlights Castile and León, the community that is "largest yet emptiest"; pick "region" and the nation splits into five blocks — Green Spain, the Meseta, the Mediterranean east coast, Andalusia, and the islands-and-enclaves group.
+The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades. The top bar switches between **population / area / region**: area coloring highlights Castile and León, the community that is "largest yet emptiest"; pick "region" and the nation splits into five blocks — Green Spain, the Meseta, the Mediterranean east coast, Andalusia, and the islands-and-enclaves group.
 
-Not satisfied with the community level? Check "省 (Provincia)" (provinces) in the lower left to expand **52 provinces** and see how the communities subdivide.
+Not satisfied with the community level? Check provinces (Provincia) in the lower left to expand **52 provinces** and see how the communities subdivide.
 
 ## Features
 
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any community floats its name, population and capital.
-2. Click "人口 / 面积 / 区域" (population / area / region) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / region in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a community**: the card pops up on the right, the map zooms to that community's extent and rings it with color.
-4. To see below the community level: check "省 (Provincia)" (provinces) in the lower left; click any province to see its autonomous community.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the community level: check provinces (Provincia) in the lower left; click any province to see its autonomous community.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

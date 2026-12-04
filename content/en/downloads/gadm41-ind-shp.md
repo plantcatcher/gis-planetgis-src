@@ -15,8 +15,8 @@ panCode: ymxe
 trigger: GADM
 keywordAliases: GADM,全球行政区SHP,行政区划SHP,全球行政区划数据,GADM数据
 code: NSH-GADM-999
-format: SHP（ZIP 压缩包）
-size: 24.7 MB（24,701,451 字节）
+format: SHP (ZIP archive)
+size: 24.7 MB (24,701,451 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-14-gadm41-ind-shp-cover.jpg
 ---
 

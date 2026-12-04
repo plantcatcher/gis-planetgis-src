@@ -34,9 +34,9 @@ This map's greatest feature comes down to one word: **live**. It **pulls the lat
 
 1. The map opens with the **dark basemap + past 24 hours + all magnitudes**. First read the color structure: along the circum-Pacific belt (Japan, Indonesia, Chile, Alaska) the red and yellow dots are densest — that is where 90% of the world's earthquakes are born.
 2. Pull the **magnitude threshold to ≥4.5**. Most blue dots vanish instantly; what remains are the moderate-and-stronger earthquakes of the past day that people can clearly feel, and the distribution becomes clear at once.
-3. Click the **"1小时" (1 hour)** time window. The map empties by half — the Earth quakes every minute on average, but the "worth watching" events in a single hour often number in single digits.
-4. Click the **latest entry in the right-hand list** (or any red dot on the map). The detail card expands: magnitude, depth, time, coordinates at a glance; the "在 USGS 查看事件详情" (view event details on USGS) link at the bottom leads to the original archive with waveforms, stations, and historical context.
-5. To see a full month of global seismicity, switch to **"30天" (30 days)** and change the basemap to **terrain relief** — overlooking the cracks of the Earth is more direct than any text.
+3. Click the **1 hour** time window. The map empties by half — the Earth quakes every minute on average, but the "worth watching" events in a single hour often number in single digits.
+4. Click the **latest entry in the right-hand list** (or any red dot on the map). The detail card expands: magnitude, depth, time, coordinates at a glance; the view event details on USGS link at the bottom leads to the original archive with waveforms, stations, and historical context.
+5. To see a full month of global seismicity, switch to **30 days** and change the basemap to **terrain relief** — overlooking the cracks of the Earth is more direct than any text.
 
 ## FAQ
 

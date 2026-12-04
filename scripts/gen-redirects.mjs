@@ -19,26 +19,54 @@ const legacy = JSON.parse(
 const pairs = Object.entries(legacy).sort((a, b) => a[0].localeCompare(b[0]));
 
 /**
- * 英文站详情页 → 中文正文。
+ * 英文站详情页 → 中文正文（**只针对没有英文版的 slug**）。
  *
- * 背景：英文版只预渲染「静态页 + 列表页」（见 scripts/site-routes.mjs 的 EN_EXCLUDE），
- * 详情页要等 content/en/ 建好才有真实英文内容。但英文列表页里**链到了**这些详情页，
- * 外部/AI 引用也直接指向它们 —— 直接访问会落到 404.html，GA4 里 404 页因此有
- * 100+ 真实用户。英文正文尚不存在时，301 到中文原文是唯一不丢用户的处理：
- * 用户拿到内容，权重也归到唯一可索引的地址，而不是在 /en 下多一份中文重复页。
+ * 背景：英文站是增量建设的——有 content/en/<folder>/<slug>.md 的篇目会预渲染成
+ * 真实英文页，没有的篇目在英文列表里仍指向中文原文。读者从英文列表点到一篇
+ * 还没翻译的文章时，/en/learn/<slug> 没有任何静态产物，会落进 404.html；
+ * 301 到中文原文是唯一不丢用户的处理。
  *
- * ⚠️ 只用单段占位符（:slug），不要写成 /en/learn/*：
- *    英文分页页 /en/learn/page/2 是真实预渲染的文件，通配符会把它们一起重定向掉。
+ * ⚠️ 不能写成 /en/learn/:slug 这种通配：
+ *    1) Cloudflare Pages 的 _redirects **优先于静态产物**，通配会把已经翻译好的
+ *       英文页也 301 回中文（2026-12 实测：27 篇 learn、43 张地图、216 个下载页
+ *       全部被吃掉了）；
+ *    2) 英文分页页 /en/learn/page/2 也会被一起重定向。
+ *    所以这里按 content/ 与 content/en/ 的差集，逐 slug 生成精确规则。
  */
+const EN_FOLDERS = ['learn', 'maps', 'downloads', 'tools', 'works', 'games'];
+
+/** 读某目录下所有 md 的 slug（frontmatter 的 slug 优先，缺省用文件名）。 */
+const slugsOf = (dir) => {
+  const abs = path.join(ROOT, 'content', dir);
+  if (!fs.existsSync(abs)) return new Set();
+  const out = new Set();
+  for (const f of fs.readdirSync(abs)) {
+    if (!f.endsWith('.md')) continue;
+    const head = fs.readFileSync(path.join(abs, f), 'utf8').slice(0, 2000);
+    const m = head.match(/^slug:\s*(.+)$/m);
+    out.add((m ? m[1].trim() : f.replace(/\.md$/, '')).replace(/^['"]|['"]$/g, ''));
+  }
+  return out;
+};
+
+const untranslated = [];
+for (const folder of EN_FOLDERS) {
+  const zh = slugsOf(folder);
+  const en = slugsOf(path.join('en', folder));
+  for (const slug of [...zh].filter((s) => !en.has(s)).sort()) {
+    untranslated.push([folder, slug]);
+  }
+}
+
 const enDetail = [
-  ['/en/maps/:slug/full', '/maps/:slug/full'],
-  ['/en/maps/:slug/*', '/maps/:slug/:splat'],
-  ['/en/maps/:slug', '/maps/:slug'],
-  ['/en/learn/:slug', '/learn/:slug'],
-  ['/en/downloads/:slug', '/downloads/:slug'],
-  ['/en/tools/:slug', '/tools/:slug'],
-  ['/en/works/:slug', '/works/:slug'],
-  ['/en/games/:slug', '/games/:slug'],
+  // 地图全屏壳 /maps/<slug>/full 与壳页静态资源只有中文版（英文详情页用 iframe 内嵌它，
+  // 并靠 ?lang=en 在运行时翻译），所以不论详情页有没有英文版，这两条都要回中文。
+  ...[...slugsOf('maps')].sort().flatMap((slug) => [
+    [`/en/maps/${slug}/full`, `/maps/${slug}/full`],
+    [`/en/maps/${slug}/*`, `/maps/${slug}/:splat`],
+  ]),
+  ...untranslated.map(([folder, slug]) => [`/en/${folder}/${slug}`, `/${folder}/${slug}`]),
+  // 标签专题页没有英文版，统一回中文
   ['/en/tag/:tag', '/tag/:tag'],
   // 游戏壳页与 /wiki 刻意不做英文版：游戏本体界面仍是中文，/wiki 收录的是中文平台。
   ['/en/geoquiz', '/geoquiz'],
@@ -47,6 +75,8 @@ const enDetail = [
   ['/en/chinapuzzle', '/chinapuzzle'],
   ['/en/geodaily', '/geodaily'],
   ['/en/wiki', '/wiki'],
+  // 更新日志只有中文正文，英文站不预渲染该页；旧链接（或直接手打 /en/changelog）回中文页。
+  ['/en/changelog', '/changelog'],
 ];
 
 /** 误打到主站的旧地址 */

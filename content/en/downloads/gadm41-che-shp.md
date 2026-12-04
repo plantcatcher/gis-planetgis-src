@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM瑞士
 keywordAliases: 瑞士行政区划,瑞士行政区shp,瑞士SHP
 code: NSH-GIS-045
-format: SHP（ZIP 压缩包）
-size: 6.5 MB（6,526,412 字节）
+format: SHP (ZIP archive)
+size: 6.5 MB (6,526,412 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-che-shp-cover.jpg
 ---
 

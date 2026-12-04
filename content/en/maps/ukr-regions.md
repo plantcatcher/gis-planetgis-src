@@ -18,9 +18,9 @@ Ukraine is Europe's second-largest country by area (about 600,000 km²), yet its
 
 This map spreads Ukraine's oblast-level divisions on a single map: **click any unit and a card pops up on the right** — Chinese translated name, Cyrillic original, capital, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1 administrative boundaries, colored by **population** in blue grading echoing the Black Sea. The top bar switches between **人口 (population) / 面积 (area) / 方位 (orientation)**: area coloring shows the spatial bulk of the big oblasts like Odesa and Dnipropetrovsk; pick "orientation" for categorical coloring by the five compass groupings — north, center, east, south and west.
+The map body is built on GADM 4.1 administrative boundaries, colored by **population** in blue grading echoing the Black Sea. The top bar switches between **population / area / orientation**: area coloring shows the spatial bulk of the big oblasts like Odesa and Dnipropetrovsk; pick "orientation" for categorical coloring by the five compass groupings — north, center, east, south and west.
 
-Not satisfied with the oblast level? Check "区 / 市" (raions / cities) in the lower left to expand **628 raions-and-cities** — note this is the pre-2020 reform scheme, which happens to show exactly how the grassroots divisions were cut before the reform.
+Not satisfied with the oblast level? Check raions / cities in the lower left to expand **628 raions-and-cities** — note this is the pre-2020 reform scheme, which happens to show exactly how the grassroots divisions were cut before the reform.
 
 ## Features
 
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any oblast-level unit floats its name, population and capital.
-2. Click "人口 / 面积 / 方位" (population / area / orientation) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / orientation in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click an oblast-level unit**: the card pops up on the right, the map zooms to that unit's extent and rings it with color. Cyrillic original, type (oblast / city with special status / autonomous republic) and capital are right in the card.
-4. To see the pre-reform grassroots divisions: check "区 / 市（旧口径）" (raions / cities, old scheme) in the lower left; click any unit to see its oblast.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see the pre-reform grassroots divisions: check raions / cities, old scheme in the lower left; click any unit to see its oblast.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

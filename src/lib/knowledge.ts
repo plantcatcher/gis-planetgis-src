@@ -70,10 +70,10 @@ export const searchAll = (query: string, pool?: ContentItem[]): SearchHit[] => {
  * 交叉引用（参见）：跨类型找与本文共享标签最多的条目，用于详情页"参见"侧栏。
  * 优先同标签数多的，其次按日期新到旧。
  */
-export const getSeeAlso = (item: ContentItem, limit = 5): ContentItem[] => {
+export const getSeeAlso = (item: ContentItem, limit = 5, pool?: ContentItem[]): ContentItem[] => {
   const tags = item.tags || [];
   if (tags.length === 0) return [];
-  return getAllItems()
+  return (pool ?? getAllItems())
     .filter((i) => i.slug !== item.slug && i.type === item.type)
     .map((i) => {
       const shared = (i.tags || []).filter((t) => tags.includes(t)).length;

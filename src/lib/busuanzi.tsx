@@ -67,13 +67,13 @@ export function usePageView(): void {
 //   · 用 dangerouslySetInnerHTML → React 对该元素既不 diff 子内容、也不在 hydration 时写入，
 //     报错为 0，不蒜子的数字原样保留（实测 15 / 8113561 / 10962403）。
 // 值是硬编码常量 “—”，无注入风险；__html 恒定，后续 update 也不会产生 DOM 写入。
-export const PageViewCount: React.FC<{ className?: string }> = ({ className }) => {
+export const PageViewCount: React.FC<{ className?: string; label?: string }> = ({ className, label = '次浏览' }) => {
   usePageView();
   return (
     <span className={className ?? 'inline-flex items-center gap-1'}>
       <Eye className="w-3.5 h-3.5" />
       <span id="busuanzi_value_page_pv" dangerouslySetInnerHTML={{ __html: '—' }} />
-      <span>次浏览</span>
+      <span>{label}</span>
     </span>
   );
 };

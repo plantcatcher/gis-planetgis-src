@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM
 keywordAliases: GADM,全球行政区SHP,行政区划SHP,全球行政区划数据,GADM数据
 code: NSH-GADM-999
-format: SHP（ZIP 压缩包）
-size: 2.2 MB（2,184,380 字节）
+format: SHP (ZIP archive)
+size: 2.2 MB (2,184,380 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-pak-shp-cover.jpg
 ---
 

@@ -106,8 +106,27 @@ const EN_STATIC_ROUTES = new Set([
   '/my',
   '/subdomains',
   '/downloads',
-  '/changelog',
 ]);
+
+/**
+ * 各板块英文条目数（按 content/en 下的 md 计）。
+ * 英文列表页只展示有英文正文的条目（englishPool），所以英文分页页数按它算，
+ * 与 scripts/site-routes.mjs 的 enPagedRoutes 同源。
+ */
+const EN_COUNT_BY_FOLDER = (() => {
+  const m: Record<string, number> = {};
+  for (const row of EN_CONTENT_INDEX) m[row.folder] = (m[row.folder] || 0) + 1;
+  return m;
+})();
+
+/** 列表页每页条数（与 src/lib/pagination.ts 的 PAGE_SIZE、site-routes 的 PAGE_SIZES 一致） */
+const EN_PAGE_SIZE: Record<string, number> = {
+  learn: 18,
+  downloads: 24,
+  maps: 12,
+  games: 12,
+  works: 12,
+};
 
 /**
  * 该路径在英文站是否有真实对应的页面。
@@ -123,9 +142,19 @@ const EN_STATIC_ROUTES = new Set([
  */
 export function hasEnglishVersion(pathname: string): boolean {
   const p = stripLang(pathname || '/');
-  // 分页页（/learn/page/3）跟着列表页走：列表页有英文版，它的分页就有。
-  // 不剥掉 /page/N 的话，白名单精确匹配落空 → 英文分页页不声明 hreflang="en"，
-  // 而中文分页页也不声明英文版，两边互相看不见。
+  // 分页页（/learn/page/3）跟着列表页走，但**页数按英文条目数**算：
+  // 中文 223 条下载有 10 页，英文只有一部分条目，/en/downloads/page/11 并不存在，
+  // 中文分页页若照搬「列表页有英文版分页就有」会声明死链（check-seo 已实测拦下）。
+  const pageMatch = /^(.*)\/page\/(\d+)\/?$/.exec(p);
+  if (pageMatch) {
+    const base = pageMatch[1] || '/';
+    const n = Number(pageMatch[2]);
+    const folder = base.replace(/^\//, '');
+    const size = EN_PAGE_SIZE[folder];
+    if (!EN_STATIC_ROUTES.has(base) || !size) return false;
+    const pages = Math.max(1, Math.ceil((EN_COUNT_BY_FOLDER[folder] || 0) / size));
+    return n >= 2 && n <= pages;
+  }
   const stripped = p.replace(/\/page\/\d+\/?$/, '') || '/';
   const base = stripped === '/' ? '/' : stripped.replace(/\/+$/, '');
   if (EN_STATIC_ROUTES.has(base)) return true;

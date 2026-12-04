@@ -39,7 +39,7 @@ This map draws out that invisible postal China. Click any county and its detail 
 3. To look at just one postal region: click its name in the lower-right **legend** to dim the rest; click again to cancel.
 4. To see all of a county's postcodes: **click the county on the map**; the detail card lists the full scrollable range, and a button at the bottom jumps to the complete table on the lookup page.
 5. To see how postal regions relate to terrain: switch to **satellite imagery** in the lower left — postal boundaries often hug mountain ranges, river systems and city clusters.
-6. Click "全国总览" (national overview) to return to the full extent; press `Esc` or the ✕ at the top right of the detail card to clear the selection.
+6. Click national overview to return to the full extent; press `Esc` or the ✕ at the top right of the detail card to clear the selection.
 
 ## FAQ
 

@@ -16,9 +16,9 @@ tags: United States, administrative divisions, USA, states, population, capitals
 
 Fifty states plus the District of Columbia, spanning the North American continent and reaching far into the Pacific. This map spreads the states of the US on a single map: **click any state and a card pops up on the right** — its Chinese name, capital, population, area (computed geometrically) and division type.
 
-The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **人口 (population) / 面积 (area) / 类型 (type)** — pick "type" to distinguish states from the federal district.
+The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **population / area / type** — pick "type" to distinguish states from the federal district.
 
-Not satisfied with the first level? Check "县" (counties) in the lower left to expand **3,148 counties** — the administrative divisions below the states.
+Not satisfied with the first level? Check counties in the lower left to expand **3,148 counties** — the administrative divisions below the states.
 
 ## Features
 
@@ -45,10 +45,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any region floats its name and value.
-2. Click "人口 / 面积 / 类型" (population / area / type) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / type in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a state**: a card pops up on the right, the map zooms to that unit's extent and rings it with color. Capital, population, area and type are right in the card.
-4. To see below the first level: check "县" (counties) in the lower left; once the boundaries appear, click any unit to see which state or federal district it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the first level: check counties in the lower left; once the boundaries appear, click any unit to see which state or federal district it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ
@@ -69,4 +69,4 @@ Boundaries come from **GADM 4.1** (public data, WGS84). GADM data is for non-com
 
 ## A Reading
 
-America's population map is one of "dense east, sparse west": California, Texas and Florida alone account for nearly thirty percent of the national population, while the small dense states of New England in the northeast merge into continuous urban fabric; Alaska, meanwhile, is bigger than Texas yet holds fewer than 750,000 people. Switch to "类型" (type) and only the District of Columbia, seat of the capital, stands apart from every state. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)
+America's population map is one of "dense east, sparse west": California, Texas and Florida alone account for nearly thirty percent of the national population, while the small dense states of New England in the northeast merge into continuous urban fabric; Alaska, meanwhile, is bigger than Texas yet holds fewer than 750,000 people. Switch to type and only the District of Columbia, seat of the capital, stands apart from every state. (Note: the map interface is automatically translated when opened from the English site, though some labels may remain in Chinese.)

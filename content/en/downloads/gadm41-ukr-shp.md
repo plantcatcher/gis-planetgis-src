@@ -14,7 +14,7 @@ keywordAliases: 乌克兰行政区划, 乌克兰SHP, 乌克兰行政区shp
 code: NSH-GIS-025
 download: https://downloads.planetgis.cn/GIS/gadm41_UKR_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-ukr-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 3.1 MB
 ---
 

@@ -43,7 +43,7 @@ This map spreads the center-point elevations of 418 cities across a map of China
 1. Open the map: 418 ring nodes spread over the province fills. Redder in the west, greener-cyan in the east — the west-high-east-low terrain is visible at a glance.
 2. Zoom in with the wheel: province names and mean elevations at zoom 4, city names at zoom 6, elevation figures added at zoom 7.
 3. Type "那曲" (Nagqu) or "4000" in the search box and click a result to locate it. The detail card gives national rank, provincial rank, and the province's other cities.
-4. Click "日喀则" (Shigatse) in the left ranking to see where a 3,841 m city sits; click Tibet in "按省份浏览" (browse by province) to see its 6 cities.
+4. Click "日喀则" (Shigatse) in the left ranking to see where a 3,841 m city sits; click Tibet in browse by province to see its 6 cities.
 5. Click empty space or press `Esc` to return to the national overview. The gear at lower left switches basemaps and toggles fills and labels.
 
 ## FAQ

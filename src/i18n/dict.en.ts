@@ -545,6 +545,12 @@ export const en: Record<keyof Dict, string> = {
   'detail.type.learn': 'Geography Library',
   'detail.type.resource': 'Downloads',
   'detail.minRead': '{n} min read',
+  'detail.views': 'views',
+  'detail.favorite': 'Save',
+  'detail.favorited': 'Saved',
+  'detail.unfavorite': 'Remove from saved',
+  'detail.share': 'Share',
+  'detail.copied': 'Link copied',
   // Labels for the "Fact sheet" panel on the right of detail pages.
   'detail.info.title': 'Fact sheet',
   'detail.info.subject': 'Subject',
@@ -677,6 +683,16 @@ export const en: Record<keyof Dict, string> = {
   // ===== Standard timeline =====
   'timeline.current': 'Current page',
   'timeline.view': 'View this standard',
+  'timeline.status.current': 'In force',
+  'timeline.status.old': 'Earlier edition',
+  'timeline.status.withdrawn': 'Withdrawn',
+
+  // ===== End-of-article reward callout =====
+  'reward.title': 'Found this article useful? Buy the author a coffee',
+  'reward.desc':
+    'Running Planet Catcher takes ongoing time and hosting costs. Your support is what keeps this free geography content coming.',
+  'reward.qrAlt': 'WeChat reward QR code',
+  'reward.howto': 'Open WeChat → Scan, and send a reward',
 
   // ===== My Learning =====
   'my.game.geoquiz': 'Satellite Eye · Guess the City',

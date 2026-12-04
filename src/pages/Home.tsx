@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
-import { localizedView,
+import { englishPool,
+  type ContentItem,
   getWorks,
   getMaps,
   getGames,
@@ -189,6 +190,8 @@ const Home = () => {
     link: string;
   }[];
 
+  // 英文站不展示「动态与规划」：更新日志只有中文维护（/changelog 有英文提示），
+  // 英文首页里直接列中文条目标题会造成整段中文残留。
   const sections: SectionConfig[] = [
     { key: 'profile' },
     { key: 'learn' },
@@ -200,30 +203,33 @@ const Home = () => {
     { key: 'subdomains' },
     { key: 'social' },
     { key: 'about' },
-    { key: 'updates' },
+    ...(lang === 'en' ? [] : ([{ key: 'updates' }] as SectionConfig[])),
   ];
 
-  const updateLog = getChangelogTimeline(6);
+  const updateLog = lang === 'en' ? [] : getChangelogTimeline(6);
 
   // 规划项与 /changelog 同源（content/changelog.md 的「## 规划中」），改 md 即两处同步
   const plannedItems = getChangelogPlans();
 
-  const works = getWorks();
+  // 英文站各板块只收有英文正文的条目，卡片与计数都基于同一个池；
+  // 中文站保持全量（lang 为 zh 时 englishPool 不参与）。
+  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : list);
+  const works = pick(getWorks());
   // 文件夹即归属：content/maps → 互动地图、content/games → 地理小游戏，
   // content/works 剩下的就是模拟实验室等独立作品，三者不重复。
-  const games = getGames();
-  const maps = getMaps();
-  const worksShown = getWorks();
+  const games = pick(getGames());
+  const maps = pick(getMaps());
+  const worksShown = works;
   // 每个卡片板块首页只露一行三个，其余进各自的汇总页
   const HOME_CARD_LIMIT = 3;
-  const tools = getTools();
-  const resources = getResources();
-  const learns = getLearns();
+  const tools = pick(getTools());
+  const resources = pick(getResources());
+  const learns = pick(getLearns());
   // 学科方向名来自 md 的 subject 字段（中文），英文站下按映射表显示。
   // 侧栏二级项与学科卡片共用这一份，保证两处口径一致。
   // value 保留中文原名：侧栏学科项要拼 `/learn?subject=<中文>` 去筛选，
   // 用英文显示名去查会一条都匹配不到。
-  const subjects = getLearnSubjects().map((s) => ({
+  const subjects = getLearnSubjects(learns).map((s) => ({
     ...s,
     name: localizeLabel(s.name, lang),
     value: s.name,
@@ -359,7 +365,8 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {worksShown.slice(0, HOME_CARD_LIMIT).map((work, index) => (
+              {worksShown.slice(0, HOME_CARD_LIMIT).map((work, index) => {
+                return (
                 <motion.a
                   key={work.slug}
                   href={work.link}
@@ -389,7 +396,8 @@ const Home = () => {
                     <p className="text-muted-foreground line-clamp-2">{work.summary}</p>
                   </div>
                 </motion.a>
-              ))}
+                );
+              })}
             </div>
           </SectionWrapper>
         );
@@ -407,8 +415,7 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {mapsTop.map((m0, index) => {
-                const { view: m } = localizedView(m0, lang);
+              {mapsTop.map((m, index) => {
                 return (
                 <CardAnim key={m.slug} delay={index * 0.05}>
                   <Link
@@ -452,7 +459,8 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {gamesTop.map((game, index) => (
+              {gamesTop.map((game, index) => {
+                return (
                 <CardAnim key={game.slug} delay={index * 0.05}>
                   <Link
                     to={game.link || `/${game.slug}`}
@@ -476,7 +484,8 @@ const Home = () => {
                     </div>
                   </Link>
                 </CardAnim>
-              ))}
+                );
+              })}
             </div>
           </SectionWrapper>
         );
@@ -494,8 +503,7 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="space-y-3">
-              {downloadTop.map((r0, index) => {
-                const { view: r } = localizedView(r0, lang);
+              {downloadTop.map((r, index) => {
                 return (
                 <CardAnim key={r.slug} delay={index * 0.04}>
                   <Link
@@ -593,7 +601,8 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {tools.map((tool, index) => (
+              {tools.map((tool, index) => {
+                return (
                 <motion.a
                   key={tool.slug}
                   href={tool.link}
@@ -626,7 +635,8 @@ const Home = () => {
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{tool.summary}</p>
                   </div>
                 </motion.a>
-              ))}
+                );
+              })}
             </div>
           </SectionWrapper>
         );

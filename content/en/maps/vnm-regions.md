@@ -18,13 +18,13 @@ Vietnam is one of the world's most finely subdivided large countries: this narro
 
 This map spreads Vietnam's province-level divisions on a single map: **click any province or municipality and a card pops up on the right** — Chinese translation, type (province / municipality), the macro-region it belongs to, capital, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades by default, in red steps that echo the Vietnamese red. The top bar switches between **人口 (population) / 面积 (area) / 大区 (macro-region)** — pick "macro-region" for categorical coloring by Vietnam's eight official economic regions: the Red River Delta, the Mekong Delta, the Central Highlands (Tay Nguyen), the North Central Coast… The spatial pattern of "a carrying pole shouldering two rice baskets" becomes clear at a glance.
+The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades by default, in red steps that echo the Vietnamese red. The top bar switches between **population / area / macro-region** — pick "macro-region" for categorical coloring by Vietnam's eight official economic regions: the Red River Delta, the Mekong Delta, the Central Highlands (Tay Nguyen), the North Central Coast… The spatial pattern of "a carrying pole shouldering two rice baskets" becomes clear at a glance.
 
-Not satisfied with the provincial level? Check "县 / 郡 / 市社" (districts) in the lower left to expand **710 districts** — the divisions below the provinces.
+Not satisfied with the provincial level? Check districts in the lower left to expand **710 districts** — the divisions below the provinces.
 
 ## Features
 
-- **Three metrics, switchable coloring**: population and area use log-scale red shading; pick "大区" (macro-region) for categorical coloring by the eight economic regions.
+- **Three metrics, switchable coloring**: population and area use log-scale red shading; pick macro-region for categorical coloring by the eight economic regions.
 - **Click a province for an instant card**: the selected block turns transparent to reveal the basemap, ringed by a colored outline.
 - **Chinese translations throughout**: all 63 provinces and municipalities carry their common Chinese renderings (An Giang 安江, Ben Tre 槟椥, Ca Mau 金瓯…) — no need to consult a Sino-Vietnamese dictionary.
 - **Three basemaps**: Esri satellite imagery (default, dimmed) / terrain hillshade / dark no-basemap.
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any province floats its name, population and capital.
-2. Click "人口 / 面积 / 大区" (population / area / macro-region) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / macro-region in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a province**: a card pops up on the right, the map zooms to that province's extent and rings it with color. Type (province / municipality), macro-region, capital, population, area and highlight are right in the card.
-4. To see below the provincial level: check "县 / 郡 / 市社" (districts) in the lower left; once the boundaries appear, click any unit to see which province it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the provincial level: check districts in the lower left; once the boundaries appear, click any unit to see which province it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

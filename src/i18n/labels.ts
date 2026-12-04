@@ -48,8 +48,20 @@ const TOPIC: Record<string, string> = {
   极地与科考: 'Polar Research',
   地图投影: 'Map Projections',
   看图竞猜: 'Map Quiz',
+  空间定位: 'Spatial Location',
   拼图挑战: 'Jigsaw Challenge',
   趣味测试: 'Trivia',
+  // 以下为 /maps 里条目较少但已存在的主题值，补上以免英文页夹中文 chip
+  体育地理: 'Sports Geography',
+  航天地理: 'Space Geography',
+  电影地理: 'Geography in Film',
+  交通地理: 'Transport Geography',
+  经济地理: 'Economic Geography',
+  人口迁徙: 'Migration',
+  春运: 'Spring Festival Travel Rush',
+  教育地理: 'Geography of Education',
+  文学地理: 'Literary Geography',
+  自然地理: 'Physical Geography',
 };
 
 /** 知识库专题栏目（content/learn 的 category 字段） */
@@ -62,7 +74,7 @@ const LEARN_CATEGORY: Record<string, string> = {
 
 /** 资料下载分类（content/downloads 的 category 字段） */
 const RESOURCE_CATEGORY: Record<string, string> = {
-  地理数据: 'Geo Data',
+  地理数据: 'Geographic Data',
   标准规范: 'Standards',
   国土空间规划: 'Spatial Planning',
   图书教材: 'Books & Textbooks',
@@ -89,7 +101,7 @@ const WORK_CATEGORY: Record<string, string> = {
 /** 资料下载的顶层分类（group） */
 const GROUP: Record<string, string> = {
   文献资料: 'Documents',
-  地理数据: 'Geo Data',
+  地理数据: 'Geographic Data',
 };
 
 /** 资料性质（resourceDocType 的取值） */
@@ -115,11 +127,14 @@ const PLAN_LEVEL: Record<string, string> = {
 /** 区域轴里的世界侧取值（region 字段，含 areaLabel 归一化后的「全国」） */
 const REGION: Record<string, string> = {
   全球: 'Global',
-  国外: 'Outside China',
+  国外: 'International',
   国内: 'Nationwide',
   全国: 'Nationwide',
   月球: 'The Moon',
   火星: 'Mars',
+  // region 缺失 / 归一化落空时的兜底值（canonical('Other') 也会折回这里），
+  // 区域轴与资料格式轴都会显示它，英文站不能露出中文。
+  其他: 'Other',
 };
 
 /** 34 个省级行政区：英文站显示拼音 / 惯用英文名，否则「广东」对外国读者毫无意义。

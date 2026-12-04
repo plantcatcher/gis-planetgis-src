@@ -75,8 +75,11 @@ export const staticRoutes = [
  * - 四个游戏壳页：游戏本体是 public/games/<slug>/ 下的独立应用，界面文案仍是中文，
  *   给它们挂英文壳只会让人点进去看到中文界面，反而更困惑。等游戏本体做了 i18n 再放开。
  * - /wiki：GIS 资源导航收录的 172 个站点绝大多数是中文平台，英文用户用不上。
+ * - /changelog：content/changelog.md 只有中文维护，/en/changelog 会是一整页中文；
+ *   英文站导航与页脚已撤掉入口，这里也不预渲染，并 301 回中文页（见 gen-redirects）。
  */
 const EN_EXCLUDE = new Set([
+  '/changelog',
   '/geoquiz',
   '/geoshape',
   '/geotype',
@@ -183,8 +186,17 @@ function pageRoutes(base, total, size) {
  */
 export async function collectRoutes(vite) {
   patchSsrLoadModuleTimeout(vite);
-  const { getAllDetailPaths, getAllTagPaths, getEnDetailPaths, getLearns, getResources, getMaps, getGames, getWorks } =
-    await vite.ssrLoadModule('/src/lib/content.ts');
+  const {
+    getAllDetailPaths,
+    getAllTagPaths,
+    getEnDetailPaths,
+    getLearns,
+    getResources,
+    getMaps,
+    getGames,
+    getWorks,
+    englishPool,
+  } = await vite.ssrLoadModule('/src/lib/content.ts');
   // 互动地图全屏壳页也需预渲染，否则直接访问 /maps/<slug> 会落到 404.html
   const { getVizMapPaths } = await vite.ssrLoadModule('/src/lib/vizmaps.ts');
   const pagedRoutes = [
@@ -206,7 +218,19 @@ export async function collectRoutes(vite) {
   // 没有英文正文的篇目不预渲染 /en 版——那会产出「英文外壳 + 空正文」的废页面。
   // 这份清单与 hreflang 白名单（hasEnglishVersion）同源于 content-index.en.json，
   // 两边不可能漂移；check-seo 逐页校验 hreflang 目标可落地，双重兜底。
-  const enStatic = [...staticRoutes, ...pagedRoutes, ...getEnDetailPaths()];
+  //
+  // ⚠️ 英文分页必须按**英文条目数**算，不能复用中文的 pagedRoutes：
+  //    英文列表页只展示有英文正文的条目（englishPool），中文 223 条下载对应
+  //    10 页，英文只有 200 多条里的一部分，按中文页数预渲染会产出大量
+  //    「第 7 页却是空列表」的死页面，也会让 sitemap 里出现空分页。
+  const enPagedRoutes = [
+    ...pageRoutes('/learn', englishPool(getLearns()).length, PAGE_SIZES.learn),
+    ...pageRoutes('/downloads', englishPool(getResources()).length, PAGE_SIZES.downloads),
+    ...pageRoutes('/maps', englishPool(getMaps()).length, PAGE_SIZES.maps),
+    ...pageRoutes('/games', englishPool(getGames()).length, PAGE_SIZES.games),
+    ...pageRoutes('/works', englishPool(getWorks()).length, PAGE_SIZES.works),
+  ];
+  const enStatic = [...staticRoutes, ...enPagedRoutes, ...getEnDetailPaths()];
   const all = [...zhRoutes, ...enRoutes(enStatic)];
   return [...new Set(all)];
 }

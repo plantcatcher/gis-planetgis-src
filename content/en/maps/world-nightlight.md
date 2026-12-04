@@ -33,7 +33,7 @@ This map carries several **qualifications that must come first**, or it is easil
 
 - **True nighttime-lights imagery**: NASA Black Marble / VIIRS DNB tiles draped directly over a pure black basemap — you see the actually glowing urban light web, not abstract fills.
 - **Lights-off Earth comparison**: one click hides the lights layer, leaving only national boundaries and the graticule — instantly back to an Earth "without human lamplight," the most direct contrast for where light begins and ends.
-- **Brightness/opacity + light enhancement**: drag the slider to dim or brighten the overall lights; enable "增强" (enhance) to raise contrast and float faint lights out of the background.
+- **Brightness/opacity + light enhancement**: drag the slider to dim or brighten the overall lights; enable enhance to raise contrast and float faint lights out of the background.
 - **10 regional presets**: global / East Asia / China / South Asia / Europe / North America / Middle East / Africa / South America / Australia — one click flies there.
 - **12 light-hotspot annotations**: the Tokyo metropolitan area, the Yangtze Delta, the Pearl River Delta, Beijing-Tianjin-Hebei, the Ganges plain, the Persian Gulf, the Nile Delta, the European megalopolis, the US Northeast corridor, Mexico City, São Paulo–Rio and more — click for interpretation.
 - **176 clickable countries**: hover a boundary for the country's Chinese name; click for its area and the data year.

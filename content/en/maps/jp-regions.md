@@ -18,13 +18,13 @@ Any account of Japan's geography runs into its one-of-a-kind administrative syst
 
 This map spreads Japan's administrative divisions of every level on a single map: **click any prefecture and its fact card pops up on the right** — kanji name, which type it is, which region it belongs to, where its capital sits, how many people live there, how large it is, plus a one-line "highlight."
 
-The map body is built on GADM 4.1 boundaries of Japan, colored by **population** in graded shades by default — darker means more people. The top bar switches between **人口 (population) / 面积 (area) / 地方 (region)** — population and area reveal the contrast of "small prefectures, big cities," while "region" cuts the whole country into 8 blocks and lays out Japan's regional pattern at a glance.
+The map body is built on GADM 4.1 boundaries of Japan, colored by **population** in graded shades by default — darker means more people. The top bar switches between **population / area / region** — population and area reveal the contrast of "small prefectures, big cities," while "region" cuts the whole country into 8 blocks and lays out Japan's regional pattern at a glance.
 
-If the prefecture level is not enough, check "市町村" (municipalities) in the lower left to see the most basic administrative divisions: all of Japan is cut into **1,811 municipalities** (shi cities, machi towns, mura villages and special wards) — click any one to see which prefecture governs it.
+If the prefecture level is not enough, check municipalities in the lower left to see the most basic administrative divisions: all of Japan is cut into **1,811 municipalities** (shi cities, machi towns, mura villages and special wards) — click any one to see which prefecture governs it.
 
 ## Features
 
-- **Three metrics, switchable coloring**: population (2020 national census) and area (km²) use log-scale red shading; pick "地方" (region) for categorical coloring by the 8 regions, presenting the regional pattern directly.
+- **Three metrics, switchable coloring**: population (2020 national census) and area (km²) use log-scale red shading; pick region for categorical coloring by the 8 regions, presenting the regional pattern directly.
 - **Click a prefecture, get its fact card**: the selected block turns transparent to reveal the basemap, ringed by a glowing red outline — no hunting through dense prefecture borders for the one you just clicked.
 - **Three basemaps**: Esri satellite imagery (default, dimmed for thematic work) / terrain hillshade / dark no-basemap. Switch to dark for pure data distribution.
 - **Names and labels drawn in-page**: the kanji names of all 47 prefectures and the 8 region labels are positioned and drawn by the page itself — no extra label tiles or external fonts are requested.
@@ -54,10 +54,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any prefecture floats its name, population and capital.
-2. Click "人口 / 面积 / 地方" (population / area / region) in the top bar to switch the statistic; read the exact magnitudes behind the color depth in the lower-right legend.
+2. Click population / area / region in the top bar to switch the statistic; read the exact magnitudes behind the color depth in the lower-right legend.
 3. **Click a prefecture**: the fact card pops up on the right, the map zooms to that prefecture's extent and outlines it in red. Type, region, capital, population, area and highlight are right in the card.
-4. To see the most basic administration: check "市町村" (municipalities) in the lower left; once the boundaries appear, click any division to see its prefecture and type.
-5. To see data without imagery: switch the basemap to "深色" (dark) — the block contrast is clearest.
+4. To see the most basic administration: check municipalities in the lower left; once the boundaries appear, click any division to see its prefecture and type.
+5. To see data without imagery: switch the basemap to dark — the block contrast is clearest.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

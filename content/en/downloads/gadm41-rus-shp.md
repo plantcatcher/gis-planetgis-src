@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/1KpjzMre40hp6XTrzw4TQ3Q?pwd=9ar1
 downloadType: baidu
 panCode: 9ar1
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-rus-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 39.4 MB
 ---
 

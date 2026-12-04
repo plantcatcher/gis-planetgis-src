@@ -1,0 +1,43 @@
+{
+  "exact": {
+    "中国城市海拔地图 · 418 座城市的中心点海拔": "China City Elevation Map · Centre-Point Elevation of 418 Cities",
+    "中国城市海拔地图": "China City Elevation Map",
+    "中国城市": "China City",
+    "海拔地图": "Elevation Map",
+    "从沿海低地到高原腹地。": "From coastal lowlands to the high plateau interior.",
+    "点圆点看城市海拔与全国排名，点色块看省域平均高度": "Click a dot for a city's elevation and national rank, click a shaded area for a province's average height",
+    "——418 座城市，按城市名或省份都能搜。": " — 418 cities, searchable by city name or province.",
+    "收录城市": "Cities covered",
+    "最高城市": "Highest city",
+    "海拔分级": "Elevation bands",
+    "按城市名或省份搜索": "Search by city name or province",
+    "如 拉萨 或 西藏": "e.g. Lhasa or Tibet",
+    "海拔排行 · 前 20": "Elevation ranking · top 20",
+    "点击定位": "Click to locate",
+    "按省份浏览": "Browse by province",
+    "点击定位到地图": "Click to locate on the map",
+    "数据口径": "Data notes",
+    "：海拔取 Open-Meteo Elevation API（Copernicus DEM GLO-90，约 90 米网格），按城市中心点采样，是近似值，不是官方公布值，也不代表全市平均海拔。高原城市与城区起伏大的城市误差较大。城市中心点取站内 437 城坐标表（GCJ-02），转换到 WGS84 后采样；剔除省份名条目与行政区简称重复，再补入中国香港、中国澳门、中国台湾 4 城，共 418 座，覆盖 34 个省级行政区。省域填色为本省已收录城市的平均海拔。底图为高德影像 / 路网（GCJ-02），与 CGCS2000 边界有约 500 米系统偏移；正式用途以自然资源部标准地图为准。": ": Elevations come from the Open-Meteo Elevation API (Copernicus DEM GLO-90, roughly a 90 m grid), sampled at each city's centre point. They are approximations, not official published figures, and do not represent the average elevation of a whole city; errors are larger for plateau cities and cities with big intra-urban relief. Centre points come from the site's 437-city coordinate table (GCJ-02), converted to WGS84 before sampling; province-name rows and duplicate administrative abbreviations were dropped, and four cities (Hong Kong, Macao and two in Taiwan) added, for 418 cities across 34 province-level divisions. Province shading is the average elevation of the covered cities in that province. The basemap is AMap imagery / roads (GCJ-02), about 500 m off from CGCS2000 boundaries; for formal use refer to the Ministry of Natural Resources standard maps.",
+    "中心点海拔": "Centre-point elevation",
+    "省内城市": "Cities in province",
+    "城市海拔点位": "City elevation points",
+    "省域平均海拔填色": "Province mean elevation shading",
+    "省界": "Provincial boundaries",
+    "缩放自动标注": "Auto labels on zoom",
+    "4 级起：省名 + 均高；6 级：城市名；7 级：城市名 + 海拔。": "From zoom 4: province name + mean height; zoom 6: city names; zoom 7: city name + elevation.",
+    "2° 经纬网格": "2° graticule",
+    "圆点大小随海拔升高，颜色由绿到橙红；色块是本省已收录城市的平均海拔。点选后地址栏带": "Dots grow and shift from green to orange-red with elevation; shaded areas are the mean elevation of covered cities in that province. After a selection the address bar carries",
+    "#c/城市": "#c/city",
+    "或": "or",
+    "#p/省份": "#p/province",
+    "，可直接分享。": ", so the view can be shared directly.",
+    "回到全国总览。": "Back to the national overview.",
+    "档": " bands",
+    "城市": "city",
+    "省份": "province"
+  },
+  "sub": {
+    " 座": " cities",
+    " 座城市": " cities"
+  }
+}

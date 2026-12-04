@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM沙特阿拉伯
 keywordAliases: 沙特阿拉伯行政区划,沙特阿拉伯行政区shp,沙特阿拉伯SHP
 code: NSH-GIS-051
-format: SHP（ZIP 压缩包）
-size: 6.7 MB（6,651,811 字节）
+format: SHP (ZIP archive)
+size: 6.7 MB (6,651,811 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-sau-shp-cover.jpg
 ---
 

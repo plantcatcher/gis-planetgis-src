@@ -14,7 +14,7 @@ keywordAliases: 韩国行政区划, 韩国SHP, 韩国行政区shp
 code: NSH-GIS-023
 download: https://downloads.planetgis.cn/GIS/gadm41_KOR_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-kor-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 17.7 MB
 ---
 

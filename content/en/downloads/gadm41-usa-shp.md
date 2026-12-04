@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/1RcijhDY38UeFXaj-IBWrLw?pwd=zxfk
 downloadType: baidu
 panCode: zxfk
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-usa-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 50.6 MB
 ---
 

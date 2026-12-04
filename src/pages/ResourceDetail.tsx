@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import PageMeta from '@/components/common/PageMeta';
-import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, rewriteInternalLinksForEn, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, rewriteInternalLinksForEn, canonical, englishPool, getResources, type ContentItem } from '@/lib/content';
 import { recordDownload } from '@/services/learningService';
 import { trackResourceDownload, trackResourceUnlock } from '@/lib/analytics';
 import { renderMarkdown, extractFaq, type FaqEntry } from '@/lib/markdown';
@@ -121,7 +121,8 @@ const ResourceDatasetSchema: React.FC<{ item: ContentItem; coverage: string }> =
 };
 
 const ResourceDatasetJsonLd: React.FC<{ item: ContentItem }> = ({ item }) => {
-  const isDataset = item.group === '地理数据' || !!item.dataFormat;
+  // 英文 frontmatter 的 group 是 Geographic Data，折回中文规范值再比。
+  const isDataset = canonical(item.group) === '地理数据' || !!item.dataFormat;
   if (!isDataset) return null;
   // 覆盖范围：region（国内/国外）+ 标题里的国家/区域名，拼成人类可读的地域描述
   const coverage = [item.region, item.title].filter(Boolean).join(' · ');
@@ -266,7 +267,7 @@ const DownloadPanel: React.FC<{ item: ContentItem }> = ({ item }) => {
           >
             <Download className="w-5 h-5" />
             {/* 外链按钮文案按分类区分：标准规范说「下载标准全文」，其他资料（如国土空间规划）用「下载资料」 */}
-            {isExternal ? (item.category === '标准规范' ? t('res.btn.downloadStd') : t('res.btn.download')) : t('res.btn.download')}
+            {isExternal ? (canonical(item.category) === '标准规范' ? t('res.btn.downloadStd') : t('res.btn.download')) : t('res.btn.download')}
           </a>
         )}
 
@@ -350,7 +351,13 @@ const ResourceDetail: React.FC = () => {
 
   const gated = isResourceGated(item);
   const correct = (item.code || '').trim().toLowerCase();
-  const related = getRelated('resource', item.slug, 6);
+  // 英文站的相关推荐只从英文池里挑，卡片已是英文视图；中文站维持全量。
+  const related = getRelated(
+    'resource',
+    item.slug,
+    6,
+    lang === 'en' ? englishPool(getResources()) : undefined,
+  );
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -529,7 +536,7 @@ const ResourceDetail: React.FC = () => {
                     <span className="opacity-40">·</span>
                   </>
                 )}
-                <PageViewCount className="inline-flex items-center gap-1" />
+                <PageViewCount className="inline-flex items-center gap-1" label={t('detail.views')} />
               </div>
               <div className="mt-4">
                 <ShareButton

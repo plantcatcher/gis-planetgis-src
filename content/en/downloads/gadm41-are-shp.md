@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM阿联酋
 keywordAliases: 阿联酋行政区划,阿联酋行政区shp,阿联酋SHP
 code: NSH-GIS-043
-format: SHP（ZIP 压缩包）
-size: 2.3 MB（2,252,039 字节）
+format: SHP (ZIP archive)
+size: 2.3 MB (2,252,039 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-are-shp-cover.jpg
 ---
 

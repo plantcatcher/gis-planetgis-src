@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM新加坡
 keywordAliases: 新加坡行政区划,新加坡行政区shp,新加坡SHP
 code: NSH-GIS-052
-format: SHP（ZIP 压缩包）
-size: 0.2 MB（176,446 字节）
+format: SHP (ZIP archive)
+size: 0.2 MB (176,446 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-sgp-shp-cover.jpg
 ---
 

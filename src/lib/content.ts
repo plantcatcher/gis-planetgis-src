@@ -43,6 +43,81 @@ export const BASE_PATH: Record<ContentType, string> = {
   resource: 'downloads',
 };
 
+/**
+ * 英文 frontmatter 取值 → 中文规范值。
+ *
+ * 英文内容的分类字段写的是英文（`category: Spatial Planning`、`region: Nationwide`、
+ * 省级标签 `Guangxi`…），而全站所有分类函数（resourceGroup / resourceDocType /
+ * getAreaFacets / isProvinceTag…）都按中文规范值比较。英文站列表池一旦用英文值
+ * 直接喂给这些函数，「标准规范」会被当成图书教材、区域轴的「中国」整组消失。
+ *
+ * 这张表只在**分类判断**里用，不参与显示：显示仍走 localizeLabel 把中文规范值
+ * 译回英文，保证同一份状态值在中英两站行为一致。
+ */
+const CANONICAL: Record<string, string> = {
+  // 资料分类（category）
+  'Geographic Data': '地理数据',
+  Standards: '标准规范',
+  'Spatial Planning': '国土空间规划',
+  'Books & Textbooks': '图书教材',
+  'GIS & Remote Sensing': 'GIS与遥感',
+  'Human Geography': '人文地理',
+  'Physical Geography': '自然地理',
+  'Cities & Regions': '城市与区域',
+  'Computing & Programming': '计算机与编程',
+  'Surveying & Earth Science': '测绘与地球科学',
+  'High-School Geography': '高中地理',
+  // 顶层分组（group）与资料性质（resourceDocType 的取值）
+  Documents: '文献资料',
+  'Spatial Plans': '规划文本',
+  // 区域（region）
+  Global: '全球',
+  International: '国外',
+  Nationwide: '国内',
+  Other: '其他',
+  'The Moon': '月球',
+  Mars: '火星',
+  // 地图 / 游戏地域范围（scope）
+  China: '中国',
+  World: '世界',
+  Space: '太空',
+  General: '通用',
+  // 学科方向（subject）
+  'Regional Geography': '区域地理',
+  'Geoinformation Technology': '地理信息技术',
+  // 知识库专题（category）
+  'Sea Level': '海平面模拟',
+  'Historical Geography': '历史地理',
+  'Geography Basics': '地理基础',
+  // 34 个省级行政区（英文标签 → 中文，供区域轴识别）
+  北京: '北京', Beijing: '北京', 天津: '天津', Tianjin: '天津',
+  河北: '河北', Hebei: '河北', 山西: '山西', Shanxi: '山西',
+  内蒙古: '内蒙古', 'Inner Mongolia': '内蒙古',
+  辽宁: '辽宁', Liaoning: '辽宁', 吉林: '吉林', Jilin: '吉林',
+  黑龙江: '黑龙江', Heilongjiang: '黑龙江',
+  上海: '上海', Shanghai: '上海', 江苏: '江苏', Jiangsu: '江苏',
+  浙江: '浙江', Zhejiang: '浙江', 安徽: '安徽', Anhui: '安徽',
+  福建: '福建', Fujian: '福建', 江西: '江西', Jiangxi: '江西',
+  山东: '山东', Shandong: '山东',
+  河南: '河南', Henan: '河南', 湖北: '湖北', Hubei: '湖北',
+  湖南: '湖南', Hunan: '湖南', 广东: '广东', Guangdong: '广东',
+  广西: '广西', Guangxi: '广西', 海南: '海南', Hainan: '海南',
+  重庆: '重庆', Chongqing: '重庆', 四川: '四川', Sichuan: '四川',
+  贵州: '贵州', Guizhou: '贵州', 云南: '云南', Yunnan: '云南',
+  西藏: '西藏', Xizang: '西藏', Tibet: '西藏',
+  陕西: '陕西', Shaanxi: '陕西', 甘肃: '甘肃', Gansu: '甘肃',
+  青海: '青海', Qinghai: '青海', 宁夏: '宁夏', Ningxia: '宁夏',
+  新疆: '新疆', Xinjiang: '新疆',
+  台湾: '台湾', Taiwan: '台湾', 香港: '香港', 'Hong Kong': '香港',
+  澳门: '澳门', Macao: '澳门', Macau: '澳门',
+};
+
+/** 把中文规范值或英文等价值折回中文规范值（查不到原样返回）。 */
+export const canonical = (value?: string): string => {
+  if (!value) return '';
+  return CANONICAL[value] ?? value;
+};
+
 export interface ContentItem {
   slug: string;
   type: ContentType;
@@ -325,6 +400,27 @@ export function rewriteInternalLinksForEn(md: string): string {
  * 日期、封面、下载链接等语言中性的字段沿用中文原版，英文 md 不需要重复填写。
  * 无英文版或 lang 为 zh 时原样返回（不做拷贝）。
  */
+/** 英文 md 中允许覆盖中文同名字段的资料元数据（纯展示文本，结构字段另行处理）。 */
+const RESOURCE_TEXT_FIELDS = [
+  'format', 'size', 'source', 'officialName', 'stdStatus', 'stdDate', 'pages',
+  'author', 'publisher', 'pubYear', 'isbn', 'standardNo',
+] as const;
+
+/**
+ * 详情页专用但**语言中性**的字段：下载链接、验证码、时间线 key 等，中英 frontmatter 同值。
+ *
+ * 为什么要在这里覆盖：这些字段不在瘦身索引（DETAIL_KEYS）里，中文页靠 loadBody(zh)
+ * 把 detailFields 合并进共享 item 才拿得到；而英文正文走 enBodyCache、不碰 item，
+ * 于是 /en 详情页上 `item.code` 恒为 undefined —— 验证码永远输不对、标准演进时间线
+ * 也不渲染（预渲染 HTML 里出现过时间线，只是碰巧中文页先渲染、共享单例已被填充）。
+ * 英文 frontmatter 同样写了这些字段（已核对 223 篇全部齐全），直接覆盖即可。
+ */
+const RESOURCE_DETAIL_FIELDS = [
+  'code', 'download', 'viewUrl', 'officialUrl', 'downloadType',
+  'panCode', 'downloadAlt', 'downloadAltType', 'downloadAltCode',
+  'timeline', 'trigger',
+] as const;
+
 export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: string): ContentItem {
   if (lang !== 'en') return item;
   const row = enIndexByKey[`${item.type}:${item.slug}`];
@@ -337,6 +433,27 @@ export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: stri
   if (fm.subject) merged.subject = fm.subject;
   if (fm.tags) merged.tags = fm.tags.split(',').map((s) => s.trim()).filter(Boolean);
   if (fm.takeaways) merged.takeaways = fm.takeaways.split('|').map((s) => s.trim()).filter(Boolean);
+  // 地图 / 游戏的细分主题与地域：英文 md 同样写了 topics / scope，
+  // 不覆盖的话英文卡片与筛选 chip 会一边英文标题一边中文主题。
+  if (fm.topics) merged.topics = fm.topics.split(',').map((s) => s.trim()).filter(Boolean);
+  if (fm.scope) merged.scope = fm.scope;
+  // 资料元数据（信息卡 / 下载区 / 筛选轴显示的值）：英文 md 里写的是英文就覆盖，
+  // 没写的字段保持中文原值（宁缺毋滥，不做机器翻译）。
+  for (const k of RESOURCE_TEXT_FIELDS) {
+    const v = fm[k];
+    if (v) (merged as unknown as Record<string, unknown>)[k] = v;
+  }
+  for (const k of RESOURCE_DETAIL_FIELDS) {
+    const v = fm[k];
+    if (v) (merged as unknown as Record<string, unknown>)[k] = v;
+  }
+  // keywordAliases 在 ContentItem 里是数组，frontmatter 是逗号分隔串
+  if (fm.keywordAliases) {
+    merged.keywordAliases = fm.keywordAliases.split(',').map((s) => s.trim()).filter(Boolean);
+  }
+  if (fm.group) merged.group = fm.group;
+  if (fm.region) merged.region = fm.region;
+  if (fm.dataFormat) merged.dataFormat = fm.dataFormat;
   if (enBody) merged.body = enBody;
   return merged;
 }
@@ -358,6 +475,23 @@ export function localizedView(item: ContentItem, lang: 'zh' | 'en'): { view: Con
     view: isEn ? localizeItem(item, 'en') : item,
     hrefPrefix: isEn ? '/en' : '',
   };
+}
+
+/**
+ * 英文列表池：只保留**有英文正文**的条目，并逐条换成英文展示视图。
+ *
+ * 英文站的列表页 / 首页 / 分页都应以它为数据源——否则英文页会混进大量
+ * 只有中文的卡片（标题、摘要、分类全是中文），正是「列表里一半中文」的来源。
+ * 中文站不受影响（lang 为 zh 时调用方根本不会走这里）。
+ *
+ * ⚠️ 池内条目的分类字段是英文（category: Spatial Planning、region: Nationwide、
+ *    标签 Guangxi…）。凡是要拿它做分类判断的地方，都必须过 canonical() 折回中文
+ *    规范值（resourceGroup / getAreaFacets / isProvinceTag / matchArea 已内置）。
+ */
+export function englishPool(list: ContentItem[]): ContentItem[] {
+  return list
+    .filter((i) => hasEnglishContent(i.type, i.slug))
+    .map((i) => localizeItem(i, 'en'));
 }
 
 /** `type:slug` -> 该篇正文的 loader（供 loadBody 按篇拉取） */
@@ -571,18 +705,15 @@ export const isResourceViewOnly = (i: ContentItem): boolean =>
 // 注意：category 的语义是「专题栏目」（海平面模拟 / 历史地理 / 区域地理 / 地理基础），
 // 与 subject（学科方向）正交——不要把学科值塞进 category。
 const LEARN_CATEGORY_ORDER = ['海平面模拟', '历史地理', '区域地理', '地理基础'];
-export const getLearnCategories = (): string[] => {
-  const cats = Array.from(
-    new Set(
-      items
-        .filter((i) => i.type === 'learn')
-        .map((i) => i.category)
-        .filter(Boolean) as string[],
-    ),
-  );
+/** 知识库专题列表。传 pool 时按该池聚合（英文站传 englishPool 结果，值是英文专题名）。 */
+export const getLearnCategories = (pool?: ContentItem[]): string[] => {
+  const src = pool ?? items.filter((i) => i.type === 'learn');
+  // 池内取值原样聚合（英文池是 Sea Level Simulation / Historical Geography），
+  // chip 值必须与条目字段一致才能命中；仅排序时折回中文规范名查固定顺序。
+  const cats = Array.from(new Set(src.map((i) => i.category).filter(Boolean) as string[]));
   return cats.sort((a, b) => {
-    const ia = LEARN_CATEGORY_ORDER.indexOf(a);
-    const ib = LEARN_CATEGORY_ORDER.indexOf(b);
+    const ia = LEARN_CATEGORY_ORDER.indexOf(canonical(a));
+    const ib = LEARN_CATEGORY_ORDER.indexOf(canonical(b));
     if (ia === -1 && ib === -1) return a.localeCompare(b);
     if (ia === -1) return 1;
     if (ib === -1) return -1;
@@ -600,22 +731,31 @@ export const SUBJECT_META: Record<string, { desc: string; icon: string }> = {
   区域地理: { desc: '中国地理、世界地理、乡土地理——不同区域的特征与联系', icon: 'Map' },
   地理信息技术: { desc: 'GIS、遥感 RS、卫星定位——用技术丈量与认知地球', icon: 'Satellite' },
 };
-export const getLearnSubjects = () =>
-  LEARN_SUBJECTS.map((name) => ({
+/**
+ * 学科方向及其条数。传 pool 时按该池统计（英文站传 englishPool 结果）；
+ * 英文 subject 值（Human Geography…）先折回中文规范名再比对，
+ * 于是筛选 chip 的状态值始终是中文（显示走 localizeLabel 译成英文）。
+ */
+export const getLearnSubjects = (pool?: ContentItem[]) => {
+  const src = pool ?? items.filter((i) => i.type === 'learn');
+  return LEARN_SUBJECTS.map((name) => ({
     name,
     desc: SUBJECT_META[name]?.desc || '',
     icon: SUBJECT_META[name]?.icon || 'Globe',
-    count: items.filter((i) => i.type === 'learn' && i.subject === name).length,
+    count: src.filter((i) => canonical(i.subject) === name).length,
   }));
+};
 
 /**
  * 作品的真实子分类（category）聚合，用于 /works 页筛选。
  * 作品 category 是「互动地图 / 地理游戏 / 模拟实验 / 趣味测试」这类真实子类，
  * 不是恒定的板块名——写什么就筛什么，改 md 即生效。
  */
-export const getWorkCategories = (): { name: string; count: number }[] => {
+export const getWorkCategories = (pool?: ContentItem[]): { name: string; count: number }[] => {
   const map = new Map<string, number>();
-  for (const w of getWorks()) {
+  for (const w of pool ?? getWorks()) {
+    // 池内取值原样聚合（英文池就是 Simulations / Terrain Analysis），筛选与本池一致；
+    // 不做 canonical 折算，否则 chip 值（中文）与条目字段（英文）对不上。
     const c = w.category || '未分类';
     map.set(c, (map.get(c) || 0) + 1);
   }
@@ -629,9 +769,11 @@ export const getWorkCategories = (): { name: string; count: number }[] => {
  * 比 category（互动地图 / 地理游戏）更细：一条目可归多个主题，写什么就筛什么。
  * 排序：出现次数多的在前，同次数按中文拼音（localeCompare zh）稳定排列。
  */
-export const getWorkTopics = (type: 'map' | 'game'): { name: string; count: number }[] => {
+export const getWorkTopics = (type: 'map' | 'game', pool?: ContentItem[]): { name: string; count: number }[] => {
   const map = new Map<string, number>();
-  for (const w of getByType(type)) {
+  for (const w of pool ?? getByType(type)) {
+    // 池内取值原样聚合：英文池的主题就是英文（Administrative Divisions…），
+    // chip 值必须与条目字段一致，筛选才能命中。
     for (const t of w.topics || []) map.set(t, (map.get(t) || 0) + 1);
   }
   return Array.from(map.entries())
@@ -650,10 +792,12 @@ const SCOPE_ORDER = ['中国', '世界', '太空', '通用'];
  * 某一类（map / game）的「地域范围」聚合，用于第二道筛选。
  * scope 与 topics 正交——一个是「画的是什么主题」，一个是「画的是哪儿」。
  */
-export const getWorkScopes = (type: 'map' | 'game'): { name: string; count: number }[] => {
+export const getWorkScopes = (type: 'map' | 'game', pool?: ContentItem[]): { name: string; count: number }[] => {
   const map = new Map<string, number>();
-  for (const w of getByType(type)) {
-    if (w.scope) map.set(w.scope, (map.get(w.scope) || 0) + 1);
+  for (const w of pool ?? getByType(type)) {
+    // 英文 scope（China / World / Space / General）折回中文规范值，展示时再译回英文。
+    const s = canonical(w.scope);
+    if (s) map.set(s, (map.get(s) || 0) + 1);
   }
   return Array.from(map.entries())
     .map(([name, count]) => ({ name, count }))
@@ -670,16 +814,19 @@ export const getItem = (type: ContentType, slug: string): ContentItem | undefine
 
 // 同类型内的相关推荐（用于详情页内部互链，利于 SEO / AdSense）。
 // 优先返回同分类条目，不足时再用其他条目补齐。
-export const getRelated = (type: ContentType, slug: string, limit = 6): ContentItem[] => {
+export const getRelated = (type: ContentType, slug: string, limit = 6, pool?: ContentItem[]): ContentItem[] => {
   const current = getItem(type, slug);
-  const others = items.filter((i) => i.type === type && i.slug !== slug);
+  const others = (pool ?? items).filter((i) => i.type === type && i.slug !== slug);
   if (!current) return others.slice(0, limit);
-  const curTags = new Set(current.tags || []);
+  // 标签按中文规范值比较：英文条目的标签是英文（rivers），中文条目是中文（河流），
+  // 折回后「同义标签」也能互相加分，不会因为语言不同而永远零相关。
+  const curTags = new Set((current.tags || []).map(canonical));
+  const curCat = canonical(current.category);
   // 相关性打分：同分类权重高，标签重合越多越相关。
   const score = (i: ContentItem): number => {
     let s = 0;
-    if (i.category === current.category) s += 10;
-    for (const t of i.tags || []) if (curTags.has(t)) s += 1;
+    if (canonical(i.category) === curCat) s += 10;
+    for (const t of i.tags || []) if (curTags.has(canonical(t))) s += 1;
     return s;
   };
   return others
@@ -831,8 +978,9 @@ export const PROVINCE_ORDER = [
 
 const PROVINCE_SET = new Set<string>(PROVINCE_ORDER);
 
-/** 某个标签是否为省级行政区标签（用于标签栏剔除省份、区域轴识别省份） */
-export const isProvinceTag = (tag: string): boolean => PROVINCE_SET.has(tag);
+/** 某个标签是否为省级行政区标签（用于标签栏剔除省份、区域轴识别省份）。
+ *  英文站标签写的是 Guangxi / Inner Mongolia，先折回中文规范值再判。 */
+export const isProvinceTag = (tag: string): boolean => PROVINCE_SET.has(canonical(tag));
 
 // ===== 资料下载页的分类体系（2026-10-13 重构）=====
 // 设计原则：**顶层取共性，第二层才是个性**。
@@ -854,8 +1002,11 @@ export const DL_GROUP_LITERATURE = '文献资料';
 export const DL_GROUP_DATA = '地理数据';
 
 /** 顶层分类。显式 group 字段优先，缺省按 category 推导（数据类恒为「地理数据」，其余为「文献资料」）。 */
-export const resourceGroup = (i: ContentItem): string =>
-  i.group || (i.category === DL_GROUP_DATA ? DL_GROUP_DATA : DL_GROUP_LITERATURE);
+export const resourceGroup = (i: ContentItem): string => {
+  const g = canonical(i.group);
+  if (g === DL_GROUP_DATA || g === DL_GROUP_LITERATURE) return g;
+  return canonical(i.category) === DL_GROUP_DATA ? DL_GROUP_DATA : DL_GROUP_LITERATURE;
+};
 
 export const DL_GROUP_ORDER = [DL_GROUP_LITERATURE, DL_GROUP_DATA] as const;
 
@@ -868,8 +1019,9 @@ export const DL_GROUP_ORDER = [DL_GROUP_LITERATURE, DL_GROUP_DATA] as const;
 export const resourceDocType = (i: ContentItem): string => {
   const g = resourceGroup(i);
   if (g === DL_GROUP_DATA) return DL_GROUP_DATA;
-  if (i.category === '标准规范') return '标准规范';
-  if (i.category === '国土空间规划') return '规划文本';
+  const c = canonical(i.category);
+  if (c === '标准规范') return '标准规范';
+  if (c === '国土空间规划') return '规划文本';
   return '图书教材';
 };
 
@@ -881,8 +1033,9 @@ const DL_SUBJECT_ORDER = ['自然地理', '人文地理', '城市与区域', 'GI
 
 export const sortSubjects = (names: string[]): string[] =>
   [...names].sort((a, b) => {
-    const ia = DL_SUBJECT_ORDER.indexOf(a);
-    const ib = DL_SUBJECT_ORDER.indexOf(b);
+    // 英文池的学科是英文（Human Geography），先折回中文规范名再查固定顺序。
+    const ia = DL_SUBJECT_ORDER.indexOf(canonical(a));
+    const ib = DL_SUBJECT_ORDER.indexOf(canonical(b));
     if (ia === -1 && ib === -1) return a.localeCompare(b);
     if (ia === -1) return 1;
     if (ib === -1) return -1;
@@ -891,6 +1044,7 @@ export const sortSubjects = (names: string[]): string[] =>
 
 /** 标准规范的「级别」：按标准号前缀判定，缺号时回退到 slug 前缀。 */
 export const resourceStdLevel = (i: ContentItem): string => {
+  // 标准级别只看标准号 / slug，与语言无关，英文条目同样适用。
   const no = (i.standardNo || '').trim();
   const slug = i.slug || '';
   if (no.startsWith('GB/T') || slug.startsWith('gbt')) return '国家标准';
@@ -950,9 +1104,13 @@ export const getAreaFacets = (list: ContentItem[]): AreaFacet[] => {
   const world = new Map<string, number>();
   const china = new Map<string, number>();
   for (const it of list) {
-    if (it.region) world.set(it.region, (world.get(it.region) || 0) + 1);
+    // 中英两版都折回中文规范值：英文站的 region 是 Nationwide / International，
+    // 省份标签是 Guangxi / Inner Mongolia，不折回就会与世界组/中国组都对不上。
+    const region = canonical(it.region);
+    if (region) world.set(region, (world.get(region) || 0) + 1);
     for (const t of new Set(it.tags || [])) {
-      if (PROVINCE_SET.has(t)) china.set(t, (china.get(t) || 0) + 1);
+      const p = canonical(t);
+      if (PROVINCE_SET.has(p)) china.set(p, (china.get(p) || 0) + 1);
     }
   }
   const out: AreaFacet[] = [];
@@ -970,8 +1128,9 @@ export const getAreaFacets = (list: ContentItem[]): AreaFacet[] => {
 
 /** 区域筛选：`R:<region>` 匹配 region 字段，`P:<省>` 匹配省级标签。 */
 export const matchArea = (i: ContentItem, value: string): boolean => {
-  if (value.startsWith('R:')) return (i.region || '') === value.slice(2);
-  if (value.startsWith('P:')) return (i.tags || []).includes(value.slice(2));
+  // 轴值恒为中文规范值（R:国内 / P:广西），英文条目的英文值先折回再比。
+  if (value.startsWith('R:')) return canonical(i.region) === value.slice(2);
+  if (value.startsWith('P:')) return (i.tags || []).some((t) => canonical(t) === value.slice(2));
   return true;
 };
 

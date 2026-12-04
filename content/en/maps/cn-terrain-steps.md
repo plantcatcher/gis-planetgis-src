@@ -25,7 +25,7 @@ The computed result: the first step covers about 2.48 million km², the second a
 ## Features
 
 - **Three step surfaces colored by elevation**: purple, orange and green correspond to above 4,000 m, 1,000–2,000 m and below 500 m respectively — the color-block edges are the stair edges.
-- **Click any step for details**: clickable from the "三级阶梯" (three steps) list at upper left or the navigation bar at lower right; the map flies to that step, highlights its boundary, and the upper-right card shows its elevation range, share of national area, approximate area and representative landforms.
+- **Click any step for details**: clickable from the three steps list at upper left or the navigation bar at lower right; the map flies to that step, highlights its boundary, and the upper-right card shows its elevation range, share of national area, approximate area and representative landforms.
 - **Unselected steps dim**: only the selected step stays lit, making the contour differences between the three stairs obvious at a glance.
 - **Mountain ranges and boundary labels**: the eight boundary ranges — Kunlun, Altun, Qilian and Hengduan (the eastern edge of the first stair) plus Greater Khingan, Taihang, Wu and Xuefeng (the eastern edge of the second stair) — are labeled directly on the map, so why the boundary lies there is visible.
 - **Switch to satellite imagery for comparison**: change the basemap to satellite imagery and you can directly see how the step boundaries correspond to real mountain alignments — the lines basically hug the ridgelines.
@@ -39,10 +39,10 @@ The computed result: the first step covers about 2.48 million km², the second a
 
 ## How to Use
 
-1. Open the map — default is "全国总览" (national overview), all three stairs spread out together, color meaning level.
-2. To examine one step: click any entry in the left "三级阶梯" (three steps) list or the navigation bar at lower right; the map flies to that step.
+1. Open the map — default is national overview, all three stairs spread out together, color meaning level.
+2. To examine one step: click any entry in the left three steps list or the navigation bar at lower right; the map flies to that step.
 3. The upper-right detail card gives **elevation range, share of national area, approximate area, representative landforms**, plus one observation on why this step deserves attention.
-4. To see how boundaries relate to real terrain: switch "图层与底图" (layers & basemap) at lower left to **satellite imagery**, then turn on the third item on the left, **mountain ranges and boundary names**.
+4. To see how boundaries relate to real terrain: switch layers & basemap at lower left to **satellite imagery**, then turn on the third item on the left, **mountain ranges and boundary names**.
 5. For the big picture: click **全国总览** (national overview) at upper left to return to the full view and clear the selection.
 6. To cross-reference provinces: keep **省级行政区边界** (provincial boundaries) on in "layers & basemap".
 

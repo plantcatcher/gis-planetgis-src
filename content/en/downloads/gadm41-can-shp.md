@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/1bpguIwu8sNe03suanZLGow?pwd=tg2b
 downloadType: baidu
 panCode: tg2b
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-can-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 138.5 MB
 ---
 

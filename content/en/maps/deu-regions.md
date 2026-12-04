@@ -16,9 +16,9 @@ tags: Germany, administrative divisions, Bundesländer, federal states, populati
 
 A federal power in the heart of Europe: 16 federal states (Bundesländer), among which Berlin, Hamburg and Bremen are "city-states." This map spreads Germany's states on a single map: **click any state and a card pops up on the right** — its Chinese name, capital, population, area (computed geometrically) and division type.
 
-The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **人口 (population) / 面积 (area) / 类型 (type)**.
+The map body is built on **GADM 4.1** administrative boundaries, colored by **population** in graded shades by default; the top bar switches between **population / area / type**.
 
-Not satisfied with the first level? Check "行政区" (districts) in the lower left to expand **403 districts** — the administrative divisions below the states.
+Not satisfied with the first level? Check districts in the lower left to expand **403 districts** — the administrative divisions below the states.
 
 ## Features
 
@@ -45,10 +45,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any region floats its name and value.
-2. Click "人口 / 面积 / 类型" (population / area / type) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / type in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a state**: a card pops up on the right, the map zooms to that unit's extent and rings it with color. Capital, population, area and type are right in the card.
-4. To see below the first level: check "行政区" (districts) in the lower left; once the boundaries appear, click any unit to see which state it belongs to.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see below the first level: check districts in the lower left; once the boundaries appear, click any unit to see which state it belongs to.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

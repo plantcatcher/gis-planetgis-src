@@ -14,7 +14,7 @@ keywordAliases: 西班牙行政区划, 西班牙SHP, 西班牙行政区shp
 code: NSH-GIS-024
 download: https://downloads.planetgis.cn/GIS/gadm41_ESP_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-esp-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 11.8 MB
 ---
 

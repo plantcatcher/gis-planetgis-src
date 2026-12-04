@@ -8,11 +8,11 @@ import HotBadge from '@/components/common/HotBadge';
 import LanguageSwitcher from '@/components/common/LanguageSwitcher';
 import { useLearningData } from '@/hooks/useLearning';
 import { computeStreak } from '@/services/learningService';
-import { useT } from '@/i18n/LocaleContext';
+import { useI18n } from '@/i18n/LocaleContext';
 
 const Navbar = () => {
   const location = useLocation();
-  const t = useT();
+  const { t, lang } = useI18n();
 
   // 导航文案随语言走，所以数组必须在组件内构造（不能在模块级写死中文）。
   // 路径保持语言无关：英文站由 Router 的 /en basename 自动补前缀。
@@ -27,10 +27,12 @@ const Navbar = () => {
   ];
 
   // 收敛进「更多」下拉：子站导航 / 关于我们 / 动态与规划
+  // 英文站不挂「动态与规划」：content/changelog.md 只有中文维护，/en/changelog
+  // 会是一整页中文（英文首页也已隐藏该版块），入口一并撤掉，免得把英文读者带进中文页。
   const moreLinks: { name: string; path: string }[] = [
     { name: t('nav.subdomains'), path: '/subdomains' },
     { name: t('nav.about'), path: '/about' },
-    { name: t('nav.changelog'), path: '/changelog' },
+    ...(lang === 'en' ? [] : [{ name: t('nav.changelog'), path: '/changelog' }]),
   ];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);

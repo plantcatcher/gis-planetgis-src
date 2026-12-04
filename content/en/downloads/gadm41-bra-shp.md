@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/1DTtPqQx1NGRDMxd-K3fSNA?pwd=tc3s
 downloadType: baidu
 panCode: tc3s
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-bra-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 212.6 MB
 ---
 

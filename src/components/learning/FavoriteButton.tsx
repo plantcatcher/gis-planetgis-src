@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Star } from 'lucide-react';
 import { useLearningData } from '@/hooks/useLearning';
 import { toggleFavorite, isFavorite } from '@/services/learningService';
+import { useI18n } from '@/i18n/LocaleContext';
 
 interface Props {
   /** 内容唯一键 */
@@ -15,6 +16,7 @@ interface Props {
  * 订阅 useLearningData 以在「收藏/取消」后立刻反映状态。
  */
 const FavoriteButton: React.FC<Props> = ({ contentKey, variant = 'detail' }) => {
+  const { t } = useI18n();
   // 首屏必须与 SSG 预渲染一致：未登录、无本地数据时一律显示「未收藏」，
   // 真实状态在客户端挂载后由 useEffect 校正，避免 hydration mismatch。
   const [mounted, setMounted] = useState(false);
@@ -34,7 +36,7 @@ const FavoriteButton: React.FC<Props> = ({ contentKey, variant = 'detail' }) => 
       <button
         type="button"
         onClick={onClick}
-        aria-label={fav ? '取消收藏' : '收藏'}
+        aria-label={fav ? t('detail.unfavorite') : t('detail.favorite')}
         aria-pressed={fav}
         className={`inline-flex items-center justify-center rounded-full p-2 transition-colors ${
           fav
@@ -59,7 +61,7 @@ const FavoriteButton: React.FC<Props> = ({ contentKey, variant = 'detail' }) => 
       }`}
     >
       <Star className="w-4 h-4" fill={fav ? 'currentColor' : 'none'} />
-      {fav ? '已收藏' : '收藏'}
+      {fav ? t('detail.favorited') : t('detail.favorite')}
     </button>
   );
 };

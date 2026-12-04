@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  // 英文站（iframe 带 ?lang=en，共享运行时已置 __mapI18nOn）走数据里的 *_en 字段。
+  // 为什么在 JS 里分支而不是全靠 map-i18n 词典：盆地名称与弹窗正文是 fetch 来的
+  // 数据、并且会被 updateCount / shortArea 等函数拼接，逐条塞进精确词典既庞大
+  // 又容易漏；数据层自带英文（basins.json 的 name_en / area_en / …）最稳。
+  function isEN() { return window.__mapI18nOn === true; }
+  function tx(p, key) { return (isEN() && p[key + "_en"]) || p[key]; }
+
   // 高德免 key 瓦片（GCJ-02，带 CORS），subdomain 01~04 负载均衡
   function amapTiles(styleId) {
     return ["01", "02", "03", "04"].map(function (s) {
@@ -96,7 +103,7 @@
       html += '<div class="lbl' + (pp.big4 ? "" : " small-basin") + '"' +
         ' data-id="' + pp.id + '" data-big="' + (pp.big4 ? "1" : "0") + '"' +
         ' style="left:' + it.x + "px;top:" + it.y + 'px">' +
-        '<i class="dot" style="background:' + pp.color + '"></i>' + esc(pp.name) + "</div>";
+        '<i class="dot" style="background:' + pp.color + '"></i>' + esc(tx(pp, "name")) + "</div>";
     }
     labelsEl.innerHTML = html;
     deoverlapLabels();
@@ -151,17 +158,18 @@
     return '<tr><td class="k">' + k + "</td><td>" + v + "</td></tr>";
   }
   function popupHTML(p) {
+    var EN = isEN();
     var rows = "";
-    rows += row("位　置", esc(p.location));
-    rows += row("类　型", esc(p.type));
-    rows += row("面　积", esc(p.area));
-    rows += row("海　拔", esc(p.elevation));
-    rows += row("特　征", esc(p.feature));
+    rows += row(EN ? "Location" : "位　置", esc(tx(p, "location")));
+    rows += row(EN ? "Type" : "类　型", esc(tx(p, "type")));
+    rows += row(EN ? "Area" : "面　积", esc(tx(p, "area")));
+    rows += row(EN ? "Elevation" : "海　拔", esc(tx(p, "elevation")));
+    rows += row(EN ? "Features" : "特　征", esc(tx(p, "feature")));
     return '<div class="pop">' +
-      "<h3>" + esc(p.name) + '<span class="lv ' + (p.big4 ? "big4" : "other") + '">' +
-      (p.big4 ? "四大盆地" : "主要盆地") + "</span></h3>" +
+      "<h3>" + esc(tx(p, "name")) + '<span class="lv ' + (p.big4 ? "big4" : "other") + '">' +
+      (p.big4 ? (EN ? "Big Four" : "四大盆地") : (EN ? "Major Basin" : "主要盆地")) + "</span></h3>" +
       '<table class="kv">' + rows + "</table>" +
-      '<div class="fact"><b>盘点亮点</b>　' + esc(p.fact) + "</div>" +
+      '<div class="fact"><b>' + (EN ? "Highlight" : "盘点亮点") + '</b>　' + esc(tx(p, "fact")) + "</div>" +
       "</div>";
   }
 
@@ -243,9 +251,9 @@
       var p = f.properties;
       return '<li data-id="' + p.id + '">' +
         '<i class="cdot" style="background:' + p.color + '"></i>' +
-        '<span class="bname">' + esc(p.name) + "</span>" +
-        (p.big4 ? '<span class="b4">四大</span>' : "") +
-        '<span class="barea">' + esc(shortArea(p.area)) + "</span>" +
+        '<span class="bname">' + esc(tx(p, "name")) + "</span>" +
+        (p.big4 ? '<span class="b4">' + (isEN() ? "Big 4" : "四大") + "</span>" : "") +
+        '<span class="barea">' + esc(shortArea(p)) + "</span>" +
         "</li>";
     }
     var big = [], other = [];
@@ -257,7 +265,10 @@
     updateCount();
   }
   // 列表右侧的面积简写：取「约 X 万 km²」的数字部分，带状/串珠状的原文太长则截短
-  function shortArea(area) {
+  // 英文走数据里预生成好的 area_short_en（短单位与千分位已按英文习惯排好）
+  function shortArea(p) {
+    if (isEN()) return p.area_short_en || p.area;
+    var area = p.area;
     var m = /约 ([\d.]+) 万/.exec(area);
     if (m) return m[1] + " 万km²";
     return area.length > 8 ? area.slice(0, 8) + "…" : area;
@@ -355,8 +366,10 @@
   // 计数
   function updateCount() {
     var n4 = allBasins.filter(function (f) { return f.properties.big4; }).length;
-    document.getElementById("cnt").textContent =
-      "共 " + allBasins.length + " 个盆地（四大盆地 " + n4 + " · 其他主要盆地 " + (allBasins.length - n4) + "）";
+    var n = allBasins.length;
+    document.getElementById("cnt").textContent = isEN()
+      ? n + " basins in total (" + n4 + " Big Four · " + (n - n4) + " other major basins)"
+      : "共 " + n + " 个盆地（四大盆地 " + n4 + " · 其他主要盆地 " + (n - n4) + "）";
   }
 
   // ---------- 启动 ----------

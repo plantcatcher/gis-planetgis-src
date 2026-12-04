@@ -14,7 +14,7 @@ keywordAliases: 蒙古行政区划, 蒙古SHP, 蒙古国行政区shp
 code: NSH-GIS-028
 download: https://downloads.planetgis.cn/GIS/gadm41_MNG_shp.zip
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-mng-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 0.49 MB
 ---
 

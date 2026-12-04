@@ -16,7 +16,7 @@ download: https://pan.baidu.com/s/1j-CHL6HKS29zGZ9_VF6gzw?pwd=fqfy
 downloadType: baidu
 panCode: fqfy
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-gadm41-nzl-shp-cover.jpg
-format: SHP（ZIP 压缩包）
+format: SHP (ZIP archive)
 size: 43.0 MB
 ---
 

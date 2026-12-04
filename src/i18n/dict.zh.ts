@@ -534,6 +534,12 @@ export const zh = {
   'detail.type.learn': '地理知识库',
   'detail.type.resource': '资料下载',
   'detail.minRead': '{n} 分钟阅读',
+  'detail.views': '次浏览',
+  'detail.favorite': '收藏',
+  'detail.favorited': '已收藏',
+  'detail.unfavorite': '取消收藏',
+  'detail.share': '分享',
+  'detail.copied': '链接已复制',
   // 右侧「词条信息」面板的标签。互动地图另有坐标系 / 底图 / 数据规模三行，
   // 取值来自 src/data/vizmaps.json（内容数据），标签属于界面文案，故放词典。
   'detail.info.title': '词条信息',
@@ -667,6 +673,15 @@ export const zh = {
   // ===== 标准演进时间线 =====
   'timeline.current': '当前页',
   'timeline.view': '查看该标准详情页',
+  'timeline.status.current': '现行',
+  'timeline.status.old': '旧版',
+  'timeline.status.withdrawn': '已废止',
+
+  // ===== 文末赞赏引导 =====
+  'reward.title': '觉得这篇文章有用？请作者喝杯咖啡',
+  'reward.desc': '星球小捕手维护网站运行需要持续的成本投入，你的赞赏是免费地理科普能一直更新下去的直接动力。',
+  'reward.qrAlt': '微信赞赏码',
+  'reward.howto': '打开微信 → 扫一扫，即可赞赏',
 
   // ===== 我的学习 =====
   'my.game.geoquiz': '卫星之眼 · 猜城市',

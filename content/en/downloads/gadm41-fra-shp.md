@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM法国
 keywordAliases: 法国行政区划,法国行政区shp,法国SHP
 code: NSH-GIS-047
-format: SHP（ZIP 压缩包）
-size: 14.4 MB（14,410,397 字节）
+format: SHP (ZIP archive)
+size: 14.4 MB (14,410,397 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-fra-shp-cover.jpg
 ---
 

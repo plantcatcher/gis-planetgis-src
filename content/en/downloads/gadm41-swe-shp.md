@@ -14,8 +14,8 @@ downloadType: direct
 trigger: GADM瑞典
 keywordAliases: 瑞典行政区划,瑞典行政区shp,瑞典SHP
 code: NSH-GIS-053
-format: SHP（ZIP 压缩包）
-size: 7.1 MB（7,145,080 字节）
+format: SHP (ZIP archive)
+size: 7.1 MB (7,145,080 bytes)
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-13-gadm41-swe-shp-cover.jpg
 ---
 

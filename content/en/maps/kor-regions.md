@@ -18,13 +18,13 @@ South Korea's administrative divisions are a duel of "capital region vs the rest
 
 This map spreads South Korea's province-level divisions on a single map: **click any province-level unit and a card pops up on the right** — Chinese translation, Korean name with hanja original, type, administrative center, population, area and a one-line highlight.
 
-The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades by default — a teal scale echoing the peninsula's mountains and seas. The top bar switches between **人口 (population) / 面积 (area) / 圈域 (region)** — pick "region" for categorical coloring by the six macro-regions of the capital region, Chungcheong, Honam, Yeongnam, Gangwon and Jeju, laying out the main axis of Korean political geography at a glance.
+The map body is built on GADM 4.1 administrative boundaries, colored by **population** in graded shades by default — a teal scale echoing the peninsula's mountains and seas. The top bar switches between **population / area / region** — pick "region" for categorical coloring by the six macro-regions of the capital region, Chungcheong, Honam, Yeongnam, Gangwon and Jeju, laying out the main axis of Korean political geography at a glance.
 
-Not satisfied with the province level? Check "市 / 郡 / 区" (cities / counties / districts) in the lower left to expand **229 si/gun/gu** — the most basic boundaries.
+Not satisfied with the province level? Check cities / counties / districts in the lower left to expand **229 si/gun/gu** — the most basic boundaries.
 
 ## Features
 
-- **Three metrics, switchable coloring**: population and area use log-scale teal shading; pick "圈域" (region) for categorical coloring by the six macro-regions.
+- **Three metrics, switchable coloring**: population and area use log-scale teal shading; pick region for categorical coloring by the six macro-regions.
 - **Click a unit, get its card**: the selected block turns transparent to reveal the basemap, ringed by a colored outline.
 - **Korean names with hanja**: the detail card gives the Korean name and hanja original (NL_NAME_1) directly, e.g. "대구광역시 | 大邱廣域市" (Daegu Metropolitan City).
 - **Three basemaps**: Esri satellite imagery (default, dimmed) / terrain hillshade / dark no-basemap.
@@ -48,10 +48,10 @@ Boundaries are WGS84 longitude-latitude in Shapefile format, ready to open in QG
 ## How to Use
 
 1. Open the map — default is **population** coloring over the satellite basemap. Hovering any unit floats its name, population and administrative center.
-2. Click "人口 / 面积 / 圈域" (population / area / region) in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
+2. Click population / area / region in the top bar to switch the statistic; read the exact magnitudes behind the colors in the lower-right legend.
 3. **Click a unit**: a card pops up on the right, the map zooms to that unit's extent and rings it with color.
-4. To see the most basic administration: check "市 / 郡 / 区" in the lower left; once the boundaries appear, click any unit to see which province-level unit governs it.
-5. To see data without imagery: switch the basemap to "深色" (dark).
+4. To see the most basic administration: check "cities / counties / districts" in the lower left; once the boundaries appear, click any unit to see which province-level unit governs it.
+5. To see data without imagery: switch the basemap to dark.
 6. To clear the selection: click the close button at the card's upper right, or click blank space on the map.
 
 ## FAQ

@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, localizeItem, localizedView, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, localizedView, englishPool, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
 import LearningTracker from '@/components/learning/LearningTracker';
@@ -13,6 +13,7 @@ import RewardCallout from '@/components/common/RewardCallout';
 import InlineSlot from '@/components/common/InlineSlot';
 import { useJsonLd, localizeCanonical, AUTHOR } from '@/lib/seo';
 import { useI18n, type LocaleValue } from '@/i18n/LocaleContext';
+import { localizeLabel } from '@/i18n/labels';
 import { HTML_LANG } from '@/i18n/config';
 import { useImageLightbox, ImageLightbox } from '@/components/common/ImageLightbox';
 import { useContentBody } from '@/hooks/useContentBody';
@@ -135,6 +136,7 @@ const SeriesFooterBlock: React.FC<{
   /** 详情页所在路由前缀，取自 BASE_PATH：map→maps、game→games、tool→tools、work→works */
   base: string;
 }> = ({ cfg, item, siblings, prev, next, base }) => {
+  const { lang } = useI18n();
   // 相关推荐按「主题 → 地域范围 → 标签 → 标题词面」的相关度打分排序，
   // 不再取同系列前 N 个（那样每页推荐几乎一样）。
   const others = getRelatedInBoard(item, siblings, 4);
@@ -159,7 +161,7 @@ const SeriesFooterBlock: React.FC<{
                   </Link>
                   {r.topics && r.topics[0] && (
                     <span className="ml-2 px-1.5 py-0.5 rounded text-[11px] bg-muted text-muted-foreground align-middle">
-                      {r.topics[0]}
+                      {localizeLabel(r.topics[0], lang)}
                     </span>
                   )}
                   {r.summary && (
@@ -365,11 +367,13 @@ export default function ContentDetail({ type }: Props) {
 
   const label = t(`detail.type.${type}` as const);
   const contentKey = buildContentKey(type, item.slug);
-  const related = getRelated(type, item.slug, 6);
+  // 英文站的相关推荐 / 参见 / 同板块翻页都只在英文池里挑，卡片已是英文视图。
+  const enPool = lang === 'en' ? englishPool(getByType(type)) : undefined;
+  const related = getRelated(type, item.slug, 6, enPool).map((r) => localizedView(r, lang).view);
   const toc = type === 'article' || type === 'learn' ? extractHeadings(body) : [];
   const showAds = type === 'article' || type === 'learn' || type === 'map';
   const infobox = buildInfobox(item, t, lang);
-  const seeAlso = getSeeAlso(item, 5);
+  const seeAlso = getSeeAlso(item, 5, enPool);
   const readingTime = type === 'article' || type === 'learn' ? getReadingTime(item) : 0;
   const wordCount = type === 'article' || type === 'learn' ? getWordCount(item) : 0;
 
@@ -377,7 +381,10 @@ export default function ContentDetail({ type }: Props) {
   // 哪些 type 有 footer 由 BOARD_TYPES 决定，同板块数据与上一个/下一个按各自 order 排序。
   const boardKey = BOARD_TYPES.has(type) ? (type as BoardType) : null;
   const boardCfg = boardKey ? buildSeriesCfg(t, boardKey) : null;
-  const boardSiblings = boardKey ? getByType(boardKey) : [];
+  // 板块内条目同样按当前语言取展示视图（英文站有英文版就用英文标题/摘要）
+  const boardSiblings = boardKey
+    ? (lang === 'en' ? englishPool(getByType(boardKey)) : getByType(boardKey)).map((b) => localizedView(b, lang).view)
+    : [];
   const boardIdx = boardKey ? boardSiblings.findIndex((s) => s.slug === item.slug) : -1;
   const boardPrev = boardIdx > 0 ? boardSiblings[boardIdx - 1] : undefined;
   const boardNext =
@@ -387,8 +394,14 @@ export default function ContentDetail({ type }: Props) {
   // 系列作品正文中，把「打开/全部」入口卡插在「介绍」与「功能特点」两个小节之间。
   // 部分作品正文没有「功能特点」小节（如奥斯卡最佳外语片图），此时退到第一个 H2，
   // 让入口卡仍落在介绍段之后的正文开头，而不是沉到全文末尾。
-  const splitMark = '\n## 功能特点';
-  let splitAt = body.indexOf(splitMark);
+  // 中英正文的小节标题不同（功能特点 / Features），两套标记都试；
+  // 都没有时退到第一个 H2，保证入口卡仍落在介绍段之后。
+  const splitMarks = lang === 'en' ? ['\n## Features', '\n## What It Is'] : ['\n## 功能特点'];
+  let splitAt = -1;
+  for (const mark of splitMarks) {
+    splitAt = body.indexOf(mark);
+    if (splitAt >= 0) break;
+  }
   if (splitAt < 0) splitAt = body.indexOf('\n## ');
   const bodyBefore = splitAt >= 0 ? body.slice(0, splitAt) : body;
   const bodyAfter = splitAt >= 0 ? body.slice(splitAt) : '';
@@ -461,7 +474,7 @@ export default function ContentDetail({ type }: Props) {
             <><span className="opacity-40">·</span><span>{t('detail.minRead', { n: readingTime })}</span><span className="opacity-40">·</span><span>{t('card.chars', { n: wordCount })}</span></>
           )}
           <span className="opacity-40">·</span>
-          <PageViewCount className="inline-flex items-center gap-1" />
+          <PageViewCount className="inline-flex items-center gap-1" label={t('detail.views')} />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <FavoriteButton contentKey={contentKey} variant="detail" />
