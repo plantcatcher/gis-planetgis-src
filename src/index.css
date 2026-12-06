@@ -334,6 +334,11 @@ h1, h2, h3, .font-serif {
   content: "—";
   color: hsl(var(--muted-foreground) / 0.6);
 }
+/* 速查表的「搜索别名」隐藏文本（如日本邮编页的无连字符号段 10000 藏在 100-00 旁）：
+   视觉不占位但保留在 DOM，让 TableSearch 的子串筛选和提取工具都能命中。 */
+.md-body .search-alias {
+  display: none;
+}
 
 /* ============================================================
    装饰性文字 CSS 化：分隔符 / 标签前缀 / HOT 徽标。

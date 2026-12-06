@@ -429,6 +429,7 @@ ISO 3166-2 是各国**一级行政区**的代码，格式为「国家二字母-�
 - [全国电话区号表](/learn/china-telephone-area-codes)
 - [全球手机国家区号表](/learn/world-phone-country-codes)
 - [全国邮政编码表](/learn/china-postal-codes)
+- [日本邮政编码表](/learn/japan-postal-codes)
 - [全国机场三字码 / 四字码](/learn/china-airport-codes)
 - [中国常用坐标系 EPSG 代码](/learn/china-epsg-codes)
 - [高斯-克吕格分带带号对照](/learn/gauss-kruger-zone-table)

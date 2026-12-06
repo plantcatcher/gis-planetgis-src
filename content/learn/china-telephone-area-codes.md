@@ -872,6 +872,7 @@ tableSearchPlaceholder: 输入区号或城市名，如 0755 / 深圳
 - [34 个省级行政区一览](/learn/china-provinces-overview)
 - [全国车牌代码对照表](/learn/china-license-plate-codes)
 - [全国邮政编码表](/learn/china-postal-codes)
+- [日本邮政编码表](/learn/japan-postal-codes)
 - [全国机场三字码 / 四字码](/learn/china-airport-codes)
 - [世界国家和地区代码（ISO 3166）](/learn/iso-3166-country-codes)
 - [全球手机国家区号表](/learn/world-phone-country-codes)

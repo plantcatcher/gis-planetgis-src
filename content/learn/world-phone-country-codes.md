@@ -328,6 +328,7 @@ ITU 把全球号码规划成九个编号区，**区号首位数字就是编号�
 - [全国电话区号表](/learn/china-telephone-area-codes)
 - [全国电话区号互动地图](/maps/china-telephone-codes)
 - [全国邮政编码表](/learn/china-postal-codes)
+- [日本邮政编码表](/learn/japan-postal-codes)
 - [行政区划代码全表](/learn/china-admin-division-codes)
 - [身份证前六位地区码对照](/learn/id-card-region-codes)
 - [34 个省级行政区一览](/learn/china-provinces-overview)

@@ -486,6 +486,7 @@ tableSearchPlaceholder: 输入三字码 / 四字码或机场名，如 SZX / ZGSZ
 - [全国车牌代码对照表](/learn/china-license-plate-codes)
 - [全国电话区号表](/learn/china-telephone-area-codes)
 - [全国邮政编码表](/learn/china-postal-codes)
+- [日本邮政编码表](/learn/japan-postal-codes)
 - [世界国家和地区代码（ISO 3166）](/learn/iso-3166-country-codes)
 - [中国常用坐标系 EPSG 代码](/learn/china-epsg-codes)
 - [高斯-克吕格分带带号对照](/learn/gauss-kruger-zone-table)

@@ -1064,6 +1064,7 @@ tableSearchPlaceholder: 输入车牌代号或城市名，如 粤B / 苏州
 - [34 个省级行政区一览](/learn/china-provinces-overview)
 - [全国电话区号表](/learn/china-telephone-area-codes)
 - [全国邮政编码表](/learn/china-postal-codes)
+- [日本邮政编码表](/learn/japan-postal-codes)
 - [全国机场三字码 / 四字码](/learn/china-airport-codes)
 - [世界国家和地区代码（ISO 3166）](/learn/iso-3166-country-codes)
 - [中国常用坐标系 EPSG 代码](/learn/china-epsg-codes)
