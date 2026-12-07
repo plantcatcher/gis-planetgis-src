@@ -148,6 +148,7 @@
 /en/maps/irq-regions/full  /maps/irq-regions/full  301
 /en/maps/isr-regions/full  /maps/isr-regions/full  301
 /en/maps/ita-regions/full  /maps/ita-regions/full  301
+/en/maps/japan-postal-codes/full  /maps/japan-postal-codes/full  301
 /en/maps/japan-quakes/full  /maps/japan-quakes/full  301
 /en/maps/japan-rivers/full  /maps/japan-rivers/full  301
 /en/maps/jor-regions/full  /maps/jor-regions/full  301
@@ -424,6 +425,7 @@
 /en/maps/irq-regions  /maps/irq-regions  301
 /en/maps/isr-regions  /maps/isr-regions  301
 /en/maps/ita-regions  /maps/ita-regions  301
+/en/maps/japan-postal-codes  /maps/japan-postal-codes  301
 /en/maps/japan-quakes  /maps/japan-quakes  301
 /en/maps/japan-rivers  /maps/japan-rivers  301
 /en/maps/jor-regions  /maps/jor-regions  301
@@ -827,6 +829,7 @@
 /en/maps/irq-regions/*  /maps/irq-regions/:splat  301
 /en/maps/isr-regions/*  /maps/isr-regions/:splat  301
 /en/maps/ita-regions/*  /maps/ita-regions/:splat  301
+/en/maps/japan-postal-codes/*  /maps/japan-postal-codes/:splat  301
 /en/maps/japan-quakes/*  /maps/japan-quakes/:splat  301
 /en/maps/japan-rivers/*  /maps/japan-rivers/:splat  301
 /en/maps/jor-regions/*  /maps/jor-regions/:splat  301

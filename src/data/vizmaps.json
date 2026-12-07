@@ -3759,6 +3759,29 @@
     ]
   },
   {
+    "slug": "japan-postal-codes",
+    "entry": "/maps/japan-postal-codes/index.html",
+    "bbox": [126.5, 25.5, 146.5, 46.0],
+    "crs": "WGS84（与天地图底图同源，无偏移）——47 都道府县多边形复用 japan-rivers WGS84 边界；邮编来自日本邮政官方 UTF-8 全表（2026-11 版）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "日本邮政官方 郵便番号データ UTF-8 版（2026 年 11 月），124531 条町域记录 / 120725 个 7 位邮编 / 47 都道府县 / 1892 市区町村 / 948 个前三位邮区。着色为八大地理分区，不代表邮编号段。按都道府县聚合，市区町村与邮编段见详情卡。与速查页 /learn/japan-postal-codes 双向互链。",
+    "updated": "2026-12-07",
+    "data": [
+      {
+        "file": "maps/japan-postal-codes/data/pref.geojson",
+        "features": 47,
+        "unit": "都道府县多边形",
+        "desc": "47 个单元，属性含 code、日文名、中文名、罗马音、地区、邮编数(n)、市区町村数、前三位邮区数、代表邮编、邮编串(zips 逗号分隔)、前两位号段分布(seg2)"
+      },
+      {
+        "file": "maps/japan-postal-codes/data/munis.json",
+        "features": 1892,
+        "unit": "市区町村索引",
+        "desc": "1892 条市区町村，属性含所属县代码、地方公共团体代码、日文名、邮编数、号段数、代表邮编与全部邮编串；供即时搜索与详情卡分组"
+      }
+    ]
+  },
+  {
     "slug": "cn-telecom",
     "entry": "/maps/cn-telecom/index.html",
     "bbox": [73.0, 17.0, 136.0, 54.5],
