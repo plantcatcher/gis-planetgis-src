@@ -3782,6 +3782,110 @@
     ]
   },
   {
+    "slug": "us-zip-codes",
+    "entry": "/maps/us-zip-codes/index.html",
+    "bbox": [-125.0, 24.5, -66.0, 50.0],
+    "crs": "WGS84（与天地图底图同源，无偏移）——州级多边形复用 usa-regions WGS84 边界；ZIP 来自开源美国 ZIP 全表（含州、城市、县、代表点坐标），阿拉斯加跨 180° 的阿留申群岛已折回西经",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 5° 经纬网格",
+    "source": "开源美国 ZIP 全表（GitHub millbj92/US-Zip-Codes-JSON，MIT，底层 The Zip Code Database Project），快照 2026-12-07：42741 条记录，其中 50 州 + 哥伦比亚特区 41977 个 5 位 ZIP / 29977 个城市 / 910 个前三位号段；另 11 个海外领地与军事邮件代码（AA/AE/AP/AS/FM/GU/MH/MP/PR/PW/VI）共 764 个 ZIP 单列说明，不画进州界图。着色为 Census 九大分区，不代表 ZIP 号段。与速查页 /learn/us-zip-codes 双向互链。",
+    "updated": "2026-12-07",
+    "data": [
+      {
+        "file": "maps/us-zip-codes/data/states.geojson",
+        "features": 51,
+        "unit": "州与特区多边形",
+        "desc": "51 个单元，属性含 code（USPS 州缩写）、中文名、英文名、Census 分区、ZIP 数(n)、城市数、号段数、代表 ZIP（州府城市最小码）、ZIP 串(zips)、前两位号段分布(seg2)"
+      },
+      {
+        "file": "maps/us-zip-codes/data/munis.json",
+        "features": 29977,
+        "unit": "城市索引",
+        "desc": "29977 条城市，属性含所属州、城市名、ZIP 数、号段数、代表 ZIP 与全部 ZIP 串；供即时搜索与详情卡分组"
+      }
+    ]
+  },
+  {
+    "slug": "uk-postcodes",
+    "entry": "/maps/uk-postcodes/index.html",
+    "bbox": [-8.61, 49.88, 1.76, 60.64],
+    "crs": "WGS84（与天地图底图同源，无偏移）——国界复用 uk-regions WGS84 多边形；postcode 代表点由 ONSPD 经 OpenCageData 转为 WGS84 经纬度",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "ONSPD 2025 年 11 月版（Open Government Licence v3），由 OpenCageData 转为 postcode,lat,lon 三列，快照 2026-12-07：1779666 个 postcode / 121 个邮政区（postal area）/ 2953 个外向码（outward code）。邮政区边界由各区中心点生成 Voronoi 图后裁剪到英国国界，是近似示意，不是真实投递范围或行政界；七大分组为便于浏览的编辑分组，非官方统计口径。与速查页 /learn/uk-postcodes 双向互链。",
+    "updated": "2026-12-07",
+    "data": [
+      {
+        "file": "maps/uk-postcodes/data/areas.geojson",
+        "features": 121,
+        "unit": "邮政区近似多边形",
+        "desc": "121 个单元，属性含 code（邮政区字母缩写）、中文地名、英文名、浏览分组、postcode 数(n)、外向码数、代表邮编(center)、前 30 个外向码分布(seg2)"
+      },
+      {
+        "file": "maps/uk-postcodes/data/districts.json",
+        "features": 2953,
+        "unit": "外向码索引",
+        "desc": "2953 条外向码，属性含所属邮政区、外向码、postcode 数、代表点经纬度、代表邮编与城市名；供即时搜索与详情卡分组"
+      }
+    ]
+  },
+  {
+    "slug": "de-postal-codes",
+    "entry": "/maps/de-postal-codes/index.html",
+    "bbox": [5.87, 47.27, 15.04, 55.06],
+    "crs": "WGS84（与天地图底图同源，无偏移）——16 州边界复用 deu-regions WGS84 多边形；PLZ 代表点为 GeoNames 派生 WGS84 经纬度",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames 派生德语区邮编表（CC BY 4.0），快照 2026-12-07：8320 个州内 PLZ / 14235 个地名 / 96 个两位邮政区（Leitregion）。5 位纯数字 PLZ 的前两位是邮政区，不贴行政界；16 州边界为真实行政界，四大分组为便于浏览的编辑分组，非官方统计口径。与速查页 /learn/de-postal-codes 双向互链。",
+    "updated": "2026-12-07",
+    "data": [
+      {
+        "file": "maps/de-postal-codes/data/areas.geojson",
+        "features": 16,
+        "unit": "联邦州行政边界",
+        "desc": "16 个联邦州，属性含 code（州缩写）、中文/德文州名、浏览分组、PLZ 数(n)、地名数、两位区数、代表 PLZ(center)、各区号 PLZ 数(seg2)"
+      },
+      {
+        "file": "maps/de-postal-codes/data/districts.json",
+        "features": 14235,
+        "unit": "城市 / 地名索引",
+        "desc": "14235 条地名，属性含所属州、地名、PLZ 数、代表 PLZ、所属两位区号与部分 PLZ 串；供即时搜索与详情卡分组"
+      },
+      {
+        "file": "maps/de-postal-codes/data/zip-index.json",
+        "features": 8308,
+        "unit": "5 位 PLZ → 州代码映射",
+        "desc": "8308 个唯一 PLZ 到州代码的映射，供前端精确搜索定位"
+      }
+    ]
+  },
+  {
+    "slug": "ca-postal-codes",
+    "entry": "/maps/ca-postal-codes/index.html",
+    "bbox": [-141.0, 41.0, -52.0, 83.5],
+    "crs": "WGS84（与天地图底图同源，无偏移）——13 省与地区边界复用 can-regions WGS84 多边形（魁北克 iso CA-NA 纠正为 QC）；postal code 代表点为 GeoNames WGS84 经纬度",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 10° 经纬网格",
+    "source": "GeoNames CA_full（CC BY 4.0），快照 2026-12-07：899779 个唯一 6 位 postal code / 7324 个地名 / 1665 个 FSA。6 位 A1A 1A1 前三位是 FSA，大致贴省界但可能跨省；13 省与地区边界为真实行政界，四大分组为便于浏览的编辑分组，非官方统计口径。与速查页 /learn/ca-postal-codes 双向互链。",
+    "updated": "2026-12-07",
+    "data": [
+      {
+        "file": "maps/ca-postal-codes/data/areas.geojson",
+        "features": 13,
+        "unit": "省与地区行政边界",
+        "desc": "13 个省与地区，属性含 code（省缩写）、中文/英文省名、浏览分组、postal code 数(n)、地名数、FSA 数、代表 FSA(center)、各 FSA 的 postal code 数(seg2)"
+      },
+      {
+        "file": "maps/ca-postal-codes/data/districts.json",
+        "features": 7324,
+        "unit": "城市 / 地名索引",
+        "desc": "7324 条地名，属性含所属省、地名、FSA 数、代表 FSA、所属 FSA 串；供即时搜索与详情卡分组"
+      },
+      {
+        "file": "maps/ca-postal-codes/data/postal-index.json",
+        "features": 1665,
+        "unit": "FSA → 省代码映射",
+        "desc": "1665 个 FSA 到省代码的映射，供 6 位 postal code 与 3 位 FSA 精确搜索定位"
+      }
+    ]
+  },
+  {
     "slug": "cn-telecom",
     "entry": "/maps/cn-telecom/index.html",
     "bbox": [73.0, 17.0, 136.0, 54.5],
