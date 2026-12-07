@@ -4012,6 +4012,43 @@
         "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：构建期注入 rid（排名实体）、rl（发射次数）、rm（入轨质量）、rk / rkm（两项排名），欧洲实体覆盖法国、德国、意大利等成员国；指标切换只换 fill-color 表达式字段"
       }
     ]
+  },
+  {
+    "slug": "world-submarine-cables",
+    "entry": "/maps/world-submarine-cables/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（光缆几何为运营商公开示意路径，非勘测路由；跨 180° 的线段在构建期按 4 位小数切开，避免横贯全图的连线。国界面已将台湾并入中国）",
+    "basemap": "深海底图（默认，纯色 #04090f 叠 Natural Earth 国界登陆密度，不依赖境外瓦片）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "数据源为 SubmarineCableMap v3 公开 API（https://www.submarinecablemap.com/api/v3/），底层是 TeleGeography 汇编的全球光缆公开目录，快照 2026-12-07。取三份接口：cable/all.json 714 条缆清单、cable/cable-geo.json 734 段 MultiLineString 几何、landing-point/landing-point-geo.json 1930 个登陆点；再逐条请求 cable/<id>.json 取得长度、投产年 rfs_year、is_planned、投资方 owners、承建方 suppliers 与登陆点国家。口径：714 条缆中在营 607 条、在建与规划 107 条；标称总长 197.3 万公里（在营 152 万公里）；72 条未公开长度记为未公开，6 条无投产年，时间轴始终显示。登陆点国家原始名 186 个，按主权国家口径聚合为 147 个：中国台湾、中国香港、中国澳门并入中国；波多黎各、关岛、美属萨摩亚、北马里亚纳群岛、美属维尔京群岛并入美国；法、英、荷属地按母国着色，格陵兰随丹麦、新喀里多尼亚与法属波利尼西亚随法国。国界登陆密度只表达登陆点数量，不表达任何边界主张。构建脚本 _g/fetch_submarine_cables.py + _g/build_submarine_cables.py。",
+    "updated": "2026-12-07",
+    "viewport": "全球取景：renderWorldCopies=true（可横向连续拖动、跨 180° 看另一半地球），桌面 center=[-12,20] zoom=1.45、minZoom=1.45；竖屏 center=[30,20] zoom=0.25、minZoom=0，取亚欧重心，左右拖动看美洲。光缆线按投产年份着色（1989 暗青 → 2026 近白青），在建与规划用金色虚线常显；底部时间轴 1989—2026 回放，滑块只过滤在营缆的 rfs，累计显示已投运条数与里程。登陆点为环形节点（描边环 + 亮核 + 柔光），半径 ∝ √连接光缆数。标注层按 lng+k*360（k=-1..1）投影三个世界副本，缩放 2.9 级以上显示连接 3 条及以上的登陆点名。",
+    "data": [
+      {
+        "file": "maps/world-submarine-cables/data/cables.geojson",
+        "features": 734,
+        "desc": "光缆几何（WGS84，跨 180° 已切割，坐标保留 4 位小数）：属性含 id / name / len（标称公里数）/ rfs（投产年）/ planned（在建 1）/ lps（登陆点数）/ ctry（国家数）/ owners / suppliers；线色按 rfs 插值，在营实线、在建金色虚线"
+      },
+      {
+        "file": "maps/world-submarine-cables/data/landing.geojson",
+        "features": 1930,
+        "desc": "登陆点（Point）：属性含 id / name / country（原始英文名）/ countryZh（中文名，按主权口径归并）/ cables（连接光缆数）/ cableNames 与 cableIds（前 6 条用于详情卡跳转）/ tbd；环半径按 √cables 分档"
+      },
+      {
+        "file": "maps/world-submarine-cables/data/cables.json",
+        "features": 714,
+        "desc": "光缆目录：714 条缆的名称、标称长度、投产年、在建标记、投资方、承建方、登陆点数、国家数、前 12 个登陆国家中文名、切割后 bbox（用于飞行定位）、官网；meta 含总数、在营数、在建数、总里程、登陆点数、国家数与年份范围，驱动左侧排行、搜索、统计卡与时间轴累计"
+      },
+      {
+        "file": "maps/world-submarine-cables/data/country-fills.geojson",
+        "features": 175,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：构建期注入 lpCount（登陆点数）与 cableCount（经过的缆数），按登陆点数做密度着色；南极洲已剔除，跨反子午线要素沿用现有切割结果"
+      }
+    ]
   }
 ]
 }

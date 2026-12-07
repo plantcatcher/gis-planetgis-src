@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球海底光缆地图 · 互动地图</title>
+  <meta name="description" content="714 条全球海底光缆、1930 个登陆点、197 万公里，按投运年份回放 1989—2026 的国际带宽骨干建设。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <h1>全球海底光缆地图</h1>
+    <p class="sub">714 条海缆 · 1930 个登陆点 · 197 万公里 · 投运时间轴 1989—2026</p>
+  </div>
+
+  <!-- 左侧光缆目录（移动端为底部抽屉） -->
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起目录" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <h2>光缆目录</h2>
+      <button class="panel-close" id="panel-close" aria-label="收起目录">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-cables">–</b><span>条光缆</span></div>
+      <div><b id="stat-km">–</b><span>万公里</span></div>
+      <div><b id="stat-landing">–</b><span>登陆点</span></div>
+      <div><b id="stat-active">–</b><span>在营</span></div>
+    </div>
+    <div class="panel-tools">
+      <div class="pt-group">
+        <span class="pt-label">投运年代（颜色越亮越新）</span>
+        <div class="era-filter" id="era-filter"><!-- JS 渲染 --></div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">状态筛选</span>
+        <select class="prov-select" id="state-select">
+          <option value="all">全部状态</option>
+          <option value="active">在营</option>
+          <option value="planned">在建 / 规划</option>
+        </select>
+      </div>
+    </div>
+    <div class="city-list" id="cable-list"><!-- JS 渲染 --></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-submarine-cables" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开光缆目录" aria-expanded="true">目录</button>
+
+  <!-- 右上角：搜索框 + 底图/叠加设置 -->
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜索光缆 / 登陆点 / 国家" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深海</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>地形晕渲</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleProv" aria-pressed="true">登陆密度</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">登陆点标注</button>
+          <button class="tool-btn" id="togglePlanned" aria-pressed="true">在建光缆</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">提示</span>
+        <span style="font-size:11px;color:var(--text-muted);line-height:1.6">卫星与地形底图来自 Esri，境外服务在国内加载较慢；深海底图不依赖外网瓦片。光缆走向为运营商公开示意图，非勘测路由。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部投运时间轴 -->
+  <div class="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="播放投运时间轴">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top"><span class="tl-year" id="tl-year">2026 年 · 已投运 714 条</span><span class="tl-cum" id="tl-cum" title="按已投运光缆的公开长度累加，不代表实际可用容量">累计里程 <b>197</b> 万公里</span></div>
+      <input type="range" class="tl-slider" id="tl-slider" min="1989" max="2026" step="1" value="2026" />
+      <div class="tl-scale"><span>1989</span><span>1998</span><span>2008</span><span>2017</span><span>2026</span></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

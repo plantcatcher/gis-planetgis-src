@@ -84,6 +84,7 @@
 /en/maps/arg-regions/full  /maps/arg-regions/full  301
 /en/maps/au-regions/full  /maps/au-regions/full  301
 /en/maps/bra-regions/full  /maps/bra-regions/full  301
+/en/maps/ca-postal-codes/full  /maps/ca-postal-codes/full  301
 /en/maps/can-regions/full  /maps/can-regions/full  301
 /en/maps/che-regions/full  /maps/che-regions/full  301
 /en/maps/china-dialects/full  /maps/china-dialects/full  301
@@ -128,6 +129,7 @@
 /en/maps/cn-yangtze/full  /maps/cn-yangtze/full  301
 /en/maps/cod-regions/full  /maps/cod-regions/full  301
 /en/maps/col-regions/full  /maps/col-regions/full  301
+/en/maps/de-postal-codes/full  /maps/de-postal-codes/full  301
 /en/maps/deu-regions/full  /maps/deu-regions/full  301
 /en/maps/douban-top250/full  /maps/douban-top250/full  301
 /en/maps/earthquake/full  /maps/earthquake/full  301
@@ -188,10 +190,12 @@
 /en/maps/truesize/full  /maps/truesize/full  301
 /en/maps/tur-regions/full  /maps/tur-regions/full  301
 /en/maps/tza-regions/full  /maps/tza-regions/full  301
+/en/maps/uk-postcodes/full  /maps/uk-postcodes/full  301
 /en/maps/uk-regions/full  /maps/uk-regions/full  301
 /en/maps/ukr-regions/full  /maps/ukr-regions/full  301
 /en/maps/us-quakes/full  /maps/us-quakes/full  301
 /en/maps/us-rivers/full  /maps/us-rivers/full  301
+/en/maps/us-zip-codes/full  /maps/us-zip-codes/full  301
 /en/maps/usa-regions/full  /maps/usa-regions/full  301
 /en/maps/uzb-regions/full  /maps/uzb-regions/full  301
 /en/maps/vnm-regions/full  /maps/vnm-regions/full  301
@@ -216,6 +220,7 @@
 /en/maps/world-rocket-launch-ranking/full  /maps/world-rocket-launch-ranking/full  301
 /en/maps/world-rocket-launch-sites/full  /maps/world-rocket-launch-sites/full  301
 /en/maps/world-semiconductor/full  /maps/world-semiconductor/full  301
+/en/maps/world-submarine-cables/full  /maps/world-submarine-cables/full  301
 /en/maps/world-walmart/full  /maps/world-walmart/full  301
 /en/maps/xuanzang-route/full  /maps/xuanzang-route/full  301
 /en/maps/zaf-regions/full  /maps/zaf-regions/full  301
@@ -321,6 +326,7 @@
 /en/learn/c8c20415  /learn/c8c20415  301
 /en/learn/c961b7be  /learn/c961b7be  301
 /en/learn/c9ee72e3  /learn/c9ee72e3  301
+/en/learn/ca-postal-codes  /learn/ca-postal-codes  301
 /en/learn/cb17a7e4  /learn/cb17a7e4  301
 /en/learn/cbdcd02b  /learn/cbdcd02b  301
 /en/learn/cc1a9356  /learn/cc1a9356  301
@@ -339,6 +345,7 @@
 /en/learn/d9dcb0bb  /learn/d9dcb0bb  301
 /en/learn/dab36f30  /learn/dab36f30  301
 /en/learn/dbd4ed2e  /learn/dbd4ed2e  301
+/en/learn/de-postal-codes  /learn/de-postal-codes  301
 /en/learn/de8eb844  /learn/de8eb844  301
 /en/learn/e0b73bf  /learn/e0b73bf  301
 /en/learn/e15ae6e  /learn/e15ae6e  301
@@ -372,12 +379,16 @@
 /en/learn/olympic-medals-by-games  /learn/olympic-medals-by-games  301
 /en/learn/seasons-earth-tilt  /learn/seasons-earth-tilt  301
 /en/learn/south-telecom-north-unicom  /learn/south-telecom-north-unicom  301
+/en/learn/submarine-cables-1970000-km  /learn/submarine-cables-1970000-km  301
+/en/learn/uk-postcodes  /learn/uk-postcodes  301
 /en/learn/urban-heat-island-remote-sensing  /learn/urban-heat-island-remote-sensing  301
+/en/learn/us-zip-codes  /learn/us-zip-codes  301
 /en/learn/why-highspeed-rail-goes-where-it-does  /learn/why-highspeed-rail-goes-where-it-does  301
 /en/learn/world-cup-champions  /learn/world-cup-champions  301
 /en/learn/world-ports-list  /learn/world-ports-list  301
 /en/maps/are-regions  /maps/are-regions  301
 /en/maps/arg-regions  /maps/arg-regions  301
+/en/maps/ca-postal-codes  /maps/ca-postal-codes  301
 /en/maps/che-regions  /maps/che-regions  301
 /en/maps/china-dialects  /maps/china-dialects  301
 /en/maps/china-license-plate-codes  /maps/china-license-plate-codes  301
@@ -413,6 +424,7 @@
 /en/maps/cn-yangtze  /maps/cn-yangtze  301
 /en/maps/cod-regions  /maps/cod-regions  301
 /en/maps/col-regions  /maps/col-regions  301
+/en/maps/de-postal-codes  /maps/de-postal-codes  301
 /en/maps/douban-top250  /maps/douban-top250  301
 /en/maps/eth-regions  /maps/eth-regions  301
 /en/maps/fin-regions  /maps/fin-regions  301
@@ -454,8 +466,10 @@
 /en/maps/tha-regions  /maps/tha-regions  301
 /en/maps/truesize  /maps/truesize  301
 /en/maps/tza-regions  /maps/tza-regions  301
+/en/maps/uk-postcodes  /maps/uk-postcodes  301
 /en/maps/us-quakes  /maps/us-quakes  301
 /en/maps/us-rivers  /maps/us-rivers  301
+/en/maps/us-zip-codes  /maps/us-zip-codes  301
 /en/maps/uzb-regions  /maps/uzb-regions  301
 /en/maps/world-711  /maps/world-711  301
 /en/maps/world-ai-compute  /maps/world-ai-compute  301
@@ -470,6 +484,7 @@
 /en/maps/world-rocket-launch-ranking  /maps/world-rocket-launch-ranking  301
 /en/maps/world-rocket-launch-sites  /maps/world-rocket-launch-sites  301
 /en/maps/world-semiconductor  /maps/world-semiconductor  301
+/en/maps/world-submarine-cables  /maps/world-submarine-cables  301
 /en/maps/world-walmart  /maps/world-walmart  301
 /en/maps/xuanzang-route  /maps/xuanzang-route  301
 /en/maps/zaf-regions  /maps/zaf-regions  301
@@ -765,6 +780,7 @@
 /en/maps/arg-regions/*  /maps/arg-regions/:splat  301
 /en/maps/au-regions/*  /maps/au-regions/:splat  301
 /en/maps/bra-regions/*  /maps/bra-regions/:splat  301
+/en/maps/ca-postal-codes/*  /maps/ca-postal-codes/:splat  301
 /en/maps/can-regions/*  /maps/can-regions/:splat  301
 /en/maps/che-regions/*  /maps/che-regions/:splat  301
 /en/maps/china-dialects/*  /maps/china-dialects/:splat  301
@@ -809,6 +825,7 @@
 /en/maps/cn-yangtze/*  /maps/cn-yangtze/:splat  301
 /en/maps/cod-regions/*  /maps/cod-regions/:splat  301
 /en/maps/col-regions/*  /maps/col-regions/:splat  301
+/en/maps/de-postal-codes/*  /maps/de-postal-codes/:splat  301
 /en/maps/deu-regions/*  /maps/deu-regions/:splat  301
 /en/maps/douban-top250/*  /maps/douban-top250/:splat  301
 /en/maps/earthquake/*  /maps/earthquake/:splat  301
@@ -869,10 +886,12 @@
 /en/maps/truesize/*  /maps/truesize/:splat  301
 /en/maps/tur-regions/*  /maps/tur-regions/:splat  301
 /en/maps/tza-regions/*  /maps/tza-regions/:splat  301
+/en/maps/uk-postcodes/*  /maps/uk-postcodes/:splat  301
 /en/maps/uk-regions/*  /maps/uk-regions/:splat  301
 /en/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
 /en/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /en/maps/us-rivers/*  /maps/us-rivers/:splat  301
+/en/maps/us-zip-codes/*  /maps/us-zip-codes/:splat  301
 /en/maps/usa-regions/*  /maps/usa-regions/:splat  301
 /en/maps/uzb-regions/*  /maps/uzb-regions/:splat  301
 /en/maps/vnm-regions/*  /maps/vnm-regions/:splat  301
@@ -897,6 +916,7 @@
 /en/maps/world-rocket-launch-ranking/*  /maps/world-rocket-launch-ranking/:splat  301
 /en/maps/world-rocket-launch-sites/*  /maps/world-rocket-launch-sites/:splat  301
 /en/maps/world-semiconductor/*  /maps/world-semiconductor/:splat  301
+/en/maps/world-submarine-cables/*  /maps/world-submarine-cables/:splat  301
 /en/maps/world-walmart/*  /maps/world-walmart/:splat  301
 /en/maps/xuanzang-route/*  /maps/xuanzang-route/:splat  301
 /en/maps/zaf-regions/*  /maps/zaf-regions/:splat  301
