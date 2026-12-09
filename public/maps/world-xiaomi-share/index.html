@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球手机品牌份额地图 · 小米全球占有率分布 · 互动地图</title>
+  <meta name="description" content="一张能点的全球手机品牌份额版图：默认小米，可切换苹果、三星、OPPO、vivo、传音等品牌。176 个国家和地区按 StatCounter 在用设备品牌份额着色，支持 13 个月时间轴、实时搜索、国家榜单与品牌详情。点国家看小米在该国的份额、排名和全品牌结构。" />
+  <meta name="keywords" content="小米全球占有率,小米手机份额,手机品牌份额,全球手机市场,StatCounter,苹果份额,三星份额,传音,互动地图,分布图, choropleth" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <h1>全球手机品牌份额地图</h1>
+    <p class="sub">默认小米 · 在用设备口径 · 2025.11 — 2026.11</p>
+  </div>
+
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起目录" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <h2>品牌份额榜单</h2>
+      <button class="panel-close" id="panel-close" aria-label="收起目录">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-countries">–</b><span>覆盖国家</span></div>
+      <div><b id="stat-global">–</b><span id="stat-global-label">小米全球</span></div>
+      <div><b id="stat-top">–</b><span>份额最高</span></div>
+      <div><b id="stat-month">–</b><span>数据月份</span></div>
+    </div>
+    <div class="panel-tools">
+      <div class="pt-group">
+        <span class="pt-label">切换品牌（点选后地图与榜单同步）</span>
+        <div class="brand-filter" id="brand-filter"></div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">份额色阶（占该国全部在用手机）</span>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="city-list" id="city-list"></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-xiaomi-share" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开品牌榜单">榜单</button>
+
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜索国家 / 英文名 / ISO 代码" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>地形晕渲</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleFill" aria-pressed="true">份额色块</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">国家标注</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">数据口径</span>
+        <span class="mo-note">StatCounter Global Stats 按网页浏览 User-Agent 统计「在用设备品牌份额」，不是出货量或销量。份额 = 该品牌设备产生的页面浏览占该国全部移动设备页面浏览的比例。样本量小的国家仅供参考。中国香港、中国澳门、中国台湾的数据单列在详情卡，呈现上同属中国，不单独成国。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-note" id="data-note">份额为「在用设备」口径，非出货量；小样本国家仅供参考。国界数据已将台湾并入中国。</div>
+
+  <div class="timeline" id="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="播放月份变化">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top">
+        <span class="tl-year" id="tl-year">2026年11月</span>
+        <span class="tl-cum" id="tl-cum">全球 <b>–</b></span>
+      </div>
+      <input class="tl-slider" id="tl-slider" type="range" min="0" max="12" value="12" step="1" aria-label="数据月份" />
+      <div class="tl-scale" id="tl-scale"></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

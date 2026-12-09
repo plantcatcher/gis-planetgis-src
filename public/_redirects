@@ -222,6 +222,7 @@
 /en/maps/world-semiconductor/full  /maps/world-semiconductor/full  301
 /en/maps/world-submarine-cables/full  /maps/world-submarine-cables/full  301
 /en/maps/world-walmart/full  /maps/world-walmart/full  301
+/en/maps/world-xiaomi-share/full  /maps/world-xiaomi-share/full  301
 /en/maps/xuanzang-route/full  /maps/xuanzang-route/full  301
 /en/maps/zaf-regions/full  /maps/zaf-regions/full  301
 /en/learn/17c71a11  /learn/17c71a11  301
@@ -486,6 +487,7 @@
 /en/maps/world-semiconductor  /maps/world-semiconductor  301
 /en/maps/world-submarine-cables  /maps/world-submarine-cables  301
 /en/maps/world-walmart  /maps/world-walmart  301
+/en/maps/world-xiaomi-share  /maps/world-xiaomi-share  301
 /en/maps/xuanzang-route  /maps/xuanzang-route  301
 /en/maps/zaf-regions  /maps/zaf-regions  301
 /en/downloads/akesu-diqu-guotu-kongjian-guihua  /downloads/akesu-diqu-guotu-kongjian-guihua  301
@@ -918,6 +920,7 @@
 /en/maps/world-semiconductor/*  /maps/world-semiconductor/:splat  301
 /en/maps/world-submarine-cables/*  /maps/world-submarine-cables/:splat  301
 /en/maps/world-walmart/*  /maps/world-walmart/:splat  301
+/en/maps/world-xiaomi-share/*  /maps/world-xiaomi-share/:splat  301
 /en/maps/xuanzang-route/*  /maps/xuanzang-route/:splat  301
 /en/maps/zaf-regions/*  /maps/zaf-regions/:splat  301
 /en/tag/:tag  /tag/:tag  301

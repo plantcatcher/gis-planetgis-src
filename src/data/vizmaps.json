@@ -2784,6 +2784,35 @@
     ]
   },
   {
+    "slug": "world-xiaomi-share",
+    "entry": "/maps/world-xiaomi-share/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（国界面沿用本站统一全球底图，无偏移；台湾已并入中国）",
+    "basemap": "深色无底图（默认，叠国界品牌份额 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "StatCounter Global Stats · Mobile Vendor Market Share（vendor-market-share/mobile），逐月快照 2025-11 至 2026-11 共 13 个月。口径为「在用设备品牌份额」：基于网页浏览 User-Agent，份额=该品牌设备页面浏览占该国全部移动设备页面浏览的比例，不是出货量或销量。覆盖 176 国 + WW 全球汇总，另抓中国香港 / 中国澳门 / 中国台湾地区数据（呈现上同属中国，不单列国家）。2026-11 小米全球 10.69%，苹果 27.97%，三星 21.03%；小米份额最高的国家为缅甸 45.16%、吉尔吉斯斯坦 38.55%、伊朗 37.75%，中国大陆 16.09%。人口<100 万的 19 个国家/地区标记为小样本并在榜单降序到末尾；南极洲无常住人口，排除榜单。抓取脚本 _g/fetch_mobile_share.py，原始快照 _g/_mobile_share_raw.json。",
+    "updated": "2026-12-10",
+    "viewport": "全球取景：renderWorldCopies=true 可横向拖动跨 180°；桌面 minZoom=1.5 / center=[-18,24] zoom=1.5，移动端 center=[110,26]。176 国按当前品牌、当前月份份额五档填色（<3 / 3-8 / 8-15 / 15-25 / ≥25%），0 档贴近背景、头部橙色，fill-opacity 0.64；点选描边高亮；放大到 zoom≥2.1 后按碰撞网格显示国家名 + 份额标注。默认小米，可切换苹果、三星、OPPO、vivo、realme、摩托罗拉、谷歌、华为；13 个月时间轴可播放；URL hash 保存品牌、月份与选中国家。",
+    "data": [
+      {
+        "file": "maps/world-xiaomi-share/data/countries.geojson",
+        "features": 176,
+        "unit": "个国家/地区面",
+        "desc": "国界复用本站统一底图（台湾并入中国），属性含 name / name_zh / a2（ISO 两位码）/ dial / zone / zoneName / center；运行时由 share.json 按当前品牌与月份注入 share 属性（无数据为 -1），按五档 step 表达式着色"
+      },
+      {
+        "file": "maps/world-xiaomi-share/data/share.json",
+        "features": 178,
+        "unit": "条地区份额序列",
+        "desc": "months（13 个月）/ brands（10 个可切换品牌，含 Unknown）/ ww（全球逐月各品牌份额）/ pop（ISO2→人口，用于小样本标记）/ countries（176 国 + WW + HK / MO / TW，每个品牌 13 个月份额）"
+      }
+    ]
+  },
+  {
     "slug": "cn-highspeed-rail",
     "entry": "/maps/cn-highspeed-rail/index.html",
     "bbox": [
