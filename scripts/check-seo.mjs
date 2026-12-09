@@ -202,7 +202,7 @@ const sitemapPath = join(DIST, 'sitemap.xml');
 if (existsSync(sitemapPath)) {
   const xml = readFileSync(sitemapPath, 'utf-8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const known = new Set(files.map(fileToUrlPath));
+  const fileByPath = new Map(files.map((f) => [decodeURIComponent(fileToUrlPath(f)), f]));
   for (const loc of locs) {
     if (!loc.startsWith(SITE)) {
       errors.push(`sitemap: ${loc} 不是 ${SITE} 开头`);
@@ -217,8 +217,21 @@ if (existsSync(sitemapPath)) {
       warnings.push(`sitemap: ${loc} 含 Windows 非法文件名字符，本地无法落盘（线上 Linux 构建正常），已跳过校验`);
       continue;
     }
-    const hit = [...known].some((k) => decodeURIComponent(k) === p);
-    if (!hit) errors.push(`sitemap: ${loc} 在 dist 中没有对应静态文件`);
+    const file = fileByPath.get(p);
+    if (!file) {
+      errors.push(`sitemap: ${loc} 在 dist 中没有对应静态文件`);
+      continue;
+    }
+    // 6) sitemap 里的页面必须可索引、且 canonical 自引用。
+    //    上面的逐页校验整片豁免了 maps/<slug>/** 等静态目录，这些页一旦进了 sitemap
+    //    就必须在这里补校：曾有 17 个地图内容页缺 canonical、og:url 指向不存在的子域而无人发现。
+    const html = readFileSync(file, 'utf-8');
+    if (/<meta\s+name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
+      errors.push(`sitemap: ${loc} 是 noindex 页面（「请收录」与「别收录」矛盾）`);
+      continue;
+    }
+    const canon = (html.match(/rel="canonical"[^>]*href="([^"]*)"/) || [])[1];
+    if (canon !== loc) errors.push(`sitemap: ${loc} 的 canonical 为 ${canon || '（缺失）'}，应自引用`);
   }
   console.log(`[check-seo] sitemap 条目 ${locs.length} 条`);
 }

@@ -12,7 +12,8 @@
 import { createServer } from 'vite';
 import { writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { collectRoutes, getThinDetailPaths, SITE } from './site-routes.mjs';
+import { execFileSync } from 'node:child_process';
+import { collectRoutes, GAME_SHELL_PATHS, getThinDetailPaths, SITE } from './site-routes.mjs';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
@@ -40,6 +41,24 @@ const STATIC_PRIORITY = {
 //
 // ⚠️ URL 一律**去掉 .html 后缀**，与全站无尾斜杠扁平化规范一致（canonical/sitemap/Link 三处统一），
 // 也与 check-seo.mjs 的 fileToUrlPath() 期望一致；Cloudflare Pages 对静态 html 支持无后缀直出。
+const MAP_CONTENT_SUBDIRS = ['libraries', 'provinces'];
+
+/**
+ * 地图内容页的 lastmod：取 public/ 下源文件最后一次提交的日期。
+ * 以前统一填构建当天，每次部署 50 个页面都「刚更新」，是失真信号，会让 Google 忽略 lastmod。
+ * 取不到（未提交的新文件 / 无 git）才回退到今天。
+ */
+function gitLastmod(url, fallback) {
+  try {
+    const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', `public${url}.html`], {
+      encoding: 'utf-8',
+    }).trim();
+    return d || fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
 function collectMapContentPages() {
   const mapsDir = join(DIST, 'maps');
   if (!existsSync(mapsDir)) return [];
@@ -52,12 +71,15 @@ function collectMapContentPages() {
     if (existsSync(join(dir, 'catalog.html'))) {
       out.push({ url: `/maps/${slug}/catalog`, priority: 0.5 });
     }
-    const libDir = join(dir, 'libraries');
-    if (!existsSync(libDir)) continue;
-    let files = [];
-    try { files = readdirSync(libDir).filter((f) => f.endsWith('.html')); } catch (_) { continue; }
-    for (const f of files.sort()) {
-      out.push({ url: `/maps/${slug}/libraries/${f.replace(/\.html$/, '')}`, priority: 0.6 });
+    // 一馆一篇 / 一省一篇的子页目录。cn-provinces/provinces/ 的 34 篇省情页此前漏收。
+    for (const sub of MAP_CONTENT_SUBDIRS) {
+      const subDir = join(dir, sub);
+      if (!existsSync(subDir)) continue;
+      let files = [];
+      try { files = readdirSync(subDir).filter((f) => f.endsWith('.html')); } catch (_) { continue; }
+      for (const f of files.sort()) {
+        out.push({ url: `/maps/${slug}/${sub}/${f.replace(/\.html$/, '')}`, priority: 0.6 });
+      }
     }
   }
   return out;
@@ -127,6 +149,9 @@ try {
     // 否则是互相矛盾的信号；保留页面本身供站内导航使用。
     if (bare.startsWith('/tag/')) continue;
 
+    // 游戏全屏壳页：prerender 已输出 noindex, follow（与 /games/<slug> 重复），同步剔除。
+    if (GAME_SHELL_PATHS.has(bare)) continue;
+
     // 模板化重复页（downloads/国土空间规划，低独有 8-gram 且低热度）：
     // prerender 已输出 noindex, follow，这里同步剔除。判据见 site-routes.mjs。
     if (thinDetailPaths.has(bare)) {
@@ -134,23 +159,24 @@ try {
       continue;
     }
 
-    // 分页页（/downloads/page/2）不是详情页：内容就是列表的一段切片，
-    // 不进上面的 isDetail 分支（否则会被当成 0.7/monthly 的长尾正文页，
-    // 而且 /downloads/page/2 会被 /downloads/ 前缀误判成下载详情页）。
-    const isPage = /\/page\/\d+$/.test(bare);
+    // 分页页（/downloads/page/2）不进 sitemap：内容只是列表的一段切片，本身不会被收录，
+    // 放进来只会占用新站本就很少的抓取配额（曾有 55 条）。页面照常预渲染、可索引，
+    // 站内「下一页」链接照常让爬虫顺着发现详情页——这是 Google 对分页的推荐做法
+    //（别 noindex、别 canonical 到第 1 页），只是不主动「请求收录」。
+    if (/\/page\/\d+$/.test(bare)) continue;
+
     const isDetail =
-      !isPage &&
-      (bare.startsWith('/works/') ||
+      bare.startsWith('/works/') ||
         bare.startsWith('/maps/') ||
         bare.startsWith('/games/') ||
         bare.startsWith('/tools/') ||
         bare.startsWith('/learn/') ||
         // 下载详情页也是有正文的长尾落地页，此前漏在这一串之外，
         // 于是它们拿到了 0.6 / weekly（列表页待遇）而不是 0.7 / monthly。
-        bare.startsWith('/downloads/'));
+        bare.startsWith('/downloads/');
     // 英文版内容尚在补全（详情页还没英文正文），整体压低一档权重，
     // 让搜索引擎先抓中文站，英文站慢慢放量。
-    const basePriority = isPage ? 0.4 : isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);
+    const basePriority = isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);
     const priority = basePriority * (isEn ? 0.8 : 1);
     const lastmod = lastmodMap[bare] || today;
     const changefreq = isDetail ? 'monthly' : 'weekly';
@@ -162,7 +188,7 @@ try {
   const mapPages = collectMapContentPages();
   for (const m of mapPages) {
     entries.push(
-      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
+      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${gitLastmod(m.url, today)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
     );
   }
 

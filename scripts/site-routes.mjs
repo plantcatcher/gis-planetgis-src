@@ -98,6 +98,16 @@ export function enRoutes(routes) {
   return routes.filter((r) => !EN_EXCLUDE.has(r)).map(toEnRoute);
 }
 
+// ===== 游戏全屏壳页（noindex + 移出 sitemap）=====
+//
+// /geoshape /geotype /chinapuzzle /geoquiz /geodaily 是游戏本体的全屏 iframe 壳，
+// 预渲染正文只有 150~200 字，而 /games/<slug> 才是 2000 字左右的介绍页——
+// 同一个游戏两个 URL，薄的那个与 /maps/<slug>/full 同样处理：
+// 对搜索引擎 noindex, follow，权重集中到 /games/<slug>；用户分享的游玩链接照常可用。
+//
+// ⚠️ 与 src/AppShell.tsx 的 GAME_PATHS 是同一组路由（那边决定全屏布局）。
+export const GAME_SHELL_PATHS = new Set(['/geoquiz', '/geoshape', '/geotype', '/chinapuzzle', '/geodaily']);
+
 // ===== 薄内容页面（noindex + 移出 sitemap）=====
 //
 // downloads 里有 306 篇「国土空间规划」，全部套用同一份六段式模板：
@@ -107,23 +117,28 @@ export function enRoutes(routes) {
 // 这正是「收录数长期不涨」的核心：300 篇近似重复页在消耗抓取配额，
 // 还拉低整站的页面质量信号，连累真正有内容的页面。
 //
-// 判据（三条同时满足）：
+// 判据（两条同时满足）：
 //   1. 属于 downloads / 国土空间规划 —— 只有这批页面共用模板；
-//   2. 独有 8-gram < 400 —— 与同目录其它页面的公共套话占绝对多数
-//      （非规划的 191 篇下载页最低也有 425，这条界线很干净）；
-//   3. 站内热度 < 5 —— 确实有人在搜的页面保留，不因模板化误伤。
+//   2. 站内热度 < 5 —— 确实有人在搜的页面保留，不因模板化误伤。
+//
+// 2026-12 起去掉了原先的第三条「独有 8-gram < 400」：GSC 显示全站仅 1 页被编入索引、
+// 708 页「已发现 - 尚未编入索引」，说明 Google 对整站的抓取意愿极低。
+// 独有度 ≥ 400 的那 65 篇规划页依旧是同一份六段式模板（抽样两两相似度 0.77~0.89），
+// 留着只会继续拖累整站评价。若以后给某篇规划页写了真正独有的解读，
+// 把它的 slug 加进 THIN_KEEP 即可恢复收录。
 // 处理方式是 noindex, follow：页面照常可访问、站内导航照常链接、权重照常传递，
 // 只是不再占用索引位与抓取配额。
 //
 // ⚠️ 阈值集中在这里，prerender 与 gen-sitemap 都调用同一个函数，
 //    避免出现「prerender 说 noindex、sitemap 还收录着」的矛盾信号。
 const THIN_CATEGORY = '国土空间规划';
-const THIN_UNIQ_MAX = 400;
 const THIN_HEAT_MAX = 5;
+/** 人工豁免：内容已重写、确有独有价值的规划页 slug */
+const THIN_KEEP = new Set([]);
 
 /**
  * 返回应当 noindex 的详情页路径集合（形如 /downloads/<slug>）。
- * 读 src/data/content-index.json（由 gen-content-index.mjs 生成，含 uniq）
+ * 读 src/data/content-index.json（由 gen-content-index.mjs 生成）
  * 与 src/data/heat.json（站内热度）。读不到就返回空集，构建照常进行。
  */
 export function getThinDetailPaths() {
@@ -140,8 +155,8 @@ export function getThinDetailPaths() {
     if (row.folder !== 'downloads') continue;
     const fm = row.fm || {};
     if (fm.category !== THIN_CATEGORY) continue;
-    if (typeof row.uniq !== 'number' || row.uniq >= THIN_UNIQ_MAX) continue;
     const slug = fm.slug || row.filename;
+    if (THIN_KEEP.has(slug)) continue;
     if ((heat[slug] || 0) >= THIN_HEAT_MAX) continue;
     // 与 getAllDetailPaths() 同口径：slug 原样拼，不做 URL 编码
     out.add(`/downloads/${slug}`);

@@ -132,11 +132,12 @@ PAGE_TPL = '''<!DOCTYPE html>
   <title>@@TITLE@@</title>
   <meta name="description" content="@@DESC@@" />
   <meta name="keywords" content="@@KEYWORDS@@" />
+  <link rel="canonical" href="https://planetgis.cn/maps/@@SLUG@@/libraries/@@LIB_ID@@" />
+  <meta property="og:url" content="https://planetgis.cn/maps/@@SLUG@@/libraries/@@LIB_ID@@" />
   <meta name="author" content="PlanetGIS" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="@@TITLE@@" />
   <meta property="og:description" content="@@DESC@@" />
-  <meta property="og:url" content="https://maps.planetgis.cn/maps/@@SLUG@@/libraries/@@LIB_ID@@.html" />
   <meta property="og:site_name" content="星球小捕手 · 互动地图" />
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
@@ -215,6 +216,8 @@ CATALOG_TPL = '''<!DOCTYPE html>
   <title>深圳公共图书馆总馆目录 · 15 处馆舍一览（馆址 / 藏量 / 面积 / 座位 / 开馆年份）</title>
   <meta name="description" content="深圳 2 家市级机构、9 个行政区与 1 个功能区的公共图书馆总馆目录：15 处馆舍的馆址、纸质文献藏量、建筑面积、阅览座位、开馆年份与一句话特色，按辖区分组，每馆附独立馆情介绍页。" />
   <meta name="keywords" content="深圳图书馆,深圳市图书馆地址,各区图书馆,福田图书馆,南山图书馆,罗湖图书馆,宝安图书馆,龙岗图书馆,龙华图书馆,坪山图书馆,光明图书馆,盐田图书馆,大鹏图书馆,深圳大学城图书馆,图书馆之城,深圳图书馆开放时间" />
+  <link rel="canonical" href="https://planetgis.cn/maps/@@SLUG@@/catalog" />
+  <meta property="og:url" content="https://planetgis.cn/maps/@@SLUG@@/catalog" />
   <meta name="author" content="PlanetGIS" />
   <link rel="icon" href="data:," />
   <!-- ⚠️ catalog.html 在 maps/<slug>/（一级），介绍页在 maps/<slug>/libraries/（两级），
@@ -675,6 +678,7 @@ def main():
 
     catalog_html = render(
         CATALOG_TPL,
+        slug=SLUG,
         n_lib=totals['lib'], n_city=totals['city'], n_grade=totals['grade'],
         coll_total=('{:,.0f}'.format(totals['coll'])),
         area_total=('{:,.0f}'.format(totals['area'])),

@@ -10,7 +10,7 @@
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { collectRoutes, getThinDetailPaths, routeToFile } from './site-routes.mjs';
+import { collectRoutes, GAME_SHELL_PATHS, getThinDetailPaths, routeToFile } from './site-routes.mjs';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
@@ -228,8 +228,13 @@ try {
 
       // 模板化重复页：正文不算短，但与同目录其它页面 8-gram 重合度过高，
       // 属「同一篇文章换地名」，收录后只会稀释整站质量信号。
-      const isThin = thinDetailPaths.has(url);
-      const noindex = isTagPage || isMapShell || isThin;
+      // ⚠️ 按「去掉 /en 前缀」的路径判断，与 gen-sitemap 同口径：
+      //    否则 /en/downloads/<slug> 会漏判，出现「sitemap 剔除了、页面却仍可索引」的不一致。
+      const bare = url === '/en' ? '/' : url.startsWith('/en/') ? url.slice(3) : url;
+      const isThin = thinDetailPaths.has(bare);
+      // 游戏全屏壳页：与 /games/<slug> 介绍页重复且几乎无正文，见 site-routes.mjs。
+      const isGameShell = GAME_SHELL_PATHS.has(bare);
+      const noindex = isTagPage || isMapShell || isThin || isGameShell;
       if (noindex) noindexCount++;
 
       const out = buildHtml(template, rendered, {
