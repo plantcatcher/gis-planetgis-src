@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -6,7 +6,6 @@ import {
   GraduationCap,
   FileText,
   Star,
-  Trophy,
   Gamepad2,
   Satellite,
   Globe2,
@@ -18,18 +17,23 @@ import {
   CheckCircle2,
   Puzzle,
   Download,
+  Upload,
   PieChart,
   BarChart3,
-  TrendingUp,
   Target,
   Award,
   Search,
-  RotateCcw,
+  Lightbulb,
+  X,
+  Trash2,
+  ChevronDown,
+  HardDrive,
 } from 'lucide-react';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import ShareButton from '@/components/common/ShareButton';
 import { useI18n } from '@/i18n/LocaleContext';
+import type { DictKey } from '@/i18n/LocaleContext';
 import { trackEvent } from '@/lib/analytics';
 import SectionLabel from '@/components/knowledge/SectionLabel';
 import { Progress } from '@/components/ui/progress';
@@ -46,23 +50,28 @@ import {
   getWeekProgress,
   getStreakMilestones,
   getGameStats,
+  getTypeCounts,
   formatDuration,
-  searchPath,
+  removeActivity,
+  exportLearningData,
+  importLearningData,
+  clearLearningData,
   WEEKLY_GOAL_DEFAULT,
   WEEKLY_GOAL_OPTIONS,
   keyToPath,
   type DashboardEntry,
-  type DownloadRecord,
   type ActivityFeedEntry,
-  type StreakMilestone,
-  type MapViewRecord,
-  type SearchRecord,
+  type ActivityKind,
   type PlayStat,
+  type InsightItem,
 } from '@/services/learningService';
-import { getItem, type ContentItem } from '@/lib/content';
-import { DonutChart, BarChart, LineChart, ChartLegend, type DonutDatum } from '@/components/learning/LearningCharts';
+import type { ContentItem } from '@/lib/content';
+import { DonutChart, BarChart, Sparkline, ChartLegend, type DonutDatum } from '@/components/learning/LearningCharts';
+
+type T = (key: DictKey, vars?: Record<string, string | number>) => string;
 
 // 卡片入场动画：initial 保持 opacity:1，确保 SSG 静态 HTML 中文本天生可见。
+// 只用在主栏的卡片网格上；侧栏列表行多，逐行滑入反而显得吵。
 const CardAnim: React.FC<{ children: React.ReactNode; delay?: number }> = ({ children, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 1, y: 20 }}
@@ -78,7 +87,6 @@ function typeIcon(key: string) {
   const t = key.split(':')[0];
   if (t === 'learn') return <GraduationCap className="w-4 h-4" />;
   if (t === 'article') return <BookOpen className="w-4 h-4" />;
-  if (t === 'work') return <FileText className="w-4 h-4" />;
   return <FileText className="w-4 h-4" />;
 }
 
@@ -90,7 +98,7 @@ const GAME_ICONS: Record<string, React.ReactNode> = {
   geodaily: <MapPin className="w-5 h-5" />,
 };
 
-const GAME_NAME_KEYS: Record<string, 'my.game.geoquiz' | 'my.game.geoshape' | 'my.game.geotype' | 'my.game.chinapuzzle' | 'my.game.geodaily'> = {
+const GAME_NAME_KEYS: Record<string, DictKey> = {
   geoquiz: 'my.game.geoquiz',
   geoshape: 'my.game.geoshape',
   geotype: 'my.game.geotype',
@@ -98,27 +106,84 @@ const GAME_NAME_KEYS: Record<string, 'my.game.geoquiz' | 'my.game.geoshape' | 'm
   geodaily: 'my.game.geodaily',
 };
 
-/** 游戏显示名：按当前语言取词典，未登记的游戏回退通用名 */
-function gameName(gameId: string | undefined, t: (k: never) => string): string {
+/** 游戏显示名：已登记的游戏按当前语言取词典（记录里存的是中文标题），否则用记录标题 */
+function gameName(gameId: string | undefined, fallback: string | undefined, t: T): string {
   const key = GAME_NAME_KEYS[gameId || ''];
-  return key ? t(key as never) : t('my.game.default' as never);
-}
-
-const GAME_PATHS: Record<string, string> = {
-  geoquiz: '/geoquiz',
-  geoshape: '/geoshape',
-  geotype: '/geotype',
-  chinapuzzle: '/chinapuzzle',
-  geodaily: '/geodaily',
-};
-
-function gamePath(gameId?: string): string {
-  return GAME_PATHS[gameId || ''] || '/games';
+  if (key) return t(key);
+  return fallback || t('my.game.default');
 }
 
 function gameIcon(gameId?: string): React.ReactNode {
   return GAME_ICONS[gameId || ''] || <Gamepad2 className="w-5 h-5" />;
 }
+
+const KIND_ICONS: Record<ActivityKind, React.ComponentType<{ className?: string }>> = {
+  read: BookOpen,
+  game: Gamepad2,
+  download: Download,
+  map: Map,
+  search: Search,
+};
+
+const KIND_ORDER: ActivityKind[] = ['read', 'game', 'download', 'map', 'search'];
+
+const TYPE_META: Record<string, { label: DictKey; color: string }> = {
+  learn: { label: 'my.type.learn', color: '#0891b2' },
+  article: { label: 'my.type.article', color: '#6366f1' },
+  work: { label: 'my.type.work', color: '#f59e0b' },
+  tool: { label: 'my.type.tool', color: '#10b981' },
+};
+
+const PALETTE = ['#0891b2', '#f59e0b', '#10b981', '#6366f1', '#ef4444', '#ec4899', '#14b8a6', '#a855f7'];
+
+/** 按名字哈希取色：同一分类永远同一个颜色，不随出现顺序变化 */
+function stableColor(name: string): string {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return PALETTE[h % PALETTE.length];
+}
+
+const SEARCH_CTX_KEYS: Record<string, DictKey> = {
+  resources: 'my.search.resources',
+  learn: 'my.search.learn',
+};
+
+/** 足迹副标题：service 只给结构化字段，这里按语言拼 */
+function activitySubtitle(e: ActivityFeedEntry, t: T): string {
+  switch (e.kind) {
+    case 'read':
+      return e.completed
+        ? t('my.sub.readDone')
+        : (e.pct ?? 0) > 0
+          ? t('my.sub.readPct', { p: e.pct ?? 0 })
+          : t('my.sub.readStart');
+    case 'game':
+      return e.score != null && e.total
+        ? t('my.sub.score', { s: e.score, t: e.total })
+        : e.note || t('my.sub.played');
+    case 'download':
+      return [e.format, e.category].filter(Boolean).join(' · ');
+    case 'search':
+      return [
+        t(SEARCH_CTX_KEYS[e.context || ''] || 'my.search.global'),
+        (e.count ?? 1) > 1 ? t('my.sub.searchN', { n: e.count ?? 1 }) : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    case 'map':
+      return t('my.interactiveMap');
+  }
+}
+
+function useDateFmt() {
+  const { lang } = useI18n();
+  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+  return (iso: string) => new Date(iso).toLocaleDateString(locale, { month: 'numeric', day: 'numeric' });
+}
+
+/** 列表行外壳：统一样式 */
+const ROW_CLS =
+  'flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all';
 
 function ContentRow({ entry }: { entry: DashboardEntry }) {
   const { t } = useI18n();
@@ -127,29 +192,25 @@ function ContentRow({ entry }: { entry: DashboardEntry }) {
   const completed = entry.progress?.completed ?? false;
 
   const inner = (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all">
+    <div className={ROW_CLS}>
       <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
         {typeIcon(entry.key)}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          <span className="text-sm font-medium truncate">{entry.item.title}</span>
-          {completed && (
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" aria-label={t('my.completed')} />
-          )}
-        </div>
+        <div className="text-sm font-medium truncate">{entry.item.title}</div>
         <div className="mt-0.5 flex items-center gap-2">
           {completed ? (
-            <span className="text-xs font-medium text-emerald-600">{t('my.completed')}</span>
+            <span className="text-xs font-medium text-emerald-600 inline-flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3" />
+              {t('my.completed')}
+            </span>
           ) : pct > 0 ? (
             <>
               <Progress value={pct} className="flex-1 max-w-[100px] h-1" />
               <span className="text-xs text-muted-foreground tabular-nums">{pct}%</span>
             </>
           ) : (
-            <span className="text-xs text-amber-500 flex items-center gap-1">
-              <Star className="w-3 h-3" />{t('my.favorited')}
-            </span>
+            <span className="text-xs text-muted-foreground">{t('my.sub.readStart')}</span>
           )}
         </div>
       </div>
@@ -168,157 +229,77 @@ function ContentRow({ entry }: { entry: DashboardEntry }) {
   );
 }
 
-function DownloadRow({ rec }: { rec: DownloadRecord }) {
-  const { t, lang } = useI18n();
-  const path = `/downloads/${rec.slug}`;
-  const item = getItem('resource', rec.slug);
+function ActivityRow({ entry }: { entry: ActivityFeedEntry }) {
+  const { t } = useI18n();
+  const fmt = useDateFmt();
+  const Icon = KIND_ICONS[entry.kind];
+  const title = entry.kind === 'game' ? gameName(entry.gameId, entry.title, t) : entry.title;
+  const sub = activitySubtitle(entry, t);
   const inner = (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all">
+    <div className={`${ROW_CLS} pr-9`}>
       <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-        <Download className="w-4 h-4" />
+        <Icon className="w-4 h-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{rec.title}</div>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-          {rec.format && <span>{rec.format}</span>}
-          {rec.size && <span>· {rec.size}</span>}
-          {rec.category && <span className="text-primary/70">· {rec.category}</span>}
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" />
-            {new Date(rec.downloadedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
-          </span>
-        </div>
-      </div>
-      {item?.cover && (
-        <img
-          src={item.cover}
-          alt={rec.title}
-          className="hidden sm:block shrink-0 w-9 h-12 object-cover rounded-md border border-border/50"
-          loading="lazy"
-        />
-      )}
-      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-    </div>
-  );
-
-  return (
-    <Link to={path} className="group block" aria-label={t('my.downloadPage', { title: rec.title })}>
-      {inner}
-    </Link>
-  );
-}
-
-function MapRow({ rec }: { rec: MapViewRecord }) {
-  const { t, lang } = useI18n();
-  const path = `/maps/${rec.slug}`;
-  const item = getItem('map', rec.slug);
-  const inner = (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all">
-      <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-        <Map className="w-4 h-4" />
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{rec.title}</div>
+        <div className="text-sm font-medium truncate">{title}</div>
         <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="text-primary/70">{t('my.interactiveMap')}</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" />
-            {new Date(rec.viewedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
-          </span>
-        </div>
-      </div>
-      {item?.cover && (
-        <img
-          src={item.cover}
-          alt={rec.title}
-          className="hidden sm:block shrink-0 w-9 h-12 object-cover rounded-md border border-border/50"
-          loading="lazy"
-        />
-      )}
-      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-    </div>
-  );
-
-  return (
-    <Link to={path} className="group block" aria-label={t('my.openMap', { title: rec.title })}>
-      {inner}
-    </Link>
-  );
-}
-
-function SearchRow({ rec }: { rec: SearchRecord }) {
-  const { t, lang } = useI18n();
-  const path = searchPath(rec.term, rec.context);
-  const inner = (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all">
-      <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-        <Search className="w-4 h-4" />
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{rec.term}</div>
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="text-primary/70">
-            {rec.context === 'resources'
-              ? t('my.search.resources')
-              : rec.context === 'learn'
-                ? t('my.search.learn')
-                : t('my.search.global')}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" />
-            {new Date(rec.searchedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
-          </span>
-        </div>
-      </div>
-      {rec.count > 1 && (
-        <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary tabular-nums">
-          <RotateCcw className="w-3 h-3" />
-          {t('my.times', { n: rec.count })}
-        </span>
-      )}
-      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-    </div>
-  );
-
-  return (
-    <Link to={path} className="group block" aria-label={t('my.research', { term: rec.term })}>
-      {inner}
-    </Link>
-  );
-}
-
-/** 重玩概览胶囊：按游戏归并出「已玩 N 次 · 累计用时」 */
-function PlayStatChips({ stats, tone }: { stats: PlayStat[]; tone: 'secondary' | 'primary' }) {
-  if (stats.length === 0) return null;
-  const toneCls = tone === 'secondary' ? 'text-secondary' : 'text-primary';
-  return (
-    <div className="mb-4 flex flex-wrap gap-2">
-      {stats.map((s) => (
-        <span
-          key={s.key}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-2.5 py-1 text-xs"
-        >
-          <RotateCcw className={`w-3 h-3 ${toneCls}`} />
-          <span className="font-medium truncate max-w-[160px]">{s.title}</span>
-          <span className={`font-semibold tabular-nums ${toneCls}`}>×{s.plays}</span>
-          {s.totalDurationSec > 0 && (
-            <span className="text-muted-foreground">· {formatDuration(s.totalDurationSec)}</span>
+          <span className="text-primary/70 shrink-0">{t(`my.kind.${entry.kind}` as DictKey)}</span>
+          {sub && (
+            <>
+              <span className="meta-dot" aria-hidden="true" />
+              <span className="truncate">{sub}</span>
+            </>
           )}
-        </span>
-      ))}
+          <span className="ml-auto shrink-0 tabular-nums">{fmt(entry.at)}</span>
+        </div>
+      </div>
     </div>
+  );
+  return (
+    <div className="group relative">
+      {entry.path ? (
+        <Link to={entry.path} className="block">
+          {inner}
+        </Link>
+      ) : (
+        inner
+      )}
+      {/* 单条删除：搜索词等隐私足迹可以自己抹掉。触屏没有 hover，常显。 */}
+      <button
+        type="button"
+        onClick={() => removeActivity(entry.id)}
+        aria-label={t('my.removeLabel', { title })}
+        title={t('my.remove')}
+        className="absolute right-1.5 top-1.5 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-background hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-60"
+      >
+        <X className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  );
+}
+
+/** 列表「查看全部 / 收起」：超出 limit 才出现 */
+function ExpandToggle({ total, limit, open, onToggle }: { total: number; limit: number; open: boolean; onToggle: () => void }) {
+  const { t } = useI18n();
+  if (total <= limit) return null;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+    >
+      {open ? t('my.showLess') : t('my.showAll', { n: total })}
+      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+    </button>
   );
 }
 
 function EmptyHint({ text, to, cta }: { text: string; to?: string; cta?: string }) {
   return (
-    <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-border/60 bg-muted/30">
+    <div className="text-center py-8 px-4 rounded-2xl border border-dashed border-border/60 bg-muted/30">
       <p className="text-muted-foreground text-sm">{text}</p>
       {to && cta && (
-        <Link
-          to={to}
-          className="inline-flex items-center gap-1 mt-3 text-sm text-primary font-medium hover:underline"
-        >
+        <Link to={to} className="inline-flex items-center gap-1 mt-3 text-sm text-primary font-medium hover:underline">
           {cta} <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       )}
@@ -334,9 +315,7 @@ function OnboardingCard() {
         <GraduationCap className="w-7 h-7" />
       </div>
       <h2 className="text-lg font-semibold tracking-tight">{t('my.onboard.title')}</h2>
-      <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-        {t('my.onboard.desc')}
-      </p>
+      <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">{t('my.onboard.desc')}</p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/learn"
@@ -355,42 +334,22 @@ function OnboardingCard() {
   );
 }
 
-function ActivityRow({ entry }: { entry: ActivityFeedEntry }) {
-  const { t } = useI18n();
-  const Icon =
-    entry.kind === 'read'
-      ? BookOpen
-      : entry.kind === 'game'
-        ? Gamepad2
-        : entry.kind === 'map'
-          ? Map
-          : entry.kind === 'search'
-            ? Search
-            : Download;
-  const inner = (
-    <div className="flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all">
-      <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-        <Icon className="w-4 h-4" />
+/** 挂载前的占位：本地数据只在浏览器里，预渲染阶段不知道用户有没有记录，
+ *  先给中性骨架，避免老用户每次进来先闪一下「开始你的学习之旅」。 */
+function LoadingSkeleton() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8" aria-hidden="true">
+      <div className="lg:col-span-8 space-y-4">
+        <div className="h-20 rounded-2xl bg-muted/50 animate-pulse" />
+        <div className="h-40 rounded-2xl bg-muted/40 animate-pulse" />
+        <div className="h-32 rounded-2xl bg-muted/30 animate-pulse" />
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{entry.title}</div>
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="text-primary/70">{t(`my.kind.${entry.kind}` as 'my.kind.read')}</span>
-          <span className="meta-dot" aria-hidden="true" />
-          <span className="truncate">{entry.subtitle}</span>
-        </div>
+      <div className="lg:col-span-4 space-y-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className="h-14 rounded-xl bg-muted/40 animate-pulse" />
+        ))}
       </div>
-      {entry.path && (
-        <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-      )}
     </div>
-  );
-  return entry.path ? (
-    <Link to={entry.path} className="group block">
-      {inner}
-    </Link>
-  ) : (
-    <div className="group block">{inner}</div>
   );
 }
 
@@ -413,17 +372,13 @@ function ContinueCard({ entry }: { entry: DashboardEntry }) {
       </span>
     </div>
   );
+  const cls = 'block rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 to-secondary/10 px-4 py-3.5';
   return path ? (
-    <Link
-      to={path}
-      className="group block rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 to-secondary/10 px-4 py-3.5 transition-colors"
-    >
+    <Link to={path} className={`group ${cls} transition-colors`}>
       {inner}
     </Link>
   ) : (
-    <div className="rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 to-secondary/10 px-4 py-3.5">
-      {inner}
-    </div>
+    <div className={cls}>{inner}</div>
   );
 }
 
@@ -431,7 +386,7 @@ function RecommendationCard({ item }: { item: ContentItem }) {
   return (
     <Link
       to={`/learn/${item.slug}`}
-      className="group block rounded-2xl border border-border/50 bg-muted/30 hover:bg-muted/60 hover:border-primary/30 p-4 transition-all"
+      className="group block h-full rounded-2xl border border-border/50 bg-muted/30 hover:bg-muted/60 hover:border-primary/30 p-4 transition-all"
     >
       <div className="text-sm font-medium leading-snug line-clamp-2">{item.title}</div>
       {item.category && <div className="text-xs text-primary/70 mt-1.5">{item.category}</div>}
@@ -439,17 +394,158 @@ function RecommendationCard({ item }: { item: ContentItem }) {
   );
 }
 
+/** 每个游戏一张卡：局数 / 累计用时 / 最佳 & 平均正确率 / 最近几局小趋势 */
+function GameCard({ st }: { st: PlayStat }) {
+  const { t, lang } = useI18n();
+  const fmt = useDateFmt();
+  const name = gameName(st.key, st.title, t);
+  return (
+    <Link to={st.path || '/games'} aria-label={t('my.playGame', { title: name })} className="group block h-full">
+      <div className="h-full flex flex-col gap-3 p-4 rounded-xl bg-background/60 border border-border/50 transition-all group-hover:border-secondary/40 group-hover:bg-background/80">
+        <div className="flex items-center gap-3">
+          <div className="shrink-0 w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+            {gameIcon(st.key)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="font-medium truncate">{name}</div>
+            <div className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2">
+              <span>{t('my.game.plays', { n: st.plays })}</span>
+              {st.totalDurationSec > 0 && <span>· {formatDuration(st.totalDurationSec, lang)}</span>}
+              <span className="inline-flex items-center gap-1">
+                · <Clock className="w-3 h-3" />
+                {fmt(st.lastPlayedAt)}
+              </span>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+        </div>
+        {st.bestPct != null ? (
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex items-baseline gap-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('my.game.best')}</div>
+                <div className="text-xl font-bold text-secondary tabular-nums">{st.bestPct}%</div>
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('my.game.avg')}</div>
+                <div className="text-base font-semibold tabular-nums">{st.avgPct}%</div>
+              </div>
+              {st.lastScore != null && st.lastTotal ? (
+                <div>
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t('my.game.last')}</div>
+                  <div className="text-base font-semibold tabular-nums">
+                    {st.lastScore}
+                    <span className="text-xs text-muted-foreground font-normal">/{st.lastTotal}</span>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+            <Sparkline values={st.recentPcts} ariaLabel={t('my.trendAria', { n: st.recentPcts.length })} />
+          </div>
+        ) : (
+          <div className="text-sm text-secondary font-medium truncate">{st.lastNote || t('my.completed')}</div>
+        )}
+      </div>
+    </Link>
+  );
+}
+
+function InsightRow({ ins }: { ins: InsightItem }) {
+  const { t } = useI18n();
+  const vars = ins.gameId ? { ...ins.vars, title: gameName(ins.gameId, String(ins.vars?.title ?? ''), t) } : ins.vars;
+  const dot = ins.tone === 'positive' ? 'bg-emerald-500' : ins.tone === 'warn' ? 'bg-amber-500' : 'bg-primary';
+  return (
+    <li className="flex items-start gap-2.5">
+      <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+      <span className="flex-1">
+        {t(ins.key, vars)}
+        {ins.path && (
+          <Link to={ins.path} className="ml-1.5 inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
+            {t('my.ins.go')} <ArrowRight className="w-3 h-3" />
+          </Link>
+        )}
+      </span>
+    </li>
+  );
+}
+
+/** 数据管理：导出 / 导入 / 清空。数据只在本机浏览器，导出备份是换设备前唯一的保底。 */
+function DataPanel() {
+  const { t } = useI18n();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const doExport = () => {
+    const blob = new Blob([exportLearningData()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `planetgis-learning-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    trackEvent('learning_export', {});
+  };
+
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!window.confirm(t('my.data.confirmImport'))) return;
+    const ok = importLearningData(await f.text());
+    setMsg(ok ? t('my.data.importOk') : t('my.data.importFail'));
+    if (ok) trackEvent('learning_import', {});
+  };
+
+  const doClear = () => {
+    if (!window.confirm(t('my.data.confirmClear'))) return;
+    clearLearningData();
+    setMsg(t('my.data.cleared'));
+  };
+
+  const btn =
+    'inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1.5 text-xs font-medium hover:border-primary/40 hover:text-primary transition-colors';
+
+  return (
+    <div className="mt-10 p-5 rounded-2xl bg-primary/5 border border-primary/10 text-sm text-muted-foreground leading-relaxed">
+      <div className="flex items-center gap-2 font-medium text-foreground mb-1.5">
+        <HardDrive className="w-4 h-4 text-primary" /> {t('my.data.title')}
+      </div>
+      <p>{t('my.data.desc')}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={doExport} className={btn}>
+          <Download className="w-3.5 h-3.5" /> {t('my.data.export')}
+        </button>
+        <button type="button" onClick={() => fileRef.current?.click()} className={btn}>
+          <Upload className="w-3.5 h-3.5" /> {t('my.data.import')}
+        </button>
+        <button type="button" onClick={doClear} className={`${btn} hover:!border-red-400/60 hover:!text-red-500`}>
+          <Trash2 className="w-3.5 h-3.5" /> {t('my.data.clear')}
+        </button>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={onFile} />
+        {msg && (
+          <span className="text-xs text-foreground/80" role="status">
+            {msg}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const FEED_LIMIT = 8;
+const LIST_LIMIT = 5;
+
 const MyLearning: React.FC = () => {
   const { t, lang } = useI18n();
   // 订阅本地学习数据；首屏 SSG 渲染为默认空态，客户端挂载后填充真实数据。
   const data = useLearningData();
   const dash = useMemo(() => getDashboard(), [data]);
+  const { summary, favorites, completed, games, downloads, searches } = dash;
 
-  const { summary, recent, favorites, completed, games, downloads, maps, searches } = dash;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
-  // 留存信号（增长黑客：Retention 环节）：进入学习中心且有数据时，
-  // 本会话首次记一次 learning_return（带连续天数/学习量），配合 GA4 匿名用户级
-  // 留存，可看「带学习档案的用户」回访与参与度。
+  // 留存信号：进入学习中心且有数据时，本会话首次记一次 learning_return。
   useEffect(() => {
     if (summary.learnedCount + summary.favoriteCount + summary.downloadCount > 0) {
       try {
@@ -466,21 +562,9 @@ const MyLearning: React.FC = () => {
         /* sessionStorage 不可用则跳过 */
       }
     }
-  }, [dash]);
+  }, [summary]);
 
-  // 首访（全空）时显示统一引导卡，取代零散空态；SSG 与 CSR 首帧都基于默认空态渲染，hydration 一致。
-  const isFresh =
-    recent.length +
-      favorites.length +
-      completed.length +
-      games.length +
-      downloads.length +
-      maps.length +
-      searches.length ===
-    0;
-
-  // 周目标（本地持久化，用户可调整档位）。首帧用默认值，挂载后再读真实值，
-  // 与现有「首帧空态、客户端填充」策略一致，避免 hydration mismatch。
+  // 周目标（本地持久化）。首帧用默认值，挂载后再读真实值，避免 hydration mismatch。
   const [weeklyGoal, setWeeklyGoalState] = useState<number>(WEEKLY_GOAL_DEFAULT);
   useEffect(() => {
     setWeeklyGoalState(getWeeklyGoal());
@@ -490,81 +574,68 @@ const MyLearning: React.FC = () => {
     setWeeklyGoalState(n);
   };
 
-  // —— 增长/可视化派生数据 ——
-  const activity = useMemo(() => getActivityFeed(6), [dash]);
-  // 同一游戏玩多次会留下多条成绩，这里归并出「已玩 N 次 · 累计用时」
+  // —— 派生数据（都以 dash 为依赖：dash 随 store 快照变化）——
+  // 以 dash 作为数据版本号
+  const feed = useMemo(() => getActivityFeed(), [dash]);
   const gameStats = useMemo(() => getGameStats(), [dash]);
   const continueEntry = useMemo(() => getContinueEntry(), [dash]);
   const recommendations = useMemo(() => getRecommendations(3), [dash]);
-  const insights = useMemo(() => buildInsights(dash), [dash]);
   const weekProgress = useMemo(() => getWeekProgress(weeklyGoal), [dash, weeklyGoal]);
-  const milestones = useMemo<StreakMilestone[]>(() => getStreakMilestones(summary.streak), [dash]);
+  const insights = useMemo(() => buildInsights(dash, weekProgress), [dash, weekProgress]);
+  const milestones = useMemo(() => getStreakMilestones(summary.streak), [summary.streak]);
+  const weekly = useMemo(() => getWeeklyActivity(8), [dash]);
+  const typeCounts = useMemo(() => getTypeCounts(), [dash]);
 
-  // 学习类型分布（环形图）
-  const typeDist = useMemo<DonutDatum[]>(() => {
-    const counts: Record<string, number> = {};
-    for (const e of [...recent, ...favorites, ...completed]) {
-      const t = e.key.split(':')[0];
-      counts[t] = (counts[t] || 0) + 1;
-    }
-    const map: Record<string, { label: string; color: string }> = {
-      learn: { label: t('my.type.learn'), color: '#0891b2' },
-      article: { label: t('my.type.article'), color: '#6366f1' },
-      work: { label: t('my.type.work'), color: '#f59e0b' },
-      tool: { label: t('my.type.tool'), color: '#10b981' },
-    };
-    return Object.entries(counts)
-      .map(([k, v]) => ({ label: map[k]?.label || k, value: v, color: map[k]?.color || '#94a3b8' }))
-      .sort((a, b) => b.value - a.value);
-  }, [recent, favorites, completed, t]);
+  // 足迹筛选 + 展开
+  const [kindFilter, setKindFilter] = useState<ActivityKind | 'all'>('all');
+  const [feedOpen, setFeedOpen] = useState(false);
+  const [favOpen, setFavOpen] = useState(false);
+  const [doneOpen, setDoneOpen] = useState(false);
+  const kindsPresent = useMemo(() => KIND_ORDER.filter((k) => feed.some((e) => e.kind === k)), [feed]);
+  const filteredFeed = kindFilter === 'all' ? feed : feed.filter((e) => e.kind === kindFilter);
+  const shownFeed = feedOpen ? filteredFeed : filteredFeed.slice(0, FEED_LIMIT);
 
-  // 下载分类分布（环形图）
+  const isFresh = feed.length + favorites.length + completed.length + games.length + downloads.length + searches.length === 0;
+
+  // 学习类型分布（读过 ∪ 收藏，按内容去重）
+  const typeDist = useMemo<DonutDatum[]>(
+    () =>
+      Object.entries(typeCounts)
+        .map(([k, v]) => ({
+          label: TYPE_META[k] ? t(TYPE_META[k].label) : k,
+          value: v,
+          color: TYPE_META[k]?.color || '#94a3b8',
+        }))
+        .sort((a, b) => b.value - a.value),
+    [typeCounts, t],
+  );
+
+  // 下载分类分布（颜色按分类名固定）
   const downloadDist = useMemo<DonutDatum[]>(() => {
     const counts: Record<string, number> = {};
     for (const d of downloads) {
       const c = d.category || t('my.uncategorized');
       counts[c] = (counts[c] || 0) + 1;
     }
-    const palette = ['#0891b2', '#f59e0b', '#10b981', '#6366f1', '#ef4444', '#ec4899', '#14b8a6', '#a855f7'];
-    return Object.entries(counts).map(([k, v], i) => ({ label: k, value: v, color: palette[i % palette.length] }));
+    return Object.entries(counts)
+      .map(([k, v]) => ({ label: k, value: v, color: stableColor(k) }))
+      .sort((a, b) => b.value - a.value);
   }, [downloads, t]);
 
-  // 每周活跃天数（柱状图）
-  const weekly = useMemo(() => getWeeklyActivity(8), [dash]);
-
-  // 成绩趋势（折线图）+ 明细表
-  const scoreRows = useMemo(() => {
-    type Row = { id: string; title: string; score: number; total: number; pct: number; at: string };
-    const rows: Row[] = [];
-    for (const g of games)
-      if (g.score != null && g.total)
-        rows.push({ id: 'g:' + g.id, title: g.title, score: g.score, total: g.total, pct: Math.round((g.score / g.total) * 100), at: g.takenAt });
-    rows.sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime());
-    return rows;
-  }, [games]);
-
-  const scorePoints = scoreRows.map((r) => ({
-    label: new Date(r.at).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'numeric', day: 'numeric' }),
-    value: r.pct,
-  }));
-
-  // 成就分享文案（接通 Referral 闭环）
+  // 成就分享文案
   const shareText = useMemo(() => {
     const bits: string[] = [];
     if (summary.streak > 0) bits.push(t('my.share.streak', { n: summary.streak }));
     if (games.length > 0) bits.push(t('my.share.games', { n: games.length }));
-    return bits.length > 0
-      ? t('my.share.full', { bits: bits.join(lang === 'zh' ? '、' : ', ') })
-      : t('my.share.empty');
-  }, [summary.streak, games, t, lang]);
+    return bits.length > 0 ? t('my.share.full', { bits: bits.join(lang === 'zh' ? '、' : ', ') }) : t('my.share.empty');
+  }, [summary.streak, games.length, t, lang]);
+
+  const nextMilestone = milestones.find((m) => m.isNext);
+  const weekRemain = Math.max(0, weekProgress.goal - weekProgress.done);
 
   return (
     <>
-      <PageMeta
-        title={t('my.metaTitle')}
-        description={t('my.metaDesc')}
-        canonical="https://planetgis.cn/my"
-      />
+      <PageMeta title={t('my.metaTitle')} description={t('my.metaDesc')} canonical="https://planetgis.cn/my" />
       <Breadcrumb items={[{ label: t('nav.home'), path: '/' }, { label: t('my.breadcrumb') }]} />
 
       <div className="min-h-screen bg-background text-foreground">
@@ -578,9 +649,7 @@ const MyLearning: React.FC = () => {
                   <div className="flex-1 h-[2px] bg-gradient-to-r from-primary/50 to-transparent mb-2 hidden sm:block" />
                 </div>
                 <div className="mt-3 h-1 w-14 bg-primary rounded-full" />
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl">
-                  {t('my.heroDesc')}
-                </p>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl">{t('my.heroDesc')}</p>
               </div>
               <span className="inline-flex items-center gap-2 shrink-0 rounded-full border border-border/60 bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
                 <span className="relative flex h-2 w-2">
@@ -592,46 +661,52 @@ const MyLearning: React.FC = () => {
             </div>
           </header>
 
-          {isFresh ? (
+          {!mounted ? (
+            <LoadingSkeleton />
+          ) : isFresh ? (
             <OnboardingCard />
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-              {/* 左栏：主内容 */}
-              <div className="lg:col-span-8 space-y-8">
-              {/* 继续学习：续读主卡（取未完成且进度最高项） */}
-              {continueEntry && <ContinueCard entry={continueEntry} />}
+              {/* 左栏：先给「下一步做什么」，再给成绩，统计放最后 */}
+              <div className="lg:col-span-8 space-y-8 min-w-0">
+                {continueEntry && <ContinueCard entry={continueEntry} />}
 
-              {/* 数据统计：周目标 / 分布 / 活跃度（主栏主体） */}
-              <section id="section-stats" className="scroll-mt-24 space-y-4">
-                <SectionLabel>{t('my.stats')}</SectionLabel>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* 周目标徽章 + 连学里程碑（增长激励） */}
-                  <div className="md:col-span-2 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-secondary/10 p-5">
-                    <div className="flex items-center gap-4">
+                {/* 本周目标 + 连学里程碑 + 建议 */}
+                <section className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-secondary/10 p-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div className="flex items-center gap-4 sm:flex-1 min-w-0">
                       <div className="shrink-0">
                         <DonutChart
-                          data={[{ label: t('my.weekLearned'), value: weekProgress.done, color: '#0891b2' }]}
-                          size={82}
-                          thickness={10}
+                          data={[
+                            { label: t('my.weekGoal'), value: weekProgress.done, color: '#0891b2' },
+                            { label: '', value: weekRemain, color: 'transparent' },
+                          ]}
+                          size={78}
+                          thickness={9}
+                          centerValue={`${weekProgress.done}/${weekProgress.goal}`}
                           centerLabel={t('my.weekCenter')}
+                          ariaLabel={t('my.weekDone', { done: weekProgress.done, goal: weekProgress.goal })}
                         />
                       </div>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0">
                         <div className="flex items-center gap-2 text-sm font-semibold">
                           <Target className="w-4 h-4 text-primary" /> {t('my.weekGoal')}
                         </div>
                         <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                           {t('my.weekDone', { done: weekProgress.done, goal: weekProgress.goal })}
-                          {weekProgress.onTrack
-                            ? t('my.week.onTrack')
-                            : t('my.week.behind', { n: Math.max(0, weekProgress.goal - weekProgress.done), d: weekProgress.daysLeft })}
+                          {weekRemain === 0
+                            ? t('my.week.reached')
+                            : weekProgress.onTrack
+                              ? t('my.week.behind', { n: weekRemain, d: weekProgress.daysLeft })
+                              : t('my.week.missed')}
                         </p>
-                        <div className="mt-2 flex items-center gap-1">
+                        <div className="mt-2 flex items-center gap-1" role="group" aria-label={t('my.weekGoal')}>
                           {WEEKLY_GOAL_OPTIONS.map((opt) => (
                             <button
                               key={opt}
                               type="button"
                               onClick={() => changeGoal(opt)}
+                              aria-pressed={opt === weeklyGoal}
                               className={`text-xs rounded-full px-2 py-0.5 border transition-colors ${
                                 opt === weeklyGoal
                                   ? 'bg-primary text-white border-primary'
@@ -644,7 +719,8 @@ const MyLearning: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 pt-4 border-t border-border/50">
+
+                    <div className="sm:w-[46%] sm:border-l sm:border-border/50 sm:pl-5">
                       <div className="flex items-center gap-2 text-sm font-semibold mb-2.5">
                         <Award className="w-4 h-4 text-amber-500" /> {t('my.milestones')}
                       </div>
@@ -662,348 +738,204 @@ const MyLearning: React.FC = () => {
                             >
                               {m.reached ? <CheckCircle2 className="w-4 h-4" /> : m.days}
                             </div>
-                            <div className="mt-1 text-[10px] text-muted-foreground leading-tight">{m.label}</div>
+                            <div className="mt-1 text-[10px] text-muted-foreground leading-tight">
+                              {t(`my.ms.${m.days}` as DictKey)}
+                            </div>
                           </div>
                         ))}
                       </div>
-                      {summary.streak > 0 && (
-                        <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed">
-                          {(() => {
-                            const next = milestones.find((m) => m.isNext);
-                            return next
-                              ? t('my.streak.next', { s: summary.streak, n: next.days - summary.streak, label: next.label })
-                              : t('my.streak.all', { s: summary.streak });
-                          })()}
-                        </p>
+                      <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed">
+                        {summary.streak === 0
+                          ? t('my.streak.zero')
+                          : nextMilestone
+                            ? t('my.streak.next', {
+                                s: summary.streak,
+                                n: nextMilestone.days - summary.streak,
+                                label: t(`my.ms.${nextMilestone.days}` as DictKey),
+                              })
+                            : t('my.streak.all', { s: summary.streak })}
+                      </p>
+                    </div>
+                  </div>
+
+                  {insights.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-border/50">
+                      <div className="flex items-center gap-2 text-sm font-semibold mb-2">
+                        <Lightbulb className="w-4 h-4 text-primary" /> {t('my.insights')}
+                      </div>
+                      <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                        {insights.map((ins) => (
+                          <InsightRow key={ins.key} ins={ins} />
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </section>
+
+                {/* 为你推荐 */}
+                {recommendations.length > 0 && (
+                  <section>
+                    <SectionLabel className="mb-4">{t('my.recommend')}</SectionLabel>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {recommendations.map((item, i) => (
+                        <CardAnim key={item.slug} delay={i * 0.04}>
+                          <RecommendationCard item={item} />
+                        </CardAnim>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* 我的成绩：按游戏归并，一游戏一卡 */}
+                {gameStats.length > 0 ? (
+                  <section id="section-scores" className="rounded-3xl bg-muted/30 border border-border/50 p-5 md:p-7 scroll-mt-24">
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <SectionLabel>{t('my.scores')}</SectionLabel>
+                      <ShareButton title={t('my.shareTitle')} path="/my" contentType="achievement" text={shareText} />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {gameStats.map((st, i) => (
+                        <CardAnim key={st.key} delay={i * 0.04}>
+                          <GameCard st={st} />
+                        </CardAnim>
+                      ))}
+                    </div>
+                    <p className="mt-4 text-xs text-muted-foreground">{t('my.scoresNote')}</p>
+                  </section>
+                ) : (
+                  <section>
+                    <SectionLabel className="mb-4">{t('my.scores')}</SectionLabel>
+                    <EmptyHint text={t('my.scoresEmpty')} to="/games" cta={t('my.scoresCta')} />
+                  </section>
+                )}
+
+                {/* 数据统计：默认折叠，想看再展开 */}
+                <details id="section-stats" className="group/stats rounded-2xl border border-border/50 bg-muted/20 scroll-mt-24">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
+                    <span className="flex items-center gap-2 text-sm font-semibold">
+                      <BarChart3 className="w-4 h-4 text-primary" /> {t('my.stats')}
+                      <span className="font-normal text-xs text-muted-foreground hidden sm:inline">{t('my.statsHint')}</span>
+                    </span>
+                    <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open/stats:rotate-180" />
+                  </summary>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 px-5 pb-5">
+                    <div className="rounded-2xl border border-border/50 bg-background/50 p-5">
+                      <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
+                        <PieChart className="w-4 h-4 text-primary" /> {t('my.typeDist')}
+                      </h3>
+                      {typeDist.length > 0 ? (
+                        <div className="flex items-center gap-4">
+                          <DonutChart data={typeDist} size={120} centerLabel={t('my.total')} ariaLabel={t('my.typeDist')} />
+                          <div className="min-w-0 flex-1">
+                            <ChartLegend data={typeDist} />
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">{t('my.typeDistEmpty')}</p>
                       )}
                     </div>
-                  </div>
-
-                  {/* 学习类型分布 */}
-                  <div className="rounded-2xl border border-border/50 bg-muted/30 p-5">
-                    <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
-                      <PieChart className="w-4 h-4 text-primary" /> {t('my.typeDist')}
-                    </h3>
-                    {typeDist.length > 0 ? (
-                      <div className="flex items-center gap-4">
-                        <DonutChart data={typeDist} size={120} />
-                        <div className="min-w-0 flex-1">
-                          <ChartLegend data={typeDist} />
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">{t('my.typeDistEmpty')}</p>
-                    )}
-                  </div>
-
-                  {/* 下载资料分类 */}
-                  <div className="rounded-2xl border border-border/50 bg-muted/30 p-5">
-                    <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
-                      <PieChart className="w-4 h-4 text-primary" /> {t('my.downloadDist')}
-                    </h3>
-                    {downloadDist.length > 0 ? (
-                      <div className="flex items-center gap-4">
-                        <DonutChart data={downloadDist} size={120} />
-                        <div className="min-w-0 flex-1">
-                          <ChartLegend data={downloadDist} />
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">{t('my.downloadDistEmpty')}</p>
-                    )}
-                  </div>
-
-                  {/* 近 8 周活跃 */}
-                  <div className="md:col-span-2 rounded-2xl border border-border/50 bg-muted/30 p-5">
-                    <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
-                      <BarChart3 className="w-4 h-4 text-primary" /> {t('my.weeklyActive')}
-                    </h3>
-                    <BarChart data={weekly} />
-                  </div>
-                </div>
-              </section>
-
-              {/* 数据分析与建议：放在统计之后，先看数据、再看结论 */}
-              {insights.length > 0 && (
-                <section
-                  id="section-insights"
-                  className="scroll-mt-24 rounded-3xl border border-primary/15 bg-primary/5 p-5 md:p-7"
-                >
-                  <h3 className="text-base font-semibold mb-4 flex items-center gap-2 text-primary">
-                    <Trophy className="w-4 h-4" /> {t('my.insights')}
-                  </h3>
-                  <ul className="space-y-2.5 text-sm text-muted-foreground leading-relaxed">
-                    {insights.map((ins, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span
-                          className={
-                            ins.tone === 'positive'
-                              ? 'text-emerald-500'
-                              : ins.tone === 'warn'
-                                ? 'text-amber-500'
-                                : 'text-primary'
-                          }
-                        >
-                          ●
-                        </span>
-                        <span>{ins.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {/* 成就面板：我的成绩（仅在确有游戏记录时展示，不虚构数据） */}
-              {games.length > 0 && (
-                <section
-                  id="section-scores"
-                  className="rounded-3xl bg-muted/30 border border-border/50 p-5 md:p-7 scroll-mt-24"
-                >
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <SectionLabel>{t('my.scores')}</SectionLabel>
-                    <ShareButton
-                      title={t('my.shareTitle')}
-                      path="/my"
-                      contentType="achievement"
-                      text={shareText}
-                    />
-                  </div>
-
-                  {games.length > 0 && (
-                    <div>
-                      <h3 className="flex items-center gap-2 mb-3 text-sm font-medium text-secondary">
-                        <Gamepad2 className="w-4 h-4" />
-                        {t('my.games')}
-                      </h3>
-                      <PlayStatChips stats={gameStats} tone="secondary" />
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {games.map((g, i) => (
-                          <CardAnim key={g.id} delay={i * 0.04 + 0.1}>
-                            <Link
-                              to={gamePath(g.gameId)}
-                              aria-label={t('my.playGame', { title: g.title || gameName(g.gameId, t as (k: never) => string) || t('my.game.default') })}
-                              className="group block"
-                            >
-                              <div className="flex items-center gap-4 p-4 rounded-xl bg-background/60 border border-border/50 transition-all group-hover:border-secondary/40 group-hover:bg-background/80">
-                                <div className="shrink-0 w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
-                                  {gameIcon(g.gameId)}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <div className="font-medium truncate">
-                                    {g.title || gameName(g.gameId, t as (k: never) => string) || t('my.game.default')}
-                                  </div>
-                                  {g.subtitle && (
-                                    <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                                      {g.subtitle}
-                                    </div>
-                                  )}
-                                  <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                                    <Clock className="w-3 h-3" />
-                                    {new Date(g.takenAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
-                                    {g.durationSec ? (
-                                      <span>{t('my.duration', { v: formatDuration(g.durationSec) })}</span>
-                                    ) : null}
-                                  </div>
-                                </div>
-                                <div className="text-right shrink-0">
-                                  {g.score != null ? (
-                                    <div className="text-xl font-bold text-secondary tabular-nums">
-                                      {g.score}
-                                      {g.total != null && (
-                                        <span className="text-sm text-muted-foreground font-normal">
-                                          /{g.total}
-                                        </span>
-                                      )}
-                                    </div>
-                                  ) : (
-                                    <div className="text-sm font-medium text-secondary">{t('my.completed')}</div>
-                                  )}
-                                </div>
-                                <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                              </div>
-                            </Link>
-                          </CardAnim>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* 成绩趋势（正确率 %）：与游戏卡配对 */}
-                  {scoreRows.length > 0 && (
-                    <div className="mt-6 pt-6 border-t border-border/50">
+                    <div className="rounded-2xl border border-border/50 bg-background/50 p-5">
                       <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4 text-primary" /> {t('my.scoreTrend')}
+                        <PieChart className="w-4 h-4 text-primary" /> {t('my.downloadDist')}
                       </h3>
-                      <LineChart points={scorePoints} />
-                      <div className="mt-4 space-y-2.5">
-                        {scoreRows
-                          .slice()
-                          .reverse()
-                          .map((r) => (
-                            <div key={r.id} className="flex items-center gap-3 text-sm">
-                              <span className="flex-1 min-w-0 truncate">{r.title}</span>
-                              <span className="text-xs text-muted-foreground tabular-nums w-16 text-right shrink-0">
-                                {new Date(r.at).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
-                              </span>
-                              <div className="w-24 shrink-0">
-                                <Progress value={r.pct} className="h-1.5" />
-                              </div>
-                              <span className="tabular-nums w-12 text-right font-medium shrink-0">{r.pct}%</span>
-                            </div>
-                          ))}
-                      </div>
+                      {downloadDist.length > 0 ? (
+                        <div className="flex items-center gap-4">
+                          <DonutChart data={downloadDist} size={120} centerLabel={t('my.total')} ariaLabel={t('my.downloadDist')} />
+                          <div className="min-w-0 flex-1">
+                            <ChartLegend data={downloadDist} />
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">{t('my.downloadDistEmpty')}</p>
+                      )}
                     </div>
-                  )}
-                </section>
-              )}
-
-              {/* 暂无成绩的引导（诚实占位，不编造分数） */}
-              {games.length === 0 && (
-                <section>
-                  <SectionLabel className="mb-4">{t('my.scores')}</SectionLabel>
-                  <EmptyHint
-                    text={t('my.scoresEmpty')}
-                    to="/games"
-                    cta={t('my.scoresCta')}
-                  />
-                </section>
-              )}
-
-              {/* 为你推荐 */}
-              {recommendations.length > 0 && (
-                <section className="scroll-mt-24">
-                  <SectionLabel className="mb-4">{t('my.recommend')}</SectionLabel>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {recommendations.map((item, i) => (
-                      <CardAnim key={item.slug} delay={i * 0.04}>
-                        <RecommendationCard item={item} />
-                      </CardAnim>
-                    ))}
+                    <div className="md:col-span-2 rounded-2xl border border-border/50 bg-background/50 p-5">
+                      <h3 className="text-sm font-medium mb-4 flex items-center gap-2">
+                        <BarChart3 className="w-4 h-4 text-primary" /> {t('my.weeklyActive')}
+                      </h3>
+                      <BarChart data={weekly} max={7} ariaLabel={t('my.weeklyActive')} />
+                    </div>
                   </div>
-                </section>
-              )}
-              </div>{/* 左栏结束 */}
+                </details>
+              </div>
 
-              {/* 右栏：学习足迹（浏览 / 游玩记录，紧凑副栏，只露最近几条） */}
-              <aside className="lg:col-span-4 space-y-6">
-                <SectionLabel>{t('my.footer')}</SectionLabel>
-
-                {/* 最近动态：读 / 玩 / 下 / 地图 / 搜索合并流 */}
+              {/* 右栏：一条可筛选的足迹时间线 + 收藏 / 已学完 */}
+              <aside className="lg:col-span-4 space-y-8 min-w-0">
                 <section id="section-activity" className="scroll-mt-24">
                   <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
                     <Clock className="w-4 h-4 text-primary" /> {t('my.activity')}
+                    <span className="text-xs font-normal text-muted-foreground tabular-nums">{feed.length}</span>
                   </h3>
-                  {activity.length > 0 ? (
+                  {kindsPresent.length > 1 && (
+                    <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={t('my.activity')}>
+                      {(['all', ...kindsPresent] as const).map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          aria-pressed={kindFilter === k}
+                          onClick={() => {
+                            setKindFilter(k);
+                            setFeedOpen(false);
+                          }}
+                          className={`text-xs rounded-full px-2.5 py-0.5 border transition-colors ${
+                            kindFilter === k
+                              ? 'bg-primary text-white border-primary'
+                              : 'border-border/60 text-muted-foreground hover:border-primary/40'
+                          }`}
+                        >
+                          {k === 'all' ? t('my.filter.all') : t(`my.kind.${k}` as DictKey)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {filteredFeed.length > 0 ? (
                     <div className="space-y-2">
-                      {activity.slice(0, 8).map((entry, i) => (
-                        <CardAnim key={entry.id} delay={i * 0.03}>
-                          <ActivityRow entry={entry} />
-                        </CardAnim>
+                      {shownFeed.map((entry) => (
+                        <ActivityRow key={entry.id} entry={entry} />
                       ))}
                     </div>
                   ) : (
                     <EmptyHint text={t('my.activityEmpty')} to="/learn" cta={t('my.onboard.browse')} />
                   )}
-                  {activity.length > 8 && (
-                    <p className="mt-3 text-xs text-muted-foreground">
-                      {t('my.activityMore', { n: activity.length })}
-                    </p>
-                  )}
+                  <ExpandToggle total={filteredFeed.length} limit={FEED_LIMIT} open={feedOpen} onToggle={() => setFeedOpen((v) => !v)} />
                 </section>
 
-                {/* 我的收藏 */}
                 <section id="section-favorites" className="scroll-mt-24">
                   <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
                     <Star className="w-4 h-4 text-amber-500" /> {t('my.favorites')}
+                    <span className="text-xs font-normal text-muted-foreground tabular-nums">{favorites.length || ''}</span>
                   </h3>
                   {favorites.length > 0 ? (
                     <div className="space-y-2">
-                      {favorites.slice(0, 8).map((entry, i) => (
-                        <CardAnim key={entry.key} delay={i * 0.03}>
-                          <ContentRow entry={entry} />
-                        </CardAnim>
+                      {(favOpen ? favorites : favorites.slice(0, LIST_LIMIT)).map((entry) => (
+                        <ContentRow key={entry.key} entry={entry} />
                       ))}
                     </div>
                   ) : (
                     <EmptyHint text={t('my.favoritesEmpty')} />
                   )}
+                  <ExpandToggle total={favorites.length} limit={LIST_LIMIT} open={favOpen} onToggle={() => setFavOpen((v) => !v)} />
                 </section>
 
-                {/* 已学完的课程 */}
                 {completed.length > 0 && (
                   <section id="section-completed" className="scroll-mt-24">
                     <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" /> {t('my.completedCourses')}
+                      <span className="text-xs font-normal text-muted-foreground tabular-nums">{completed.length}</span>
                     </h3>
                     <div className="space-y-2">
-                      {completed.slice(0, 6).map((entry, i) => (
-                        <CardAnim key={entry.key} delay={i * 0.03}>
-                          <ContentRow entry={entry} />
-                        </CardAnim>
+                      {(doneOpen ? completed : completed.slice(0, LIST_LIMIT)).map((entry) => (
+                        <ContentRow key={entry.key} entry={entry} />
                       ))}
                     </div>
-                  </section>
-                )}
-
-                {/* 下载记录 */}
-                {downloads.length > 0 && (
-                  <section id="section-downloads" className="scroll-mt-24">
-                    <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-                      <Download className="w-4 h-4 text-primary" /> {t('my.downloads')}
-                    </h3>
-                    <div className="space-y-2">
-                      {downloads.slice(0, 5).map((rec, i) => (
-                        <CardAnim key={rec.slug} delay={i * 0.03}>
-                          <DownloadRow rec={rec} />
-                        </CardAnim>
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* 互动地图探索 */}
-                {maps.length > 0 && (
-                  <section id="section-maps" className="scroll-mt-24">
-                    <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-                      <Map className="w-4 h-4 text-primary" /> {t('my.mapExplore')}
-                    </h3>
-                    <div className="space-y-2">
-                      {maps.slice(0, 5).map((rec, i) => (
-                        <CardAnim key={rec.slug} delay={i * 0.03}>
-                          <MapRow rec={rec} />
-                        </CardAnim>
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* 搜索历史（只列最近 8 个词，点回去可重跑该次检索） */}
-                {searches.length > 0 && (
-                  <section id="section-searches" className="scroll-mt-24">
-                    <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-                      <Search className="w-4 h-4 text-primary" /> {t('my.searchHistory')}
-                    </h3>
-                    <div className="space-y-2">
-                      {searches.slice(0, 8).map((rec, i) => (
-                        <CardAnim key={`${rec.context}:${rec.term}`} delay={i * 0.03}>
-                          <SearchRow rec={rec} />
-                        </CardAnim>
-                      ))}
-                    </div>
-                    <p className="mt-3 text-xs text-muted-foreground">
-                      {t('my.searchMore', { n: searches.length, c: summary.searchCount })}
-                    </p>
+                    <ExpandToggle total={completed.length} limit={LIST_LIMIT} open={doneOpen} onToggle={() => setDoneOpen((v) => !v)} />
                   </section>
                 )}
               </aside>
             </div>
           )}
 
-          {/* 页脚提示：本地存储说明 + 未来迁移承诺 */}
-          <div className="mt-10 p-5 rounded-2xl bg-primary/5 border border-primary/10 text-sm text-muted-foreground leading-relaxed">
-            <Trophy className="w-4 h-4 text-primary inline mr-1.5" />
-            {t('my.footerNote')}
-          </div>
+          <DataPanel />
         </div>
       </div>
     </>

@@ -24,6 +24,8 @@ import {
   MAX_SEARCH_RECORDS,
   getSnapshot,
   update,
+  clearAll,
+  replaceAll,
 } from '@/lib/learningStore';
 import { getItem, getLearns, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { trackEvent } from '@/lib/analytics';
@@ -441,13 +443,31 @@ export interface Dashboard {
 }
 
 /** 统一活动流条目（读 / 玩 / 下 / 地图 / 搜），用于「最近动态」合并足迹 */
+export type ActivityKind = 'read' | 'game' | 'download' | 'map' | 'search';
+
+/**
+ * 只给结构化字段，不拼文案：副标题由 UI 按当前语言组装（中英站共用一份数据）。
+ */
 export interface ActivityFeedEntry {
   id: string;
-  kind: 'read' | 'game' | 'download' | 'map' | 'search';
+  kind: ActivityKind;
   title: string;
-  subtitle: string;
   path: string | null;
   at: string;
+  /** read：阅读进度 0~100 / 是否读完 */
+  pct?: number;
+  completed?: boolean;
+  /** game：游戏标识、得分、总分、无分时的结果描述（如人格类型） */
+  gameId?: string;
+  score?: number | null;
+  total?: number | null;
+  note?: string;
+  /** download：格式 / 分类 */
+  format?: string;
+  category?: string;
+  /** search：累计次数 / 搜索框上下文 */
+  count?: number;
+  context?: string;
 }
 
 function toEntries(keys: string[]): DashboardEntry[] {
@@ -516,8 +536,8 @@ export function getDashboard(): Dashboard {
 // 按时间倒序合并成一条足迹，解决「玩游戏不进最近学习」的残缺问题。
 // -----------------------------------------------------------------------------
 
-/** 聚合最近活动（默认取最近 12 条），供学习中心「最近动态」渲染 */
-export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
+/** 聚合活动足迹（按时间倒序；limit 省略时返回全部，由 UI 决定展示多少） */
+export function getActivityFeed(limit?: number): ActivityFeedEntry[] {
   const data = getSnapshot();
   const items: ActivityFeedEntry[] = [];
 
@@ -525,15 +545,14 @@ export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
     const item = resolveItem(r.contentId);
     if (!item) continue;
     const p = getProgress(r.contentId);
-    const pct = p ? Math.round((p.progress ?? 0) * 100) : 0;
-    const completed = p?.completed ?? false;
     items.push({
       id: `read:${r.contentId}`,
       kind: 'read',
       title: item.title,
-      subtitle: completed ? '已读完' : pct > 0 ? `读到 ${pct}%` : '开始阅读',
       path: keyToPath(r.contentId),
       at: r.viewedAt,
+      pct: p ? Math.round((p.progress ?? 0) * 100) : 0,
+      completed: p?.completed ?? false,
     });
   }
 
@@ -542,12 +561,12 @@ export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
       id: `game:${g.id}`,
       kind: 'game',
       title: g.title || GAME_NAMES_FALLBACK[g.gameId] || '地理小游戏',
-      subtitle:
-        g.score != null && g.total
-          ? `得分 ${g.score}/${g.total}`
-          : g.subtitle || '已完成一局',
       path: GAME_PATHS_FALLBACK[g.gameId] || '/games',
       at: g.takenAt,
+      gameId: g.gameId,
+      score: g.score,
+      total: g.total ?? null,
+      note: g.subtitle || undefined,
     });
   }
 
@@ -556,9 +575,10 @@ export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
       id: `dl:${d.slug}`,
       kind: 'download',
       title: d.title,
-      subtitle: ['下载', d.format, d.category].filter(Boolean).join(' · '),
       path: `/downloads/${d.slug}`,
       at: d.downloadedAt,
+      format: d.format,
+      category: d.category,
     });
   }
 
@@ -567,15 +587,10 @@ export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
       id: `search:${s.context}:${s.term}`,
       kind: 'search',
       title: s.term,
-      subtitle: [
-        '搜索',
-        s.count > 1 ? `第 ${s.count} 次` : null,
-        SEARCH_CONTEXT[s.context]?.label,
-      ]
-        .filter(Boolean)
-        .join(' · '),
       path: searchPath(s.term, s.context),
       at: s.searchedAt,
+      count: s.count || 1,
+      context: s.context,
     });
   }
 
@@ -584,15 +599,92 @@ export function getActivityFeed(limit = 12): ActivityFeedEntry[] {
       id: `map:${m.slug}`,
       kind: 'map',
       title: m.title,
-      subtitle: '打开互动地图',
       path: `/maps/${m.slug}`,
       at: m.viewedAt,
     });
   }
 
-  return items
-    .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
-    .slice(0, limit);
+  items.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+  return limit == null ? items : items.slice(0, limit);
+}
+
+/**
+ * 从足迹里删掉一条（id 与 getActivityFeed 产出的一致）。
+ * 阅读只移出「最近浏览」，不动阅读进度/完成状态，避免统计跟着变。
+ */
+export function removeActivity(id: string): void {
+  const i = id.indexOf(':');
+  const kind = id.slice(0, i);
+  const rest = id.slice(i + 1);
+  update((data) => {
+    switch (kind) {
+      case 'read':
+        return {
+          ...data,
+          learning: {
+            ...data.learning,
+            recentlyViewed: data.learning.recentlyViewed.filter((r) => r.contentId !== rest),
+          },
+        };
+      case 'game':
+        return { ...data, games: { records: data.games.records.filter((g) => g.id !== rest) } };
+      case 'dl':
+        return { ...data, downloads: { records: data.downloads.records.filter((d) => d.slug !== rest) } };
+      case 'map':
+        return { ...data, maps: { records: data.maps.records.filter((m) => m.slug !== rest) } };
+      case 'search':
+        return {
+          ...data,
+          searches: {
+            records: data.searches.records.filter((s) => `${s.context}:${s.term}` !== rest),
+          },
+        };
+      default:
+        return data;
+    }
+  });
+}
+
+// -----------------------------------------------------------------------------
+// 数据管理：导出备份 / 导入备份 / 清空（数据只在浏览器本地，这是唯一的保底手段）
+// -----------------------------------------------------------------------------
+
+/** 导出全部学习数据为 JSON 文本 */
+export function exportLearningData(): string {
+  return JSON.stringify(getSnapshot(), null, 2);
+}
+
+/** 导入备份（整体替换）；JSON 解析失败或结构不对返回 false */
+export function importLearningData(json: string): boolean {
+  try {
+    return replaceAll(JSON.parse(json));
+  } catch {
+    return false;
+  }
+}
+
+/** 清空全部学习数据 */
+export function clearLearningData(): void {
+  clearAll();
+}
+
+/**
+ * 学习类型分布：读过（有进度）与收藏的内容按 key 去重后，按类型计数。
+ * 同一篇「读过 + 收藏 + 读完」只算一次；不受「最近浏览」只留 12 条的限制。
+ */
+export function getTypeCounts(): Record<string, number> {
+  const data = getSnapshot();
+  const keys = new Set<string>([
+    ...Object.keys(data.learning.readingProgress),
+    ...data.learning.favorites.map((f) => f.contentId),
+  ]);
+  const counts: Record<string, number> = {};
+  for (const k of keys) {
+    if (!resolveItem(k)) continue;
+    const t = k.split(':')[0];
+    counts[t] = (counts[t] || 0) + 1;
+  }
+  return counts;
 }
 
 // 游戏路径/名称兜底（learningService 不依赖 UI 层的 GAME_* 常量，避免循环依赖）
@@ -632,42 +724,68 @@ export interface PlayStat {
   lastPlayedAt: string;
   lastScore: number | null;
   lastTotal: number | null;
+  /** 有分局的最佳 / 平均正确率（0~100）；无分游戏（人格测试）为 null */
+  bestPct: number | null;
+  avgPct: number | null;
+  /** 最近若干局正确率，按时间正序（画单游戏小趋势线用） */
+  recentPcts: number[];
+  /** 无分游戏最近一次的结果描述（如人格类型） */
+  lastNote: string | null;
   /** 回玩入口路径 */
   path: string | null;
 }
 
+/** 每个游戏小趋势线最多保留的局数 */
+const GAME_TREND_POINTS = 12;
+
+/**
+ * 按游戏归并成绩：不同游戏难度不同，正确率只在同一游戏内比较才有意义，
+ * 所以趋势、最佳、平均都按游戏各算各的。
+ */
 export function getGameStats(): PlayStat[] {
   const data = getSnapshot();
-  const map = new Map<string, PlayStat>();
-  for (const g of data.games.records) {
-    const dur = g.durationSec ?? 0;
-    const cur = map.get(g.gameId);
+  const recs = [...data.games.records].sort(
+    (a, b) => new Date(a.takenAt).getTime() - new Date(b.takenAt).getTime(),
+  );
+  const map = new Map<string, PlayStat & { _pcts: number[] }>();
+  for (const g of recs) {
+    let cur = map.get(g.gameId);
     if (!cur) {
-      map.set(g.gameId, {
+      cur = {
         key: g.gameId,
         title: g.title || GAME_NAMES_FALLBACK[g.gameId] || '地理小游戏',
-        plays: 1,
-        totalDurationSec: dur,
+        plays: 0,
+        totalDurationSec: 0,
         lastPlayedAt: g.takenAt,
-        lastScore: g.score ?? null,
-        lastTotal: g.total ?? null,
+        lastScore: null,
+        lastTotal: null,
+        bestPct: null,
+        avgPct: null,
+        recentPcts: [],
+        lastNote: null,
         path: GAME_PATHS_FALLBACK[g.gameId] || '/games',
-      });
-      continue;
+        _pcts: [],
+      };
+      map.set(g.gameId, cur);
     }
+    // 正序遍历，后来者即「最近一局」
     cur.plays += 1;
-    cur.totalDurationSec += dur;
-    if (new Date(g.takenAt).getTime() >= new Date(cur.lastPlayedAt).getTime()) {
-      cur.lastPlayedAt = g.takenAt;
-      cur.lastScore = g.score ?? null;
-      cur.lastTotal = g.total ?? null;
-    }
+    cur.totalDurationSec += g.durationSec ?? 0;
+    cur.lastPlayedAt = g.takenAt;
+    cur.lastScore = g.score ?? null;
+    cur.lastTotal = g.total ?? null;
+    if (g.subtitle) cur.lastNote = g.subtitle;
+    if (g.score != null && g.total) cur._pcts.push(Math.round((g.score / g.total) * 100));
   }
-  return [...map.values()].sort(
-    (a, b) => new Date(b.lastPlayedAt).getTime() - new Date(a.lastPlayedAt).getTime(),
-  );
+  return [...map.values()]
+    .map(({ _pcts, ...st }) => ({
+      ...st,
+      bestPct: _pcts.length ? Math.max(..._pcts) : null,
+      avgPct: _pcts.length ? Math.round(_pcts.reduce((a, b) => a + b, 0) / _pcts.length) : null,
+      recentPcts: _pcts.slice(-GAME_TREND_POINTS),
+    }))
+    .sort((a, b) => new Date(b.lastPlayedAt).getTime() - new Date(a.lastPlayedAt).getTime());
 }
-
 
 // -----------------------------------------------------------------------------
 // 续读 / 推荐（/my 增长留存用）
@@ -703,103 +821,93 @@ export function getRecommendations(limit = 3): ContentItem[] {
 // 数据洞察（/my「数据洞察」用）：基于本地数据生成个性化分析与建议
 // -----------------------------------------------------------------------------
 
+/** 洞察条目：只给词典 key + 插值变量，文案由 UI 按语言翻译 */
 export interface InsightItem {
   tone: 'positive' | 'info' | 'warn';
-  text: string;
+  key:
+    | 'my.ins.weekDone'
+    | 'my.ins.weekLeft'
+    | 'my.ins.streakStrong'
+    | 'my.ins.streak'
+    | 'my.ins.weakGame'
+    | 'my.ins.topSearch'
+    | 'my.ins.unstable';
+  vars?: Record<string, string | number>;
+  /** 可选：建议对应的行动入口 */
+  path?: string;
+  /** weakGame 用：UI 按 gameId 取本地化游戏名 */
+  gameId?: string;
 }
 
-/** 秒 → 中文时长（供洞察与游戏战绩展示复用） */
-export function formatDuration(sec: number): string {
-  if (sec <= 0) return '0 分钟';
-  if (sec < 3600) return `${Math.max(1, Math.round(sec / 60))} 分钟`;
-  return `${(sec / 3600).toFixed(1)} 小时`;
+/** 秒 → 时长文本（中英双语） */
+export function formatDuration(sec: number, lang: 'zh' | 'en' = 'zh'): string {
+  const en = lang === 'en';
+  if (sec <= 0) return en ? '0 min' : '0 分钟';
+  if (sec < 3600) {
+    const m = Math.max(1, Math.round(sec / 60));
+    return en ? `${m} min` : `${m} 分钟`;
+  }
+  const h = (sec / 3600).toFixed(1);
+  return en ? `${h} h` : `${h} 小时`;
 }
 
-export function buildInsights(dash: Dashboard): InsightItem[] {
+/** 洞察最多条数：只留能指导下一步的，复述数字的不要 */
+const MAX_INSIGHTS = 3;
+
+/**
+ * 可行动的学习建议（按优先级取前 3 条）：
+ * 周目标差几天 → 连学别断 → 最薄弱的游戏 → 最常搜的词 → 节奏提醒。
+ */
+export function buildInsights(
+  dash: Dashboard,
+  week: { done: number; goal: number; daysLeft: number },
+): InsightItem[] {
   const out: InsightItem[] = [];
   const { summary } = dash;
 
-  if (summary.streak > 0) {
-    const next = summary.streak + 1;
-    out.push({
-      tone: summary.streak >= 7 ? 'positive' : 'info',
-      text:
-        summary.streak >= 7
-          ? `已连续学习 ${summary.streak} 天，习惯稳了！再保持就能冲更长的连击。`
-          : `已连续学习 ${summary.streak} 天，明天再学一次就能到 ${next} 天，别断。`,
-    });
+  const need = week.goal - week.done;
+  if (need <= 0) {
+    out.push({ tone: 'positive', key: 'my.ins.weekDone', vars: { goal: week.goal } });
+  } else if (need <= week.daysLeft) {
+    out.push({ tone: 'info', key: 'my.ins.weekLeft', vars: { n: need }, path: '/learn' });
   }
 
-  // 游戏战绩
-  const scoredGames = dash.games.filter((g) => g.score != null && g.total);
-  if (scoredGames.length > 0) {
-    const gacc =
-      scoredGames.reduce((s, g) => s + ((g.score as number) / (g.total as number)) * 100, 0) /
-      scoredGames.length;
-    out.push({
-      tone: 'info',
-      text: `地理小游戏平均得分率 ${Math.round(gacc)}%，玩得越多，世界地图越熟。`,
-    });
+  if (summary.streak >= 7) {
+    out.push({ tone: 'positive', key: 'my.ins.streakStrong', vars: { s: summary.streak } });
+  } else if (summary.streak > 0) {
+    out.push({ tone: 'info', key: 'my.ins.streak', vars: { s: summary.streak, n: summary.streak + 1 } });
   }
 
-  // 重玩 / 投入时长
-  const topGame = getGameStats()[0];
-  if (topGame && topGame.plays > 1) {
-    const mins = Math.round(topGame.totalDurationSec / 60);
-    out.push({
-      tone: 'positive',
-      text: `「${topGame.title}」已玩 ${topGame.plays} 次${
-        mins > 0 ? `，累计投入约 ${mins} 分钟` : ''
-      }——重复练同一个游戏，是最快的空间记忆方式。`,
-    });
-  }
-
-  // 学习量 / 完成度
-  if (summary.learnedCount > 0) {
-    const done = dash.completed.length;
-    out.push({
-      tone: done > 0 ? 'positive' : 'info',
-      text: `累计学习 ${summary.learnedCount} 篇、完成 ${done} 篇，收藏 ${summary.favoriteCount} 篇；总计阅读约 ${formatDuration(
-        summary.totalReadSeconds,
-      )}。`,
-    });
-  }
-
-  // 搜索活跃度
-  if (summary.searchCount > 0) {
-    out.push({
-      tone: 'info',
-      text: `累计搜索 ${summary.searchCount} 次，最常查的关键词是「${
-        dash.searches[0]?.term || '—'
-      }」，可以顺着它挑一篇系统读。`,
-    });
-  }
-
-  // 下载活跃度
-  if (summary.downloadCount > 0) {
-    out.push({
-      tone: 'info',
-      text: `已下载 ${summary.downloadCount} 份资料，记得用到作业或项目里，资料才真正属于你。`,
-    });
-  }
-
-  // 互动地图探索
-  if (dash.maps.length > 0) {
-    out.push({
-      tone: 'info',
-      text: `已探索 ${dash.maps.length} 张互动地图，多点点图层与缩放，地理格局会更立体地印在脑子里。`,
-    });
-  }
-
-  // 节奏建议
-  if (summary.learnedCount > 0 && summary.streak < 3) {
+  // 最薄弱的游戏：至少玩过 2 局有分局，平均正确率最低且低于 80%
+  const weak = getGameStats()
+    .filter((g) => g.avgPct != null && g.recentPcts.length >= 2 && (g.avgPct as number) < 80)
+    .sort((a, b) => (a.avgPct as number) - (b.avgPct as number))[0];
+  if (weak) {
     out.push({
       tone: 'warn',
-      text: '学习节奏还不稳定：建议每周固定 3 天、每次读 1 篇，连学 3 天即可解锁稳定习惯。',
+      key: 'my.ins.weakGame',
+      vars: { title: weak.title, p: weak.avgPct as number },
+      path: weak.path || '/games',
+      gameId: weak.key,
     });
   }
 
-  return out;
+  // 最常搜的词（按次数，不是最近一次）
+  const top = [...dash.searches].sort((a, b) => (b.count || 1) - (a.count || 1))[0];
+  if (top && (top.count || 1) >= 2) {
+    out.push({
+      tone: 'info',
+      key: 'my.ins.topSearch',
+      vars: { term: top.term, n: top.count },
+      path: searchPath(top.term, top.context),
+    });
+  }
+
+  if (summary.learnedCount > 0 && summary.streak < 3 && week.done < 2) {
+    out.push({ tone: 'warn', key: 'my.ins.unstable' });
+  }
+
+  return out.slice(0, MAX_INSIGHTS);
 }
 
 // -----------------------------------------------------------------------------
@@ -896,29 +1004,24 @@ export function getWeekProgress(goal = getWeeklyGoal()): {
 }
 
 export interface StreakMilestone {
-  days: number;
-  label: string;
+  /** 里程碑天数；显示名由 UI 用 `my.ms.<days>` 词条翻译 */
+  days: 7 | 30 | 100 | 365;
   reached: boolean;
   isNext: boolean;
 }
 
 /** 连学里程碑：7/30/100/365，标记已达成与「下一个」目标 */
 export function getStreakMilestones(streak: number): StreakMilestone[] {
-  const defs = [
-    { days: 7, label: '一周' },
-    { days: 30, label: '一个月' },
-    { days: 100, label: '百天' },
-    { days: 365, label: '一整年' },
-  ];
+  const defs = [7, 30, 100, 365] as const;
   let nextMarked = false;
-  return defs.map((d) => {
-    const reached = streak >= d.days;
+  return defs.map((days) => {
+    const reached = streak >= days;
     let isNext = false;
     if (!reached && !nextMarked) {
       isNext = true;
       nextMarked = true;
     }
-    return { ...d, reached, isNext };
+    return { days, reached, isNext };
   });
 }
 

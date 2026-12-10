@@ -272,9 +272,21 @@ export function update(mutator: (data: LearningData) => LearningData): LearningD
   return next;
 }
 
-/** 仅供调试/迁移：清空全部本地学习数据 */
+/** 清空全部本地学习数据（「我的学习」页的数据管理入口） */
 export function clearAll(): void {
   writeRaw(createEmptyData());
+}
+
+/**
+ * 用外部数据整体替换本地学习数据（导入备份用）。
+ * 先与默认结构合并补齐字段；结构明显不对时返回 false 且不落库。
+ */
+export function replaceAll(input: unknown): boolean {
+  if (!input || typeof input !== 'object') return false;
+  const p = input as Partial<LearningData>;
+  if (!p.profile && !p.learning && !p.games) return false;
+  writeRaw(mergeWithDefault(p));
+  return true;
 }
 
 /**

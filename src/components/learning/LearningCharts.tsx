@@ -13,13 +13,18 @@ export interface DonutDatum {
   color: string;
 }
 
-/** 环形图：用于类型分布 / 下载分类占比；中心显示总数 */
+/**
+ * 环形图：用于类型分布 / 下载分类占比；中心默认显示总数。
+ * 做「进度环」时传 centerValue（如 2/4）覆盖中心数字，并把剩余段 color 设为 transparent。
+ */
 export const DonutChart: React.FC<{
   data: DonutDatum[];
   size?: number;
   thickness?: number;
   centerLabel?: string;
-}> = ({ data, size = 176, thickness = 20, centerLabel = '总计' }) => {
+  centerValue?: string | number;
+  ariaLabel?: string;
+}> = ({ data, size = 176, thickness = 20, centerLabel = '', centerValue, ariaLabel }) => {
   const total = data.reduce((s, d) => s + d.value, 0);
   const r = (size - thickness) / 2;
   const circ = 2 * Math.PI * r;
@@ -31,7 +36,7 @@ export const DonutChart: React.FC<{
       height={size}
       viewBox={`0 0 ${size} ${size}`}
       role="img"
-      aria-label={`环形图，共 ${total} 项`}
+      aria-label={ariaLabel ?? String(total)}
     >
       <g transform={`translate(${size / 2}, ${size / 2})`}>
         <circle r={r} fill="none" className="stroke-muted" strokeWidth={thickness} />
@@ -61,7 +66,7 @@ export const DonutChart: React.FC<{
           className="fill-foreground font-bold"
           fontSize={size * 0.16}
         >
-          {total}
+          {centerValue ?? total}
         </text>
         <text
           x={0}
@@ -83,7 +88,8 @@ export const BarChart: React.FC<{
   height?: number;
   color?: string;
   max?: number;
-}> = ({ data, height = 140, color = '#0891b2', max }) => {
+  ariaLabel?: string;
+}> = ({ data, height = 140, color = '#0891b2', max, ariaLabel }) => {
   const W = 320;
   const H = height;
   const padY = 18;
@@ -95,7 +101,7 @@ export const BarChart: React.FC<{
       width="100%"
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label="柱状图"
+      aria-label={ariaLabel}
       className="overflow-visible"
     >
       {data.map((d, i) => {
@@ -132,37 +138,24 @@ export const BarChart: React.FC<{
   );
 };
 
-/** 折线图：用于「成绩趋势」（值 0~100） */
-export const LineChart: React.FC<{
-  points: { label: string; value: number }[];
+/** 迷你趋势线：单个游戏最近几局正确率（0~100），不画坐标轴 */
+export const Sparkline: React.FC<{
+  values: number[];
+  width?: number;
   height?: number;
   color?: string;
-}> = ({ points, height = 150, color = '#0891b2' }) => {
-  const W = 320;
-  const H = height;
-  const padY = 16;
-  const padX = 12;
-  if (points.length === 0) return null;
-  const maxV = 100;
-  const stepX = points.length > 1 ? (W - padX * 2) / (points.length - 1) : 0;
-  const xy = points.map((p, i) => ({
-    x: padX + i * stepX,
-    y: H - padY - (p.value / maxV) * (H - padY * 2),
-    ...p,
-  }));
-  const path = xy.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  ariaLabel?: string;
+}> = ({ values, width = 96, height = 28, color = '#0891b2', ariaLabel }) => {
+  if (values.length < 2) return null;
+  const pad = 3;
+  const stepX = (width - pad * 2) / (values.length - 1);
+  const xy = values.map((v, i) => [pad + i * stepX, height - pad - (v / 100) * (height - pad * 2)] as const);
+  const path = xy.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  const [lx, ly] = xy[xy.length - 1];
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="折线图" className="overflow-visible">
-      <line x1={padX} y1={H - padY} x2={W - padX} y2={H - padY} className="stroke-muted" strokeWidth={1} />
-      <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-      {xy.map((p, i) => (
-        <g key={i}>
-          <circle cx={p.x} cy={p.y} r={2.6} fill={color} />
-          <text x={p.x} y={H - 4} textAnchor="middle" className="fill-muted-foreground" fontSize={8}>
-            {p.label}
-          </text>
-        </g>
-      ))}
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
+      <path d={path} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" opacity={0.85} />
+      <circle cx={lx} cy={ly} r={2.4} fill={color} />
     </svg>
   );
 };
