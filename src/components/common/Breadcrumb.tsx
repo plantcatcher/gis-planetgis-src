@@ -31,6 +31,7 @@ const pageNameMap: Record<string, DictKey> = {
   wiki: 'nav.wiki',
   downloads: 'nav.downloads',
   changelog: 'footer.changelog',
+  search: 'search.title',
 };
 
 // BreadcrumbList 结构化数据注入器：单独拆成叶子组件，保证 useJsonLd 无条件调用。

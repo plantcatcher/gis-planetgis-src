@@ -21,7 +21,7 @@ export const en: Record<keyof Dict, string> = {
 
   // ===== 通用 =====
   'common.search': 'Search',
-  'common.searchPlaceholder': 'Search geography topics…',
+  'common.searchPlaceholder': 'Search maps, articles, downloads…',
   'common.all': 'All',
   'common.more': 'More',
   'common.viewAll': 'View all',
@@ -298,6 +298,18 @@ export const en: Record<keyof Dict, string> = {
   'list.viewList': 'List view',
   'list.contains': 'matching “{q}”',
   'list.uncategorized': 'Uncategorized',
+
+  // ===== Site-wide search =====
+  'search.title': 'Search',
+  'search.metaDesc': 'Search everything on the site: interactive maps, the geography library, downloads, games and tools.',
+  'search.placeholder': 'Search maps, articles, downloads, games…',
+  'search.results': '{n} results for “{q}”',
+  'search.empty': 'Nothing matches “{q}”. Try another keyword.',
+  'search.hot': 'Popular right now',
+  'search.viewAllInType': 'View all {n}',
+  'search.showMore': 'Show more',
+  'search.browseBoard': 'Browse {name}',
+  'search.type.article': 'Articles',
   'list.visit': 'Visit',
 
   // ===== 列表页 · 筛选轴 =====
@@ -515,7 +527,7 @@ export const en: Record<keyof Dict, string> = {
   'notfound.h1': 'Page Not Found',
   'notfound.p': 'The page you requested may have been deleted or no longer exists. Please check whether the URL is correct.',
   'notfound.backHome': 'Back to home',
-  'notfound.searchPlaceholder': 'Search the geography library, e.g. “sea level”',
+  'notfound.searchPlaceholder': 'Search the whole site, e.g. “sea level”',
   'notfound.searchButton': 'Search',
   'notfound.nav.learn': 'Geography library',
   'notfound.nav.maps': 'Interactive maps',
@@ -706,6 +718,7 @@ export const en: Record<keyof Dict, string> = {
   'my.interactiveMap': 'Interactive map',
   'my.search.resources': 'Resource search',
   'my.search.learn': 'Library search',
+  'my.search.global': 'Site-wide search',
   'my.times': '{n} times',
   'my.research': 'Search again for {term}',
   'my.onboard.title': 'Start your geography learning journey',

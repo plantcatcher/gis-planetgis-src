@@ -3,13 +3,17 @@
 // 全部纯前端、零依赖，预渲染期即可直接计算并打进静态 HTML。
 
 import type { ContentItem, ContentType } from './content';
-import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, BASE_PATH, LEARN_SUBJECTS, SUBJECT_META } from './content';
+import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH, LEARN_SUBJECTS, SUBJECT_META } from './content';
 import { getVizMap } from './vizmaps';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
 import type { Lang } from '@/i18n/config';
 import type { LocaleValue } from '@/i18n/LocaleContext';
 
-/** 所有内容（跨地图/游戏/作品/工具/文章/学习），供搜索与交叉引用使用 */
+/**
+ * 所有内容（跨地图/游戏/作品/工具/文章/学习/资料下载），供搜索与交叉引用使用。
+ * 资料下载（resources）一度被漏掉：它是全站最大的板块（400+ 条），却不在
+ * 全局搜索语料里，首页搜索因此对「标准号 / 规划文本 / 数据集」类关键词零命中。
+ */
 export const getAllItems = (): ContentItem[] => [
   ...getWorks(),
   ...getMaps(),
@@ -17,6 +21,7 @@ export const getAllItems = (): ContentItem[] => [
   ...getTools(),
   ...getArticles(),
   ...getLearns(),
+  ...getResources(),
 ];
 
 /** 中文按 ~350 字/分钟估算阅读时长，最少 1 分钟 */

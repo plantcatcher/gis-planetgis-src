@@ -138,6 +138,10 @@ try {
     // 不应被搜索引擎收录，故排除出 sitemap（但仍参与预渲染，保证直链可访问）。
     if (bare === '/my') continue;
 
+    // /search 已由 prerender 输出 noindex, follow（裸页无内容，结果靠 ?q= query），
+    // noindex 页绝不进 sitemap，与 tag 页同一处理口径。
+    if (bare === '/search') continue;
+
     // /maps/<slug>/full 是全屏 iframe 壳页，正文只有一张地图，收录价值低；
     // 真正给搜索引擎看的是 /maps/<slug> 详情页（地图介绍正文），此处只排除壳页。
     // ⚠️ 注意只排除 /full 这一层：/maps/<slug>/libraries/*.html 与 catalog.html

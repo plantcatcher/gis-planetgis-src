@@ -70,18 +70,18 @@ const HomeSidebar: React.FC<{
 
   return (
     <aside className="hidden lg:block lg:sticky lg:top-24 self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-border/60 lg:pr-5 pb-8">
-      {/* 检索 */}
+      {/* 检索：全站搜索（/search），覆盖地图 / 知识库 / 资料下载 / 游戏 / 工具 */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           const kw = q.trim();
           if (!kw) return;
-          // 埋点关键词上报。与知识库页共用 'learn' 上下文：跳转后那边再上报时
-          // 会被 trackSearch 的会话内去重拦掉，同一次搜索只记一条。
-          trackSearch(kw, 'learn');
+          // 埋点关键词上报。搜索页自己的 useSearchTracking 用的是 'search' 上下文，
+          // 这里用 'home' 区分来源；同一词两个上下文各记一条属预期（入口 vs 结果页）。
+          trackSearch(kw, 'home');
           // 同步写入本地学习档案的搜索历史（「我的学习」页可回看与回跳）
-          recordSearch(kw, 'learn');
-          navigate(`/learn?q=${encodeURIComponent(kw)}`);
+          recordSearch(kw, 'home');
+          navigate(`/search?q=${encodeURIComponent(kw)}`);
         }}
         className="relative mb-6"
       >

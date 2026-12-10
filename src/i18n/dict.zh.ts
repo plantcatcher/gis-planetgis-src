@@ -15,7 +15,7 @@ export const zh = {
 
   // ===== 通用 =====
   'common.search': '搜索',
-  'common.searchPlaceholder': '搜索地理知识点…',
+  'common.searchPlaceholder': '搜索全站：地图 / 文章 / 资料…',
   'common.all': '全部',
   'common.more': '更多',
   'common.viewAll': '查看全部',
@@ -289,6 +289,18 @@ export const zh = {
   'list.uncategorized': '未分类',
   'list.visit': '前往',
 
+  // ===== 全站搜索页 =====
+  'search.title': '全站搜索',
+  'search.metaDesc': '搜索站内全部内容：互动地图、地理知识库、资料下载、地理小游戏与小工具。',
+  'search.placeholder': '搜索地图、文章、资料、游戏…',
+  'search.results': '共 {n} 条与「{q}」相关的内容',
+  'search.empty': '没有找到与「{q}」相关的内容，换个关键词试试。',
+  'search.hot': '热门内容',
+  'search.viewAllInType': '查看全部 {n} 条',
+  'search.showMore': '显示更多',
+  'search.browseBoard': '浏览{name}板块',
+  'search.type.article': '文章',
+
   // ===== 列表页 · 筛选轴 =====
   'facet.subject': '学科方向',
   'facet.topic': '专题',
@@ -504,7 +516,7 @@ export const zh = {
   'notfound.h1': '页面未找到',
   'notfound.p': '您访问的页面可能已被删除或不存在，请检查网址是否正确。',
   'notfound.backHome': '返回首页',
-  'notfound.searchPlaceholder': '搜索地理知识库，例如「海平面」',
+  'notfound.searchPlaceholder': '搜索全站内容，例如「海平面」',
   'notfound.searchButton': '搜索',
   'notfound.nav.learn': '地理知识库',
   'notfound.nav.maps': '互动地图',
@@ -695,6 +707,7 @@ export const zh = {
   'my.interactiveMap': '互动地图',
   'my.search.resources': '资料搜索',
   'my.search.learn': '知识库搜索',
+  'my.search.global': '全站搜索',
   'my.times': '{n} 次',
   'my.research': '重新搜索 {term}',
   'my.onboard.title': '开始你的地理学习之旅',

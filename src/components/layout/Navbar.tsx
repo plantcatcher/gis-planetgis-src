@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { Menu, X, User, ChevronDown } from 'lucide-react';
+import { Menu, X, User, ChevronDown, Search } from 'lucide-react';
 import HotBadge from '@/components/common/HotBadge';
 import LanguageSwitcher from '@/components/common/LanguageSwitcher';
 import { useLearningData } from '@/hooks/useLearning';
@@ -220,6 +220,19 @@ const Navbar = () => {
         </motion.div>
 
         <div className="flex items-center gap-3">
+          {/* 全站搜索入口：桌面与移动端共用。此前只有首页侧栏有搜索框，
+              进入其他页面（尤其移动端）就完全无法搜索。 */}
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className={`rounded-full ${isActive('/search') ? 'text-primary bg-primary/10' : ''}`}
+            aria-label={t('common.search')}
+          >
+            <Link to="/search">
+              <Search className="w-5 h-5" />
+            </Link>
+          </Button>
           <LanguageSwitcher />
           <ThemeToggle />
           <Button

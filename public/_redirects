@@ -203,6 +203,7 @@
 /en/maps/world-ai-compute/full  /maps/world-ai-compute/full  301
 /en/maps/world-currents/full  /maps/world-currents/full  301
 /en/maps/world-developed-countries/full  /maps/world-developed-countries/full  301
+/en/maps/world-fertility-rate/full  /maps/world-fertility-rate/full  301
 /en/maps/world-football/full  /maps/world-football/full  301
 /en/maps/world-fortune500/full  /maps/world-fortune500/full  301
 /en/maps/world-hdi-catchup/full  /maps/world-hdi-catchup/full  301
@@ -390,6 +391,7 @@
 /en/learn/us-zip-codes  /learn/us-zip-codes  301
 /en/learn/why-highspeed-rail-goes-where-it-does  /learn/why-highspeed-rail-goes-where-it-does  301
 /en/learn/world-cup-champions  /learn/world-cup-champions  301
+/en/learn/world-fertility-rate-trend  /learn/world-fertility-rate-trend  301
 /en/learn/world-ports-list  /learn/world-ports-list  301
 /en/learn/xiaomi-global-share  /learn/xiaomi-global-share  301
 /en/maps/are-regions  /maps/are-regions  301
@@ -479,6 +481,7 @@
 /en/maps/uzb-regions  /maps/uzb-regions  301
 /en/maps/world-711  /maps/world-711  301
 /en/maps/world-ai-compute  /maps/world-ai-compute  301
+/en/maps/world-fertility-rate  /maps/world-fertility-rate  301
 /en/maps/world-football  /maps/world-football  301
 /en/maps/world-hydro  /maps/world-hydro  301
 /en/maps/world-ikea  /maps/world-ikea  301
@@ -906,6 +909,7 @@
 /en/maps/world-ai-compute/*  /maps/world-ai-compute/:splat  301
 /en/maps/world-currents/*  /maps/world-currents/:splat  301
 /en/maps/world-developed-countries/*  /maps/world-developed-countries/:splat  301
+/en/maps/world-fertility-rate/*  /maps/world-fertility-rate/:splat  301
 /en/maps/world-football/*  /maps/world-football/:splat  301
 /en/maps/world-fortune500/*  /maps/world-fortune500/:splat  301
 /en/maps/world-hdi-catchup/*  /maps/world-hdi-catchup/:splat  301

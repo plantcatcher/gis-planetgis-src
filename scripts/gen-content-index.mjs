@@ -203,3 +203,103 @@ if (existsSync(EN_CONTENT)) {
 enRows.sort((a, b) => `${a.folder}/${a.filename}`.localeCompare(`${b.folder}/${b.filename}`));
 writeFileSync(join(ROOT, 'src', 'data', 'content-index.en.json'), JSON.stringify(enRows), 'utf-8');
 console.log(`[content-index] 英文内容索引 ${enRows.length} 条 -> src/data/content-index.en.json`);
+
+// ===== 全文搜索语料（search-text.zh.json / search-text.en.json）=====
+//
+// 为什么需要它：站内搜索的元数据索引只有标题 / 摘要 / 标签 / 导语前 72 字，
+// 正文里出现的关键词（如「2100」「拉尼娜」、标准号细节）完全搜不到。
+// 这里把每篇正文的**叙述部分**清洗成「小写字母 + 数字 + 汉字」的连续流，
+// 与 frontmatter 标题/摘要/标签拼接后写成独立 JSON——
+// 客户端（src/lib/fulltext.ts）按需动态 import 成异步 chunk，不进主 bundle。
+//
+// 清洗口径：
+//   1. 剔除 markdown / HTML 表格——速查页的表格（邮编 1015KB、区划代码 370KB）
+//      占 learn 体积约 74%，且剔除标点后的「数据流」会把相邻行的尾首相接
+//      造成跨行误命中；页内 tableSearch 已覆盖行级检索，全局搜索只需命中篇目。
+//   2. 剔除代码块 / 图片 / 链接 URL / HTML 标签——它们不构成可检索语义。
+//   3. 其余一律丢弃非 [一-龥a-z0-9] 字符并转小写：查询与语料同口径归一，
+//      「GB/T 42547-2023」与查询「42547」自然命中，换行 / 顿号不再阻断短语。
+// 体量（2026-12 实测）：zh 清洗后约 1.5MB → gzip 约 1MB；brotli 约 0.7MB。
+// 一次性懒加载、CDN 长缓存（文件名带 hash），移动端可接受。
+function stripTables(body) {
+  // HTML 表格整块剔除
+  let out = body.replace(/<table[\s\S]*?<\/table>/gi, ' ');
+  // markdown 表格：整行以 | 开头（含分隔行）
+  out = out
+    .split('\n')
+    .filter((l) => !/^\s*\|/.test(l))
+    .join('\n');
+  return out;
+}
+
+function searchClean(raw) {
+  let body = stripTables(raw);
+  // 代码块 / 行内代码：技术噪声，不成语义
+  body = body.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
+  // 图片与链接：保留链接文字，丢弃 URL
+  body = body.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+  body = body.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+  // HTML 标签
+  body = body.replace(/<\/?[a-zA-Z][^>]*>/g, ' ');
+  // 归一：只留汉字 / 小写字母 / 数字的连续流
+  return body.toLowerCase().replace(/[^一-龥a-z0-9]/g, '');
+}
+
+function folderToTypeName(folder) {
+  return folder === 'works'
+    ? 'work'
+    : folder === 'maps'
+      ? 'map'
+      : folder === 'games'
+        ? 'game'
+        : folder === 'tools'
+          ? 'tool'
+          : folder === 'learn'
+            ? 'learn'
+            : folder === 'downloads'
+              ? 'resource'
+              : 'article';
+}
+
+// 一份语料的构建：docs 为 `type:slug`（与 content.ts 的条目键一致），texts 平行等长。
+// 正文前拼接标题 / 摘要 / 标签——清洗后它们也是连续流，篇目级召回更稳。
+function buildCorpus(baseDir, folders) {
+  const docs = [];
+  const texts = [];
+  for (const folder of folders) {
+    const dir = join(baseDir, folder);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.md')) continue;
+      const raw = readFileSync(join(dir, f), 'utf-8');
+      const { fm, body } = parseFrontmatter(raw);
+      const slug = fm.slug || f.replace(/\.md$/, '');
+      const head = [fm.title, fm.summary, fm.tags, fm.category, fm.topics].filter(Boolean).join(' ');
+      docs.push(`${folderToTypeName(folder)}:${slug}`);
+      texts.push(searchClean(`${head}\n${body}`));
+    }
+  }
+  return { docs, texts };
+}
+
+const zhCorpus = buildCorpus(CONTENT, FOLDERS);
+writeFileSync(
+  join(ROOT, 'src', 'data', 'search-text.zh.json'),
+  JSON.stringify(zhCorpus),
+  'utf-8',
+);
+console.log(
+  `[content-index] 中文全文语料 ${zhCorpus.docs.length} 篇 / ${(JSON.stringify(zhCorpus).length / 1e6).toFixed(2)}MB -> src/data/search-text.zh.json`,
+);
+
+if (existsSync(EN_CONTENT)) {
+  const enCorpus = buildCorpus(EN_CONTENT, FOLDERS);
+  writeFileSync(
+    join(ROOT, 'src', 'data', 'search-text.en.json'),
+    JSON.stringify(enCorpus),
+    'utf-8',
+  );
+  console.log(
+    `[content-index] 英文全文语料 ${enCorpus.docs.length} 篇 / ${(JSON.stringify(enCorpus).length / 1e6).toFixed(2)}MB -> src/data/search-text.en.json`,
+  );
+}

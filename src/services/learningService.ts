@@ -203,12 +203,13 @@ export function recordMapView(rec: { slug: string; title: string }): void {
 const SEARCH_CONTEXT: Record<string, { label: string; base: string }> = {
   learn: { label: '知识库', base: '/learn' },
   resources: { label: '资料', base: '/downloads' },
-  home: { label: '首页', base: '/learn' },
+  home: { label: '首页', base: '/search' },
+  search: { label: '全站搜索', base: '/search' },
 };
 
-/** 搜索历史条目可点回对应的筛选结果页，如 /learn?q=长江 */
+/** 搜索历史条目可点回对应的搜索结果页，如 /search?q=长江 */
 export function searchPath(term: string, context: string): string {
-  const base = SEARCH_CONTEXT[context]?.base || '/learn';
+  const base = SEARCH_CONTEXT[context]?.base || '/search';
   return `${base}?q=${encodeURIComponent(term)}`;
 }
 

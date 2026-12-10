@@ -21,6 +21,7 @@ const ResourceDetail = lazyPage(() => import('./pages/ResourceDetail'), 'src/pag
 const Games = lazyPage(() => import('./pages/Games'), 'src/pages/Games.tsx');
 const Maps = lazyPage(() => import('./pages/Maps'), 'src/pages/Maps.tsx');
 const MapEmbed = lazyPage(() => import('./pages/MapEmbed'), 'src/pages/MapEmbed.tsx');
+const Search = lazyPage(() => import('./pages/Search'), 'src/pages/Search.tsx');
 
 
 
@@ -125,6 +126,13 @@ const routes: RouteConfig[] = [
     name: '我的学习',
     path: '/my',
     element: <MyLearning />
+  },
+  {
+    name: '全站搜索',
+    path: '/search',
+    element: <Search />,
+    // 不进导航菜单（导航栏有独立搜索图标入口）；且整页 noindex（见 site-routes.mjs）
+    visible: false,
   },
   {
     name: '卫星之眼',

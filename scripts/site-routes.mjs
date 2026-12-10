@@ -63,6 +63,9 @@ export const staticRoutes = [
   '/geotype',
   '/chinapuzzle',
   '/geodaily',
+  // 全站搜索页：预渲染保证直链可访问，但整页 noindex + 不进 sitemap
+  //（裸 /search 没有可索引内容，结果全靠 ?q= query，而 query 不参与文件映射）。
+  '/search',
 ];
 
 /**

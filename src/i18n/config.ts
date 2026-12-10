@@ -106,6 +106,8 @@ const EN_STATIC_ROUTES = new Set([
   '/my',
   '/subdomains',
   '/downloads',
+  // 全站搜索页同样有英文版（noindex 页不输出 hreflang，这里只是让预渲染与重定向口径一致）
+  '/search',
 ]);
 
 /**

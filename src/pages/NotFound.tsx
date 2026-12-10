@@ -31,7 +31,7 @@ export default function NotFound() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
-    navigate(`/learn?q=${encodeURIComponent(q)}`);
+    navigate(`/search?q=${encodeURIComponent(q)}`);
   };
 
   const sections = [
@@ -68,7 +68,7 @@ export default function NotFound() {
             {t('notfound.p')}
           </p>
 
-          {/* 站内搜索：直接带着关键词进地理知识库，比让用户重新回首页找更短 */}
+          {/* 站内搜索：带着关键词进全站搜索页，比让用户重新回首页找更短 */}
           <form onSubmit={onSearch} className="flex items-center gap-2 mb-8">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />

@@ -28,6 +28,8 @@ build_*.log
 src/data/content-index.json
 src/data/content-index.client.json
 src/data/content-index.en.json
+src/data/search-text.zh.json
+src/data/search-text.en.json
 
 # Agent 内存（非项目源码，不进仓库）
 .workbuddy/

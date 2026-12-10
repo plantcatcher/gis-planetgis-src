@@ -234,7 +234,10 @@ try {
       const isThin = thinDetailPaths.has(bare);
       // 游戏全屏壳页：与 /games/<slug> 介绍页重复且几乎无正文，见 site-routes.mjs。
       const isGameShell = GAME_SHELL_PATHS.has(bare);
-      const noindex = isTagPage || isMapShell || isThin || isGameShell;
+      // 全站搜索页：裸 /search 只有输入框与热门导览，结果全靠 ?q= query（不参与
+      // 文件映射），对所有搜索引擎都是同一个空壳——noindex, follow 并移出 sitemap。
+      const isSearchPage = bare === '/search';
+      const noindex = isTagPage || isMapShell || isThin || isGameShell || isSearchPage;
       if (noindex) noindexCount++;
 
       const out = buildHtml(template, rendered, {
