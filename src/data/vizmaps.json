@@ -362,6 +362,34 @@
       ]
     },
     {
+      "slug": "cn-province-population",
+      "entry": "/maps/cn-province-population/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "WGS84 / EPSG:4326（省界与底图对齐；天地图为 CGCS2000 Web 墨卡托，视觉无偏移）",
+      "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w（tk 与全站共用）/ 深色无底图",
+      "source": "国家统计局分省年度数据，由 MacroDataHub 汇编为 31 省 2000—2025 年年末常住人口面板（单位万人）。指标为常住人口，不是户籍人口；港澳台无同口径逐年序列，图上保留行政边界但不着色。省界为全站共用的中国省级面（含台湾、港澳与南海诸岛）。人口普查年后历史序列有回修，个别年份存在口径跳变。",
+      "updated": "2026-12-11",
+      "data": [
+        {
+          "file": "maps/cn-province-population/data/provinces.geojson",
+          "features": 35,
+          "unit": "个省级单元",
+          "desc": "34 个省级行政区（含台湾、香港、澳门）+ 九段线；属性注入 y2000—y2025 共 26 个年份字段，港澳台字段为 null"
+        },
+        {
+          "file": "maps/cn-province-population/data/meta.json",
+          "features": 31,
+          "unit": "个省级行政区",
+          "desc": "26 年常住人口序列、六档色阶、逐年全国排名 / 占全国比重 / 年度增减，以及全国合计"
+        }
+      ]
+    },
+    {
       "slug": "cn-rivers",
       "entry": "/maps/cn-rivers/index.html",
       "bbox": [
@@ -2809,6 +2837,35 @@
         "features": 175,
         "unit": "条年度序列",
         "desc": "years（1950—2023 共 74 年）/ world（World 汇总）/ countries（171 国逐年 TFR）/ regions（中国香港 HK、中国澳门 MO、中国台湾 TW 三条序列，仅用于 China 详情卡）"
+      }
+    ]
+  },
+  {
+    "slug": "world-population",
+    "entry": "/maps/world-population/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（全球图不转 GCJ-02；国界面沿用本站统一全球底图，台湾已并入中国）",
+    "basemap": "深色无底图（默认，叠国界人口 choropleth + 环形节点）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "Our World in Data 图表 population（https://ourworldindata.org/grapher/population），原始引用 UN World Population Prospects 2024。快照 _g/_population_owid_raw.csv，构建脚本 _g/build_world_population.py。口径为年中总人口（男女合计），JSON 单位为百万人，前端按中文习惯格式化为万 / 亿。时间范围 1950—2023 共 74 个年度截面，全部为估计值，不含预测。全球总量取 OWID 的 World 汇总序列，不是 171 国算术相加。底图 176 个面中 171 个匹配到 UN WPP 数据；法属南部领地、新喀里多尼亚、北塞浦路斯、索马里兰无对应实体，南极洲不参与榜单。北塞浦路斯与塞浦路斯共用 CY、索马里兰与索马里共用 SO，构建时分别改用合成键 XC / XS 避免详情卡串台。中国香港、中国澳门、中国台湾的序列放进 regions，只在 China 详情卡展示，呈现上同属中国。",
+    "updated": "2026-12-11",
+    "viewport": "全球取景：renderWorldCopies=true 可横向拖动跨 180°；桌面 center=[-18,24] zoom=1.5 / minZoom=1.5，移动端 center=[110,26] zoom=0.15 / minZoom=0，setPadding 左侧 316 避开榜单。171 国按当前年份人口六档填色（<100万 / 100万–1000万 / 1000万–5000万 / 5000万–1亿 / 1亿–5亿 / ≥5亿），0 档贴近背景、头部金色，fill-opacity 0.58；环形节点只对当年人口≥3000万国绘制，半径=3.5+√人口(百万)×0.78（面积正比人口），stroke-only + 亮核 + 柔光，DOM 按 k=-1..1 投影世界副本；点选描边高亮；zoom≥2.1 后按碰撞网格显示国家名 + 人口。底部 74 年时间轴可播放；URL hash 保存年份与选中国家。详情卡固定在右上角（桌面 top=64/right=12/width=340，移动端置于时间轴下方），含 1950—2023 走势线、占全球比例与港澳台数值；悬停只描边高亮，点击才打开卡片，关闭按钮与 Esc 可收起。",
+    "data": [
+      {
+        "file": "maps/world-population/data/countries.geojson",
+        "features": 176,
+        "unit": "个国家/地区面",
+        "desc": "沿用 world-xiaomi-share 的 176 国界底图，属性含 name / name_zh / a2 / iso3 / center / pop 占位值；北塞浦路斯 a2=XC、索马里兰 a2=XS 且 noISO=1；运行时由 population.json 按当前年份注入 pop（无数据为 -1），按六档 step 表达式着色"
+      },
+      {
+        "file": "maps/world-population/data/population.json",
+        "features": 175,
+        "unit": "条年度序列",
+        "desc": "years（1950—2023 共 74 年）/ world（World 汇总）/ countries（171 国逐年人口，单位百万人）/ regions（中国香港 HK、中国澳门 MO、中国台湾 TW 三条序列，仅用于 China 详情卡）"
       }
     ]
   },

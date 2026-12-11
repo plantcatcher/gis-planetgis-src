@@ -115,6 +115,7 @@
 /en/maps/cn-plateaus/full  /maps/cn-plateaus/full  301
 /en/maps/cn-pop-density/full  /maps/cn-pop-density/full  301
 /en/maps/cn-pop-migration/full  /maps/cn-pop-migration/full  301
+/en/maps/cn-province-population/full  /maps/cn-province-population/full  301
 /en/maps/cn-provinces/full  /maps/cn-provinces/full  301
 /en/maps/cn-rivers/full  /maps/cn-rivers/full  301
 /en/maps/cn-sams/full  /maps/cn-sams/full  301
@@ -216,6 +217,7 @@
 /en/maps/world-nuclear/full  /maps/world-nuclear/full  301
 /en/maps/world-olympics/full  /maps/world-olympics/full  301
 /en/maps/world-phone-codes/full  /maps/world-phone-codes/full  301
+/en/maps/world-population/full  /maps/world-population/full  301
 /en/maps/world-ports/full  /maps/world-ports/full  301
 /en/maps/world-qs-universities/full  /maps/world-qs-universities/full  301
 /en/maps/world-rocket-launch-ranking/full  /maps/world-rocket-launch-ranking/full  301
@@ -335,6 +337,7 @@
 /en/learn/cc7ee5e3  /learn/cc7ee5e3  301
 /en/learn/cee90ce  /learn/cee90ce  301
 /en/learn/china-mobile-brands-global-share  /learn/china-mobile-brands-global-share  301
+/en/learn/china-province-population-shift  /learn/china-province-population-shift  301
 /en/learn/city-telecom-share  /learn/city-telecom-share  301
 /en/learn/county-telecom-share  /learn/county-telecom-share  301
 /en/learn/d17c1136  /learn/d17c1136  301
@@ -392,6 +395,7 @@
 /en/learn/why-highspeed-rail-goes-where-it-does  /learn/why-highspeed-rail-goes-where-it-does  301
 /en/learn/world-cup-champions  /learn/world-cup-champions  301
 /en/learn/world-fertility-rate-trend  /learn/world-fertility-rate-trend  301
+/en/learn/world-population-distribution  /learn/world-population-distribution  301
 /en/learn/world-ports-list  /learn/world-ports-list  301
 /en/learn/xiaomi-global-share  /learn/xiaomi-global-share  301
 /en/maps/are-regions  /maps/are-regions  301
@@ -420,6 +424,7 @@
 /en/maps/cn-plateaus  /maps/cn-plateaus  301
 /en/maps/cn-pop-density  /maps/cn-pop-density  301
 /en/maps/cn-pop-migration  /maps/cn-pop-migration  301
+/en/maps/cn-province-population  /maps/cn-province-population  301
 /en/maps/cn-provinces  /maps/cn-provinces  301
 /en/maps/cn-sams  /maps/cn-sams  301
 /en/maps/cn-spring-migration  /maps/cn-spring-migration  301
@@ -490,6 +495,7 @@
 /en/maps/world-nobel-literature  /maps/world-nobel-literature  301
 /en/maps/world-olympics  /maps/world-olympics  301
 /en/maps/world-phone-codes  /maps/world-phone-codes  301
+/en/maps/world-population  /maps/world-population  301
 /en/maps/world-rocket-launch-ranking  /maps/world-rocket-launch-ranking  301
 /en/maps/world-rocket-launch-sites  /maps/world-rocket-launch-sites  301
 /en/maps/world-semiconductor  /maps/world-semiconductor  301
@@ -821,6 +827,7 @@
 /en/maps/cn-plateaus/*  /maps/cn-plateaus/:splat  301
 /en/maps/cn-pop-density/*  /maps/cn-pop-density/:splat  301
 /en/maps/cn-pop-migration/*  /maps/cn-pop-migration/:splat  301
+/en/maps/cn-province-population/*  /maps/cn-province-population/:splat  301
 /en/maps/cn-provinces/*  /maps/cn-provinces/:splat  301
 /en/maps/cn-rivers/*  /maps/cn-rivers/:splat  301
 /en/maps/cn-sams/*  /maps/cn-sams/:splat  301
@@ -922,6 +929,7 @@
 /en/maps/world-nuclear/*  /maps/world-nuclear/:splat  301
 /en/maps/world-olympics/*  /maps/world-olympics/:splat  301
 /en/maps/world-phone-codes/*  /maps/world-phone-codes/:splat  301
+/en/maps/world-population/*  /maps/world-population/:splat  301
 /en/maps/world-ports/*  /maps/world-ports/:splat  301
 /en/maps/world-qs-universities/*  /maps/world-qs-universities/:splat  301
 /en/maps/world-rocket-launch-ranking/*  /maps/world-rocket-launch-ranking/:splat  301
