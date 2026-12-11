@@ -9,6 +9,8 @@
   var META = null, GJ = null;
   var MIN_Y = 2000, MAX_Y = 2025, year = MAX_Y;
   var selName = null, timer = null;
+  /* 卫星影像上要看得见地面纹理，色块得让一点；深色底图则把色带压满 */
+  var FILL_OP = { img: 0.62, none: CFG.FILL_OP, vec: 0.74 };
 
   /* ── 格式化 ─────────────────────────────────────────────── */
   function grp(v, d) {
@@ -26,6 +28,11 @@
   function fillExpr(y) {
     var f = 'y' + y;
     return ['case', ['!=', ['get', f], null], stepExpr(f), CFG.NO_DATA];
+  }
+  /* 底图切换时同步填充透明度：影像底图留纹理，深色底图色带最满 */
+  function applyFillOpacity(mode) {
+    if (!app.map.getLayer('pop-fill')) return;
+    app.map.setPaintProperty('pop-fill', 'fill-opacity', FILL_OP[mode] == null ? CFG.FILL_OP : FILL_OP[mode]);
   }
 
   var app = Thematic.create({
@@ -207,7 +214,7 @@
   }
   function uiBoxes() {
     var out = [];
-    ['.intro', '.detail', '.dock', '.panel', '.timeline'].forEach(function (sel) {
+    ['.intro', '.detail', '.panel-gear', '.panel', '.timeline'].forEach(function (sel) {
       var n = document.querySelector(sel);
       if (!n || n.hidden) return;
       var r = n.getBoundingClientRect();
@@ -269,6 +276,35 @@
     el.innerHTML = html;
   }
 
+  /* ── 设置面板（齿轮） ──────────────────────────────────── */
+  function bindSettings() {
+    var gear = document.getElementById('panelGear');
+    var panel = document.getElementById('panel');
+    var close = document.getElementById('panelClose');
+    if (!gear || !panel) return;
+    var body = document.getElementById('panelBody');
+    function isOpen() { return !panel.classList.contains('closed'); }
+    function setOpen(open) {
+      panel.classList.toggle('closed', !open);
+      gear.hidden = open;
+      gear.setAttribute('aria-expanded', String(open));
+      /* 共享运行时会在手机端把 panelBody 预折叠，这里打开时统一展开 */
+      if (open && body) body.classList.remove('collapsed');
+    }
+    gear.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!isOpen());
+    });
+    if (close) close.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (!isOpen() || panel.contains(e.target) || gear.contains(e.target)) return;
+      setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) setOpen(false);
+    });
+  }
+
   /* ── 事件 ───────────────────────────────────────────────── */
   function bind() {
     var map = app.map;
@@ -300,6 +336,13 @@
     document.getElementById('tlPlay').addEventListener('click', togglePlay);
     var ck = document.getElementById('ckLabel');
     if (ck) ck.addEventListener('change', requestLabels);
+    bindSettings();
+    var bms = document.querySelectorAll('input[name="basemap"]');
+    for (var i = 0; i < bms.length; i++) {
+      bms[i].addEventListener('change', function () { applyFillOpacity(this.value); });
+    }
+    var bmNow = document.querySelector('input[name="basemap"]:checked');
+    applyFillOpacity(bmNow ? bmNow.value : 'none');
     ['move', 'zoom', 'resize', 'moveend', 'zoomend', 'idle'].forEach(function (ev) {
       map.on(ev, requestLabels);
     });

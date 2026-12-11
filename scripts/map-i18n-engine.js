@@ -155,14 +155,29 @@
     var full = node.textContent || '';
     var nf = norm(full);
     if (nf && exact[nf] != null) {
-      // 仅当存在「带 id 的子元素」时才不下沉到整段替换：元素自身带 id 但无 id 子元素时，
-      // innerHTML 替换会保留自身 id（id 在元素本身），不会摘掉应用的 DOM 钩子。
+      var tr = exact[nf];
+      // 什么时候不能整段替换（innerHTML 会把子元素一并抹掉，只留译文）：
+      //   ① 有带 id 的子元素 —— 应用 JS 靠 id 取 DOM；
+      //   ② 有表单控件 —— `<label class="bm-opt"><input type=radio>深色</label>` 的 textContent
+      //      正好命中「深色」，一换单选按钮就没了，底图切换在英文站直接失效；
+      //   ③ 译文是纯文本、而节点自身没有直接文本、文字全在子元素里 ——
+      //      `<span><em>收起</em><i class=caret></i></span>` 或 `<header><small>图例</small></header>`，
+      //      替换会顺手删掉箭头图标与小号样式。
+      // 这三种都改为下沉，只换里面的文本；有直接文本的正文（`<p>…<b>8650 万</b>…</p>`）
+      // 仍然整段替换，否则整句译文对不上任何子节点，段落会停在中文。
+      // 译文自带标记时也照旧整段替换 —— 那是译者按原结构重写的，下沉反而拼不出译文。
       var hasIdChild = false;
       for (var c = node.firstElementChild; c; c = c.nextElementSibling) {
         if (c.id || c.querySelector('[id]')) { hasIdChild = true; break; }
       }
-      if (node.childElementCount === 0 || !hasIdChild) {
-        node.innerHTML = exact[nf];
+      var hasControl = !!(node.querySelector && node.querySelector('input,select,textarea'));
+      var ownText = '';
+      for (var t = node.firstChild; t; t = t.nextSibling) {
+        if (t.nodeType === 3) ownText += t.nodeValue || '';
+      }
+      var textOnlyInChildren = tr.indexOf('<') === -1 && node.childElementCount > 0 && !norm(ownText);
+      if (!hasIdChild && !hasControl && !textOnlyInChildren) {
+        node.innerHTML = tr;
         stats.exact++;
         return;                                     // 子树已是译文，不再下沉
       }

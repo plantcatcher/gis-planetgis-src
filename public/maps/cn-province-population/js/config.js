@@ -21,8 +21,10 @@ window.CNPOP_CONFIG = (function () {
     extent: [73.0, 17.5, 135.5, 54.5],
     boundsMobile: [75.5, 18, 135.5, 50.5],
     graticuleStep: 10,
-    defaultBasemap: 'none',
-    imgPaint: { 'raster-brightness-max': 0.94, 'raster-brightness-min': 0.03, 'raster-saturation': -0.05 },
+    /* 默认卫星影像：人口大省与平原、海岸线、城市群的对应关系直接可见；
+       影像压暗 + 填色略降透明度，保证色带仍是第一视觉层。 */
+    defaultBasemap: 'img',
+    imgPaint: { 'raster-brightness-max': 0.72, 'raster-brightness-min': 0.04, 'raster-saturation': -0.28, 'raster-contrast': 0.06 },
     basemaps: {
       img: tdt('img'), vec: tdt('vec'),
       imgAttr: '天地图 · 卫星影像', vecAttr: '天地图 · 矢量'

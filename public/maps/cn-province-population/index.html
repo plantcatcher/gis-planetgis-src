@@ -41,6 +41,11 @@
         <span><small>全国合计</small><b><span class="v"><em id="fTotal">—</em></span><i>亿人</i></b></span>
       </div>
 
+      <section class="block legend-block">
+        <header><small>图例</small></header>
+        <div class="legend" id="legend"></div>
+      </section>
+
       <section class="block">
         <header><small>怎么读这张图</small></header>
         <p class="note">颜色是<b>年末常住人口总量</b>，按 2000 / 4000 / 6000 / 8000 / 10000 万人分六档，越红人越多。点任意省，右侧卡片给出它当年的<b>人口、全国排名、占全国比重、比上年增减</b>；卡片底部还算出 2000 年以来的净变化。</p>
@@ -87,14 +92,18 @@
     <footer id="dtFooter">—</footer>
   </aside>
 
-  <!-- ── 右下：图例 ─────────────────────────────────────────── -->
-  <div class="dock"><div class="legend" id="legend"></div></div>
+  <!-- ── 左下：设置（齿轮 → 图层面板） ─────────────────────── -->
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
 
-  <!-- ── 左下：图层与底图 ───────────────────────────────────── -->
-  <div class="panel" id="panel">
+  <div class="panel closed" id="panel">
     <div class="panel-head" id="panelHead">
-      <span>图层与底图</span>
-      <button type="button" id="panelToggle" title="折叠/展开">－</button>
+      <span>设置</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起">✕</button>
     </div>
     <div class="panel-body" id="panelBody">
       <label class="row"><input type="checkbox" id="ckLabel" checked /><span>省名 / 人口标注</span></label>
@@ -102,12 +111,12 @@
       <div class="divider"></div>
       <div class="bm-title">底图</div>
       <div class="bm-seg">
-        <label class="bm-opt active"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
-        <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+        <label class="bm-opt active"><input type="radio" name="basemap" value="img" checked /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" /><span>深色</span></label>
         <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
       </div>
       <div class="divider"></div>
-      <p class="panel-note">默认<b>深色</b>：人口色带最清楚。切到<b>卫星影像</b>可看人口密度与地形、绿洲、海岸线的对应关系。</p>
+      <p class="panel-note">默认<b>卫星影像</b>：能直接看到人口大省与平原、海岸线的对应关系。切到<b>深色</b>，人口色带最清楚。</p>
     </div>
   </div>
 

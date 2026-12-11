@@ -239,7 +239,11 @@
   "着色": "Shading",
   "美国地质调查局 ANSS 综合地震目录": "USGS ANSS Comprehensive Earthquake Catalog",
   "震中光晕与脉冲": "Epicenter Glow & Pulse",
-  "提示": "Tip"
+  "提示": "Tip",
+  "设置": "Settings",
+  "图例": "Legend",
+  "默认卫星影像：能直接看到人口大省与平原、海岸线的对应关系。切到深色，人口色带最清楚。": "Satellite imagery by default: the correspondence between populous provinces and plains, coastlines is visible directly. Switch to dark for the clearest population colour bands.",
+  "省名 / 人口标注": "Province / Population Labels"
  },
  "sub": {
   "首府：": "Capital: ",
