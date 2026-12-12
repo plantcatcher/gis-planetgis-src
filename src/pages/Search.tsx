@@ -324,11 +324,17 @@ const Search: React.FC = () => {
     if (activeType !== FACET_ALL && !byType.has(activeType as ContentType)) setActiveType(FACET_ALL);
   }, [byType, activeType]);
 
-  // 空关键词的落地内容：全站热度最高的条目（跨板块混合），让裸 /search 不是空壳
-  const hotItems = useMemo(
-    () => [...pool].sort((a, b) => (b.heat || 0) - (a.heat || 0)).slice(0, 12),
-    [pool],
-  );
+  // 空关键词的落地内容：全站热度最高的条目，让裸 /search 不是空壳。
+  // 按封面比例拆成两组：资料下载是竖版书封（3:4），其余是横版截图（16:9）。
+  // 混在一个网格里时列宽相同、卡片高矮参差，视觉上很杂乱（2026-12 板牙反馈），
+  // 所以各用各的列数：横版 4 列，竖版 6 列（与搜索结果里资料板块的密集网格同口径）。
+  const hotGroups = useMemo(() => {
+    const sorted = [...pool].sort((a, b) => (b.heat || 0) - (a.heat || 0));
+    return {
+      landscape: sorted.filter((i) => i.type !== 'resource').slice(0, 8),
+      portrait: sorted.filter((i) => i.type === 'resource').slice(0, 6),
+    };
+  }, [pool]);
 
   const pickType = (ty: string) => setActiveType(ty);
 
@@ -383,11 +389,23 @@ const Search: React.FC = () => {
                 <Flame className="w-4 h-4 text-orange-500" />
                 <h2 className="text-lg font-semibold">{t('search.hot')}</h2>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                {hotItems.map((item) => (
-                  <ResultCard key={`${item.type}:${item.slug}`} item={item} view="grid" typeLabel={t(TYPE_LABEL_KEY[item.type])} />
-                ))}
-              </div>
+              {hotGroups.landscape.length > 0 && (
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {hotGroups.landscape.map((item) => (
+                    <ResultCard key={`${item.type}:${item.slug}`} item={item} view="grid" typeLabel={t(TYPE_LABEL_KEY[item.type])} />
+                  ))}
+                </div>
+              )}
+              {hotGroups.portrait.length > 0 && (
+                <div className={hotGroups.landscape.length > 0 ? 'mt-8' : ''}>
+                  <h3 className="mb-4 text-sm font-medium text-muted-foreground">{t('search.hotDownloads')}</h3>
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 gap-3">
+                    {hotGroups.portrait.map((item) => (
+                      <ResultCard key={`${item.type}:${item.slug}`} item={item} view="grid" typeLabel={t(TYPE_LABEL_KEY[item.type])} />
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           ) : hits.length === 0 ? (
             <div className="py-16 text-center">

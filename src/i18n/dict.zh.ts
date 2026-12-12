@@ -296,6 +296,7 @@ export const zh = {
   'search.results': '共 {n} 条与「{q}」相关的内容',
   'search.empty': '没有找到与「{q}」相关的内容，换个关键词试试。',
   'search.hot': '热门内容',
+  'search.hotDownloads': '热门资料',
   'search.viewAllInType': '查看全部 {n} 条',
   'search.showMore': '显示更多',
   'search.browseBoard': '浏览{name}板块',

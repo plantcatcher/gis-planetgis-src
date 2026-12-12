@@ -306,6 +306,7 @@ export const en: Record<keyof Dict, string> = {
   'search.results': '{n} results for “{q}”',
   'search.empty': 'Nothing matches “{q}”. Try another keyword.',
   'search.hot': 'Popular right now',
+  'search.hotDownloads': 'Popular downloads',
   'search.viewAllInType': 'View all {n}',
   'search.showMore': 'Show more',
   'search.browseBoard': 'Browse {name}',
