@@ -16,6 +16,7 @@ export type SlotId =
   | 'detail-end'
   | 'detail-top'
   | 'detail-sidebar'
+  | 'home-sidebar'
   | 'download-end'
   | 'map-panel'
   | 'mobile-detail'
@@ -115,6 +116,14 @@ export const SLOTS: Record<SlotId, SlotUnit> = {
   },
   // 知识库 / 互动地图详情页：桌面端右侧栏，信息卡下方（160×300 竖幅）
   'detail-sidebar': {
+    kind: 'banner',
+    width: 160,
+    height: 300,
+    code: BANNER_160X300_1,
+  },
+  // 首页左侧栏：搜索框与目录之间（160×300 竖幅），仅 lg 及以上渲染。
+  // 侧栏内容宽 199px，160 居中后左右各留约 19px；这是首页唯一稳定落在首屏的广告位。
+  'home-sidebar': {
     kind: 'banner',
     width: 160,
     height: 300,

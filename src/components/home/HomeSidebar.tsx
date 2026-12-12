@@ -6,6 +6,7 @@ import { SubjectIcon } from '@/lib/subjectIcons';
 import { trackSearch } from '@/lib/analytics';
 import { recordSearch } from '@/services/learningService';
 import HotBadge from '@/components/common/HotBadge';
+import InlineSlot from '@/components/common/InlineSlot';
 import { useT } from '@/i18n/LocaleContext';
 
 export interface SidebarSubject {
@@ -94,6 +95,9 @@ const HomeSidebar: React.FC<{
           aria-label={t('common.search')}
         />
       </form>
+
+      {/* 广告：搜索框与目录之间，160×300 竖幅（仅 lg 及以上有侧栏） */}
+      <InlineSlot slot="home-sidebar" className="mb-6" />
 
       {/* 本页目录（scrollspy，分组） */}
       <nav className="mb-6" aria-label="首页目录">
