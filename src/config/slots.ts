@@ -76,18 +76,18 @@ const BANNER_300X250_1 = `<script>
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8bf53b77e2714627c2bad9b158150e0b"></script>`;
 
-// Banner 728x90_1：正文开头，桌面端。放在要点速览之后、正文第一个 H2 之前，
-// 宽 728 > 正文栏 672，故容器需出栏渲染（见 ContentDetail 的 detail-top 用法）。
-const BANNER_728X90_1 = `<script>
+// Banner 468x60_1：正文顶部，桌面 / 平板。放在标题区（h1 + 署名）之下、封面之前。
+// 468 宽落在 42rem 正文栏内（md 起最窄也有 704px），不用出栏、不溢出，居中即可。
+const BANNER_468X60_1 = `<script>
   atOptions = {
-    'key' : '9d97567711f8126558304588cddf39f9',
+    'key' : 'adfb310361a6f9e8fecfc0685be0be50',
     'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
+    'height' : 60,
+    'width' : 468,
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/9d97567711f8126558304588cddf39f9"></script>`;
+<script data-cfasync="false" src="https://bauval.org/22/adfb310361a6f9e8fecfc0685be0be50"></script>`;
 
 // SocialBar_1（32602733）：吸底条，直接注入主页面（不进 iframe）。
 // 已停用：对移动端浏览打扰太大，且压在线客服上。保留空 code 作开关。
@@ -104,14 +104,14 @@ export const SLOTS: Record<SlotId, SlotUnit> = {
     reserve: 180,
     code: NATIVE_BANNER_1,
   },
-  // 知识库 / 文章详情页：正文开头（要点速览之后、第一个 H2 之前），728×90。
-  // 所有正文页都插（不分字数，开头曝光最高）；lg 以下由外层 hidden lg:block
-  // 隐藏——728 宽放不进 672 正文栏，移动端已有「要点速览之后」的 300×250 位。
+  // 知识库 / 文章详情页：标题区（h1 + 署名）正下方、封面与导语之前，468×60。
+  // 所有正文页都插（不分字数，首屏位置曝光最高）；md 以下由外层 hidden md:block
+  // 隐藏——468 放不进手机窄栏，移动端已有「要点速览之后」的 300×250 位。
   'detail-top': {
     kind: 'banner',
-    width: 728,
-    height: 90,
-    code: BANNER_728X90_1,
+    width: 468,
+    height: 60,
+    code: BANNER_468X60_1,
   },
   // 知识库 / 互动地图详情页：桌面端右侧栏，信息卡下方（160×300 竖幅）
   'detail-sidebar': {
