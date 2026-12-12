@@ -21,6 +21,12 @@ if (typeof window !== 'undefined') {
 interface InlineSlotProps {
   slot: SlotId;
   className?: string;
+  /**
+   * card（默认）：带边框卡片，适合侧栏 / 文末这类需要与页面模块区分的地方；
+   * bare：不套卡片、不裁剪溢出，横幅按原始尺寸直接呈现——正文中段的 728×90
+   * 比 42rem 正文栏宽，套 card 的 overflow-hidden 会被裁掉两侧。
+   */
+  variant?: 'card' | 'bare';
 }
 
 /** 原生广告内容高度低于此值视为「尚未渲染 / 空容器」 */
@@ -44,12 +50,12 @@ const SLOT_PAGE = import.meta.env.DEV ? '/embed/slot.html' : '/embed/slot';
  *   进入视口附近（提前 300px）才创建 iframe 加载广告，不拖慢首屏；
  * - 路由切换时随 pathname 重建 iframe，换一条新广告。
  */
-const InlineSlot: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
+const InlineSlot: React.FC<InlineSlotProps> = ({ slot, className = '', variant = 'card' }) => {
   const enabled = isSlotEnabled(slot);
   const { pathname } = useLocation();
   if (!enabled) return null;
   if (SLOTS[slot].kind === 'script') return <ScriptSlot slot={slot} />;
-  return <SlotFrame key={pathname} slot={slot} className={className} />;
+  return <SlotFrame key={pathname} slot={slot} className={className} variant={variant} />;
 };
 
 /**
@@ -75,7 +81,7 @@ const ScriptSlot: React.FC<InlineSlotProps> = ({ slot }) => {
   return null;
 };
 
-const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
+const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '', variant = 'card' }) => {
   const unit = SLOTS[slot];
   const { t } = useI18n();
   const frameId = `s-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -133,6 +139,19 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
   // 广告出来前完全隐身（无卡片、无预留空位）；出来后才显形，高度按广告内容撑开。
   const boxHeight = isBanner ? unit.height : (height ?? 0);
 
+  const bare = variant === 'bare';
+  const frame = visible ? (
+    <iframe
+      src={`${SLOT_PAGE}?slot=${encodeURIComponent(slot)}&id=${frameId}`}
+      title={t('ad.frameTitle')}
+      width={isBanner ? unit.width : '100%'}
+      height={boxHeight}
+      scrolling="no"
+      className={bare ? 'block border-0' : 'block border-0 rounded-xl'}
+      style={{ width: isBanner ? unit.width : '100%', height: boxHeight, colorScheme: 'normal' }}
+    />
+  ) : null;
+
   return (
     <div ref={slotRef} className={filled ? className : 'h-px'}>
       {filled && (
@@ -140,24 +159,24 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '' }) => {
           {t('ad.label')}
         </p>
       )}
-      <div className={filled ? 'rounded-2xl border border-border/60 bg-card p-3 shadow-sm overflow-hidden' : 'h-0 overflow-hidden'}>
+      {bare ? (
+        // bare：不套卡片、不裁剪，横幅按原始尺寸呈现（正文中段 728×90 需要）
         <div
-          className={isBanner ? 'mx-auto' : 'w-full'}
+          className={filled ? 'mx-auto' : 'h-0 overflow-hidden'}
           style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
         >
-          {visible && (
-            <iframe
-              src={`${SLOT_PAGE}?slot=${encodeURIComponent(slot)}&id=${frameId}`}
-              title={t('ad.frameTitle')}
-              width={isBanner ? unit.width : '100%'}
-              height={boxHeight}
-              scrolling="no"
-              className="block border-0 rounded-xl"
-              style={{ width: isBanner ? unit.width : '100%', height: boxHeight, colorScheme: 'normal' }}
-            />
-          )}
+          {frame}
         </div>
-      </div>
+      ) : (
+        <div className={filled ? 'rounded-2xl border border-border/60 bg-card p-3 shadow-sm overflow-hidden' : 'h-0 overflow-hidden'}>
+          <div
+            className={isBanner ? 'mx-auto' : 'w-full'}
+            style={{ width: isBanner ? unit.width : undefined, height: boxHeight }}
+          >
+            {frame}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

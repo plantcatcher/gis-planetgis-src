@@ -12,7 +12,14 @@
  * 后台建议：站点类型选 Mainstream（非成人），并屏蔽成人 / 博彩类素材。
  */
 
-export type SlotId = 'detail-end' | 'detail-sidebar' | 'download-end' | 'map-panel' | 'mobile-detail' | 'social-bar';
+export type SlotId =
+  | 'detail-end'
+  | 'detail-top'
+  | 'detail-sidebar'
+  | 'download-end'
+  | 'map-panel'
+  | 'mobile-detail'
+  | 'social-bar';
 
 export interface SlotUnit {
   /** Adsterra 后台给出的整段广告代码；留空即关闭此广告位 */
@@ -69,6 +76,19 @@ const BANNER_300X250_1 = `<script>
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8bf53b77e2714627c2bad9b158150e0b"></script>`;
 
+// Banner 728x90_1：正文开头，桌面端。放在要点速览之后、正文第一个 H2 之前，
+// 宽 728 > 正文栏 672，故容器需出栏渲染（见 ContentDetail 的 detail-top 用法）。
+const BANNER_728X90_1 = `<script>
+  atOptions = {
+    'key' : '9d97567711f8126558304588cddf39f9',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/9d97567711f8126558304588cddf39f9"></script>`;
+
 // SocialBar_1（32602733）：吸底条，直接注入主页面（不进 iframe）。
 // 已停用：对移动端浏览打扰太大，且压在线客服上。保留空 code 作开关。
 const SOCIAL_BAR_1 = '';
@@ -83,6 +103,15 @@ export const SLOTS: Record<SlotId, SlotUnit> = {
     kind: 'native',
     reserve: 180,
     code: NATIVE_BANNER_1,
+  },
+  // 知识库 / 文章详情页：正文开头（要点速览之后、第一个 H2 之前），728×90。
+  // 所有正文页都插（不分字数，开头曝光最高）；lg 以下由外层 hidden lg:block
+  // 隐藏——728 宽放不进 672 正文栏，移动端已有「要点速览之后」的 300×250 位。
+  'detail-top': {
+    kind: 'banner',
+    width: 728,
+    height: 90,
+    code: BANNER_728X90_1,
   },
   // 知识库 / 互动地图详情页：桌面端右侧栏，信息卡下方（160×300 竖幅）
   'detail-sidebar': {

@@ -525,9 +525,24 @@ export default function ContentDetail({ type }: Props) {
           桌面端有侧栏横幅不再重复 */}
       {showAds && <InlineSlot slot="mobile-detail" className="mb-8 md:hidden" />}
 
+      {/* 桌面端正文开头广告：要点速览之后、正文第一个 H2 之前。不分字数，所有正文页都插，
+          开头位置曝光最高。放在 bodyRef 之外——速查表页的筛选会整节隐藏 .md-body 内的块，
+          广告若在作用域里会被一并收起。
+          728 宽超出 42rem 正文栏，-mx-7（28px）把容器撑到 728 让横幅居中，
+          左右各溢出的 28px 落进 lg 网格左轨的留白里（1024px 视口下仍在容器内，
+          不产生横向滚动）。md（768–1023）正文占满整行只有 704px，放不下 728，
+          故 lg 起才显示。margin 挂在 InlineSlot 上：无填充时它整体变 h-px 隐身，
+          不会留下 32px 的空档。 */}
+      {showAds && (
+        <div className="hidden lg:block -mx-7">
+          <InlineSlot slot="detail-top" variant="bare" className="my-8" />
+        </div>
+      )}
+
       {item.tableSearch && (
         <TableSearch bodyRef={bodyRef} body={body} placeholder={item.tableSearchPlaceholder} />
       )}
+
       <div ref={bodyRef}>
       {loading ? (
         // 站内跳转、目标正文尚未载入时的骨架。首屏（SSR/hydration）阶段 loading 恒为 false，
