@@ -3601,6 +3601,39 @@
     ]
   },
   {
+    "slug": "world-condom-use",
+    "entry": "/maps/world-condom-use/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（全球图不转 GCJ-02；国界复用 Natural Earth 110m，跨反子午线多边形已切割，台湾按一个中国原则并入中国）。国家代表点来自站内基准表（国界面积加权质心，微型国家用首都坐标补点）。",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界七档填色）/ Esri World Imagery 卫星影像；全球尺度不用高德瓦片（境外空白）",
+    "source": "UNAIDS《Global AIDS Update / Global AIDS Monitoring》2026 版，经 Our World in Data 整理，指标『每年每千人分发和销售的避孕套数量』（owidVariableId=1134530，最后更新 2026-01-19）；快照 _g/_condom_per1k_raw.csv。口径：含公共免费发放、补贴社会营销、商业销售；统计离开中央或区域仓库进入下游的数量，不是实际使用量，渠道间流转只计一次。年份仅 2019 / 2020 / 2022 / 2023 / 2024，2021 无发布值；逐年 78—99 个主权国家上报，收录 126 国。2024 年中国无上报值，2020 / 2022 / 2023 有值。人口分母为 OWID 长期人口估计（2024 起为联合国预测）。源数据无港澳台单独条目。构建脚本 _g/build_world_condom.py。",
+    "updated": "2026-12-14",
+    "viewport": "全球取景：renderWorldCopies=true，可横向无限拖动跨 180°；桌面 center=[22,18] zoom=1.22、minZoom=1.05，setPadding 左 316 让陆地避开左侧目录；竖屏 center=[25,20] zoom=0.45、minZoom=0.2。底部时间轴五档年份，切年只换 fill-color 的 step 表达式与节点 filter（预置 g2019..g2024 字段），不 setData。环形节点半径 ∝ √每千人值，只画当年有上报的国家。七档色阶低档贴近背景、中段青绿、头部金色；fill-opacity 随 zoom 淡出。默认不加右侧图例（左侧目录已分档）。",
+    "data": [
+      {
+        "file": "maps/world-condom-use/data/country-fills.geojson",
+        "features": 174,
+        "desc": "Natural Earth 110m 国界（南极洲与法属南部领地已剔除，跨反子午线已切割）：属性含 name_zh / iso3 / cont，以及 g2019 / g2020 / g2022 / g2023 / g2024 五个年份的每千人分发量，切年按属性换 step 表达式着色；台湾并入中国面"
+      },
+      {
+        "file": "maps/world-condom-use/data/countries.json",
+        "features": 126,
+        "unit": "个国家",
+        "desc": "国家目录：126 个曾上报经济体，含中文名 / 英文名 / 大洲 / 人口 / 代表点 / 五年数值 / 各年全球排名 / 上报年数；meta 含逐年覆盖国数、逐年 Top10、口径说明"
+      },
+      {
+        "file": "maps/world-condom-use/data/nodes.geojson",
+        "features": 126,
+        "desc": "国家代表点（WGS84）：属性 k / name / nameEn / cont / pop / pt 与五个年份数值，环形节点半径按 √每千人值分档，年份 filter 只显示当年有上报的国家"
+      }
+    ]
+  },
+  {
     "slug": "world-semiconductor",
     "entry": "/maps/world-semiconductor/index.html",
     "bbox": [

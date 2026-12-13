@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球避孕套分发量分布图 · 互动地图</title>
+  <meta name="description" content="按国家查看 UNAIDS 避孕套分发与销售量版图：每年每千人分发的只数，2019—2024 逐年回放，覆盖 78—99 国。含公共免费发放、补贴社销与商业销售，统计离开仓库进入下游的数量而非实际使用量。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <h1>全球避孕套分发量分布图</h1>
+    <p class="sub">只 / 千人 / 年 · UNAIDS 2026 版 · 含免费发放、补贴社销与商业销售 · 2019—2024 逐年回放</p>
+  </div>
+
+  <!-- 当前年份冠军 -->
+  <div class="champ-banner" id="champ-banner">
+    <span class="cb-trophy" id="cb-icon">◆</span>
+    <div class="cb-text">
+      <div class="cb-line1"><b id="cb-year">2024 年</b> · <b id="cb-mode">每千人分发量</b></div>
+      <div class="cb-line2"><span id="cb-champion">博茨瓦纳 13,512 只/千人</span><i id="cb-detail">覆盖 91 国</i></div>
+    </div>
+    <span class="cb-apps" id="cb-apps">共 126 国</span>
+  </div>
+
+  <!-- 左侧国家目录 -->
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起目录" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <h2>国家目录</h2>
+      <button class="panel-close" id="panel-close" aria-label="收起目录">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-all">–</b><span>上榜国家</span></div>
+      <div><b id="stat-hi">–</b><span>≥3000 只</span></div>
+      <div><b id="stat-na">–</b><span>本年无数据</span></div>
+      <div><b>2024</b><span>最新年份</span></div>
+    </div>
+    <div class="panel-tools">
+      <div class="pt-group">
+        <span class="pt-label">色阶（只 / 千人 / 年）</span>
+        <div class="era-filter" id="era-filter"><!-- JS 渲染图例 --></div>
+      </div>
+      <div class="pt-group">
+        <span class="pt-label">大洲筛选</span>
+        <select class="prov-select" id="prov-select"><!-- JS 渲染 --></select>
+      </div>
+    </div>
+    <div class="city-list" id="city-list"><!-- JS 渲染 --></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-condom-use" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开国家目录" aria-expanded="true">目录</button>
+
+  <!-- 搜索 + 设置 -->
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜索国家 / 英文 / 代码" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（二选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleProv" aria-pressed="true">国家填色</button>
+          <button class="tool-btn" id="toggleNode" aria-pressed="true">规模节点</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">国家标注</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">口径（重要）</span>
+        <span style="font-size:11px;color:var(--text-muted);line-height:1.6">统计的是一年内<strong>分发和销售</strong>的避孕套只数除以人口（只/千人），含公共免费发放、补贴社会营销、商业销售三个渠道；计数点是「离开中央或区域仓库进入下游」，<strong>不是实际使用量</strong>。同一只套在渠道间流转只计一次。每年仅 78—99 国有上报，2021 年无发布值；无数据国家保留深色轮廓。2024 年中国无上报值，2020 / 2022 / 2023 有值。数据源：UNAIDS Global AIDS Update 2026，经 OWID 整理。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部年份时间轴 -->
+  <div class="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="播放年份" title="播放年份">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top"><span class="tl-year" id="tl-year">2024 年 · 覆盖 91 国</span><span class="tl-cum" id="tl-cum">冠军 <b>博茨瓦纳 13,512</b> 只/千人</span></div>
+      <input type="range" class="tl-slider" id="tl-slider" min="0" max="4" step="1" value="4" />
+      <div class="tl-scale"><span>2019</span><span>2020</span><span>2022</span><span>2023</span><span>2024</span></div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

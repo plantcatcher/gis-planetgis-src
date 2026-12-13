@@ -202,6 +202,7 @@
 /en/maps/vnm-regions/full  /maps/vnm-regions/full  301
 /en/maps/world-711/full  /maps/world-711/full  301
 /en/maps/world-ai-compute/full  /maps/world-ai-compute/full  301
+/en/maps/world-condom-use/full  /maps/world-condom-use/full  301
 /en/maps/world-currents/full  /maps/world-currents/full  301
 /en/maps/world-developed-countries/full  /maps/world-developed-countries/full  301
 /en/maps/world-fertility-rate/full  /maps/world-fertility-rate/full  301
@@ -393,6 +394,7 @@
 /en/learn/urban-heat-island-remote-sensing  /learn/urban-heat-island-remote-sensing  301
 /en/learn/us-zip-codes  /learn/us-zip-codes  301
 /en/learn/why-highspeed-rail-goes-where-it-does  /learn/why-highspeed-rail-goes-where-it-does  301
+/en/learn/world-condom-distribution-trend  /learn/world-condom-distribution-trend  301
 /en/learn/world-cup-champions  /learn/world-cup-champions  301
 /en/learn/world-fertility-rate-trend  /learn/world-fertility-rate-trend  301
 /en/learn/world-population-distribution  /learn/world-population-distribution  301
@@ -486,6 +488,7 @@
 /en/maps/uzb-regions  /maps/uzb-regions  301
 /en/maps/world-711  /maps/world-711  301
 /en/maps/world-ai-compute  /maps/world-ai-compute  301
+/en/maps/world-condom-use  /maps/world-condom-use  301
 /en/maps/world-fertility-rate  /maps/world-fertility-rate  301
 /en/maps/world-football  /maps/world-football  301
 /en/maps/world-hydro  /maps/world-hydro  301
@@ -914,6 +917,7 @@
 /en/maps/vnm-regions/*  /maps/vnm-regions/:splat  301
 /en/maps/world-711/*  /maps/world-711/:splat  301
 /en/maps/world-ai-compute/*  /maps/world-ai-compute/:splat  301
+/en/maps/world-condom-use/*  /maps/world-condom-use/:splat  301
 /en/maps/world-currents/*  /maps/world-currents/:splat  301
 /en/maps/world-developed-countries/*  /maps/world-developed-countries/:splat  301
 /en/maps/world-fertility-rate/*  /maps/world-fertility-rate/:splat  301
