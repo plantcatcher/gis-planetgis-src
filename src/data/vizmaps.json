@@ -2,6 +2,30 @@
   "_comment": "可视化互动地图 · 数据资产登记册。职责单一：只记录每张地图的『数据与技术信息』（入口、坐标系、数据源、数据文件清单、要素数）。标题 / 封面 / 摘要 / 介绍页一律来自 content/works/<slug>.md，此处不再重复维护，避免两处不同步。新增地图 = public/maps/<slug>/ 放源码 + 这里加一条 + content/works/<slug>.md（series: map）写介绍页。data[].file 为 public/ 下的相对路径，便于审计体积与共享情况。",
   "maps": [
     {
+      "slug": "cn-food",
+      "entry": "/maps/cn-food/index.html",
+      "bbox": [73.0, 17.5, 135.5, 54.5],
+      "crs": "GCJ-02（省界与高德瓦片对齐）。复用站内统一合规省级边界（含台湾省与九段线），九段线要素不填色、不参与交互；纬度与高德瓦片存在数百米级系统偏移。",
+      "basemap": "烟火底色（默认，深棕纯专题图，省界按维度填色）/ 高德卫星影像 style=6（压暗去饱和）/ 高德矢量路网 style=7；省界始终叠加，可开关描边与省份简称标注",
+      "source": "地域饮食文化的通俗整理，非官方评选。34 个省级行政区，每省 4—6 道代表性招牌菜，共 172 道，每道带做法简介与发源城市。三个着色维度：风味流派（13 组，八大菜系为主，北方/西北/东北/青藏/云贵单列）、主食结构（稻米/麦面/米面并重/杂粮/肉奶）、口味地图（麻辣/咸鲜/偏甜/酸辣/清淡鲜甜）。构建脚本 _g/build_cn_food.py，输出 food.json 与富化省界 provinces-food.geojson（维度字段预置进 properties，切维度只换 fill-color 表达式不 setData）。省界底本为 maps/_shared/china-provinces.json。",
+      "updated": "2026-12-14",
+      "viewport": "全国取景 center=[104,35] zoom=3.9，minZoom=3 / maxZoom=10；省界按当前维度分组填色（fill-opacity 0.66，选中组 0.9、其余压暗 0.14）；点省出右侧详情卡并 fitBounds 飞到该省描金边；DOM 简称标注 z>=3.4 显现、点标注同样开卡；搜索匹配省名/简称/中心城市/菜名/描述；掷签从 172 道菜随机抽选。Esc 关闭详情卡。",
+      "data": [
+        {
+          "file": "maps/cn-food/data/food.json",
+          "features": 34,
+          "unit": "个省级行政区",
+          "desc": "34 省详情 + 三个维度的完整分组定义（label/color/desc）；每省含全称、简称、中心城市、三重维度归属、一句话概括与 4—6 道招牌菜（菜名/做法简介/发源城市/类别），共 172 道"
+        },
+        {
+          "file": "maps/cn-food/data/provinces-food.geojson",
+          "features": 35,
+          "unit": "个要素",
+          "desc": "富化省界（GCJ-02，含台湾省与九段线）：在合规底本上预置 foodCuisine/foodStaple/foodTaste/foodShort/foodOk 字段，九段线 foodOk=0 不填色不交互"
+        }
+      ]
+    },
+    {
       "slug": "world-developed-countries",
       "entry": "/maps/world-developed-countries/index.html",
       "bbox": [

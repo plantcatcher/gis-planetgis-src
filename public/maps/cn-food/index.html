@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>烟火人间 · 中国味道地图 | 34 省 172 道招牌菜</title>
+  <meta name="description" content="一张地图看懂中国味道：34 个省级行政区、172 道招牌菜。按风味流派、主食结构、口味地图三个维度切换着色，点省份看招牌菜，搜菜名找产地，掷一签看今天吃什么。" />
+  <meta name="keywords" content="中国美食地图,各省特色美食,八大菜系,味道地图,美食互动地图,招牌菜,南米北面" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- 左上品牌区 -->
+  <header class="brand" id="brand">
+    <div class="brand-seal">味</div>
+    <div class="brand-text">
+      <small>PLANTGIS · FLAVOR ATLAS</small>
+      <h1>烟火人间<span>中国味道地图</span></h1>
+      <p><b id="statProv">34</b> 个省级行政区 · <b id="statDish">172</b> 道招牌菜</p>
+    </div>
+    <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题">⌃</button>
+  </header>
+
+  <a class="back-link" href="/maps/cn-food" target="_top">‹ 作品介绍</a>
+
+  <!-- 左侧控制面板 -->
+  <aside class="panel" id="panel">
+    <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板">‹</button>
+
+    <div class="panel-scroll">
+      <section class="sec">
+        <div class="sec-hd"><span class="sec-no">壹</span><h2>换个维度看中国味</h2></div>
+        <div class="dim-tabs" id="dimTabs" role="tablist"></div>
+        <p class="dim-note" id="dimNote"></p>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd"><span class="sec-no">贰</span><h2>找一道菜 / 找一个省</h2></div>
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+          <input type="search" id="searchInput" placeholder="试试「螺蛳粉」「川」「烤鸭」…" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="sec sec-fortune">
+        <div class="sec-hd"><span class="sec-no">叁</span><h2>今天吃什么</h2></div>
+        <p class="fortune-lead">选择困难症？让地图替你掷一签。</p>
+        <button class="fortune-btn" id="fortuneBtn" type="button"><span>掷一签</span> 看看今天的缘分</button>
+        <div class="fortune-result" id="fortuneResult" hidden></div>
+      </section>
+
+      <section class="sec sec-src">
+        <p>招牌菜由地域饮食文化整理，同一道菜在多个省份流行时取最具代表性的一处标注。省界采用站内统一合规数据（GCJ-02，含台湾省与九段线）。底图为高德瓦片，与省界存在数百米系统偏移，正式用途以自然资源部标准地图为准。</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 右侧省份详情卡 -->
+  <aside class="detail" id="detail" hidden aria-live="polite">
+    <button class="dt-close" id="dtClose" type="button" title="关闭" aria-label="关闭">✕</button>
+    <div class="dt-hero">
+      <div class="dt-seal" id="dtSeal">川</div>
+      <div class="dt-title">
+        <small>PROVINCE · <span id="dtAdcode">—</span></small>
+        <h2 id="dtName">—</h2>
+        <p id="dtTagline">—</p>
+      </div>
+    </div>
+    <div class="dt-badges" id="dtBadges"></div>
+    <div class="dt-dishes">
+      <div class="dt-dishes-hd"><span>招牌菜</span><small id="dtDishCount">—</small></div>
+      <ol class="dish-list" id="dishList"></ol>
+    </div>
+    <footer class="dt-footer" id="dtFooter">—</footer>
+  </aside>
+
+  <!-- 底图设置 -->
+  <button class="gear" id="gear" type="button" title="底图与标注" aria-label="底图与标注">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0-4h-.09a1.65 1.65 0 0 0-1.51-1z"></path>
+    </svg>
+  </button>
+  <div class="settings" id="settings" hidden>
+    <div class="settings-hd">底图与标注 <button type="button" id="settingsClose" title="收起">✕</button></div>
+    <div class="settings-body">
+      <div class="set-label">底图</div>
+      <div class="bm-seg" id="bmSeg">
+        <button type="button" data-bm="none" class="on">烟火底色</button>
+        <button type="button" data-bm="sat">卫星影像</button>
+        <button type="button" data-bm="vec">矢量路网</button>
+      </div>
+      <label class="set-row"><input type="checkbox" id="ckLabel" checked /><span>省份简称标注</span></label>
+      <label class="set-row"><input type="checkbox" id="ckBorder" checked /><span>省界描边</span></label>
+      <p class="set-note">默认「烟火底色」为纯专题图，看颜色分区最清楚。切到卫星影像时省界与底图有数百米偏移。按 <b>Esc</b> 关闭详情卡。</p>
+    </div>
+  </div>
+
+  <!-- 全国总览按钮 -->
+  <button class="overview" id="overview" type="button" hidden>◎ 全国总览</button>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
