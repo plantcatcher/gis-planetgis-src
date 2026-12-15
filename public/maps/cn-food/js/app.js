@@ -111,6 +111,7 @@
       center:mobile?[106,31.5]:[104,35], zoom:mobile?2.9:3.6, minZoom:2.5, maxZoom:10,
       attributionControl:false, dragRotate:false, pitchWithRotate:false
     });
+    window.__map=map;
     map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
     map.touchZoomRotate.disableRotation();
 

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>全国铁路车站电报码地图 · 3423 站互动查询 · PlanetGIS</title>
+<meta name="description" content="点一下城市，看这座城市全部火车站的三字电报码——12306 官方 3423 站数据，VNP=北京南、BJP=北京、GZQ=广州。支持按电报码、站名、拼音或城市即时搜索。" />
+<meta name="keywords" content="铁路车站代码,电报码,车站三字码,12306,火车票,互动地图,GIS" />
+<meta name="author" content="PlanetGIS" />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+<link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/china-railway-stations" target="_top">← 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button">◉ 全国总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>铁路车站电报码地图</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> 12306 · RAILWAY STATION TELEGRAPH CODE</small>
+      <h1><span>铁路车站</span><b>电报码地图</b></h1>
+      <p class="lead">12306 全国 3423 座火车站，画在地图上。<b>点一下任意城市</b>，右侧就是这座城市的全部车站和三字电报码；搜索框可按电报码、站名、拼音或城市直达。</p>
+
+      <div class="facts">
+        <span><small>车站总数</small><b><span class="v"><em id="fTotal">—</em></span><i>座</i></b></span>
+        <span><small>省级行政区</small><b><span class="v"><em id="fLevel">—</em></span><i>个</i></b></span>
+        <span><small>覆盖城市</small><b><span class="v"><em id="fCity">—</em></span><i>座</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small>按电报码 / 站名 / 拼音 / 城市搜索</small><small class="hint-n">如 VNP 或 北京南</small></header>
+        <div class="searchbox">
+          <input type="search" id="searchInput" placeholder="输入电报码、站名、拼音或城市…" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="block">
+        <header><small>目录</small><small class="hint-n" id="listHint">点击定位到地图</small></header>
+        <div class="unit-list" id="unitList"></div>
+      </section>
+
+      <section class="block src">
+        <p><b>数据来源</b>：12306 官方车站数据 <b>station_name.js</b>（2026-12 抓取，3423 站），省份与铁路局信息由公开车站资料补全（覆盖 97.5%）。坐标为城市中心点或公开站点资料，用于定位，不保证精确。配套文章：<a href="/learn/china-railway-station-codes" target="_top">全国铁路车站电报码全表</a>。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/maps/china-railway-stations" target="_top">作品介绍</a>
+        <a href="/learn/china-railway-station-codes" target="_top">电报码全表文章</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtLevel">—</small>
+      <div class="dt-actions"><button type="button" id="dtClose" title="关闭">✕</button></div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+
+    <div class="dt-stats" id="dtStats"></div>
+
+    <section class="dt-desc">
+      <small id="dtChildrenLabel">该城市车站（点击行复制电报码）</small>
+      <div class="county-list" id="countyList"></div>
+    </section>
+
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head">
+      <span>图层与底图</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起（Esc）">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>城市名称标注</span></label>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>2° 经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt"><input type="radio" name="basemap" value="img" checked /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" /><span>深色</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">环形节点半径按<b>车站数的平方根</b>缩放（面积正比于数量），颜色按末位字母对应的铁路局区分。点城市看全部车站与电报码，地址栏带 <b>#c/城市名</b> 可直接分享。<b>Esc</b> 或点空白处关闭卡片。</p>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

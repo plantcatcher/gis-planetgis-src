@@ -206,6 +206,50 @@
       ]
     },
     {
+      "slug": "china-university-codes",
+      "entry": "/maps/china-university-codes/index.html",
+      "bbox": [
+        73.5,
+        18.0,
+        135.0,
+        54.0
+      ],
+      "crs": "WGS84（城市中心点）；底图高德瓦片为 GCJ-02，点位为城市聚合中心、非校址，仅作城市定位，存在数百米级系统偏移",
+      "basemap": "高德瓦片：卫星影像 style=6（默认，压暗去饱和）/ 矢量路网 style=7 / 深色无底图；可选 2° 经纬网格与城市名 HTML 标注叠层",
+      "source": "教育部《全国普通高等学校名单（截至 2025 年 6 月 20 日）》xls（2919 所普通高校：本科 1365、专科 1554；其中民办 829）。10 位学校标识码按教育部 2025 学校代码管理手册拆为 2 位类别码（41 普通高校 / 42 成人高校 / 36 中职）+ 2 位省码 + 6 位顺序码，高等教育顺序码为 0+原五位院校码，故后 5 位即民间通行的 5 位院校码。坐标按城市名匹配 nearest.json 437 城中心点，15 个未匹配城市用省会兜底。构建脚本 _g/build_university_data.py。与速查页 /learn/china-university-codes 双向互链。",
+      "updated": "2026-12-15",
+      "data": [
+        {
+          "file": "maps/china-university-codes/data/universities.json",
+          "features": 2919,
+          "unit": "所普通高校",
+          "desc": "2919 所高校全量（名称 / 10 位标识码 / 5 位院校码 / 主管部门 / 所在地 / 本科专科 / 办学性质 / 类别码 / 经纬度）+ 348 个城市聚合点（该校数、本科数、专科数、民办数、院校清单）；港澳台不在教育部名单内，未收录"
+        }
+      ]
+    },
+    {
+      "slug": "china-railway-stations",
+      "entry": "/maps/china-railway-stations/index.html",
+      "bbox": [
+        73.5,
+        18.0,
+        135.0,
+        54.0
+      ],
+      "crs": "WGS84（站级坐标来自 TrainVis 2021，城市级坐标来自 nearest.json）；底图高德瓦片为 GCJ-02，存在系统偏移，点位仅作城市聚合定位",
+      "basemap": "高德瓦片：卫星影像 style=6（默认，压暗去饱和）/ 矢量路网 style=7 / 深色无底图；可选 2° 经纬网格与城市名 HTML 标注叠层",
+      "source": "12306 官方车站数据 station_name.js（2026-12-15 抓取，3423 站：拼音简写 / 站名 / 3 位电报码 / 全拼 / 首字母 / 序号 / 城市码 / 城市名）。省份与铁路局由 TrainVis StationInfo.json（2021，3276 站）补全，覆盖 97.5%；站级坐标 2606 站、城市级坐标 727 站、无坐标 90 站。城市聚合 431 个（390 有坐标）。电报码末位字母对应铁路局的规律由全量数据归纳，符合率超 85%，非官方规则。构建脚本 _g/build_railway_station_data.py。与速查页 /learn/china-railway-station-codes 双向互链。",
+      "updated": "2026-12-15",
+      "data": [
+        {
+          "file": "maps/china-railway-stations/data/stations.json",
+          "features": 3423,
+          "unit": "座火车站",
+          "desc": "3423 座车站全量（站名 / 3 位电报码 / 拼音码 / 缩写 / 城市 / 省份 / 铁路局 / 站级或城市级坐标）+ 431 个城市聚合点（车站数、省份、车站清单含电报码）；站级坐标 2606、城市级 727，明确区分 coordSrc 字段"
+        }
+      ]
+    },
+    {
       "slug": "china-telephone-codes",
       "entry": "/maps/china-telephone-codes/index.html",
       "bbox": [
