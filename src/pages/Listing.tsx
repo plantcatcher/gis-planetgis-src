@@ -4,6 +4,7 @@ import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink, Compass, Globe, Search, Calendar, LayoutGrid, List, Flame, SlidersHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
 import { SMARTLINK_URL } from '@/config/slots';
+import InlineSlot from '@/components/common/InlineSlot';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
@@ -465,6 +466,10 @@ const LearnGrid = () => {
             />
           </div>
         </div>
+
+        {/* 广告：搜索框与学科筛选之间，160×300 竖幅（仅 lg 及以上有侧栏） */}
+        <InlineSlot slot="learn-sidebar" className="mb-6" />
+
         <div>
           <SectionLabel className="mb-3 !text-[11px]">{t('facet.subject')}</SectionLabel>
           <div className="space-y-1">

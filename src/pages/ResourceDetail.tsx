@@ -548,6 +548,14 @@ const ResourceDetail: React.FC = () => {
               </div>
             </header>
 
+            {/* 正文顶部横版广告（468×60）：紧跟标题区之后、资料说明之前，首屏必现。
+                与知识库详情页共用 detail-top 广告位（独立 iframe，互不覆盖）。
+                md 以下隐藏：手机窄栏放不下 468。margin 挂在 InlineSlot 上，
+                未出广告时整体隐身，不会留下空档。 */}
+            <div className="hidden md:block">
+              <InlineSlot slot="detail-top" variant="bare" className="mb-8" />
+            </div>
+
             {/* 资料说明正文（预渲染，保证 SEO 正文完整；点击图片放大） */}
             {loading ? (
               <div className="md-body animate-pulse space-y-3" aria-hidden="true">

@@ -17,6 +17,7 @@ export type SlotId =
   | 'detail-top'
   | 'detail-sidebar'
   | 'home-sidebar'
+  | 'learn-sidebar'
   | 'download-end'
   | 'map-panel'
   | 'mobile-detail'
@@ -124,6 +125,14 @@ export const SLOTS: Record<SlotId, SlotUnit> = {
   // 首页左侧栏：搜索框与目录之间（160×300 竖幅），仅 lg 及以上渲染。
   // 侧栏内容宽 199px，160 居中后左右各留约 19px；这是首页唯一稳定落在首屏的广告位。
   'home-sidebar': {
+    kind: 'banner',
+    width: 160,
+    height: 300,
+    code: BANNER_160X300_1,
+  },
+  // 地理知识库列表页左侧栏：搜索框与学科筛选之间（160×300 竖幅），仅 lg 及以上渲染。
+  // 与首页侧栏共用同一个广告单元，各自在独立 iframe 里，不会互相覆盖。
+  'learn-sidebar': {
     kind: 'banner',
     width: 160,
     height: 300,
