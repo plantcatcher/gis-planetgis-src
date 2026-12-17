@@ -90,7 +90,9 @@
 /en/maps/china-dialects/full  /maps/china-dialects/full  301
 /en/maps/china-license-plate-codes/full  /maps/china-license-plate-codes/full  301
 /en/maps/china-postal-codes/full  /maps/china-postal-codes/full  301
+/en/maps/china-railway-stations/full  /maps/china-railway-stations/full  301
 /en/maps/china-telephone-codes/full  /maps/china-telephone-codes/full  301
+/en/maps/china-university-codes/full  /maps/china-university-codes/full  301
 /en/maps/chl-regions/full  /maps/chl-regions/full  301
 /en/maps/cn-7eleven/full  /maps/cn-7eleven/full  301
 /en/maps/cn-adcode/full  /maps/cn-adcode/full  301
@@ -102,9 +104,11 @@
 /en/maps/cn-costco/full  /maps/cn-costco/full  301
 /en/maps/cn-dem-sandbox/full  /maps/cn-dem-sandbox/full  301
 /en/maps/cn-familymart/full  /maps/cn-familymart/full  301
+/en/maps/cn-food/full  /maps/cn-food/full  301
 /en/maps/cn-gdp-peers/full  /maps/cn-gdp-peers/full  301
 /en/maps/cn-gongye-yongdi-2024/full  /maps/cn-gongye-yongdi-2024/full  301
 /en/maps/cn-greenland-shp-2024/full  /maps/cn-greenland-shp-2024/full  301
+/en/maps/cn-hema/full  /maps/cn-hema/full  301
 /en/maps/cn-highspeed-rail/full  /maps/cn-highspeed-rail/full  301
 /en/maps/cn-ikea/full  /maps/cn-ikea/full  301
 /en/maps/cn-kuangchan-2021/full  /maps/cn-kuangchan-2021/full  301
@@ -339,6 +343,10 @@
 /en/learn/cee90ce  /learn/cee90ce  301
 /en/learn/china-mobile-brands-global-share  /learn/china-mobile-brands-global-share  301
 /en/learn/china-province-population-shift  /learn/china-province-population-shift  301
+/en/learn/china-railway-station-codes  /learn/china-railway-station-codes  301
+/en/learn/china-statistical-area-codes  /learn/china-statistical-area-codes  301
+/en/learn/china-university-codes  /learn/china-university-codes  301
+/en/learn/chinese-food-geography  /learn/chinese-food-geography  301
 /en/learn/city-telecom-share  /learn/city-telecom-share  301
 /en/learn/county-telecom-share  /learn/county-telecom-share  301
 /en/learn/d17c1136  /learn/d17c1136  301
@@ -406,7 +414,9 @@
 /en/maps/che-regions  /maps/che-regions  301
 /en/maps/china-dialects  /maps/china-dialects  301
 /en/maps/china-license-plate-codes  /maps/china-license-plate-codes  301
+/en/maps/china-railway-stations  /maps/china-railway-stations  301
 /en/maps/china-telephone-codes  /maps/china-telephone-codes  301
+/en/maps/china-university-codes  /maps/china-university-codes  301
 /en/maps/chl-regions  /maps/chl-regions  301
 /en/maps/cn-7eleven  /maps/cn-7eleven  301
 /en/maps/cn-adcode  /maps/cn-adcode  301
@@ -414,9 +424,11 @@
 /en/maps/cn-apple  /maps/cn-apple  301
 /en/maps/cn-costco  /maps/cn-costco  301
 /en/maps/cn-familymart  /maps/cn-familymart  301
+/en/maps/cn-food  /maps/cn-food  301
 /en/maps/cn-gdp-peers  /maps/cn-gdp-peers  301
 /en/maps/cn-gongye-yongdi-2024  /maps/cn-gongye-yongdi-2024  301
 /en/maps/cn-greenland-shp-2024  /maps/cn-greenland-shp-2024  301
+/en/maps/cn-hema  /maps/cn-hema  301
 /en/maps/cn-highspeed-rail  /maps/cn-highspeed-rail  301
 /en/maps/cn-ikea  /maps/cn-ikea  301
 /en/maps/cn-kuangchan-2021  /maps/cn-kuangchan-2021  301
@@ -805,7 +817,9 @@
 /en/maps/china-dialects/*  /maps/china-dialects/:splat  301
 /en/maps/china-license-plate-codes/*  /maps/china-license-plate-codes/:splat  301
 /en/maps/china-postal-codes/*  /maps/china-postal-codes/:splat  301
+/en/maps/china-railway-stations/*  /maps/china-railway-stations/:splat  301
 /en/maps/china-telephone-codes/*  /maps/china-telephone-codes/:splat  301
+/en/maps/china-university-codes/*  /maps/china-university-codes/:splat  301
 /en/maps/chl-regions/*  /maps/chl-regions/:splat  301
 /en/maps/cn-7eleven/*  /maps/cn-7eleven/:splat  301
 /en/maps/cn-adcode/*  /maps/cn-adcode/:splat  301
@@ -817,9 +831,11 @@
 /en/maps/cn-costco/*  /maps/cn-costco/:splat  301
 /en/maps/cn-dem-sandbox/*  /maps/cn-dem-sandbox/:splat  301
 /en/maps/cn-familymart/*  /maps/cn-familymart/:splat  301
+/en/maps/cn-food/*  /maps/cn-food/:splat  301
 /en/maps/cn-gdp-peers/*  /maps/cn-gdp-peers/:splat  301
 /en/maps/cn-gongye-yongdi-2024/*  /maps/cn-gongye-yongdi-2024/:splat  301
 /en/maps/cn-greenland-shp-2024/*  /maps/cn-greenland-shp-2024/:splat  301
+/en/maps/cn-hema/*  /maps/cn-hema/:splat  301
 /en/maps/cn-highspeed-rail/*  /maps/cn-highspeed-rail/:splat  301
 /en/maps/cn-ikea/*  /maps/cn-ikea/:splat  301
 /en/maps/cn-kuangchan-2021/*  /maps/cn-kuangchan-2021/:splat  301

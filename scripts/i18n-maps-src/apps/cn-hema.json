@@ -1,0 +1,39 @@
+{
+  "exact": {
+    "全国盒马门店分布图 · 鲜生店与超盒算 NB 双业态地图": "Hema Stores Across China · FreshHema vs. Super Hema NB",
+    "全国盒马门店分布图": "Hema Stores Across China",
+    "盒马鲜生 490 家 · 超盒算 NB 862 家 · 93 城对照 · 截至 2026-12-16": "490 FreshHema stores · 862 Super Hema NB stores · 93 cities compared · as of 2026-12-16",
+    "城市目录": "City Directory",
+    "门店合计": "Total Stores",
+    "鲜生店": "FreshHema",
+    "超盒算 NB": "Super Hema NB",
+    "城市": "Cities",
+    "业态（可叠加对比）": "Formats (toggle to compare)",
+    "省份筛选": "Filter by Province",
+    "全部省份": "All Provinces",
+    "视角": "View",
+    "全国": "Nationwide",
+    "长三角": "Yangtze Delta",
+    "搜索城市 / 省份": "Search city / province",
+    "底图（三选一）": "Basemap (choose one)",
+    "卫星影像": "Satellite",
+    "矢量路网": "Streets",
+    "无底图": "No basemap",
+    "叠加": "Overlays",
+    "省级密度": "Province density",
+    "城市标注": "City labels",
+    "城市气泡": "City bubbles",
+    "气泡越大门店越多": "Larger bubble = more stores",
+    "作品介绍": "About this map",
+    "全部地图": "All maps"
+  },
+  "sub": {
+    "盒马鲜生": "FreshHema",
+    "超盒算 NB": "Super Hema NB",
+    "双业态": "Both formats",
+    "仅鲜生": "FreshHema only",
+    "仅 NB": "NB only",
+    "省份": "Province: ",
+    "在营门店": "Stores"
+  }
+}

@@ -3122,6 +3122,40 @@
     ]
   },
   {
+    "slug": "cn-hema",
+    "entry": "/maps/cn-hema/index.html",
+    "bbox": [
+      73.0,
+      17.5,
+      135.5,
+      54.5
+    ],
+    "crs": "GCJ-02（城市锚点复用站内城市坐标库，与高德瓦片同源；非逐店坐标）",
+    "basemap": "高德瓦片：卫星影像 style=6 / 矢量路网 style=7 / 无底图；叠加 DataV 省级边界（GCJ-02）做门店数 choropleth",
+    "source": "盒马官网门店列表前端读取的官方 store.json（hema-infra-center.oss-cn-zhangjiakou.aliyuncs.com/lnc/store.json，HTTP Last-Modified 2026-12-15；快照 2026-12-16）。bizStatus=正常；businessFormat=FRESH 识别盒马鲜生 490 家，roleName=NB 识别超盒算 NB 862 家，合计 1352 家。官网数据带 province/city/county/address 但无坐标，本图按城市聚合为 93 个气泡（鲜生 90 城、NB 34 城），使用站内既有 GCJ-02 城市锚点。极海品牌监测同日口径为鲜生 417 家/47 城、NB 967 家/34 城；本图统一采用品牌官方清单口径，便于区分两种业态。",
+    "updated": "2026-12-16",
+    "data": [
+      {
+        "file": "maps/cn-hema/data/cities.json",
+        "features": 93,
+        "unit": "个城市",
+        "desc": "93 城聚合：每城含盒马鲜生门店数、超盒算 NB 门店数、合计、GCJ-02 经纬度、省份；附 _meta 口径与官方源 URL"
+      },
+      {
+        "file": "maps/cn-hema/data/cities.geojson",
+        "features": 93,
+        "unit": "个城市气泡",
+        "desc": "MapLibre 城市气泡数据源：与 cities.json 同源，属性含 fresh/nb/total 及当前筛选可见数"
+      },
+      {
+        "file": "maps/_shared/china-provinces.json",
+        "features": 35,
+        "unit": "个要素",
+        "desc": "省级行政区边界（_shared 跨地图复用），按当前业态门店数 interpolate 着色"
+      }
+    ]
+  },
+  {
     "slug": "cn-starbucks",
     "entry": "/maps/cn-starbucks/index.html",
     "bbox": [

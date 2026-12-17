@@ -160,6 +160,7 @@ await sleep(Number(process.env.WAIT2 || 1200));
 const LEGACY_UI = {
   'cn-provinces': '.topbar, .card-panel, .legend, .map-nav, .catalog, .brand, .src-note',
   'cn-costco': '.topbar, .side-panel, .top-right, .panel-open',
+  'cn-hema': '.topbar, .side-panel, .top-right, .panel-open, .legend',
   'cn-starbucks': '.topbar, .side-panel, .top-right, .panel-open',
   'cn-tesla': '.topbar, .side-panel, .top-right, .panel-open',
   'douban-top250': '.topbar, .side-panel, .top-right, .panel-open',
