@@ -5,7 +5,27 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ad</title>
-<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:ui-sans-serif,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}</style>
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:ui-sans-serif,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+/* 部分 Adsterra 横幅单元自带伴随 Social Bar（/15/ 脚本），会往本页注入 position:fixed 的 iframe（id 形如 container-…）。
+   fixed 相对本 iframe 视口定位，会压在横幅上；本页只该显示横幅本身，一律隐藏。 */
+iframe[style*="position: fixed"]{display:none!important}</style>
+<script>
+(function () {
+  function hide(el) {
+    if (el && el.nodeType === 1 && el.tagName === 'IFRAME' && el.style && el.style.position === 'fixed') {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  }
+  var mo = new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === 'attributes') hide(m.target);
+      else for (var j = 0; j < m.addedNodes.length; j++) hide(m.addedNodes[j]);
+    }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+})();
+</script>
 </head>
 <body>
 <!--
