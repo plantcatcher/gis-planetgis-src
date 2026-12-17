@@ -187,6 +187,7 @@
 /en/maps/sau-regions/full  /maps/sau-regions/full  301
 /en/maps/sgp-regions/full  /maps/sgp-regions/full  301
 /en/maps/starlink/full  /maps/starlink/full  301
+/en/maps/steam-brightness/full  /maps/steam-brightness/full  301
 /en/maps/swe-regions/full  /maps/swe-regions/full  301
 /en/maps/sz-libraries/full  /maps/sz-libraries/full  301
 /en/maps/tea-horse-road/full  /maps/tea-horse-road/full  301
@@ -229,6 +230,7 @@
 /en/maps/world-rocket-launch-sites/full  /maps/world-rocket-launch-sites/full  301
 /en/maps/world-semiconductor/full  /maps/world-semiconductor/full  301
 /en/maps/world-submarine-cables/full  /maps/world-submarine-cables/full  301
+/en/maps/world-top-games/full  /maps/world-top-games/full  301
 /en/maps/world-walmart/full  /maps/world-walmart/full  301
 /en/maps/world-xiaomi-share/full  /maps/world-xiaomi-share/full  301
 /en/maps/xuanzang-route/full  /maps/xuanzang-route/full  301
@@ -396,6 +398,7 @@
 /en/learn/olympic-medals-by-games  /learn/olympic-medals-by-games  301
 /en/learn/seasons-earth-tilt  /learn/seasons-earth-tilt  301
 /en/learn/south-telecom-north-unicom  /learn/south-telecom-north-unicom  301
+/en/learn/steam-traffic-geography  /learn/steam-traffic-geography  301
 /en/learn/submarine-cables-1970000-km  /learn/submarine-cables-1970000-km  301
 /en/learn/transsion-africa-mobile-share  /learn/transsion-africa-mobile-share  301
 /en/learn/uk-postcodes  /learn/uk-postcodes  301
@@ -407,6 +410,7 @@
 /en/learn/world-fertility-rate-trend  /learn/world-fertility-rate-trend  301
 /en/learn/world-population-distribution  /learn/world-population-distribution  301
 /en/learn/world-ports-list  /learn/world-ports-list  301
+/en/learn/world-top-games-culture  /learn/world-top-games-culture  301
 /en/learn/xiaomi-global-share  /learn/xiaomi-global-share  301
 /en/maps/are-regions  /maps/are-regions  301
 /en/maps/arg-regions  /maps/arg-regions  301
@@ -486,6 +490,7 @@
 /en/maps/prt-regions  /maps/prt-regions  301
 /en/maps/quake-history  /maps/quake-history  301
 /en/maps/sau-regions  /maps/sau-regions  301
+/en/maps/steam-brightness  /maps/steam-brightness  301
 /en/maps/swe-regions  /maps/swe-regions  301
 /en/maps/sz-libraries  /maps/sz-libraries  301
 /en/maps/tea-horse-road  /maps/tea-horse-road  301
@@ -515,6 +520,7 @@
 /en/maps/world-rocket-launch-sites  /maps/world-rocket-launch-sites  301
 /en/maps/world-semiconductor  /maps/world-semiconductor  301
 /en/maps/world-submarine-cables  /maps/world-submarine-cables  301
+/en/maps/world-top-games  /maps/world-top-games  301
 /en/maps/world-walmart  /maps/world-walmart  301
 /en/maps/world-xiaomi-share  /maps/world-xiaomi-share  301
 /en/maps/xuanzang-route  /maps/xuanzang-route  301
@@ -914,6 +920,7 @@
 /en/maps/sau-regions/*  /maps/sau-regions/:splat  301
 /en/maps/sgp-regions/*  /maps/sgp-regions/:splat  301
 /en/maps/starlink/*  /maps/starlink/:splat  301
+/en/maps/steam-brightness/*  /maps/steam-brightness/:splat  301
 /en/maps/swe-regions/*  /maps/swe-regions/:splat  301
 /en/maps/sz-libraries/*  /maps/sz-libraries/:splat  301
 /en/maps/tea-horse-road/*  /maps/tea-horse-road/:splat  301
@@ -956,6 +963,7 @@
 /en/maps/world-rocket-launch-sites/*  /maps/world-rocket-launch-sites/:splat  301
 /en/maps/world-semiconductor/*  /maps/world-semiconductor/:splat  301
 /en/maps/world-submarine-cables/*  /maps/world-submarine-cables/:splat  301
+/en/maps/world-top-games/*  /maps/world-top-games/:splat  301
 /en/maps/world-walmart/*  /maps/world-walmart/:splat  301
 /en/maps/world-xiaomi-share/*  /maps/world-xiaomi-share/:splat  301
 /en/maps/xuanzang-route/*  /maps/xuanzang-route/:splat  301

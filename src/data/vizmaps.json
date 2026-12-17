@@ -2996,6 +2996,41 @@
     ]
   },
   {
+    "slug": "steam-brightness",
+    "entry": "/maps/steam-brightness/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（亮点由官方 global_traffic.png 等距圆柱投影反算，国界面沿用本站统一全球底图，台湾已并入中国）",
+    "basemap": "荧光绿亮点 + 压暗的国家下载量填色铺在深色底图（默认）/ Esri World Imagery 卫星影像；不使用高德瓦片",
+    "source": "Steam 官方统计页 store.steampowered.com/stats/content/ 快照 2026-12-17。亮点取自页面引用的 global_traffic.png（1280×640，等距圆柱投影，官方交互图用 d3.geo.equirectangular），提取 48,641 个亮点像素后按 0.6° 网格聚类为 16,745 个带权重点；官方口径为『每个亮点代表过去 24 小时内至少一次 Steam 下载活动』，不是在线人数或玩家数。国家下载量取自 download_traffic_per_country.jsonp，为近 7 天按国家/地区统计的下载字节（含本体/更新/DLC/创意工坊），美国 50 州并入美国总量，港澳台并入中国。构建脚本 _g/build_steam_brightness.py。",
+    "updated": "2026-12-17",
+    "viewport": "全球取景：renderWorldCopies=true 可横向拖动跨 180°；桌面 center=[18,20] zoom=1.35，移动端 zoom=0.55。亮点用柔光 + 亮核双层圆渲染，半径按 n 权重（1-9）与 zoom 分档，zoom 只作顶层 interpolate 输入；国家填色按 7 天下载量七档 step 表达式，刻意压暗不盖过亮点。左侧 237 国下载榜可搜索中文/英文/ISO3，点选飞到国家并弹详情卡（下载量/排名/速率/占全球比例）；点亮点弹像素权重卡。齿轮面板可切双底图与三个图层开关。",
+    "data": [
+      {
+        "file": "maps/steam-brightness/data/bright-points.geojson",
+        "features": 16745,
+        "unit": "个聚类亮点",
+        "desc": "从官方 global_traffic.png 提取的 48,641 个亮点像素按 0.6° 网格聚类：Point 几何 + n 属性（1-9，原始像素数），按 n 降序排列"
+      },
+      {
+        "file": "maps/steam-brightness/data/countries.geojson",
+        "features": 176,
+        "unit": "个国家/地区面",
+        "desc": "国界复用本站统一底图（台湾并入中国，跨反子午线已切割）：name/nameEn/iso3/center + bytesPB（7 天下载 PB，-1 为无数据）/mbps（Mbps）/rank/hasData/merged（港澳台并入标记）"
+      },
+      {
+        "file": "maps/steam-brightness/data/meta.json",
+        "features": 0,
+        "unit": "份元数据",
+        "desc": "snapshot/source/caliber/rawBrightPixels(48641)/clusteredPoints(16745)/countryCount(237)/totalBytesPB(2857.9)/tops(Top20 国家下载榜)/merged/nocount"
+      }
+    ]
+  },
+  {
     "slug": "cn-highspeed-rail",
     "entry": "/maps/cn-highspeed-rail/index.html",
     "bbox": [
