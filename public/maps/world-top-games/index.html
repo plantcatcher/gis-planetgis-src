@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>各国代表游戏地图 · 110 国文化符号 · 互动地图</title>
+  <meta name="description" content="一张能点的全球电子游戏文化版图：110 个国家和地区各选一款代表游戏，27 款游戏按类型、开发商地区、发行年代着色。点国家看游戏卡带：发行年、开发商、平台、公开销量与一句话故事。通俗文化整理，非官方榜单。" />
+  <meta name="keywords" content="各国游戏,电子游戏地图,代表游戏,国民游戏,游戏文化,互动地图,分布图,游戏地图,world games" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+</head>
+<body>
+  <div id="map"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="brandmark"><span class="bm-dot"></span><span class="bm-txt">GAME&nbsp;ATLAS</span></div>
+    <h1>各国代表游戏地图</h1>
+    <p class="sub">110 国 · 27 款游戏 · 通俗文化整理，非销量榜</p>
+  </div>
+
+  <aside class="side-panel" id="side-panel">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="展开或收起图鉴" aria-expanded="true"><i></i></button>
+    <div class="panel-head">
+      <div>
+        <h2>游戏图鉴</h2>
+        <span class="ph-sub">点游戏筛选，看它的版图</span>
+      </div>
+      <button class="panel-close" id="panel-close" aria-label="收起图鉴">×</button>
+    </div>
+    <div class="panel-stats">
+      <div><b id="stat-countries">–</b><span>收录国家</span></div>
+      <div><b id="stat-games">–</b><span>代表游戏</span></div>
+      <div><b id="stat-native">–</b><span>本土诞生</span></div>
+      <div><b id="stat-era">–</b><span>最早发行</span></div>
+    </div>
+    <div class="dim-tabs" id="dim-tabs" role="tablist" aria-label="着色维度">
+      <button class="dim-tab active" data-dim="genre" role="tab">游戏类型</button>
+      <button class="dim-tab" data-dim="region" role="tab">开发商地区</button>
+      <button class="dim-tab" data-dim="era" role="tab">发行年代</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="game-list" id="game-list"></div>
+    <div class="list-count" id="list-count"></div>
+    <div class="panel-foot">
+      <div class="ctrl-nav">
+        <a href="/maps/world-top-games" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开游戏图鉴">图鉴</button>
+
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="search" placeholder="搜国家 / 游戏 / 开发商" autocomplete="off" />
+      <ul id="searchResult"></ul>
+    </div>
+    <button class="map-opts-btn" id="map-opts-btn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="map-opts" id="map-opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>霓虹</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>地形晕渲</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">叠加</span>
+        <div class="mo-row">
+          <button class="tool-btn" id="toggleFill" aria-pressed="true">类型色块</button>
+          <button class="tool-btn" id="toggleLabel" aria-pressed="true">国家标注</button>
+          <button class="tool-btn" id="toggleNode" aria-pressed="true">销量节点</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label">口径说明</span>
+        <span class="mo-note">每国选一款「代表游戏」：本土工作室诞生、被公认为国家文化符号，或在当地达到国民级渗透的现象级游戏。这是通俗文化整理，不是官方榜单，也不代表销量第一。发行年、开发商、平台、公开销量为可核实事实。国界数据已将台湾并入中国，港澳台只在详情中作为中国地区提及。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-note" id="data-note">通俗文化整理 · 非官方榜单 · 非销量排名。手机品牌份额等口径请看其他地图。</div>
+
+  <div class="timeline" id="timeline">
+    <button class="tl-play" id="tl-play" type="button" aria-label="按年代回放">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top">
+        <span class="tl-year" id="tl-year">全部年代</span>
+        <span class="tl-cum" id="tl-cum">共 <b>–</b> 国</span>
+      </div>
+      <input class="tl-slider" id="tl-slider" type="range" min="0" max="5" value="5" step="1" aria-label="发行年代" />
+      <div class="tl-scale" id="tl-scale"></div>
+    </div>
+  </div>
+
+  <div class="detail-card" id="detail-card" role="dialog" aria-label="游戏详情" aria-hidden="true">
+    <button class="dp-close" id="dp-close" aria-label="关闭详情">×</button>
+    <div id="dp-body"></div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

@@ -2967,6 +2967,35 @@
     ]
   },
   {
+    "slug": "world-top-games",
+    "entry": "/maps/world-top-games/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（国界面沿用本站统一全球底图，无偏移；台湾已并入中国）",
+    "basemap": "霓虹深色无底图（默认，深紫底 + 游戏类型霓虹填色 + CRT 扫描线）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；不使用高德瓦片",
+    "source": "各国代表性电子游戏的文化地理整理：每个国家/地区选一款代表游戏，口径为本土工作室诞生、被公认为国家文化符号，或在当地达到国民级渗透的现象级游戏。通俗整理，非官方榜单、非销量排名，也不代表该国销量第一。收录 110 国 / 27 款游戏，其中 16 款为本土诞生。每款游戏的发行年、开发商、开发商所在国、游戏类型、平台、公开销量为可核实事实；销量为各游戏官方与公开报道的累计概数（无可靠数字的标为活跃/注册规模或留空）。覆盖最多国家的游戏：EA Sports FC（FIFA）47 国、反恐精英 19 国、PUBG Mobile 12 国、Free Fire 8 国。构建脚本 _g/build_world_top_games.py。",
+    "updated": "2026-12-17",
+    "viewport": "全球取景：renderWorldCopies=true 可横向拖动跨 180°；桌面 minZoom=1.05 / center=[-16,24] zoom=1.42，移动端 center=[110,26]。填色按当前维度（游戏类型 / 开发商地区 / 发行年代）用 match 表达式切换，不 setData；无数据国压暗。环形节点只在游戏诞生国绘制（17 个），半径 ∝ √公开销量，柔光 + 环 + 亮核三层；放大到 zoom≥2 后显示国家名 + 游戏名标注。左侧游戏图鉴点选可筛选版图并飞到首个覆盖国；发行年代时间轴可回放；详情卡为游戏卡带样式，列发行年/开发商/平台/销量/一句话故事与本土或现象级标记；URL hash 保存维度、筛选游戏、年代与选中国家。",
+    "data": [
+      {
+        "file": "maps/world-top-games/data/countries.geojson",
+        "features": 176,
+        "unit": "个国家/地区面",
+        "desc": "国界复用本站统一底图（台湾并入中国，含数字 feature id 供高亮）：预置 gid / genre / era / devRegion / hasGame / salesNum / nodeGid / nodeColor 字段，切维度只换 fill-color 表达式不 setData；节点属性仅在游戏诞生国有值"
+      },
+      {
+        "file": "maps/world-top-games/data/games.json",
+        "features": 27,
+        "unit": "款代表游戏",
+        "desc": "meta（口径/免责声明/来源/计数）/ genres（12 类类型着色）/ regions（6 个开发商地区）/ eras（5 个年代）/ 三套配色映射 / games（27 款：中英名/发行年/开发商/所在国/类型/平台/销量/故事）/ countries（110 国→游戏 id + 本土或现象级标记 + 入选理由）"
+      }
+    ]
+  },
+  {
     "slug": "cn-highspeed-rail",
     "entry": "/maps/cn-highspeed-rail/index.html",
     "bbox": [
