@@ -98,95 +98,11 @@ tableSearchPlaceholder: 输入带号、中央经线或省份，如 39 / 117°E /
 
 经度范围按省级行政区边界计算。一个省往往跨好几个带，具体项目用哪个带，以当地测绘或自然资源主管部门的规定为准（很多城市还有自己的地方独立坐标系）。
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>省级行政区</th><th>经度范围</th><th>覆盖的 6° 带（中央经线）</th><th>覆盖的 3° 带（中央经线）</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>北京市</td><td>115.4°–117.5°E</td><td>20（117°）</td><td>38（114°）、39（117°）</td></tr>
-    <tr><td>天津市</td><td>116.7°–118.1°E</td><td>20（117°）</td><td>39（117°）</td></tr>
-    <tr><td>河北省</td><td>113.5°–119.9°E</td><td>19（111°）、20（117°）</td><td>38（114°）、39（117°）、40（120°）</td></tr>
-    <tr><td>山西省</td><td>110.2°–114.6°E</td><td>19（111°）、20（117°）</td><td>37（111°）、38（114°）</td></tr>
-    <tr><td>内蒙古自治区</td><td>97.2°–126.1°E</td><td>17（99°）、18（105°）、19（111°）、20（117°）、21（123°）、22（129°）</td><td>32（96°）、33（99°）、34（102°）、35（105°）、36（108°）、37（111°）、38（114°）、39（117°）、40（120°）、41（123°）、42（126°）</td></tr>
-    <tr><td>辽宁省</td><td>118.8°–125.8°E</td><td>20（117°）、21（123°）</td><td>40（120°）、41（123°）、42（126°）</td></tr>
-    <tr><td>吉林省</td><td>121.6°–131.3°E</td><td>21（123°）、22（129°）</td><td>41（123°）、42（126°）、43（129°）、44（132°）</td></tr>
-    <tr><td>黑龙江省</td><td>121.2°–135.1°E</td><td>21（123°）、22（129°）、23（135°）</td><td>40（120°）、41（123°）、42（126°）、43（129°）、44（132°）、45（135°）</td></tr>
-    <tr><td>上海市</td><td>120.9°–122.1°E</td><td>21（123°）</td><td>40（120°）、41（123°）</td></tr>
-    <tr><td>江苏省</td><td>116.4°–122.0°E</td><td>20（117°）、21（123°）</td><td>39（117°）、40（120°）、41（123°）</td></tr>
-    <tr><td>浙江省</td><td>118.0°–122.8°E</td><td>20（117°）、21（123°）</td><td>39（117°）、40（120°）、41（123°）</td></tr>
-    <tr><td>安徽省</td><td>114.9°–119.6°E</td><td>20（117°）</td><td>38（114°）、39（117°）、40（120°）</td></tr>
-    <tr><td>福建省</td><td>115.9°–120.5°E</td><td>20（117°）、21（123°）</td><td>39（117°）、40（120°）</td></tr>
-    <tr><td>江西省</td><td>113.6°–118.5°E</td><td>19（111°）、20（117°）</td><td>38（114°）、39（117°）</td></tr>
-    <tr><td>山东省</td><td>114.8°–122.7°E</td><td>20（117°）、21（123°）</td><td>38（114°）、39（117°）、40（120°）、41（123°）</td></tr>
-    <tr><td>河南省</td><td>110.4°–116.6°E</td><td>19（111°）、20（117°）</td><td>37（111°）、38（114°）、39（117°）</td></tr>
-    <tr><td>湖北省</td><td>108.4°–116.1°E</td><td>19（111°）、20（117°）</td><td>36（108°）、37（111°）、38（114°）、39（117°）</td></tr>
-    <tr><td>湖南省</td><td>108.8°–114.3°E</td><td>19（111°）、20（117°）</td><td>36（108°）、37（111°）、38（114°）</td></tr>
-    <tr><td>广东省</td><td>109.7°–117.2°E</td><td>19（111°）、20（117°）</td><td>37（111°）、38（114°）、39（117°）</td></tr>
-    <tr><td>广西壮族自治区</td><td>104.5°–112.1°E</td><td>18（105°）、19（111°）</td><td>35（105°）、36（108°）、37（111°）</td></tr>
-    <tr><td>海南省</td><td>108.6°–117.8°E（含南海诸岛；海南岛 108.6°–111.1°E）</td><td>19（111°）、20（117°）</td><td>36（108°）、37（111°）、38（114°）、39（117°）</td></tr>
-    <tr><td>重庆市</td><td>105.3°–110.2°E</td><td>18（105°）、19（111°）</td><td>35（105°）、36（108°）、37（111°）</td></tr>
-    <tr><td>四川省</td><td>97.3°–108.5°E</td><td>17（99°）、18（105°）、19（111°）</td><td>32（96°）、33（99°）、34（102°）、35（105°）、36（108°）</td></tr>
-    <tr><td>贵州省</td><td>103.6°–109.6°E</td><td>18（105°）、19（111°）</td><td>35（105°）、36（108°）、37（111°）</td></tr>
-    <tr><td>云南省</td><td>97.5°–106.2°E</td><td>17（99°）、18（105°）</td><td>33（99°）、34（102°）、35（105°）</td></tr>
-    <tr><td>西藏自治区</td><td>78.4°–99.1°E</td><td>14（81°）、15（87°）、16（93°）、17（99°）</td><td>26（78°）、27（81°）、28（84°）、29（87°）、30（90°）、31（93°）、32（96°）、33（99°）</td></tr>
-    <tr><td>陕西省</td><td>105.5°–111.2°E</td><td>18（105°）、19（111°）</td><td>35（105°）、36（108°）、37（111°）</td></tr>
-    <tr><td>甘肃省</td><td>92.3°–108.7°E</td><td>16（93°）、17（99°）、18（105°）、19（111°）</td><td>31（93°）、32（96°）、33（99°）、34（102°）、35（105°）、36（108°）</td></tr>
-    <tr><td>青海省</td><td>89.4°–103.1°E</td><td>15（87°）、16（93°）、17（99°）、18（105°）</td><td>30（90°）、31（93°）、32（96°）、33（99°）、34（102°）</td></tr>
-    <tr><td>宁夏回族自治区</td><td>104.3°–107.7°E</td><td>18（105°）</td><td>35（105°）、36（108°）</td></tr>
-    <tr><td>新疆维吾尔自治区</td><td>73.5°–96.4°E</td><td>13（75°）、14（81°）、15（87°）、16（93°）、17（99°）</td><td>25（75°）、26（78°）、27（81°）、28（84°）、29（87°）、30（90°）、31（93°）、32（96°）</td></tr>
-    <tr><td>台湾省</td><td>119.4°–124.6°E（含澎湖列岛、钓鱼岛及其附属岛屿等；台湾本岛 120.0°–122.0°E）</td><td>20（117°）、21（123°）</td><td>40（120°）、41（123°）、42（126°）</td></tr>
-    <tr><td>香港特别行政区</td><td>113.8°–114.4°E</td><td>19（111°）、20（117°）</td><td>38（114°）</td></tr>
-    <tr><td>澳门特别行政区</td><td>113.5°–113.6°E</td><td>19（111°）</td><td>38（114°）</td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 六、省会所在带与 CGCS2000 EPSG
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>省级行政区</th><th>省会经度</th><th>6° 带</th><th>3° 带</th><th>CGCS2000 3° 无带号版</th><th>CGCS2000 3° 带号版</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>北京市</td><td>116.41°E</td><td>20 带 / 117°E</td><td>39 带 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>天津市</td><td>117.19°E</td><td>20 带 / 117°E</td><td>39 带 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>河北省</td><td>114.50°E</td><td>20 带 / 117°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>山西省</td><td>112.55°E</td><td>19 带 / 111°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>内蒙古自治区</td><td>111.67°E</td><td>19 带 / 111°E</td><td>37 带 / 111°E</td><td><code>EPSG:4546</code></td><td><code>EPSG:4525</code></td></tr>
-    <tr><td>辽宁省</td><td>123.43°E</td><td>21 带 / 123°E</td><td>41 带 / 123°E</td><td><code>EPSG:4550</code></td><td><code>EPSG:4529</code></td></tr>
-    <tr><td>吉林省</td><td>125.32°E</td><td>21 带 / 123°E</td><td>42 带 / 126°E</td><td><code>EPSG:4551</code></td><td><code>EPSG:4530</code></td></tr>
-    <tr><td>黑龙江省</td><td>126.64°E</td><td>22 带 / 129°E</td><td>42 带 / 126°E</td><td><code>EPSG:4551</code></td><td><code>EPSG:4530</code></td></tr>
-    <tr><td>上海市</td><td>121.47°E</td><td>21 带 / 123°E</td><td>40 带 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>江苏省</td><td>118.77°E</td><td>20 带 / 117°E</td><td>40 带 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>浙江省</td><td>120.15°E</td><td>21 带 / 123°E</td><td>40 带 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>安徽省</td><td>117.28°E</td><td>20 带 / 117°E</td><td>39 带 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>福建省</td><td>119.31°E</td><td>20 带 / 117°E</td><td>40 带 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>江西省</td><td>115.89°E</td><td>20 带 / 117°E</td><td>39 带 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>山东省</td><td>117.00°E</td><td>20 带 / 117°E</td><td>39 带 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>河南省</td><td>113.67°E</td><td>19 带 / 111°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>湖北省</td><td>114.30°E</td><td>20 带 / 117°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>湖南省</td><td>112.98°E</td><td>19 带 / 111°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>广东省</td><td>113.28°E</td><td>19 带 / 111°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>广西壮族自治区</td><td>108.32°E</td><td>19 带 / 111°E</td><td>36 带 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>海南省</td><td>110.33°E</td><td>19 带 / 111°E</td><td>37 带 / 111°E</td><td><code>EPSG:4546</code></td><td><code>EPSG:4525</code></td></tr>
-    <tr><td>重庆市</td><td>106.50°E</td><td>18 带 / 105°E</td><td>36 带 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>四川省</td><td>104.07°E</td><td>18 带 / 105°E</td><td>35 带 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>贵州省</td><td>106.71°E</td><td>18 带 / 105°E</td><td>36 带 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>云南省</td><td>102.71°E</td><td>18 带 / 105°E</td><td>34 带 / 102°E</td><td><code>EPSG:4543</code></td><td><code>EPSG:4522</code></td></tr>
-    <tr><td>西藏自治区</td><td>91.13°E</td><td>16 带 / 93°E</td><td>30 带 / 90°E</td><td><code>EPSG:4539</code></td><td><code>EPSG:4518</code></td></tr>
-    <tr><td>陕西省</td><td>108.95°E</td><td>19 带 / 111°E</td><td>36 带 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>甘肃省</td><td>103.82°E</td><td>18 带 / 105°E</td><td>35 带 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>青海省</td><td>101.78°E</td><td>17 带 / 99°E</td><td>34 带 / 102°E</td><td><code>EPSG:4543</code></td><td><code>EPSG:4522</code></td></tr>
-    <tr><td>宁夏回族自治区</td><td>106.28°E</td><td>18 带 / 105°E</td><td>35 带 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>新疆维吾尔自治区</td><td>87.62°E</td><td>15 带 / 87°E</td><td>29 带 / 87°E</td><td><code>EPSG:4538</code></td><td><code>EPSG:4517</code></td></tr>
-    <tr><td>台湾省</td><td>121.51°E</td><td>21 带 / 123°E</td><td>41 带 / 123°E</td><td><code>EPSG:4550</code></td><td><code>EPSG:4529</code></td></tr>
-    <tr><td>香港特别行政区</td><td>114.17°E</td><td>20 带 / 117°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>澳门特别行政区</td><td>113.55°E</td><td>19 带 / 111°E</td><td>38 带 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="1"></div>
 
 完整的 EPSG 代码（含西安 80、北京 54）见[中国常用坐标系 EPSG 代码速查](/learn/china-epsg-codes)。
 

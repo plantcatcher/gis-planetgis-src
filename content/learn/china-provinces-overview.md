@@ -24,49 +24,7 @@ tableSearchPlaceholder: 输入省名、简称或代码，如 广东 / 粤 / 4400
 
 ## 二、省级行政区一览表
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>代码</th><th>名称</th><th>类型</th><th>简称</th><th>省会 / 首府</th><th>区域</th><th>地级数</th><th>县级数</th><th>常住人口（万人，2020）</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>110000</code></td><td>北京市</td><td>直辖市</td><td>京</td><td>北京</td><td>东部</td><td>—</td><td>16</td><td>2,189</td></tr>
-    <tr><td><code>120000</code></td><td>天津市</td><td>直辖市</td><td>津</td><td>天津</td><td>东部</td><td>—</td><td>16</td><td>1,387</td></tr>
-    <tr><td><code>130000</code></td><td>河北省</td><td>省</td><td>冀</td><td>石家庄市</td><td>东部</td><td>11</td><td>167</td><td>7,461</td></tr>
-    <tr><td><code>140000</code></td><td>山西省</td><td>省</td><td>晋</td><td>太原市</td><td>中部</td><td>11</td><td>117</td><td>3,492</td></tr>
-    <tr><td><code>150000</code></td><td>内蒙古自治区</td><td>自治区</td><td>蒙</td><td>呼和浩特市</td><td>西部</td><td>12</td><td>103</td><td>2,405</td></tr>
-    <tr><td><code>210000</code></td><td>辽宁省</td><td>省</td><td>辽</td><td>沈阳市</td><td>东北</td><td>14</td><td>100</td><td>4,259</td></tr>
-    <tr><td><code>220000</code></td><td>吉林省</td><td>省</td><td>吉</td><td>长春市</td><td>东北</td><td>9</td><td>60</td><td>2,407</td></tr>
-    <tr><td><code>230000</code></td><td>黑龙江省</td><td>省</td><td>黑</td><td>哈尔滨市</td><td>东北</td><td>13</td><td>121</td><td>3,185</td></tr>
-    <tr><td><code>310000</code></td><td>上海市</td><td>直辖市</td><td>沪（申）</td><td>上海</td><td>东部</td><td>—</td><td>16</td><td>2,487</td></tr>
-    <tr><td><code>320000</code></td><td>江苏省</td><td>省</td><td>苏</td><td>南京市</td><td>东部</td><td>13</td><td>95</td><td>8,475</td></tr>
-    <tr><td><code>330000</code></td><td>浙江省</td><td>省</td><td>浙</td><td>杭州市</td><td>东部</td><td>11</td><td>90</td><td>6,457</td></tr>
-    <tr><td><code>340000</code></td><td>安徽省</td><td>省</td><td>皖</td><td>合肥市</td><td>中部</td><td>16</td><td>104</td><td>6,103</td></tr>
-    <tr><td><code>350000</code></td><td>福建省</td><td>省</td><td>闽</td><td>福州市</td><td>东部</td><td>9</td><td>84</td><td>4,154</td></tr>
-    <tr><td><code>360000</code></td><td>江西省</td><td>省</td><td>赣</td><td>南昌市</td><td>中部</td><td>11</td><td>100</td><td>4,519</td></tr>
-    <tr><td><code>370000</code></td><td>山东省</td><td>省</td><td>鲁</td><td>济南市</td><td>东部</td><td>16</td><td>136</td><td>10,153</td></tr>
-    <tr><td><code>410000</code></td><td>河南省</td><td>省</td><td>豫</td><td>郑州市</td><td>中部</td><td>17</td><td>157</td><td>9,937</td></tr>
-    <tr><td><code>420000</code></td><td>湖北省</td><td>省</td><td>鄂</td><td>武汉市</td><td>中部</td><td>13</td><td>103</td><td>5,775</td></tr>
-    <tr><td><code>430000</code></td><td>湖南省</td><td>省</td><td>湘</td><td>长沙市</td><td>中部</td><td>14</td><td>122</td><td>6,644</td></tr>
-    <tr><td><code>440000</code></td><td>广东省</td><td>省</td><td>粤</td><td>广州市</td><td>东部</td><td>21</td><td>122</td><td>12,601</td></tr>
-    <tr><td><code>450000</code></td><td>广西壮族自治区</td><td>自治区</td><td>桂</td><td>南宁市</td><td>西部</td><td>14</td><td>111</td><td>5,013</td></tr>
-    <tr><td><code>460000</code></td><td>海南省</td><td>省</td><td>琼</td><td>海口市</td><td>东部</td><td>4</td><td>25</td><td>1,008</td></tr>
-    <tr><td><code>500000</code></td><td>重庆市</td><td>直辖市</td><td>渝</td><td>重庆</td><td>西部</td><td>—</td><td>37</td><td>3,205</td></tr>
-    <tr><td><code>510000</code></td><td>四川省</td><td>省</td><td>川（蜀）</td><td>成都市</td><td>西部</td><td>21</td><td>183</td><td>8,367</td></tr>
-    <tr><td><code>520000</code></td><td>贵州省</td><td>省</td><td>黔（贵）</td><td>贵阳市</td><td>西部</td><td>9</td><td>88</td><td>3,856</td></tr>
-    <tr><td><code>530000</code></td><td>云南省</td><td>省</td><td>滇（云）</td><td>昆明市</td><td>西部</td><td>16</td><td>129</td><td>4,721</td></tr>
-    <tr><td><code>540000</code></td><td>西藏自治区</td><td>自治区</td><td>藏</td><td>拉萨市</td><td>西部</td><td>7</td><td>74</td><td>365</td></tr>
-    <tr><td><code>610000</code></td><td>陕西省</td><td>省</td><td>陕（秦）</td><td>西安市</td><td>西部</td><td>10</td><td>107</td><td>3,953</td></tr>
-    <tr><td><code>620000</code></td><td>甘肃省</td><td>省</td><td>甘（陇）</td><td>兰州市</td><td>西部</td><td>14</td><td>86</td><td>2,502</td></tr>
-    <tr><td><code>630000</code></td><td>青海省</td><td>省</td><td>青</td><td>西宁市</td><td>西部</td><td>8</td><td>44</td><td>592</td></tr>
-    <tr><td><code>640000</code></td><td>宁夏回族自治区</td><td>自治区</td><td>宁</td><td>银川市</td><td>西部</td><td>5</td><td>22</td><td>720</td></tr>
-    <tr><td><code>650000</code></td><td>新疆维吾尔自治区</td><td>自治区</td><td>新</td><td>乌鲁木齐市</td><td>西部</td><td>14</td><td>112</td><td>2,585</td></tr>
-    <tr><td><code>710000</code></td><td>台湾省</td><td>省</td><td>台</td><td>台北</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td><code>810000</code></td><td>香港特别行政区</td><td>特别行政区</td><td>港</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td><code>820000</code></td><td>澳门特别行政区</td><td>特别行政区</td><td>澳</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 说明：
 - **简称**括号内为另一个常用简称，例如贵州简称「黔」或「贵」，车牌用「贵」；云南简称「滇」或「云」，车牌用「云」。各省车牌字母见[全国车牌代码对照表](/learn/china-license-plate-codes)。

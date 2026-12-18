@@ -961,7 +961,9 @@ const Home = () => {
       />
       {/* pt 用固定值：首页导航栏会随滚动收起，若这里跟着 --nav-h 变化，
           整页内容会在 4rem / 0 之间反复跳动。导航收起只影响导航自身。 */}
-      <main className="pt-16">
+      {/* 不能再用 <main>：AppShell 已经给整页套了一层 <main>，嵌套 main 是无效 HTML
+          （每个文档只允许一个可见的 main landmark）。这里换成带同样样式的 div。 */}
+      <div className="pt-16">
         <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:grid lg:grid-cols-[220px_minmax(0,1fr)]">
           <HomeSidebar
             items={navItems}
@@ -976,7 +978,7 @@ const Home = () => {
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

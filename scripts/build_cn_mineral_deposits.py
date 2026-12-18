@@ -10,7 +10,8 @@
    页面运行时再整体转 GCJ-02 配准（与全站其他地图同一口径）。
 2. 体积：22.8 万点，逐点属性全部字典化（矿种 / 规模 / 利用现状 / 地质工作程度 /
    矿床成因 / 省 / 市 存索引），坐标按 1e-3 度整数化（≈100 m，点位图足够）。
-   名称单独一个数组按索引取，避免每条记录重复写键名。
+   名称单独一个数组按索引取，避免每条记录重复写键名。落盘再经 map_compact.encode_minerals
+   转成列式 varint + base64 紧凑格式（v:3，约 7.9 MB / gzip 3.0 MB），前端 decodeMinerals 还原。
 3. 归属：省 / 市归属在构建期用 shapely 算完（STRtree 加速），前端筛选退化成
    整数比较，不做 22.8 万点 × 复杂边界的射线法，避免卡顿数秒。
 """
@@ -18,10 +19,14 @@ import collections
 import json
 import os
 import struct
+import sys
 
 from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 from shapely.validation import make_valid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from map_compact import encode_minerals  # noqa: E402  同目录的紧凑编码器
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = r"D:\01 资料下载\【临时】\全国矿产地图分布（2021版）"
@@ -436,9 +441,11 @@ def main():
         "pts": pts,
     }
 
+    # 列式 varint + base64 紧凑格式（见 scripts/map_compact.py 的 encode_minerals）
+    comp = encode_minerals(payload)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(comp, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote", OUT, os.path.getsize(OUT) / 1024 / 1024, "MB")
 
 

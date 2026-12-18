@@ -5,7 +5,8 @@
         /maps/house-price/data/cities-geo.json（70 个地级市界，跨图复用）
    坐标系：源数据 WGS84；底图是高德 GCJ-02，故**渲染前统一 wgs84ToGcj02 配准**
         （矿产地点位 / 省界 / 市界全部转换，漏一个就整体偏 ~500 m）。
-   体积：逐点属性全部字典化，坐标按 0.001° 整数化，单文件 16 MB（gzip ≈ 3.8 MB）。
+   体积：逐点属性全部字典化，坐标按 0.001° 整数化，行列按省/市排序后列式 varint + base64
+        压缩（scripts/map_compact.py），单文件 7.9 MB（gzip ≈ 3.0 MB），前端 decodeMinerals 还原。
    功能：矿种大类多选（11 类）+ 规模 / 利用现状 / 省份 / 城市级联筛选、名称搜索、
         散点 / 热力双模式、点选浮窗（名称 / 矿种 / 规模 / 现状 / 工作程度 / 成因 / 坐标）、
         省级排行榜、行政边界开关。 */
@@ -166,6 +167,51 @@
   var searchIds = null;
   var provGeom = {};
   var cityGeom = {};
+
+  /* ── 紧凑数据解码 ──
+     线上 data/minerals.json 的 pts 不再是 22.8 万行 × 12 个整数的明文数组，而是
+     scripts/map_compact.py 生成的列式压缩格式（v:3）：
+     - cols[0..11]：每列一条 zigzag varint + base64 字符串，modes 指明该列编码：
+       d = 差分累加（首项为原值），r = 原值，e = RLE（值, 重复次数 成对）
+     - names：名称按字典序排序后的前端编码 { pl: 公共前缀长度, ps: 后缀用 "|" 连接 }
+     行已按（省, 市）排序；解码后 DATA.names 即排序后的名称数组，PTS[i] 仍是 12 元素行。
+     16.9MB → 7.9MB（gzip 3.9MB → 3.0MB），且 varint 解码比 JSON.parse 大量整数更快。 */
+  function b64Varints(s) {
+    var bin = atob(s), out = [], i = 0, n = bin.length;
+    while (i < n) {
+      var z = 0, sh = 0, b;
+      do { b = bin.charCodeAt(i++); z += (b & 127) * Math.pow(2, sh); sh += 7; } while (b & 128);
+      out.push(z % 2 ? -(z + 1) / 2 : z / 2);
+    }
+    return out;
+  }
+  function decodeColumn(s, mode, n) {
+    var v = b64Varints(s), out = new Array(n), i, j, k = 0, acc = 0;
+    if (mode === "d") {
+      for (i = 0; i < n; i++) { acc += v[i]; out[i] = acc; }
+    } else if (mode === "r") {
+      for (i = 0; i < n; i++) out[i] = v[i];
+    } else {
+      for (i = 0; i < v.length; i += 2) {
+        for (j = 0; j < v[i + 1]; j++) out[k++] = v[i];
+      }
+    }
+    return out;
+  }
+  function decodeMinerals(d) {
+    var n = d.n, cols = [], names = [], pts = new Array(n), c, i, prev = "";
+    for (c = 0; c < 12; c++) cols.push(decodeColumn(d.cols[c], d.modes.charAt(c), n));
+    var pl = b64Varints(d.names.pl), parts = d.names.ps.split("|");
+    for (i = 0; i < pl.length; i++) { prev = prev.slice(0, pl[i]) + parts[i]; names[i] = prev; }
+    for (i = 0; i < n; i++) {
+      var row = new Array(12);
+      for (c = 0; c < 12; c++) row[c] = cols[c][i];
+      pts[i] = row;
+    }
+    d.names = names;
+    d.pts = pts;
+    return d;
+  }
 
   function buildFeatures() {
     var kinds = DATA.kinds, names = DATA.names, pts = PTS;
@@ -629,7 +675,7 @@
       fetch("data/minerals.json").then(function (r) { return r.json(); })
     ]).then(function (res) {
       var pgj = res[0], cgj = res[1];
-      DATA = res[2];
+      DATA = decodeMinerals(res[2]);
       PTS = DATA.pts;
 
       // 坐标系配准：省界 / 市界 / 矿产地点位整体转 GCJ-02，与高德底图对齐

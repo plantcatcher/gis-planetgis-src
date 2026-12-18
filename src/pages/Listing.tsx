@@ -38,8 +38,6 @@ import {
   DL_DOC_TYPES,
   DL_STD_LEVELS,
   DL_PLAN_LEVELS,
-  localizeItem,
-  hasEnglishContent,
   englishPool,
   canonical,
   type ContentItem,

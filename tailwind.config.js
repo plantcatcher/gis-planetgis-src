@@ -4,13 +4,11 @@ import intersect from 'tailwindcss-intersect';
 
 export default {
     darkMode: ['class'],
+    // 只扫实际存在的源码目录（旧模板遗留的 ./pages、./components、./app 与未安装的
+    // streamdown 已移除，扫不到任何文件只会拖慢 Tailwind 启动）
     content: [
         './index.html',
-        './pages/**/*.{ts,tsx}',
-        './components/**/*.{ts,tsx}',
-        './app/**/*.{ts,tsx}',
         './src/**/*.{ts,tsx}',
-        './node_modules/streamdown/dist/**/*.js'
     ],
     safelist: ['border', 'border-border'],
     prefix: '',
@@ -136,13 +134,35 @@ export default {
                         opacity: '1',
                         transform: 'translateX(0)'
                     }
+                },
+                'dropdown-in': {
+                    from: {
+                        opacity: '0',
+                        transform: 'translateY(-6px)'
+                    },
+                    to: {
+                        opacity: '1',
+                        transform: 'translateY(0)'
+                    }
+                },
+                'menu-in': {
+                    from: {
+                        opacity: '0',
+                        transform: 'translateY(-8px)'
+                    },
+                    to: {
+                        opacity: '1',
+                        transform: 'translateY(0)'
+                    }
                 }
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
                 'fade-in': 'fade-in 0.5s ease-out',
-                'slide-in': 'slide-in 0.5s ease-out'
+                'slide-in': 'slide-in 0.5s ease-out',
+                'dropdown-in': 'dropdown-in 0.18s ease-out',
+                'menu-in': 'menu-in 0.2s ease-out'
             }
         }
     },

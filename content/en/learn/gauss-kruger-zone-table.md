@@ -98,95 +98,11 @@ Handy trick: within China the 6° and 3° zone numbers never overlap (13–23 vs
 
 Longitude ranges are computed from province-level administrative boundaries. A province often straddles several zones; which one a given project should use is governed by the local surveying or natural-resources authority (many cities also run their own local independent coordinate systems).
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>Province-level division</th><th>Longitude range</th><th>6° zones spanned (central meridian)</th><th>3° zones spanned (central meridian)</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Beijing</td><td>115.4°–117.5°E</td><td>20 (117°)</td><td>38 (114°), 39 (117°)</td></tr>
-    <tr><td>Tianjin</td><td>116.7°–118.1°E</td><td>20 (117°)</td><td>39 (117°)</td></tr>
-    <tr><td>Hebei</td><td>113.5°–119.9°E</td><td>19 (111°), 20 (117°)</td><td>38 (114°), 39 (117°), 40 (120°)</td></tr>
-    <tr><td>Shanxi</td><td>110.2°–114.6°E</td><td>19 (111°), 20 (117°)</td><td>37 (111°), 38 (114°)</td></tr>
-    <tr><td>Inner Mongolia</td><td>97.2°–126.1°E</td><td>17 (99°), 18 (105°), 19 (111°), 20 (117°), 21 (123°), 22 (129°)</td><td>32 (96°), 33 (99°), 34 (102°), 35 (105°), 36 (108°), 37 (111°), 38 (114°), 39 (117°), 40 (120°), 41 (123°), 42 (126°)</td></tr>
-    <tr><td>Liaoning</td><td>118.8°–125.8°E</td><td>20 (117°), 21 (123°)</td><td>40 (120°), 41 (123°), 42 (126°)</td></tr>
-    <tr><td>Jilin</td><td>121.6°–131.3°E</td><td>21 (123°), 22 (129°)</td><td>41 (123°), 42 (126°), 43 (129°), 44 (132°)</td></tr>
-    <tr><td>Heilongjiang</td><td>121.2°–135.1°E</td><td>21 (123°), 22 (129°), 23 (135°)</td><td>40 (120°), 41 (123°), 42 (126°), 43 (129°), 44 (132°), 45 (135°)</td></tr>
-    <tr><td>Shanghai</td><td>120.9°–122.1°E</td><td>21 (123°)</td><td>40 (120°), 41 (123°)</td></tr>
-    <tr><td>Jiangsu</td><td>116.4°–122.0°E</td><td>20 (117°), 21 (123°)</td><td>39 (117°), 40 (120°), 41 (123°)</td></tr>
-    <tr><td>Zhejiang</td><td>118.0°–122.8°E</td><td>20 (117°), 21 (123°)</td><td>39 (117°), 40 (120°), 41 (123°)</td></tr>
-    <tr><td>Anhui</td><td>114.9°–119.6°E</td><td>20 (117°)</td><td>38 (114°), 39 (117°), 40 (120°)</td></tr>
-    <tr><td>Fujian</td><td>115.9°–120.5°E</td><td>20 (117°), 21 (123°)</td><td>39 (117°), 40 (120°)</td></tr>
-    <tr><td>Jiangxi</td><td>113.6°–118.5°E</td><td>19 (111°), 20 (117°)</td><td>38 (114°), 39 (117°)</td></tr>
-    <tr><td>Shandong</td><td>114.8°–122.7°E</td><td>20 (117°), 21 (123°)</td><td>38 (114°), 39 (117°), 40 (120°), 41 (123°)</td></tr>
-    <tr><td>Henan</td><td>110.4°–116.6°E</td><td>19 (111°), 20 (117°)</td><td>37 (111°), 38 (114°), 39 (117°)</td></tr>
-    <tr><td>Hubei</td><td>108.4°–116.1°E</td><td>19 (111°), 20 (117°)</td><td>36 (108°), 37 (111°), 38 (114°), 39 (117°)</td></tr>
-    <tr><td>Hunan</td><td>108.8°–114.3°E</td><td>19 (111°), 20 (117°)</td><td>36 (108°), 37 (111°), 38 (114°)</td></tr>
-    <tr><td>Guangdong</td><td>109.7°–117.2°E</td><td>19 (111°), 20 (117°)</td><td>37 (111°), 38 (114°), 39 (117°)</td></tr>
-    <tr><td>Guangxi</td><td>104.5°–112.1°E</td><td>18 (105°), 19 (111°)</td><td>35 (105°), 36 (108°), 37 (111°)</td></tr>
-    <tr><td>Hainan</td><td>108.6°–117.8°E (including the South China Sea islands; Hainan island itself 108.6°–111.1°E)</td><td>19 (111°), 20 (117°)</td><td>36 (108°), 37 (111°), 38 (114°), 39 (117°)</td></tr>
-    <tr><td>Chongqing</td><td>105.3°–110.2°E</td><td>18 (105°), 19 (111°)</td><td>35 (105°), 36 (108°), 37 (111°)</td></tr>
-    <tr><td>Sichuan</td><td>97.3°–108.5°E</td><td>17 (99°), 18 (105°), 19 (111°)</td><td>32 (96°), 33 (99°), 34 (102°), 35 (105°), 36 (108°)</td></tr>
-    <tr><td>Guizhou</td><td>103.6°–109.6°E</td><td>18 (105°), 19 (111°)</td><td>35 (105°), 36 (108°), 37 (111°)</td></tr>
-    <tr><td>Yunnan</td><td>97.5°–106.2°E</td><td>17 (99°), 18 (105°)</td><td>33 (99°), 34 (102°), 35 (105°)</td></tr>
-    <tr><td>Tibet</td><td>78.4°–99.1°E</td><td>14 (81°), 15 (87°), 16 (93°), 17 (99°)</td><td>26 (78°), 27 (81°), 28 (84°), 29 (87°), 30 (90°), 31 (93°), 32 (96°), 33 (99°)</td></tr>
-    <tr><td>Shaanxi</td><td>105.5°–111.2°E</td><td>18 (105°), 19 (111°)</td><td>35 (105°), 36 (108°), 37 (111°)</td></tr>
-    <tr><td>Gansu</td><td>92.3°–108.7°E</td><td>16 (93°), 17 (99°), 18 (105°), 19 (111°)</td><td>31 (93°), 32 (96°), 33 (99°), 34 (102°), 35 (105°), 36 (108°)</td></tr>
-    <tr><td>Qinghai</td><td>89.4°–103.1°E</td><td>15 (87°), 16 (93°), 17 (99°), 18 (105°)</td><td>30 (90°), 31 (93°), 32 (96°), 33 (99°), 34 (102°)</td></tr>
-    <tr><td>Ningxia</td><td>104.3°–107.7°E</td><td>18 (105°)</td><td>35 (105°), 36 (108°)</td></tr>
-    <tr><td>Xinjiang</td><td>73.5°–96.4°E</td><td>13 (75°), 14 (81°), 15 (87°), 16 (93°), 17 (99°)</td><td>25 (75°), 26 (78°), 27 (81°), 28 (84°), 29 (87°), 30 (90°), 31 (93°), 32 (96°)</td></tr>
-    <tr><td>Taiwan</td><td>119.4°–124.6°E (including the Penghu archipelago, the Diaoyu Islands and their affiliated islets; Taiwan island itself 120.0°–122.0°E)</td><td>20 (117°), 21 (123°)</td><td>40 (120°), 41 (123°), 42 (126°)</td></tr>
-    <tr><td>Hong Kong SAR</td><td>113.8°–114.4°E</td><td>19 (111°), 20 (117°)</td><td>38 (114°)</td></tr>
-    <tr><td>Macao SAR</td><td>113.5°–113.6°E</td><td>19 (111°)</td><td>38 (114°)</td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 6. The Zone of Each Provincial Capital, with CGCS2000 EPSG Codes
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>Province-level division</th><th>Capital longitude</th><th>6° zone</th><th>3° zone</th><th>CGCS2000 3° no-zone variant</th><th>CGCS2000 3° zone-prefixed variant</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Beijing</td><td>116.41°E</td><td>zone 20 / 117°E</td><td>zone 39 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>Tianjin</td><td>117.19°E</td><td>zone 20 / 117°E</td><td>zone 39 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>Hebei</td><td>114.50°E</td><td>zone 20 / 117°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Shanxi</td><td>112.55°E</td><td>zone 19 / 111°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Inner Mongolia</td><td>111.67°E</td><td>zone 19 / 111°E</td><td>zone 37 / 111°E</td><td><code>EPSG:4546</code></td><td><code>EPSG:4525</code></td></tr>
-    <tr><td>Liaoning</td><td>123.43°E</td><td>zone 21 / 123°E</td><td>zone 41 / 123°E</td><td><code>EPSG:4550</code></td><td><code>EPSG:4529</code></td></tr>
-    <tr><td>Jilin</td><td>125.32°E</td><td>zone 21 / 123°E</td><td>zone 42 / 126°E</td><td><code>EPSG:4551</code></td><td><code>EPSG:4530</code></td></tr>
-    <tr><td>Heilongjiang</td><td>126.64°E</td><td>zone 22 / 129°E</td><td>zone 42 / 126°E</td><td><code>EPSG:4551</code></td><td><code>EPSG:4530</code></td></tr>
-    <tr><td>Shanghai</td><td>121.47°E</td><td>zone 21 / 123°E</td><td>zone 40 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>Jiangsu</td><td>118.77°E</td><td>zone 20 / 117°E</td><td>zone 40 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>Zhejiang</td><td>120.15°E</td><td>zone 21 / 123°E</td><td>zone 40 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>Anhui</td><td>117.28°E</td><td>zone 20 / 117°E</td><td>zone 39 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>Fujian</td><td>119.31°E</td><td>zone 20 / 117°E</td><td>zone 40 / 120°E</td><td><code>EPSG:4549</code></td><td><code>EPSG:4528</code></td></tr>
-    <tr><td>Jiangxi</td><td>115.89°E</td><td>zone 20 / 117°E</td><td>zone 39 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>Shandong</td><td>117.00°E</td><td>zone 20 / 117°E</td><td>zone 39 / 117°E</td><td><code>EPSG:4548</code></td><td><code>EPSG:4527</code></td></tr>
-    <tr><td>Henan</td><td>113.67°E</td><td>zone 19 / 111°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Hubei</td><td>114.30°E</td><td>zone 20 / 117°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Hunan</td><td>112.98°E</td><td>zone 19 / 111°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Guangdong</td><td>113.28°E</td><td>zone 19 / 111°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Guangxi</td><td>108.32°E</td><td>zone 19 / 111°E</td><td>zone 36 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>Hainan</td><td>110.33°E</td><td>zone 19 / 111°E</td><td>zone 37 / 111°E</td><td><code>EPSG:4546</code></td><td><code>EPSG:4525</code></td></tr>
-    <tr><td>Chongqing</td><td>106.50°E</td><td>zone 18 / 105°E</td><td>zone 36 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>Sichuan</td><td>104.07°E</td><td>zone 18 / 105°E</td><td>zone 35 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>Guizhou</td><td>106.71°E</td><td>zone 18 / 105°E</td><td>zone 36 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>Yunnan</td><td>102.71°E</td><td>zone 18 / 105°E</td><td>zone 34 / 102°E</td><td><code>EPSG:4543</code></td><td><code>EPSG:4522</code></td></tr>
-    <tr><td>Tibet</td><td>91.13°E</td><td>zone 16 / 93°E</td><td>zone 30 / 90°E</td><td><code>EPSG:4539</code></td><td><code>EPSG:4518</code></td></tr>
-    <tr><td>Shaanxi</td><td>108.95°E</td><td>zone 19 / 111°E</td><td>zone 36 / 108°E</td><td><code>EPSG:4545</code></td><td><code>EPSG:4524</code></td></tr>
-    <tr><td>Gansu</td><td>103.82°E</td><td>zone 18 / 105°E</td><td>zone 35 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>Qinghai</td><td>101.78°E</td><td>zone 17 / 99°E</td><td>zone 34 / 102°E</td><td><code>EPSG:4543</code></td><td><code>EPSG:4522</code></td></tr>
-    <tr><td>Ningxia</td><td>106.28°E</td><td>zone 18 / 105°E</td><td>zone 35 / 105°E</td><td><code>EPSG:4544</code></td><td><code>EPSG:4523</code></td></tr>
-    <tr><td>Xinjiang</td><td>87.62°E</td><td>zone 15 / 87°E</td><td>zone 29 / 87°E</td><td><code>EPSG:4538</code></td><td><code>EPSG:4517</code></td></tr>
-    <tr><td>Taiwan</td><td>121.51°E</td><td>zone 21 / 123°E</td><td>zone 41 / 123°E</td><td><code>EPSG:4550</code></td><td><code>EPSG:4529</code></td></tr>
-    <tr><td>Hong Kong SAR</td><td>114.17°E</td><td>zone 20 / 117°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-    <tr><td>Macao SAR</td><td>113.55°E</td><td>zone 19 / 111°E</td><td>zone 38 / 114°E</td><td><code>EPSG:4547</code></td><td><code>EPSG:4526</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="1"></div>
 
 For the complete EPSG tables (including Xian 1980 and Beijing 1954), see [EPSG codes for coordinate systems used in China](/learn/china-epsg-codes).
 

@@ -209,39 +209,7 @@ Usage rules (section 1.5 of the Guidelines):
 
 ### 08 Land for public administration and public services
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>Code</th><th>Level</th><th>Name</th><th>Definition (Appendix A)</th></tr>
-  </thead>
-  <tbody>
-    <tr class="level-prov"><td><code>08</code></td><td>Level 1</td><td>Land for public administration and public services</td><td>Land for government agencies and organizations, scientific research, culture, education, sports, health and social welfare institutions and facilities; excludes rural and urban community service facility land</td></tr>
-    <tr class="level-city"><td><code>0801</code></td><td>Level 2</td><td>Land for government agencies and organizations</td><td>Land for offices and auxiliary facilities of party and government organs, people's organizations and their directly affiliated institutions, dispatched agencies and public institutions</td></tr>
-    <tr class="level-city"><td><code>0802</code></td><td>Level 2</td><td>Research land</td><td>Land for scientific research institutions and their research facilities, and for corporate scientific research and R&D facilities</td></tr>
-    <tr class="level-city"><td><code>0803</code></td><td>Level 2</td><td>Cultural land</td><td>Land for public cultural activity facilities such as libraries and exhibition venues</td></tr>
-    <tr><td><code>080301</code></td><td>Level 3</td><td>Library and exhibition land</td><td>Land for public libraries, museums, science and technology museums, public art galleries, memorial halls, and planning and construction exhibition halls</td></tr>
-    <tr><td><code>080302</code></td><td>Level 3</td><td>Cultural activity land</td><td>Land for cultural centers (mass art centers), cultural stations, workers' cultural palaces, youth palaces (youth activity centers), women's and children's activity centers, elderly activity centers, comprehensive cultural activity centers and public theaters</td></tr>
-    <tr class="level-city"><td><code>0804</code></td><td>Level 2</td><td>Education land</td><td>Land for higher education, secondary vocational education, primary and secondary education, kindergartens and special education facilities, including student living quarters on separate plots allocated to schools</td></tr>
-    <tr><td><code>080401</code></td><td>Level 3</td><td>Higher education land</td><td>Land for universities, colleges, higher vocational schools, higher specialized schools and adult higher-education institutions, including military academies</td></tr>
-    <tr><td><code>080402</code></td><td>Level 3</td><td>Secondary vocational education land</td><td>Land for regular secondary specialized schools, adult secondary specialized schools, vocational high schools and technical worker schools; excludes vocational high schools attached to regular secondary schools</td></tr>
-    <tr><td><code>080403</code></td><td>Level 3</td><td>Primary and secondary school land</td><td>Land for primary schools, junior high schools, senior high schools, nine-year and twelve-year integrated schools, and complete secondary schools — including vocational junior high schools, adult primary and secondary schools, and vocational high schools attached to regular secondary schools</td></tr>
-    <tr><td><code>080404</code></td><td>Level 3</td><td>Kindergarten land</td><td>Land for kindergartens</td></tr>
-    <tr><td><code>080405</code></td><td>Level 3</td><td>Other education land</td><td>Education land other than the above, including special education schools and specialized (reformatory) schools</td></tr>
-    <tr class="level-city"><td><code>0805</code></td><td>Level 2</td><td>Sports land</td><td>Land for stadiums and gymnasiums, sports training bases, skating rinks, parachuting grounds, motorcycle circuits, shooting ranges, and the landward parts of water sports facilities; excludes sports facilities used internally by schools, enterprises, public institutions and the military</td></tr>
-    <tr><td><code>080501</code></td><td>Level 3</td><td>Stadium and gymnasium land</td><td>Land for indoor and outdoor sports venues, including stadiums and gymnasiums, swimming venues, medium and large multi-purpose sports grounds, and public fitness centers</td></tr>
-    <tr><td><code>080502</code></td><td>Level 3</td><td>Sports training land</td><td>Land for training bases dedicated to sports</td></tr>
-    <tr class="level-city"><td><code>0806</code></td><td>Level 2</td><td>Medical and health land</td><td>Land for medical treatment, prevention, health care, nursing, rehabilitation, emergency care and hospice care</td></tr>
-    <tr><td><code>080601</code></td><td>Level 3</td><td>Hospital land</td><td>Land for general hospitals, traditional Chinese medicine hospitals, integrated Chinese-Western medicine hospitals, ethnic-medicine hospitals, specialized hospitals of all kinds and nursing homes</td></tr>
-    <tr><td><code>080602</code></td><td>Level 3</td><td>Primary medical and health facility land</td><td>Land for community health service centers and township (subdistrict) health centers; excludes community health stations, rural health stations, village clinics, outpatient departments and clinics (infirmaries)</td></tr>
-    <tr><td><code>080603</code></td><td>Level 3</td><td>Public health land</td><td>Land for centers for disease control and prevention, maternal and child health care institutions, emergency centers (stations) and blood collection and supply facilities</td></tr>
-    <tr class="level-city"><td><code>0807</code></td><td>Level 2</td><td>Social welfare land</td><td>Land for facilities providing social welfare and charitable services for the elderly, children, persons with disabilities and others</td></tr>
-    <tr><td><code>080701</code></td><td>Level 3</td><td>Elderly social welfare land</td><td>Land for institutional elderly-care facilities such as nursing homes and senior care homes providing residence, rehabilitation and health care services for the elderly</td></tr>
-    <tr><td><code>080702</code></td><td>Level 3</td><td>Children's social welfare land</td><td>Land for children's welfare institutions, orphanages and minor rescue and protection centers providing residence, upbringing and care for special groups of children such as orphans, left-behind rural children and children in difficulty</td></tr>
-    <tr><td><code>080703</code></td><td>Level 3</td><td>Disability social welfare land</td><td>Land for welfare institutions, rehabilitation centers and comprehensive service centers for persons with disabilities, providing residence, rehabilitation and nursing services</td></tr>
-    <tr><td><code>080704</code></td><td>Level 3</td><td>Other social welfare land</td><td>Social welfare facility land other than the above, including relief and assistance stations</td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ### 09 Land for commercial and business services
 

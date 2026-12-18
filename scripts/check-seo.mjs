@@ -81,6 +81,26 @@ for (const file of files) {
   //   dist/maps/<slug>/**          public/maps 复制来的地图源码资源，也不是页面
   // ⚠️ 例外：dist/maps/page/N.html 是地图列表的**分页页**（正常 React 页面），
   //    必须参与校验，否则分页页的 canonical / 正文问题会被这条规则整片漏掉。
+  //
+  // 地图 iframe 壳页 dist/maps/<slug>/index.html（public/maps 复制而来）单独校验：
+  // 壳页没有正文、不应被收录，必须带 noindex, follow 且 canonical 指向 React 详情页
+  // /maps/<slug>（与「noindex 页不得带 canonical」的通用规则不同，这里是刻意的权重归并）。
+  const shellMatch = rel.match(/^maps\/([^/]+)\/index\.html$/);
+  if (shellMatch) {
+    const slug = shellMatch[1];
+    if (!/<meta\s+name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
+      errors.push(`${rel}: 地图壳页缺少 noindex（运行 node scripts/gen-map-shell-seo.mjs 补齐）`);
+    }
+    const canon = (html.match(/rel="canonical"[^>]*href="([^"]*)"/) || [])[1];
+    const expected = `${SITE}/maps/${slug}`;
+    if (canon !== expected) {
+      errors.push(`${rel}: 地图壳页 canonical 应为 ${expected}，实际=${canon || '（缺失）'}`);
+    }
+    if (!knownPaths.has(`/maps/${slug}`)) {
+      errors.push(`${rel}: 地图壳页对应的详情页 /maps/${slug} 不存在`);
+    }
+    continue;
+  }
   if (/^maps\/(?!page\/)[^/]+\//.test(rel)) continue;
 
   // noindex 页面（tag 聚合页等）不参与 canonical 校验：

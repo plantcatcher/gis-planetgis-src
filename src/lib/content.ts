@@ -17,15 +17,20 @@ const HEAT: Record<string, number> = (heatRaw as unknown as Record<string, numbe
 
 // 内容元数据索引（不含正文）：由 scripts/gen-content-index.mjs 在 dev/build 前置生成。
 // 过去这里是 eager glob 把全部 markdown（含正文，约 4MB）打进主 bundle，是首包 4.9MB 的主因；
-// 现在只常驻这份轻量元数据，正文改由下方 loadBody() 按篇懒加载（详见该函数注释）。
-// 打进 bundle 的是瘦身版（content-index.client.json）：资料详情页专用字段（验证码 / 下载链接 /
+// 之后改成静态 import 瘦身元数据，但中文索引（~690KB）+ 英文索引（~370KB）仍直接打进
+// 主 bundle，拖慢入口解析。现在两份 JSON 改为动态 import（独立 chunk），由
+// ensureContentIndex() 在首次渲染前加载——调用方见 main.tsx / preloadRoute / 构建脚本：
+//   · 客户端：main.tsx 在 hydrateRoot() 之前 await preloadRoute()，索引与正文一起就绪；
+//   · 预渲染：prerender.mjs 在 renderToString() 之前 await preloadRoute(url)；
+//   · 构建脚本：site-routes.mjs / gen-sitemap.mjs 显式 await ensureContentIndex(true)。
+// 中文索引是瘦身版（content-index.client.json）：资料详情页专用字段（验证码 / 下载链接 /
 // 出版信息等）不常驻，改由 loadBody() 拉正文时从同一篇 md 的 frontmatter 补上（见 detailFields）。
-import contentIndexRaw from '../data/content-index.client.json';
-
-// 英文内容索引：content/en/<folder>/<slug>.md 的元数据（完整 frontmatter，量小不瘦身）。
+//
+// 英文索引（content-index.en.json）：content/en/<folder>/<slug>.md 的元数据（完整 frontmatter）。
 // 英文正文与中文同 slug 对齐；详情页在 /en 路由下用这里的 title / summary / takeaways
 // 覆盖中文同名字段（见 localizeItem），正文由 loadBody(type, slug, 'en') 按篇懒加载。
-import enContentIndexRaw from '../data/content-index.en.json';
+// 只有 /en 路由的渲染路径会读英文元数据（调用方都以 lang === 'en' 守卫），
+// 所以中文路由不加载英文索引 chunk；hreflang 判断用的是 i18n/config.ts 的轻量键清单。
 
 export type ContentType = 'work' | 'map' | 'game' | 'tool' | 'article' | 'learn' | 'resource';
 
@@ -248,7 +253,6 @@ interface IndexRow {
   /** 资料访问方式（仅 downloads），构建期预计算，见 gen-content-index.mjs 的 accessKind */
   acc?: ContentItem['acc'];
 }
-const CONTENT_INDEX = contentIndexRaw as unknown as IndexRow[];
 
 // 正文按篇懒加载：非 eager 的 glob 让每个 .md 成为独立 chunk，仅在需要时拉取。
 // key 形如 `../../content/<folder>/<filename>.md`，loadBody 用它取到对应 loader。
@@ -342,14 +346,11 @@ interface EnIndexRow {
   filename: string;
   fm: Record<string, string>;
 }
-const EN_CONTENT_INDEX = (enContentIndexRaw as unknown as EnIndexRow[]) || [];
+/** 英文索引行（ensureContentIndex(true) 之后填充） */
+let enDetailRows: EnIndexRow[] = [];
 
 /** `type:slug` -> 英文索引行（folder/filename/完整 frontmatter） */
 const enIndexByKey: Record<string, EnIndexRow> = {};
-for (const row of EN_CONTENT_INDEX) {
-  const slug = row.fm.slug || row.filename;
-  enIndexByKey[`${folderToType(row.folder)}:${slug}`] = row;
-}
 
 /** 该篇是否有英文版（content/en/ 下存在同 slug 的 md） */
 export const hasEnglishContent = (type: ContentType, slug: string): boolean =>
@@ -361,7 +362,7 @@ export const getEnFrontmatter = (type: ContentType, slug: string): Record<string
 
 /** 供预渲染枚举所有英文详情页路径（形如 /learn/<slug>，不带 /en 前缀） */
 export const getEnDetailPaths = (): string[] =>
-  EN_CONTENT_INDEX.map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
+  enDetailRows.map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
 
 /**
  * 英文正文渲染前的站内链接重写：把指向「确有英文版详情页」的链接补上 /en 前缀，
@@ -497,48 +498,85 @@ export function englishPool(list: ContentItem[]): ContentItem[] {
 /** `type:slug` -> 该篇正文的 loader（供 loadBody 按篇拉取） */
 const loaderByKey: Record<string, () => Promise<string>> = {};
 
-for (const row of CONTENT_INDEX) {
-  const data = row.fm;
-  const type = folderToType(row.folder);
-  const slug = data.slug || row.filename;
+function buildItems(rows: IndexRow[]): void {
+  for (const row of rows) {
+    const data = row.fm;
+    const type = folderToType(row.folder);
+    const slug = data.slug || row.filename;
 
-  const loader = bodyGlob[`../../content/${row.folder}/${row.filename}.md`];
-  if (loader) loaderByKey[`${type}:${slug}`] = loader;
+    const loader = bodyGlob[`../../content/${row.folder}/${row.filename}.md`];
+    if (loader) loaderByKey[`${type}:${slug}`] = loader;
 
-  items.push({
-    slug,
-    type,
-    title: data.title || row.filename,
-    cover: data.cover,
-    summary: data.summary,
-    link: data.link,
-    order: data.order ? Number(data.order) : 999,
-    date: data.date,
-    updated: data.updated,
-    category: data.category,
-    subject: data.subject,
-    topics: data.topics ? data.topics.split(',').map((s) => s.trim()).filter(Boolean) : [],
-    scope: data.scope,
-    tags: data.tags ? data.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
-    // 正文不在此常驻：初始为空，由 loadBody() 在需要时（hydration 前 / 预渲染前 / 站内跳转时）填入。
-    body: '',
-    words: row.words,
-    readingMin: Math.max(1, Math.ceil(row.words / 350)),
-    lead: row.lead || undefined,
-    access: data.access as ContentItem['access'],
-    format: data.format,
-    size: data.size,
-    ...detailFields(data),
-    acc: row.acc,
-    home: data.home === 'true' || data.home === '1',
-    homeOrder: data.homeOrder ? Number(data.homeOrder) : undefined,
-    group: data.group,
-    region: data.region,
-    dataFormat: data.dataFormat,
-    tableSearch: data.tableSearch === 'true' || data.tableSearch === '1',
-    tableSearchPlaceholder: data.tableSearchPlaceholder,
-    heat: HEAT[slug] || 0,
-  });
+    items.push({
+      slug,
+      type,
+      title: data.title || row.filename,
+      cover: data.cover,
+      summary: data.summary,
+      link: data.link,
+      order: data.order ? Number(data.order) : 999,
+      date: data.date,
+      updated: data.updated,
+      category: data.category,
+      subject: data.subject,
+      topics: data.topics ? data.topics.split(',').map((s) => s.trim()).filter(Boolean) : [],
+      scope: data.scope,
+      tags: data.tags ? data.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
+      // 正文不在此常驻：初始为空，由 loadBody() 在需要时（hydration 前 / 预渲染前 / 站内跳转时）填入。
+      body: '',
+      words: row.words,
+      readingMin: Math.max(1, Math.ceil(row.words / 350)),
+      lead: row.lead || undefined,
+      access: data.access as ContentItem['access'],
+      format: data.format,
+      size: data.size,
+      ...detailFields(data),
+      acc: row.acc,
+      home: data.home === 'true' || data.home === '1',
+      homeOrder: data.homeOrder ? Number(data.homeOrder) : undefined,
+      group: data.group,
+      region: data.region,
+      dataFormat: data.dataFormat,
+      tableSearch: data.tableSearch === 'true' || data.tableSearch === '1',
+      tableSearchPlaceholder: data.tableSearchPlaceholder,
+      heat: HEAT[slug] || 0,
+    });
+  }
+}
+
+// ===== 索引按需加载 =====
+// 中文索引常驻（所有路由都要用）；英文索引只在 includeEn（或 lang === 'en'）时才拉取。
+// 幂等：并发调用共享同一个 Promise；加载失败时清掉缓存的 rejected Promise，允许重试。
+let indexLoading: Promise<void> | null = null;
+let enIndexLoading: Promise<void> | null = null;
+
+export function ensureContentIndex(includeEn: boolean): Promise<void> {
+  if (includeEn) enIndexLoading = enIndexLoading ?? loadEnIndex();
+  if (!indexLoading) {
+    indexLoading = import('../data/content-index.client.json')
+      .then((mod) => {
+        buildItems((mod.default as unknown as IndexRow[]) || []);
+      })
+      .catch((err) => {
+        indexLoading = null;
+        throw err;
+      });
+  }
+  return Promise.all([indexLoading, includeEn ? enIndexLoading : undefined]).then(() => undefined);
+}
+
+async function loadEnIndex(): Promise<void> {
+  try {
+    const mod = await import('../data/content-index.en.json');
+    enDetailRows = (mod.default as unknown as EnIndexRow[]) || [];
+    for (const row of enDetailRows) {
+      const slug = row.fm.slug || row.filename;
+      enIndexByKey[`${folderToType(row.folder)}:${slug}`] = row;
+    }
+  } catch (err) {
+    enIndexLoading = null;
+    throw err;
+  }
 }
 
 // ===== 正文懒加载 =====
@@ -610,6 +648,7 @@ export function loadBody(type: ContentType, slug: string, lang: 'zh' | 'en' = 'z
  */
 export async function preloadRoute(pathname: string): Promise<void> {
   const isEn = pathname === '/en' || pathname.startsWith('/en/');
+  await ensureContentIndex(isEn);
   const bare = isEn ? pathname.slice(3) || '/' : pathname;
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return;

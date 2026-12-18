@@ -98,56 +98,7 @@ note: 夏、商、西周的年代为约数。东周洛邑 514 年按前 770 至�
 
 最短的是后汉 4 年，后周 9 年，后晋 11 年。五代五个王朝平均只维持 10 年出头，都城在开封与洛阳之间来回搬。这段历史在时间轴上表现为快速闪烁，正好对应「五代十国」的混乱。
 
-<div class="admin-table-wrapper">
-<table>
-<thead><tr><th>排名</th><th>政权</th><th>都城古名</th><th>今址</th><th>起止年</th><th>建都时长</th><th>时代</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>东周</td><td>洛邑</td><td>洛阳</td><td>前770—前256</td><td>514 年</td><td>先秦</td></tr>
-<tr><td>2</td><td>夏</td><td>阳城</td><td>登封</td><td>前2070—前1600</td><td>470 年</td><td>先秦</td></tr>
-<tr><td>3</td><td>商</td><td>亳</td><td>商丘</td><td>前1600—前1300</td><td>300 年</td><td>先秦</td></tr>
-<tr><td>4</td><td>唐</td><td>长安</td><td>西安</td><td>618—907</td><td>289 年</td><td>隋唐五代</td></tr>
-<tr><td>5</td><td>清</td><td>北京</td><td>北京</td><td>1636—1912</td><td>276 年</td><td>元明清</td></tr>
-<tr><td>6</td><td>西周</td><td>镐京</td><td>西安</td><td>前1046—前771</td><td>275 年</td><td>先秦</td></tr>
-<tr><td>7</td><td>商</td><td>殷</td><td>安阳</td><td>前1300—前1046</td><td>254 年</td><td>先秦</td></tr>
-<tr><td>8</td><td>明</td><td>顺天府</td><td>北京</td><td>1421—1644</td><td>223 年</td><td>元明清</td></tr>
-<tr><td>9</td><td>辽</td><td>上京</td><td>巴林左旗</td><td>907—1125</td><td>218 年</td><td>宋辽金西夏</td></tr>
-<tr><td>10</td><td>西汉</td><td>长安</td><td>西安</td><td>前202—8</td><td>210 年</td><td>秦汉</td></tr>
-<tr><td>11</td><td>东汉</td><td>洛阳</td><td>洛阳</td><td>25—220</td><td>195 年</td><td>秦汉</td></tr>
-<tr><td>12</td><td>西夏</td><td>兴庆府</td><td>银川</td><td>1038—1227</td><td>189 年</td><td>宋辽金西夏</td></tr>
-<tr><td>13</td><td>北宋</td><td>汴京</td><td>开封</td><td>960—1127</td><td>167 年</td><td>宋辽金西夏</td></tr>
-<tr><td>14</td><td>南宋</td><td>临安</td><td>杭州</td><td>1127—1279</td><td>152 年</td><td>宋辽金西夏</td></tr>
-<tr><td>15</td><td>北魏</td><td>平城</td><td>大同</td><td>386—493</td><td>107 年</td><td>魏晋南北朝</td></tr>
-<tr><td>16</td><td>东晋</td><td>建康</td><td>南京</td><td>317—420</td><td>103 年</td><td>魏晋南北朝</td></tr>
-<tr><td>17</td><td>元</td><td>大都</td><td>北京</td><td>1271—1368</td><td>97 年</td><td>元明清</td></tr>
-<tr><td>18</td><td>金</td><td>中都</td><td>北京</td><td>1153—1214</td><td>61 年</td><td>宋辽金西夏</td></tr>
-<tr><td>19</td><td>南朝宋</td><td>建康</td><td>南京</td><td>420—479</td><td>59 年</td><td>魏晋南北朝</td></tr>
-<tr><td>20</td><td>南朝梁</td><td>建康</td><td>南京</td><td>502—557</td><td>55 年</td><td>魏晋南北朝</td></tr>
-<tr><td>21</td><td>明</td><td>应天府</td><td>南京</td><td>1368—1421</td><td>53 年</td><td>元明清</td></tr>
-<tr><td>22</td><td>吴</td><td>建业</td><td>南京</td><td>229—280</td><td>51 年</td><td>魏晋南北朝</td></tr>
-<tr><td>23</td><td>西晋</td><td>洛阳</td><td>洛阳</td><td>265—316</td><td>51 年</td><td>魏晋南北朝</td></tr>
-<tr><td>24</td><td>魏</td><td>洛阳</td><td>洛阳</td><td>220—265</td><td>45 年</td><td>魏晋南北朝</td></tr>
-<tr><td>25</td><td>蜀</td><td>成都</td><td>成都</td><td>221—263</td><td>42 年</td><td>魏晋南北朝</td></tr>
-<tr><td>26</td><td>北魏</td><td>洛阳</td><td>洛阳</td><td>493—534</td><td>41 年</td><td>魏晋南北朝</td></tr>
-<tr><td>27</td><td>金</td><td>会宁</td><td>阿城</td><td>1115—1153</td><td>38 年</td><td>宋辽金西夏</td></tr>
-<tr><td>28</td><td>隋</td><td>大兴</td><td>西安</td><td>581—618</td><td>37 年</td><td>隋唐五代</td></tr>
-<tr><td>29</td><td>南朝陈</td><td>建康</td><td>南京</td><td>557—589</td><td>32 年</td><td>魏晋南北朝</td></tr>
-<tr><td>30</td><td>北齐</td><td>邺</td><td>临漳</td><td>550—577</td><td>27 年</td><td>魏晋南北朝</td></tr>
-<tr><td>31</td><td>北周</td><td>长安</td><td>西安</td><td>557—581</td><td>24 年</td><td>魏晋南北朝</td></tr>
-<tr><td>32</td><td>南朝齐</td><td>建康</td><td>南京</td><td>479—502</td><td>23 年</td><td>魏晋南北朝</td></tr>
-<tr><td>33</td><td>西魏</td><td>长安</td><td>西安</td><td>535—557</td><td>22 年</td><td>魏晋南北朝</td></tr>
-<tr><td>34</td><td>金</td><td>汴京</td><td>开封</td><td>1214—1234</td><td>20 年</td><td>宋辽金西夏</td></tr>
-<tr><td>35</td><td>东魏</td><td>邺</td><td>临漳</td><td>534—550</td><td>16 年</td><td>魏晋南北朝</td></tr>
-<tr><td>36</td><td>后梁</td><td>汴</td><td>开封</td><td>907—923</td><td>16 年</td><td>隋唐五代</td></tr>
-<tr><td>37</td><td>武周</td><td>神都</td><td>洛阳</td><td>690—705</td><td>15 年</td><td>隋唐五代</td></tr>
-<tr><td>38</td><td>秦</td><td>咸阳</td><td>咸阳</td><td>前221—前207</td><td>14 年</td><td>秦汉</td></tr>
-<tr><td>39</td><td>新</td><td>常安</td><td>西安</td><td>9—23</td><td>14 年</td><td>秦汉</td></tr>
-<tr><td>40</td><td>后唐</td><td>洛阳</td><td>洛阳</td><td>923—936</td><td>13 年</td><td>隋唐五代</td></tr>
-<tr><td>41</td><td>后晋</td><td>汴</td><td>开封</td><td>936—947</td><td>11 年</td><td>隋唐五代</td></tr>
-<tr><td>42</td><td>后周</td><td>汴</td><td>开封</td><td>951—960</td><td>9 年</td><td>隋唐五代</td></tr>
-<tr><td>43</td><td>后汉</td><td>汴</td><td>开封</td><td>947—951</td><td>4 年</td><td>隋唐五代</td></tr>
-</tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 七、16 座古都的完整数据
 

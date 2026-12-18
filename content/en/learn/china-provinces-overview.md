@@ -24,47 +24,7 @@ Nationwide there are 333 prefecture-level and 2,847 county-level divisions (as o
 
 ## 2. Province-Level Divisions at a Glance
 
-<table>
-  <thead>
-    <tr><th>Code</th><th>Name</th><th>Type</th><th>Abbrev.</th><th>Capital</th><th>Region</th><th>Prefecture-level</th><th>County-level</th><th>Resident population (10k, 2020)</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>110000</code></td><td>Beijing</td><td>Municipality</td><td>京</td><td>Beijing</td><td>Eastern</td><td>—</td><td>16</td><td>2,189</td></tr>
-    <tr><td><code>120000</code></td><td>Tianjin</td><td>Municipality</td><td>津</td><td>Tianjin</td><td>Eastern</td><td>—</td><td>16</td><td>1,387</td></tr>
-    <tr><td><code>130000</code></td><td>Hebei</td><td>Province</td><td>冀</td><td>Shijiazhuang</td><td>Eastern</td><td>11</td><td>167</td><td>7,461</td></tr>
-    <tr><td><code>140000</code></td><td>Shanxi</td><td>Province</td><td>晋</td><td>Taiyuan</td><td>Central</td><td>11</td><td>117</td><td>3,492</td></tr>
-    <tr><td><code>150000</code></td><td>Inner Mongolia</td><td>Autonomous region</td><td>蒙</td><td>Hohhot</td><td>Western</td><td>12</td><td>103</td><td>2,405</td></tr>
-    <tr><td><code>210000</code></td><td>Liaoning</td><td>Province</td><td>辽</td><td>Shenyang</td><td>Northeast</td><td>14</td><td>100</td><td>4,259</td></tr>
-    <tr><td><code>220000</code></td><td>Jilin</td><td>Province</td><td>吉</td><td>Changchun</td><td>Northeast</td><td>9</td><td>60</td><td>2,407</td></tr>
-    <tr><td><code>230000</code></td><td>Heilongjiang</td><td>Province</td><td>黑</td><td>Harbin</td><td>Northeast</td><td>13</td><td>121</td><td>3,185</td></tr>
-    <tr><td><code>310000</code></td><td>Shanghai</td><td>Municipality</td><td>沪 / 申</td><td>Shanghai</td><td>Eastern</td><td>—</td><td>16</td><td>2,487</td></tr>
-    <tr><td><code>320000</code></td><td>Jiangsu</td><td>Province</td><td>苏</td><td>Nanjing</td><td>Eastern</td><td>13</td><td>95</td><td>8,475</td></tr>
-    <tr><td><code>330000</code></td><td>Zhejiang</td><td>Province</td><td>浙</td><td>Hangzhou</td><td>Eastern</td><td>11</td><td>90</td><td>6,457</td></tr>
-    <tr><td><code>340000</code></td><td>Anhui</td><td>Province</td><td>皖</td><td>Hefei</td><td>Central</td><td>16</td><td>104</td><td>6,103</td></tr>
-    <tr><td><code>350000</code></td><td>Fujian</td><td>Province</td><td>闽</td><td>Fuzhou</td><td>Eastern</td><td>9</td><td>84</td><td>4,154</td></tr>
-    <tr><td><code>360000</code></td><td>Jiangxi</td><td>Province</td><td>赣</td><td>Nanchang</td><td>Central</td><td>11</td><td>100</td><td>4,519</td></tr>
-    <tr><td><code>370000</code></td><td>Shandong</td><td>Province</td><td>鲁</td><td>Jinan</td><td>Eastern</td><td>16</td><td>136</td><td>10,153</td></tr>
-    <tr><td><code>410000</code></td><td>Henan</td><td>Province</td><td>豫</td><td>Zhengzhou</td><td>Central</td><td>17</td><td>157</td><td>9,937</td></tr>
-    <tr><td><code>420000</code></td><td>Hubei</td><td>Province</td><td>鄂</td><td>Wuhan</td><td>Central</td><td>13</td><td>103</td><td>5,775</td></tr>
-    <tr><td><code>430000</code></td><td>Hunan</td><td>Province</td><td>湘</td><td>Changsha</td><td>Central</td><td>14</td><td>122</td><td>6,644</td></tr>
-    <tr><td><code>440000</code></td><td>Guangdong</td><td>Province</td><td>粤</td><td>Guangzhou</td><td>Eastern</td><td>21</td><td>122</td><td>12,601</td></tr>
-    <tr><td><code>450000</code></td><td>Guangxi</td><td>Autonomous region</td><td>桂</td><td>Nanning</td><td>Western</td><td>14</td><td>111</td><td>5,013</td></tr>
-    <tr><td><code>460000</code></td><td>Hainan</td><td>Province</td><td>琼</td><td>Haikou</td><td>Eastern</td><td>4</td><td>25</td><td>1,008</td></tr>
-    <tr><td><code>500000</code></td><td>Chongqing</td><td>Municipality</td><td>渝</td><td>Chongqing</td><td>Western</td><td>—</td><td>37</td><td>3,205</td></tr>
-    <tr><td><code>510000</code></td><td>Sichuan</td><td>Province</td><td>川 / 蜀</td><td>Chengdu</td><td>Western</td><td>21</td><td>183</td><td>8,367</td></tr>
-    <tr><td><code>520000</code></td><td>Guizhou</td><td>Province</td><td>黔 / 贵</td><td>Guiyang</td><td>Western</td><td>9</td><td>88</td><td>3,856</td></tr>
-    <tr><td><code>530000</code></td><td>Yunnan</td><td>Province</td><td>滇 / 云</td><td>Kunming</td><td>Western</td><td>16</td><td>129</td><td>4,721</td></tr>
-    <tr><td><code>540000</code></td><td>Tibet</td><td>Autonomous region</td><td>藏</td><td>Lhasa</td><td>Western</td><td>7</td><td>74</td><td>365</td></tr>
-    <tr><td><code>610000</code></td><td>Shaanxi</td><td>Province</td><td>陕 / 秦</td><td>Xi'an</td><td>Western</td><td>10</td><td>107</td><td>3,953</td></tr>
-    <tr><td><code>620000</code></td><td>Gansu</td><td>Province</td><td>甘 / 陇</td><td>Lanzhou</td><td>Western</td><td>14</td><td>86</td><td>2,502</td></tr>
-    <tr><td><code>630000</code></td><td>Qinghai</td><td>Province</td><td>青</td><td>Xining</td><td>Western</td><td>8</td><td>44</td><td>592</td></tr>
-    <tr><td><code>640000</code></td><td>Ningxia</td><td>Autonomous region</td><td>宁</td><td>Yinchuan</td><td>Western</td><td>5</td><td>22</td><td>720</td></tr>
-    <tr><td><code>650000</code></td><td>Xinjiang</td><td>Autonomous region</td><td>新</td><td>Urumqi</td><td>Western</td><td>14</td><td>112</td><td>2,585</td></tr>
-    <tr><td><code>710000</code></td><td>Taiwan</td><td>Province</td><td>台</td><td>Taipei</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td><code>810000</code></td><td>Hong Kong SAR</td><td>SAR</td><td>港</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td><code>820000</code></td><td>Macao SAR</td><td>SAR</td><td>澳</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-  </tbody>
-</table>
+<div data-lazy-table="0"></div>
 
 
 Notes:

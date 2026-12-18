@@ -259,6 +259,10 @@ try {
   // 有了它就不再需要 `/* /index.html 200` 这条 SPA 兜底规则
   //（那条规则会让任意不存在的地址都返回 200 + 首页内容，形成软 404 与重复内容）。
   try {
+    // 内容索引是异步按需加载的（见 src/lib/content.ts ensureContentIndex）：
+    // 正常路由循环里 preloadRoute() 已经把它载入，这里再显式调一次保证幂等兜底
+    // （routes 为空或 404 先于其它页面渲染时也不会拿到空索引）。
+    await preloadRoute('/__not-found__');
     const rendered = await render('/__not-found__');
     writeFileSync(
       join(DIST, '404.html'),

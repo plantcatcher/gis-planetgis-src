@@ -71,66 +71,7 @@ ZIP 的第一位大致按 USPS 的大区划分：0、1 在东北，2、3 在东�
 
 下表按 Census 九大分区排列。`号段` 列列出该州出现过的全部前三位号段（超出显示长度时省略），`代表 ZIP` 取州府所在城市的最小 ZIP。
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>州缩写</th><th>州名</th><th>地区</th><th>前三位号段</th><th>ZIP 数</th><th>城市数</th><th>代表 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>CT</code></td><td>康涅狄格州</td><td>新英格兰</td><td><code>060, 061, 062, 063, 064, 065, 066, 067, 068, 0…</code></td><td>436</td><td>270</td><td><code>06101</code></td></tr>
-    <tr><td><code>MA</code></td><td>马萨诸塞州</td><td>新英格兰</td><td><code>010, 011, 012, 013, 014, 015, 016, 017, 018, 0…</code></td><td>713</td><td>508</td><td><code>02101</code></td></tr>
-    <tr><td><code>ME</code></td><td>缅因州</td><td>新英格兰</td><td><code>039, 040, 041, 042, 043, 044, 045, 046, 047, 0…</code></td><td>505</td><td>478</td><td><code>04330</code></td></tr>
-    <tr><td><code>NH</code></td><td>新罕布什尔州</td><td>新英格兰</td><td><code>030, 031, 032, 033, 034, 035, 036, 037, 038</code></td><td>281</td><td>251</td><td><code>03301</code></td></tr>
-    <tr><td><code>RI</code></td><td>罗得岛州</td><td>新英格兰</td><td><code>028, 029</code></td><td>91</td><td>70</td><td><code>02901</code></td></tr>
-    <tr><td><code>VT</code></td><td>佛蒙特州</td><td>新英格兰</td><td><code>050, 051, 052, 053, 054, 056, 057, 058, 059</code></td><td>308</td><td>287</td><td><code>05601</code></td></tr>
-    <tr><td><code>NJ</code></td><td>新泽西州</td><td>中大西洋</td><td><code>070, 071, 072, 073, 074, 075, 076, 077, 078, 0…</code></td><td>737</td><td>579</td><td><code>08601</code></td></tr>
-    <tr><td><code>NY</code></td><td>纽约州</td><td>中大西洋</td><td><code>005, 063, 100, 101, 102, 103, 104, 105, 106, 1…</code></td><td>2233</td><td>1618</td><td><code>12201</code></td></tr>
-    <tr><td><code>PA</code></td><td>宾夕法尼亚州</td><td>中大西洋</td><td><code>150, 151, 152, 153, 154, 155, 156, 157, 158, 1…</code></td><td>2226</td><td>1822</td><td><code>17101</code></td></tr>
-    <tr><td><code>IL</code></td><td>伊利诺伊州</td><td>东中北</td><td><code>600, 601, 602, 603, 604, 605, 606, 607, 608, 6…</code></td><td>1596</td><td>1300</td><td><code>62701</code></td></tr>
-    <tr><td><code>IN</code></td><td>印第安纳州</td><td>东中北</td><td><code>460, 461, 462, 463, 464, 465, 466, 467, 468, 4…</code></td><td>991</td><td>743</td><td><code>46201</code></td></tr>
-    <tr><td><code>MI</code></td><td>密歇根州</td><td>东中北</td><td><code>480, 481, 482, 483, 484, 485, 486, 487, 488, 4…</code></td><td>1167</td><td>887</td><td><code>48901</code></td></tr>
-    <tr><td><code>OH</code></td><td>俄亥俄州</td><td>东中北</td><td><code>430, 431, 432, 433, 434, 435, 436, 437, 438, 4…</code></td><td>1472</td><td>1072</td><td><code>43001</code></td></tr>
-    <tr><td><code>WI</code></td><td>威斯康星州</td><td>东中北</td><td><code>530, 531, 532, 534, 535, 537, 538, 539, 540, 5…</code></td><td>913</td><td>760</td><td><code>53701</code></td></tr>
-    <tr><td><code>IA</code></td><td>艾奥瓦州</td><td>西中北</td><td><code>500, 501, 502, 503, 504, 505, 506, 507, 508, 5…</code></td><td>1071</td><td>944</td><td><code>50301</code></td></tr>
-    <tr><td><code>KS</code></td><td>堪萨斯州</td><td>西中北</td><td><code>660, 661, 662, 664, 665, 666, 667, 668, 669, 6…</code></td><td>772</td><td>632</td><td><code>66601</code></td></tr>
-    <tr><td><code>MN</code></td><td>明尼苏达州</td><td>西中北</td><td><code>550, 551, 553, 554, 555, 556, 557, 558, 559, 5…</code></td><td>1036</td><td>813</td><td><code>55001</code></td></tr>
-    <tr><td><code>MO</code></td><td>密苏里州</td><td>西中北</td><td><code>630, 631, 633, 634, 635, 636, 637, 638, 639, 6…</code></td><td>1192</td><td>960</td><td><code>65101</code></td></tr>
-    <tr><td><code>ND</code></td><td>北达科他州</td><td>西中北</td><td><code>580, 581, 582, 583, 584, 585, 586, 587, 588</code></td><td>418</td><td>383</td><td><code>58501</code></td></tr>
-    <tr><td><code>NE</code></td><td>内布拉斯加州</td><td>西中北</td><td><code>680, 681, 683, 684, 685, 686, 687, 688, 689, 6…</code></td><td>628</td><td>536</td><td><code>68501</code></td></tr>
-    <tr><td><code>SD</code></td><td>南达科他州</td><td>西中北</td><td><code>570, 571, 572, 573, 574, 575, 576, 577</code></td><td>416</td><td>386</td><td><code>57501</code></td></tr>
-    <tr><td><code>DC</code></td><td>哥伦比亚特区</td><td>南大西洋</td><td><code>200, 202, 203, 204, 205</code></td><td>278</td><td>2</td><td><code>20001</code></td></tr>
-    <tr><td><code>DE</code></td><td>特拉华州</td><td>南大西洋</td><td><code>197, 198, 199</code></td><td>98</td><td>57</td><td><code>19901</code></td></tr>
-    <tr><td><code>FL</code></td><td>佛罗里达州</td><td>南大西洋</td><td><code>320, 321, 322, 323, 324, 325, 326, 327, 328, 3…</code></td><td>1470</td><td>517</td><td><code>32301</code></td></tr>
-    <tr><td><code>GA</code></td><td>佐治亚州</td><td>南大西洋</td><td><code>300, 301, 302, 303, 304, 305, 306, 307, 308, 3…</code></td><td>967</td><td>629</td><td><code>30301</code></td></tr>
-    <tr><td><code>MD</code></td><td>马里兰州</td><td>南大西洋</td><td><code>206, 207, 208, 209, 210, 211, 212, 214, 215, 2…</code></td><td>619</td><td>435</td><td><code>20701</code></td></tr>
-    <tr><td><code>NC</code></td><td>北卡罗来纳州</td><td>南大西洋</td><td><code>270, 271, 272, 273, 274, 275, 276, 277, 278, 2…</code></td><td>1087</td><td>764</td><td><code>27601</code></td></tr>
-    <tr><td><code>SC</code></td><td>南卡罗来纳州</td><td>南大西洋</td><td><code>290, 291, 292, 293, 294, 295, 296, 297, 298, 2…</code></td><td>538</td><td>377</td><td><code>29201</code></td></tr>
-    <tr><td><code>VA</code></td><td>弗吉尼亚州</td><td>南大西洋</td><td><code>201, 220, 221, 222, 223, 224, 225, 226, 227, 2…</code></td><td>1257</td><td>851</td><td><code>23218</code></td></tr>
-    <tr><td><code>WV</code></td><td>西弗吉尼亚州</td><td>南大西洋</td><td><code>247, 248, 249, 250, 251, 252, 253, 254, 255, 2…</code></td><td>930</td><td>826</td><td><code>25301</code></td></tr>
-    <tr><td><code>AL</code></td><td>亚拉巴马州</td><td>东中南</td><td><code>350, 351, 352, 354, 355, 356, 357, 358, 359, 3…</code></td><td>847</td><td>587</td><td><code>36101</code></td></tr>
-    <tr><td><code>KY</code></td><td>肯塔基州</td><td>东中南</td><td><code>400, 401, 402, 403, 404, 405, 406, 407, 408, 4…</code></td><td>1016</td><td>843</td><td><code>40601</code></td></tr>
-    <tr><td><code>MS</code></td><td>密西西比州</td><td>东中南</td><td><code>386, 387, 388, 389, 390, 391, 392, 393, 394, 3…</code></td><td>538</td><td>444</td><td><code>39201</code></td></tr>
-    <tr><td><code>TN</code></td><td>田纳西州</td><td>东中南</td><td><code>370, 371, 372, 373, 374, 375, 376, 377, 378, 3…</code></td><td>805</td><td>554</td><td><code>37201</code></td></tr>
-    <tr><td><code>AR</code></td><td>阿肯色州</td><td>西中南</td><td><code>716, 717, 718, 719, 720, 721, 722, 723, 724, 7…</code></td><td>720</td><td>617</td><td><code>72001</code></td></tr>
-    <tr><td><code>LA</code></td><td>路易斯安那州</td><td>西中南</td><td><code>700, 701, 703, 704, 705, 706, 707, 708, 710, 7…</code></td><td>731</td><td>491</td><td><code>70801</code></td></tr>
-    <tr><td><code>OK</code></td><td>俄克拉何马州</td><td>西中南</td><td><code>730, 731, 734, 735, 736, 737, 738, 739, 740, 7…</code></td><td>778</td><td>588</td><td><code>73101</code></td></tr>
-    <tr><td><code>TX</code></td><td>得克萨斯州</td><td>西中南</td><td><code>733, 750, 751, 752, 753, 754, 755, 756, 757, 7…</code></td><td>2682</td><td>1481</td><td><code>73301</code></td></tr>
-    <tr><td><code>AZ</code></td><td>亚利桑那州</td><td>山地</td><td><code>850, 852, 853, 855, 856, 857, 859, 860, 863, 8…</code></td><td>515</td><td>265</td><td><code>85001</code></td></tr>
-    <tr><td><code>CO</code></td><td>科罗拉多州</td><td>山地</td><td><code>800, 801, 802, 803, 804, 805, 806, 807, 808, 8…</code></td><td>662</td><td>403</td><td><code>80201</code></td></tr>
-    <tr><td><code>ID</code></td><td>爱达荷州</td><td>山地</td><td><code>832, 833, 834, 835, 836, 837, 838</code></td><td>332</td><td>270</td><td><code>83701</code></td></tr>
-    <tr><td><code>MT</code></td><td>蒙大拿州</td><td>山地</td><td><code>590, 591, 592, 593, 594, 595, 596, 597, 598, 5…</code></td><td>411</td><td>365</td><td><code>59601</code></td></tr>
-    <tr><td><code>NM</code></td><td>新墨西哥州</td><td>山地</td><td><code>870, 871, 872, 873, 874, 875, 877, 878, 879, 8…</code></td><td>427</td><td>349</td><td><code>87501</code></td></tr>
-    <tr><td><code>NV</code></td><td>内华达州</td><td>山地</td><td><code>889, 890, 891, 893, 894, 895, 897, 898</code></td><td>227</td><td>98</td><td><code>89701</code></td></tr>
-    <tr><td><code>UT</code></td><td>犹他州</td><td>山地</td><td><code>840, 841, 842, 843, 844, 845, 846, 847</code></td><td>352</td><td>251</td><td><code>84101</code></td></tr>
-    <tr><td><code>WY</code></td><td>怀俄明州</td><td>山地</td><td><code>820, 821, 822, 823, 824, 825, 826, 827, 828, 8…</code></td><td>197</td><td>178</td><td><code>82001</code></td></tr>
-    <tr><td><code>AK</code></td><td>阿拉斯加州</td><td>太平洋</td><td><code>995, 996, 997, 998, 999</code></td><td>269</td><td>229</td><td><code>99801</code></td></tr>
-    <tr><td><code>CA</code></td><td>加利福尼亚州</td><td>太平洋</td><td><code>900, 901, 902, 903, 904, 905, 906, 907, 908, 9…</code></td><td>2678</td><td>1236</td><td><code>94203</code></td></tr>
-    <tr><td><code>HI</code></td><td>夏威夷州</td><td>太平洋</td><td><code>967, 968</code></td><td>143</td><td>94</td><td><code>96801</code></td></tr>
-    <tr><td><code>OR</code></td><td>俄勒冈州</td><td>太平洋</td><td><code>970, 971, 972, 973, 974, 975, 976, 977, 978, 9…</code></td><td>485</td><td>383</td><td><code>97301</code></td></tr>
-    <tr><td><code>WA</code></td><td>华盛顿州</td><td>太平洋</td><td><code>980, 981, 982, 983, 984, 985, 986, 988, 989, 9…</code></td><td>716</td><td>494</td><td><code>98501</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 四、美国、中国、日本邮编对照
 
@@ -321,126 +262,11 @@ ZIP 的第一位大致按 USPS 的大区划分：0、1 在东北，2、3 在东�
 
 ### 纽约州（NY）· 2233 个 ZIP · 52 个号段
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>前三位号段</th><th>ZIP 数</th><th>主要城市</th><th>示例 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>005xx</code></td><td>2</td><td>Holtsville</td><td><code>00501</code></td></tr>
-    <tr><td><code>063xx</code></td><td>1</td><td>Fishers Island</td><td><code>06390</code></td></tr>
-    <tr><td><code>100xx</code></td><td>62</td><td>New York</td><td><code>10001</code></td></tr>
-    <tr><td><code>101xx</code></td><td>69</td><td>New York</td><td><code>10101</code></td></tr>
-    <tr><td><code>102xx</code></td><td>31</td><td>New York</td><td><code>10203</code></td></tr>
-    <tr><td><code>103xx</code></td><td>14</td><td>Staten Island</td><td><code>10301</code></td></tr>
-    <tr><td><code>104xx</code></td><td>26</td><td>Bronx</td><td><code>10451</code></td></tr>
-    <tr><td><code>105xx</code></td><td>73</td><td>Mount Vernon、Pleasantville、Croton On Hudson</td><td><code>10501</code></td></tr>
-    <tr><td><code>106xx</code></td><td>12</td><td>White Plains、West Harrison</td><td><code>10601</code></td></tr>
-    <tr><td><code>107xx</code></td><td>10</td><td>Yonkers、Hastings On Hudson、Tuckahoe</td><td><code>10701</code></td></tr>
-    <tr><td><code>108xx</code></td><td>5</td><td>New Rochelle、Pelham</td><td><code>10801</code></td></tr>
-    <tr><td><code>109xx</code></td><td>66</td><td>Middletown、West Nyack、West Point</td><td><code>10901</code></td></tr>
-    <tr><td><code>110xx</code></td><td>28</td><td>Great Neck、New Hyde Park、Port Washington</td><td><code>11001</code></td></tr>
-    <tr><td><code>111xx</code></td><td>8</td><td>Astoria、Long Island City、Sunnyside</td><td><code>11101</code></td></tr>
-    <tr><td><code>112xx</code></td><td>52</td><td>Brooklyn</td><td><code>11201</code></td></tr>
-    <tr><td><code>113xx</code></td><td>32</td><td>Flushing、Bayside、Little Neck</td><td><code>11351</code></td></tr>
-    <tr><td><code>114xx</code></td><td>31</td><td>Jamaica、Queens Village、Ozone Park</td><td><code>11405</code></td></tr>
-    <tr><td><code>115xx</code></td><td>56</td><td>Garden City、Westbury、Uniondale</td><td><code>11501</code></td></tr>
-    <tr><td><code>116xx</code></td><td>7</td><td>Far Rockaway、Arverne、Rockaway Park</td><td><code>11690</code></td></tr>
-    <tr><td><code>117xx</code></td><td>87</td><td>Farmingdale、Amityville、West Babylon</td><td><code>11701</code></td></tr>
-    <tr><td><code>118xx</code></td><td>10</td><td>Hicksville、Plainview、Old Bethpage</td><td><code>11801</code></td></tr>
-    <tr><td><code>119xx</code></td><td>45</td><td>Southampton、Riverhead、Amagansett</td><td><code>11901</code></td></tr>
-    <tr><td><code>120xx</code></td><td>71</td><td>Alcove、Alplaus、Altamont</td><td><code>12007</code></td></tr>
-    <tr><td><code>121xx</code></td><td>75</td><td>Troy、Latham、Stephentown</td><td><code>12106</code></td></tr>
-    <tr><td><code>122xx</code></td><td>51</td><td>Albany</td><td><code>12201</code></td></tr>
-    <tr><td><code>123xx</code></td><td>11</td><td>Schenectady</td><td><code>12301</code></td></tr>
-    <tr><td><code>124xx</code></td><td>83</td><td>Kingston、Accord、Acra</td><td><code>12401</code></td></tr>
-    <tr><td><code>125xx</code></td><td>75</td><td>Newburgh、Amenia、Ancram</td><td><code>12501</code></td></tr>
-    <tr><td><code>126xx</code></td><td>4</td><td>Poughkeepsie</td><td><code>12601</code></td></tr>
-    <tr><td><code>127xx</code></td><td>62</td><td>Monticello、Barryville、Bethel</td><td><code>12701</code></td></tr>
-    <tr><td><code>128xx</code></td><td>67</td><td>Newcomb、Glens Falls、South Glens Falls</td><td><code>12801</code></td></tr>
-    <tr><td><code>129xx</code></td><td>74</td><td>Keeseville、Plattsburgh、Lyon Mountain</td><td><code>12901</code></td></tr>
-    <tr><td><code>130xx</code></td><td>56</td><td>Auburn、Liverpool、Apulia Station</td><td><code>13020</code></td></tr>
-    <tr><td><code>131xx</code></td><td>55</td><td>Mc Graw、Mc Lean、Mallory</td><td><code>13101</code></td></tr>
-    <tr><td><code>132xx</code></td><td>29</td><td>Syracuse</td><td><code>13201</code></td></tr>
-    <tr><td><code>133xx</code></td><td>55</td><td>Alder Creek、Altmar、Ava</td><td><code>13301</code></td></tr>
-    <tr><td><code>134xx</code></td><td>68</td><td>Rome、Mc Connellsville、Madison</td><td><code>13401</code></td></tr>
-    <tr><td><code>135xx</code></td><td>6</td><td>Utica</td><td><code>13501</code></td></tr>
-    <tr><td><code>136xx</code></td><td>89</td><td>Watertown、Potsdam、Fort Drum</td><td><code>13601</code></td></tr>
-    <tr><td><code>137xx</code></td><td>47</td><td>Endicott、Afton、Andes</td><td><code>13730</code></td></tr>
-    <tr><td><code>138xx</code></td><td>46</td><td>Vestal、Mc Donough、Maine</td><td><code>13801</code></td></tr>
-    <tr><td><code>139xx</code></td><td>5</td><td>Binghamton</td><td><code>13901</code></td></tr>
-    <tr><td><code>140xx</code></td><td>66</td><td>Batavia、Lockport、Akron</td><td><code>14001</code></td></tr>
-    <tr><td><code>141xx</code></td><td>41</td><td>Tonawanda、Machias、Marilla</td><td><code>14101</code></td></tr>
-    <tr><td><code>142xx</code></td><td>44</td><td>Buffalo</td><td><code>14201</code></td></tr>
-    <tr><td><code>143xx</code></td><td>5</td><td>Niagara Falls</td><td><code>14301</code></td></tr>
-    <tr><td><code>144xx</code></td><td>53</td><td>Adams Basin、Albion、Alton</td><td><code>14410</code></td></tr>
-    <tr><td><code>145xx</code></td><td>63</td><td>Macedon、Manchester、Marion</td><td><code>14502</code></td></tr>
-    <tr><td><code>146xx</code></td><td>46</td><td>Rochester</td><td><code>14601</code></td></tr>
-    <tr><td><code>147xx</code></td><td>71</td><td>Jamestown、Allegany、Allentown</td><td><code>14701</code></td></tr>
-    <tr><td><code>148xx</code></td><td>82</td><td>Ithaca、Corning、Horseheads</td><td><code>14801</code></td></tr>
-    <tr><td><code>149xx</code></td><td>6</td><td>Elmira</td><td><code>14901</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="1"></div>
 
 ### 宾夕法尼亚州（PA）· 2226 个 ZIP · 47 个号段
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>前三位号段</th><th>ZIP 数</th><th>主要城市</th><th>示例 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>150xx</code></td><td>77</td><td>Warrendale、New Kensington、Aliquippa</td><td><code>15001</code></td></tr>
-    <tr><td><code>151xx</code></td><td>32</td><td>Mc Keesport、West Mifflin、Sewickley</td><td><code>15101</code></td></tr>
-    <tr><td><code>152xx</code></td><td>77</td><td>Pittsburgh</td><td><code>15201</code></td></tr>
-    <tr><td><code>153xx</code></td><td>58</td><td>Washington、Aleppo、Amity</td><td><code>15301</code></td></tr>
-    <tr><td><code>154xx</code></td><td>73</td><td>Uniontown、Adah、Addison</td><td><code>15401</code></td></tr>
-    <tr><td><code>155xx</code></td><td>40</td><td>Somerset、Hidden Valley、Acosta</td><td><code>15501</code></td></tr>
-    <tr><td><code>156xx</code></td><td>78</td><td>Greensburg、Acme、Adamsburg</td><td><code>15601</code></td></tr>
-    <tr><td><code>157xx</code></td><td>66</td><td>Indiana、Alverda、Anita</td><td><code>15701</code></td></tr>
-    <tr><td><code>158xx</code></td><td>31</td><td>Du Bois、Benezett、Brandy Camp</td><td><code>15801</code></td></tr>
-    <tr><td><code>159xx</code></td><td>46</td><td>Johnstown、Armagh、Beaverdale</td><td><code>15901</code></td></tr>
-    <tr><td><code>160xx</code></td><td>42</td><td>Boyers、Butler、Branchton</td><td><code>16001</code></td></tr>
-    <tr><td><code>161xx</code></td><td>45</td><td>New Castle、New Wilmington、Adamsville</td><td><code>16101</code></td></tr>
-    <tr><td><code>162xx</code></td><td>46</td><td>Kittanning、Adrian、Beyer</td><td><code>16201</code></td></tr>
-    <tr><td><code>163xx</code></td><td>49</td><td>Warren、Meadville、Oil City</td><td><code>16301</code></td></tr>
-    <tr><td><code>164xx</code></td><td>35</td><td>Albion、Edinboro、Bear Lake</td><td><code>16401</code></td></tr>
-    <tr><td><code>165xx</code></td><td>30</td><td>Erie</td><td><code>16501</code></td></tr>
-    <tr><td><code>166xx</code></td><td>75</td><td>Altoona、Cresson、Houtzdale</td><td><code>16601</code></td></tr>
-    <tr><td><code>167xx</code></td><td>24</td><td>Bradford、Austin、Crosby</td><td><code>16701</code></td></tr>
-    <tr><td><code>168xx</code></td><td>59</td><td>State College、University Park、Aaronsburg</td><td><code>16801</code></td></tr>
-    <tr><td><code>169xx</code></td><td>34</td><td>Genesee、Wellsboro、Alba</td><td><code>16901</code></td></tr>
-    <tr><td><code>170xx</code></td><td>94</td><td>Camp Hill、Lebanon、Mechanicsburg</td><td><code>17001</code></td></tr>
-    <tr><td><code>171xx</code></td><td>26</td><td>Harrisburg</td><td><code>17101</code></td></tr>
-    <tr><td><code>172xx</code></td><td>52</td><td>Chambersburg、Amberson、Artemas</td><td><code>17201</code></td></tr>
-    <tr><td><code>173xx</code></td><td>58</td><td>Hanover、Gettysburg、Abbottstown</td><td><code>17301</code></td></tr>
-    <tr><td><code>174xx</code></td><td>8</td><td>York</td><td><code>17401</code></td></tr>
-    <tr><td><code>175xx</code></td><td>61</td><td>Ronks、Akron、Bainbridge</td><td><code>17501</code></td></tr>
-    <tr><td><code>176xx</code></td><td>9</td><td>Lancaster</td><td><code>17601</code></td></tr>
-    <tr><td><code>177xx</code></td><td>50</td><td>Williamsport、Jersey Shore、Antes Fort</td><td><code>17701</code></td></tr>
-    <tr><td><code>178xx</code></td><td>63</td><td>Beaver Springs、Danville、Sunbury</td><td><code>17801</code></td></tr>
-    <tr><td><code>179xx</code></td><td>49</td><td>Frackville、Pottsville、Aristes</td><td><code>17901</code></td></tr>
-    <tr><td><code>180xx</code></td><td>70</td><td>Bethlehem、Easton、Lehigh Valley</td><td><code>18001</code></td></tr>
-    <tr><td><code>181xx</code></td><td>9</td><td>Allentown</td><td><code>18101</code></td></tr>
-    <tr><td><code>182xx</code></td><td>39</td><td>Hazleton、Albrightsville、Andreas</td><td><code>18201</code></td></tr>
-    <tr><td><code>183xx</code></td><td>40</td><td>East Stroudsburg、Analomink、Bartonsville</td><td><code>18301</code></td></tr>
-    <tr><td><code>184xx</code></td><td>58</td><td>Olyphant、Aldenville、Archbald</td><td><code>18401</code></td></tr>
-    <tr><td><code>185xx</code></td><td>18</td><td>Scranton、Moosic、Taylor</td><td><code>18501</code></td></tr>
-    <tr><td><code>186xx</code></td><td>41</td><td>Pittston、Dallas、Beach Haven</td><td><code>18601</code></td></tr>
-    <tr><td><code>187xx</code></td><td>22</td><td>Wilkes Barre、Kingston、Mountain Top</td><td><code>18701</code></td></tr>
-    <tr><td><code>188xx</code></td><td>38</td><td>Montrose、Athens、Brackney</td><td><code>18801</code></td></tr>
-    <tr><td><code>189xx</code></td><td>60</td><td>Warminster、Doylestown、Bedminster</td><td><code>18901</code></td></tr>
-    <tr><td><code>190xx</code></td><td>85</td><td>Levittown、Philadelphia、Wayne</td><td><code>19001</code></td></tr>
-    <tr><td><code>191xx</code></td><td>78</td><td>Philadelphia</td><td><code>19101</code></td></tr>
-    <tr><td><code>192xx</code></td><td>2</td><td>Philadelphia</td><td><code>19244</code></td></tr>
-    <tr><td><code>193xx</code></td><td>54</td><td>West Chester、Concordville、Southeastern</td><td><code>19301</code></td></tr>
-    <tr><td><code>194xx</code></td><td>66</td><td>Valley Forge、Norristown、King Of Prussia</td><td><code>19401</code></td></tr>
-    <tr><td><code>195xx</code></td><td>46</td><td>Adamstown、Bally、Barto</td><td><code>19501</code></td></tr>
-    <tr><td><code>196xx</code></td><td>13</td><td>Reading</td><td><code>19601</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="2"></div>
 
 ### 伊利诺伊州（IL）· 1596 个 ZIP · 29 个号段
 
@@ -1282,66 +1108,7 @@ ZIP 的第一位大致按 USPS 的大区划分：0、1 在东北，2、3 在东�
 
 ### 得克萨斯州（TX）· 2682 个 ZIP · 51 个号段
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>前三位号段</th><th>ZIP 数</th><th>主要城市</th><th>示例 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>733xx</code></td><td>2</td><td>Austin</td><td><code>73301</code></td></tr>
-    <tr><td><code>750xx</code></td><td>81</td><td>Irving、Plano、Garland</td><td><code>75001</code></td></tr>
-    <tr><td><code>751xx</code></td><td>61</td><td>Mesquite、Corsicana、Duncanville</td><td><code>75101</code></td></tr>
-    <tr><td><code>752xx</code></td><td>71</td><td>Dallas</td><td><code>75201</code></td></tr>
-    <tr><td><code>753xx</code></td><td>48</td><td>Dallas</td><td><code>75301</code></td></tr>
-    <tr><td><code>754xx</code></td><td>84</td><td>Greenville、Paris、Commerce</td><td><code>75401</code></td></tr>
-    <tr><td><code>755xx</code></td><td>28</td><td>Texarkana、Annona、Atlanta</td><td><code>75501</code></td></tr>
-    <tr><td><code>756xx</code></td><td>57</td><td>Longview、Henderson、Marshall</td><td><code>75601</code></td></tr>
-    <tr><td><code>757xx</code></td><td>46</td><td>Tyler、Athens、Arp</td><td><code>75701</code></td></tr>
-    <tr><td><code>758xx</code></td><td>33</td><td>Palestine、Tennessee Colony、Buffalo</td><td><code>75801</code></td></tr>
-    <tr><td><code>759xx</code></td><td>51</td><td>Lufkin、Nacogdoches、Woodville</td><td><code>75901</code></td></tr>
-    <tr><td><code>760xx</code></td><td>71</td><td>Arlington、Weatherford、Bedford</td><td><code>76001</code></td></tr>
-    <tr><td><code>761xx</code></td><td>59</td><td>Fort Worth、North Richland Hills、Haltom City</td><td><code>76101</code></td></tr>
-    <tr><td><code>762xx</code></td><td>47</td><td>Denton、Gainesville、Keller</td><td><code>76201</code></td></tr>
-    <tr><td><code>763xx</code></td><td>32</td><td>Wichita Falls、Vernon、Sheppard Afb</td><td><code>76301</code></td></tr>
-    <tr><td><code>764xx</code></td><td>53</td><td>Stephenville、Breckenridge、Bridgeport</td><td><code>76401</code></td></tr>
-    <tr><td><code>765xx</code></td><td>60</td><td>Killeen、Temple、Gatesville</td><td><code>76501</code></td></tr>
-    <tr><td><code>766xx</code></td><td>60</td><td>Abbott、Aquilla、Avalon</td><td><code>76621</code></td></tr>
-    <tr><td><code>767xx</code></td><td>18</td><td>Waco、Woodway</td><td><code>76701</code></td></tr>
-    <tr><td><code>768xx</code></td><td>54</td><td>Brownwood、Early、Art</td><td><code>76801</code></td></tr>
-    <tr><td><code>769xx</code></td><td>27</td><td>San Angelo、Goodfellow Afb、Barnhart</td><td><code>76901</code></td></tr>
-    <tr><td><code>770xx</code></td><td>99</td><td>Houston</td><td><code>77001</code></td></tr>
-    <tr><td><code>772xx</code></td><td>82</td><td>Houston</td><td><code>77201</code></td></tr>
-    <tr><td><code>773xx</code></td><td>73</td><td>Spring、Conroe、Huntsville</td><td><code>77301</code></td></tr>
-    <tr><td><code>774xx</code></td><td>82</td><td>Katy、Sugar Land、Cypress</td><td><code>77401</code></td></tr>
-    <tr><td><code>775xx</code></td><td>70</td><td>Pasadena、Galveston、Baytown</td><td><code>77501</code></td></tr>
-    <tr><td><code>776xx</code></td><td>36</td><td>Port Arthur、Orange、Vidor</td><td><code>77611</code></td></tr>
-    <tr><td><code>777xx</code></td><td>14</td><td>Beaumont、Voth</td><td><code>77701</code></td></tr>
-    <tr><td><code>778xx</code></td><td>49</td><td>Bryan、College Station、Brenham</td><td><code>77801</code></td></tr>
-    <tr><td><code>779xx</code></td><td>40</td><td>Victoria、Austwell、Bloomington</td><td><code>77901</code></td></tr>
-    <tr><td><code>780xx</code></td><td>61</td><td>Laredo、Boerne、Kerrville</td><td><code>78001</code></td></tr>
-    <tr><td><code>781xx</code></td><td>46</td><td>New Braunfels、Beeville、Universal City</td><td><code>78101</code></td></tr>
-    <tr><td><code>782xx</code></td><td>89</td><td>San Antonio</td><td><code>78201</code></td></tr>
-    <tr><td><code>783xx</code></td><td>49</td><td>Alice、Aransas Pass、Kingsville</td><td><code>78330</code></td></tr>
-    <tr><td><code>784xx</code></td><td>39</td><td>Corpus Christi</td><td><code>78401</code></td></tr>
-    <tr><td><code>785xx</code></td><td>65</td><td>Mcallen、Brownsville、Harlingen</td><td><code>78501</code></td></tr>
-    <tr><td><code>786xx</code></td><td>75</td><td>Round Rock、Georgetown、Leander</td><td><code>78602</code></td></tr>
-    <tr><td><code>787xx</code></td><td>78</td><td>Austin</td><td><code>78701</code></td></tr>
-    <tr><td><code>788xx</code></td><td>36</td><td>Del Rio、Uvalde、Eagle Pass</td><td><code>78801</code></td></tr>
-    <tr><td><code>789xx</code></td><td>28</td><td>Round Top、Bleiblerville、Carmine</td><td><code>78931</code></td></tr>
-    <tr><td><code>790xx</code></td><td>74</td><td>Borger、Canyon、Pampa</td><td><code>79001</code></td></tr>
-    <tr><td><code>791xx</code></td><td>41</td><td>Amarillo</td><td><code>79101</code></td></tr>
-    <tr><td><code>792xx</code></td><td>36</td><td>Childress、Afton、Aiken</td><td><code>79201</code></td></tr>
-    <tr><td><code>793xx</code></td><td>49</td><td>Levelland、Abernathy、Amherst</td><td><code>79311</code></td></tr>
-    <tr><td><code>794xx</code></td><td>27</td><td>Lubbock</td><td><code>79401</code></td></tr>
-    <tr><td><code>795xx</code></td><td>49</td><td>Rule、Snyder、Anson</td><td><code>79501</code></td></tr>
-    <tr><td><code>796xx</code></td><td>11</td><td>Abilene、Dyess Afb</td><td><code>79601</code></td></tr>
-    <tr><td><code>797xx</code></td><td>61</td><td>Midland、Odessa、Big Spring</td><td><code>79701</code></td></tr>
-    <tr><td><code>798xx</code></td><td>23</td><td>Alpine、Anthony、Big Bend National Park</td><td><code>79821</code></td></tr>
-    <tr><td><code>799xx</code></td><td>80</td><td>El Paso</td><td><code>79901</code></td></tr>
-    <tr><td><code>885xx</code></td><td>77</td><td>El Paso</td><td><code>88510</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="3"></div>
 
 ### 亚利桑那州（AZ）· 515 个 ZIP · 11 个号段
 
@@ -1545,75 +1312,7 @@ ZIP 的第一位大致按 USPS 的大区划分：0、1 在东北，2、3 在东�
 
 ### 加利福尼亚州（CA）· 2678 个 ZIP · 60 个号段
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>前三位号段</th><th>ZIP 数</th><th>主要城市</th><th>示例 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>900xx</code></td><td>95</td><td>Los Angeles、West Hollywood</td><td><code>90001</code></td></tr>
-    <tr><td><code>901xx</code></td><td>5</td><td>Los Angeles</td><td><code>90101</code></td></tr>
-    <tr><td><code>902xx</code></td><td>50</td><td>Beverly Hills、Compton、Culver City</td><td><code>90201</code></td></tr>
-    <tr><td><code>903xx</code></td><td>15</td><td>Inglewood</td><td><code>90301</code></td></tr>
-    <tr><td><code>904xx</code></td><td>11</td><td>Santa Monica</td><td><code>90401</code></td></tr>
-    <tr><td><code>905xx</code></td><td>10</td><td>Torrance</td><td><code>90501</code></td></tr>
-    <tr><td><code>906xx</code></td><td>35</td><td>Whittier、Buena Park、Norwalk</td><td><code>90601</code></td></tr>
-    <tr><td><code>907xx</code></td><td>30</td><td>Lakewood、San Pedro、Carson</td><td><code>90701</code></td></tr>
-    <tr><td><code>908xx</code></td><td>29</td><td>Long Beach</td><td><code>90801</code></td></tr>
-    <tr><td><code>910xx</code></td><td>26</td><td>Arcadia、Altadena、Duarte</td><td><code>91001</code></td></tr>
-    <tr><td><code>911xx</code></td><td>31</td><td>Pasadena、San Marino</td><td><code>91101</code></td></tr>
-    <tr><td><code>912xx</code></td><td>16</td><td>Glendale、La Crescenta</td><td><code>91201</code></td></tr>
-    <tr><td><code>913xx</code></td><td>74</td><td>Northridge、Santa Clarita、Woodland Hills</td><td><code>91301</code></td></tr>
-    <tr><td><code>914xx</code></td><td>23</td><td>Van Nuys、Sherman Oaks、Encino</td><td><code>91401</code></td></tr>
-    <tr><td><code>915xx</code></td><td>13</td><td>Burbank</td><td><code>91501</code></td></tr>
-    <tr><td><code>916xx</code></td><td>17</td><td>North Hollywood、Studio City、Valley Village</td><td><code>91601</code></td></tr>
-    <tr><td><code>917xx</code></td><td>68</td><td>Pomona、Rancho Cucamonga、Ontario</td><td><code>91701</code></td></tr>
-    <tr><td><code>918xx</code></td><td>7</td><td>Alhambra</td><td><code>91801</code></td></tr>
-    <tr><td><code>919xx</code></td><td>40</td><td>Chula Vista、La Mesa、Spring Valley</td><td><code>91901</code></td></tr>
-    <tr><td><code>920xx</code></td><td>62</td><td>Escondido、Oceanside、El Cajon</td><td><code>92003</code></td></tr>
-    <tr><td><code>921xx</code></td><td>85</td><td>San Diego、Coronado、San Ysidro</td><td><code>92101</code></td></tr>
-    <tr><td><code>922xx</code></td><td>58</td><td>Palm Desert、Palm Springs、Indio</td><td><code>92201</code></td></tr>
-    <tr><td><code>923xx</code></td><td>72</td><td>Fontana、Loma Linda、Redlands</td><td><code>92301</code></td></tr>
-    <tr><td><code>924xx</code></td><td>19</td><td>San Bernardino</td><td><code>92401</code></td></tr>
-    <tr><td><code>925xx</code></td><td>59</td><td>Riverside、Moreno Valley、Temecula</td><td><code>92501</code></td></tr>
-    <tr><td><code>926xx</code></td><td>61</td><td>Irvine、Huntington Beach、Newport Beach</td><td><code>92602</code></td></tr>
-    <tr><td><code>927xx</code></td><td>18</td><td>Santa Ana、Tustin、Fountain Valley</td><td><code>92701</code></td></tr>
-    <tr><td><code>928xx</code></td><td>61</td><td>Anaheim、Orange、Fullerton</td><td><code>92801</code></td></tr>
-    <tr><td><code>930xx</code></td><td>42</td><td>Ventura、Oxnard、Simi Valley</td><td><code>93001</code></td></tr>
-    <tr><td><code>931xx</code></td><td>21</td><td>Santa Barbara、Goleta</td><td><code>93101</code></td></tr>
-    <tr><td><code>932xx</code></td><td>71</td><td>Visalia、Delano、Frazier Park</td><td><code>93201</code></td></tr>
-    <tr><td><code>933xx</code></td><td>23</td><td>Bakersfield</td><td><code>93301</code></td></tr>
-    <tr><td><code>934xx</code></td><td>52</td><td>San Luis Obispo、Santa Maria、Lompoc</td><td><code>93401</code></td></tr>
-    <tr><td><code>935xx</code></td><td>54</td><td>Lancaster、Palmdale、Mojave</td><td><code>93501</code></td></tr>
-    <tr><td><code>936xx</code></td><td>63</td><td>Clovis、Madera、Ahwahnee</td><td><code>93601</code></td></tr>
-    <tr><td><code>937xx</code></td><td>55</td><td>Fresno</td><td><code>93701</code></td></tr>
-    <tr><td><code>938xx</code></td><td>2</td><td>Fresno</td><td><code>93844</code></td></tr>
-    <tr><td><code>939xx</code></td><td>30</td><td>Salinas、Monterey、Carmel</td><td><code>93901</code></td></tr>
-    <tr><td><code>940xx</code></td><td>58</td><td>Mountain View、Redwood City、Sunnyvale</td><td><code>94002</code></td></tr>
-    <tr><td><code>941xx</code></td><td>71</td><td>San Francisco</td><td><code>94101</code></td></tr>
-    <tr><td><code>942xx</code></td><td>62</td><td>Sacramento</td><td><code>94203</code></td></tr>
-    <tr><td><code>943xx</code></td><td>10</td><td>Palo Alto、Stanford</td><td><code>94301</code></td></tr>
-    <tr><td><code>944xx</code></td><td>10</td><td>San Mateo</td><td><code>94401</code></td></tr>
-    <tr><td><code>945xx</code></td><td>90</td><td>Concord、Hayward、Fremont</td><td><code>94501</code></td></tr>
-    <tr><td><code>946xx</code></td><td>33</td><td>Oakland、Emeryville、Piedmont</td><td><code>94601</code></td></tr>
-    <tr><td><code>947xx</code></td><td>12</td><td>Berkeley、Albany</td><td><code>94701</code></td></tr>
-    <tr><td><code>948xx</code></td><td>10</td><td>Richmond、El Sobrante、San Pablo</td><td><code>94801</code></td></tr>
-    <tr><td><code>949xx</code></td><td>55</td><td>Petaluma、San Rafael、Novato</td><td><code>94901</code></td></tr>
-    <tr><td><code>950xx</code></td><td>59</td><td>Santa Clara、Santa Cruz、Los Gatos</td><td><code>95001</code></td></tr>
-    <tr><td><code>951xx</code></td><td>63</td><td>San Jose、Mount Hamilton</td><td><code>95101</code></td></tr>
-    <tr><td><code>952xx</code></td><td>54</td><td>Stockton、Lodi、Acampo</td><td><code>95201</code></td></tr>
-    <tr><td><code>953xx</code></td><td>82</td><td>Modesto、Tracy、Merced</td><td><code>95301</code></td></tr>
-    <tr><td><code>954xx</code></td><td>77</td><td>Santa Rosa、Sebastopol、Albion</td><td><code>95401</code></td></tr>
-    <tr><td><code>955xx</code></td><td>51</td><td>Eureka、Arcata、Crescent City</td><td><code>95501</code></td></tr>
-    <tr><td><code>956xx</code></td><td>94</td><td>Auburn、Citrus Heights、Vacaville</td><td><code>95601</code></td></tr>
-    <tr><td><code>957xx</code></td><td>29</td><td>Rancho Cordova、Elk Grove、West Sacramento</td><td><code>95701</code></td></tr>
-    <tr><td><code>958xx</code></td><td>44</td><td>Sacramento、Antelope</td><td><code>95812</code></td></tr>
-    <tr><td><code>959xx</code></td><td>78</td><td>Chico、Yuba City、Grass Valley</td><td><code>95901</code></td></tr>
-    <tr><td><code>960xx</code></td><td>80</td><td>Redding、Shasta Lake、Adin</td><td><code>96001</code></td></tr>
-    <tr><td><code>961xx</code></td><td>53</td><td>South Lake Tahoe、Truckee、Susanville</td><td><code>96101</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="4"></div>
 
 ### 夏威夷州（HI）· 143 个 ZIP · 2 个号段
 
@@ -1679,55 +1378,7 @@ ZIP 的第一位大致按 USPS 的大区划分：0、1 在东北，2、3 在东�
 
 ## 六、ZIP 数最多的城市
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>城市</th><th>州</th><th>缩写</th><th>ZIP 数</th><th>最小 ZIP</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Washington</td><td>哥伦比亚特区</td><td><code>DC</code></td><td>277</td><td><code>20001</code></td></tr>
-    <tr><td>Houston</td><td>得克萨斯州</td><td><code>TX</code></td><td>181</td><td><code>77001</code></td></tr>
-    <tr><td>New York</td><td>纽约州</td><td><code>NY</code></td><td>162</td><td><code>10001</code></td></tr>
-    <tr><td>El Paso</td><td>得克萨斯州</td><td><code>TX</code></td><td>157</td><td><code>79901</code></td></tr>
-    <tr><td>Dallas</td><td>得克萨斯州</td><td><code>TX</code></td><td>119</td><td><code>75201</code></td></tr>
-    <tr><td>Sacramento</td><td>加利福尼亚州</td><td><code>CA</code></td><td>105</td><td><code>94203</code></td></tr>
-    <tr><td>Atlanta</td><td>佐治亚州</td><td><code>GA</code></td><td>103</td><td><code>30301</code></td></tr>
-    <tr><td>Los Angeles</td><td>加利福尼亚州</td><td><code>CA</code></td><td>99</td><td><code>90001</code></td></tr>
-    <tr><td>Miami</td><td>佛罗里达州</td><td><code>FL</code></td><td>97</td><td><code>33101</code></td></tr>
-    <tr><td>San Antonio</td><td>得克萨斯州</td><td><code>TX</code></td><td>89</td><td><code>78201</code></td></tr>
-    <tr><td>Chicago</td><td>伊利诺伊州</td><td><code>IL</code></td><td>85</td><td><code>60601</code></td></tr>
-    <tr><td>Philadelphia</td><td>宾夕法尼亚州</td><td><code>PA</code></td><td>84</td><td><code>19019</code></td></tr>
-    <tr><td>Kansas City</td><td>密苏里州</td><td><code>MO</code></td><td>81</td><td><code>64101</code></td></tr>
-    <tr><td>Oklahoma City</td><td>俄克拉何马州</td><td><code>OK</code></td><td>81</td><td><code>73101</code></td></tr>
-    <tr><td>San Diego</td><td>加利福尼亚州</td><td><code>CA</code></td><td>81</td><td><code>92101</code></td></tr>
-    <tr><td>Austin</td><td>得克萨斯州</td><td><code>TX</code></td><td>80</td><td><code>73301</code></td></tr>
-    <tr><td>Charlotte</td><td>北卡罗来纳州</td><td><code>NC</code></td><td>78</td><td><code>28201</code></td></tr>
-    <tr><td>Phoenix</td><td>亚利桑那州</td><td><code>AZ</code></td><td>78</td><td><code>85001</code></td></tr>
-    <tr><td>Pittsburgh</td><td>宾夕法尼亚州</td><td><code>PA</code></td><td>77</td><td><code>15201</code></td></tr>
-    <tr><td>Denver</td><td>科罗拉多州</td><td><code>CO</code></td><td>75</td><td><code>80201</code></td></tr>
-    <tr><td>Birmingham</td><td>亚拉巴马州</td><td><code>AL</code></td><td>74</td><td><code>35201</code></td></tr>
-    <tr><td>Cincinnati</td><td>俄亥俄州</td><td><code>OH</code></td><td>74</td><td><code>45201</code></td></tr>
-    <tr><td>Saint Louis</td><td>密苏里州</td><td><code>MO</code></td><td>71</td><td><code>63101</code></td></tr>
-    <tr><td>San Francisco</td><td>加利福尼亚州</td><td><code>CA</code></td><td>71</td><td><code>94101</code></td></tr>
-    <tr><td>Minneapolis</td><td>明尼苏达州</td><td><code>MN</code></td><td>69</td><td><code>55401</code></td></tr>
-    <tr><td>Memphis</td><td>田纳西州</td><td><code>TN</code></td><td>68</td><td><code>37501</code></td></tr>
-    <tr><td>Louisville</td><td>肯塔基州</td><td><code>KY</code></td><td>66</td><td><code>40201</code></td></tr>
-    <tr><td>Las Vegas</td><td>内华达州</td><td><code>NV</code></td><td>64</td><td><code>89101</code></td></tr>
-    <tr><td>New Orleans</td><td>路易斯安那州</td><td><code>LA</code></td><td>63</td><td><code>70112</code></td></tr>
-    <tr><td>Salt Lake City</td><td>犹他州</td><td><code>UT</code></td><td>62</td><td><code>84101</code></td></tr>
-    <tr><td>San Jose</td><td>加利福尼亚州</td><td><code>CA</code></td><td>62</td><td><code>95101</code></td></tr>
-    <tr><td>Portland</td><td>俄勒冈州</td><td><code>OR</code></td><td>62</td><td><code>97201</code></td></tr>
-    <tr><td>Indianapolis</td><td>印第安纳州</td><td><code>IN</code></td><td>61</td><td><code>46201</code></td></tr>
-    <tr><td>Orlando</td><td>佛罗里达州</td><td><code>FL</code></td><td>60</td><td><code>32801</code></td></tr>
-    <tr><td>Tampa</td><td>佛罗里达州</td><td><code>FL</code></td><td>60</td><td><code>33601</code></td></tr>
-    <tr><td>Des Moines</td><td>艾奥瓦州</td><td><code>IA</code></td><td>60</td><td><code>50301</code></td></tr>
-    <tr><td>Fresno</td><td>加利福尼亚州</td><td><code>CA</code></td><td>58</td><td><code>93650</code></td></tr>
-    <tr><td>Tulsa</td><td>俄克拉何马州</td><td><code>OK</code></td><td>56</td><td><code>74101</code></td></tr>
-    <tr><td>Seattle</td><td>华盛顿州</td><td><code>WA</code></td><td>56</td><td><code>98101</code></td></tr>
-    <tr><td>Fort Worth</td><td>得克萨斯州</td><td><code>TX</code></td><td>55</td><td><code>76101</code></td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="5"></div>
 
 ## 七、海外领地与军事邮件代码
 

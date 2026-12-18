@@ -1,5 +1,19 @@
 # Cloudflare Pages 响应头规则（https://developers.cloudflare.com/pages/configuration/headers/）
 #
+# 全局安全头（所有路径）。
+# 说明：
+# - 不设 X-Frame-Options / CSP frame-ancestors：地图壳页（/maps/<slug>/index.html）会被
+#   本站 MapEmbed 放进 iframe，也可能被外部站点直接 iframe 嵌入，一刀切会破坏嵌入。
+# - Permissions-Policy 只关掉站点不用的能力；geolocation（「离我最近」地图）与
+#   clipboard-write（分享按钮、行政区划/邮编等复制功能）站点自己在用，必须保留 (self)。
+# - 暂不设 CSP：页面有内联脚本（主题预置、统计、JSON-LD）、广告槽位与多个第三方域，
+#   需要单独梳理后再上，贸然收紧会白屏或断统计。
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), clipboard-write=(self)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+#
 # /assets/* 是 Vite 产物，文件名带内容 hash：内容一变文件名就变，旧文件永远不会被改写，
 # 因此可以让浏览器缓存一年且不再回源校验（immutable）。默认的 max-age=14400, must-revalidate
 # 会让回访用户每 4 小时就为每个 JS/CSS/字体发一次校验请求。

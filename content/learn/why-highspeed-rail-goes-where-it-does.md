@@ -74,67 +74,7 @@ note: 起步期 ≤2012、骨干期 2013—2017、加密期 2018—2022、新线
 
 表格按开通年份升序排列，可用页面顶部搜索框按年份、线路名、城市或省份筛选。里程数字取公开资料的正线或运营里程整数近似，不同统计口径的差异见互动地图详情卡。
 
-<div class="admin-table-wrapper">
-<table>
-  <thead>
-    <tr><th>年份</th><th>线路</th><th>起讫</th><th>里程(km)</th><th>途经省份</th><th>沿线城市</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>2008</td><td>京津城际</td><td>北京 → 天津</td><td>166</td><td>北京、天津</td><td>2</td></tr>
-    <tr><td>2009</td><td>武广高铁</td><td>武汉 → 广州</td><td>1069</td><td>湖北、湖南、广东</td><td>10</td></tr>
-    <tr><td>2009</td><td>石太高铁</td><td>石家庄 → 太原</td><td>190</td><td>河北、山西</td><td>3</td></tr>
-    <tr><td>2010</td><td>沪宁城际</td><td>上海 → 南京</td><td>300</td><td>上海、江苏</td><td>7</td></tr>
-    <tr><td>2010</td><td>沪杭高铁</td><td>上海 → 杭州</td><td>158</td><td>上海、浙江</td><td>3</td></tr>
-    <tr><td>2010</td><td>郑西高铁</td><td>郑州 → 西安</td><td>523</td><td>河南、陕西</td><td>5</td></tr>
-    <tr><td>2011</td><td>京沪高铁</td><td>北京 → 上海</td><td>1318</td><td>北京、天津、河北、山东、安徽、江苏、上海</td><td>19</td></tr>
-    <tr><td>2012</td><td>京广高铁</td><td>北京 → 广州</td><td>2291</td><td>北京、河北、河南、湖北、湖南、广东</td><td>22</td></tr>
-    <tr><td>2012</td><td>合蚌高铁</td><td>合肥 → 蚌埠</td><td>132</td><td>安徽</td><td>3</td></tr>
-    <tr><td>2012</td><td>哈大高铁</td><td>哈尔滨 → 大连</td><td>921</td><td>黑龙江、吉林、辽宁</td><td>9</td></tr>
-    <tr><td>2013</td><td>厦深铁路</td><td>厦门 → 深圳</td><td>514</td><td>福建、广东</td><td>8</td></tr>
-    <tr><td>2013</td><td>宁杭高铁</td><td>南京 → 杭州</td><td>256</td><td>江苏、浙江</td><td>3</td></tr>
-    <tr><td>2013</td><td>津秦高铁</td><td>天津 → 秦皇岛</td><td>261</td><td>天津、河北</td><td>3</td></tr>
-    <tr><td>2014</td><td>兰新高铁</td><td>兰州 → 乌鲁木齐</td><td>1786</td><td>甘肃、青海、新疆</td><td>8</td></tr>
-    <tr><td>2014</td><td>南广高铁</td><td>南宁 → 广州</td><td>577</td><td>广西、广东</td><td>7</td></tr>
-    <tr><td>2014</td><td>成绵乐城际</td><td>江油 → 峨眉山</td><td>314</td><td>四川</td><td>6</td></tr>
-    <tr><td>2014</td><td>贵广高铁</td><td>贵阳 → 广州</td><td>857</td><td>贵州、广西、广东</td><td>6</td></tr>
-    <tr><td>2015</td><td>合福高铁</td><td>合肥 → 福州</td><td>806</td><td>安徽、江西、福建</td><td>10</td></tr>
-    <tr><td>2015</td><td>成渝高铁</td><td>成都 → 重庆</td><td>300</td><td>四川、重庆</td><td>5</td></tr>
-    <tr><td>2015</td><td>海南环岛高铁</td><td>海口 → 三亚</td><td>653</td><td>海南</td><td>8</td></tr>
-    <tr><td>2016</td><td>沪昆高铁</td><td>上海 → 昆明</td><td>2252</td><td>上海、浙江、江西、湖南、贵州、云南</td><td>20</td></tr>
-    <tr><td>2016</td><td>郑徐高铁</td><td>郑州 → 徐州</td><td>362</td><td>河南、安徽、江苏</td><td>4</td></tr>
-    <tr><td>2017</td><td>石济高铁</td><td>石家庄 → 济南</td><td>307</td><td>河北、山东</td><td>4</td></tr>
-    <tr><td>2017</td><td>西成高铁</td><td>西安 → 成都</td><td>658</td><td>陕西、四川</td><td>6</td></tr>
-    <tr><td>2018</td><td>广深港高铁</td><td>广州 → 香港</td><td>141</td><td>广东、香港</td><td>3</td></tr>
-    <tr><td>2018</td><td>济青高铁</td><td>济南 → 青岛</td><td>308</td><td>山东</td><td>4</td></tr>
-    <tr><td>2018</td><td>渝贵铁路</td><td>重庆 → 贵阳</td><td>345</td><td>重庆、贵州</td><td>3</td></tr>
-    <tr><td>2019</td><td>京张高铁</td><td>北京 → 张家口</td><td>174</td><td>北京、河北</td><td>2</td></tr>
-    <tr><td>2019</td><td>成贵高铁</td><td>成都 → 贵阳</td><td>648</td><td>四川、云南、贵州</td><td>6</td></tr>
-    <tr><td>2019</td><td>郑阜高铁</td><td>郑州 → 阜阳</td><td>281</td><td>河南、安徽</td><td>4</td></tr>
-    <tr><td>2020</td><td>商合杭高铁</td><td>商丘 → 杭州</td><td>795</td><td>河南、安徽、浙江</td><td>9</td></tr>
-    <tr><td>2020</td><td>连镇高铁</td><td>连云港 → 镇江</td><td>304</td><td>江苏</td><td>4</td></tr>
-    <tr><td>2021</td><td>安九高铁</td><td>安庆 → 九江</td><td>176</td><td>安徽、湖北、江西</td><td>2</td></tr>
-    <tr><td>2021</td><td>张吉怀高铁</td><td>张家界 → 怀化</td><td>246</td><td>湖南</td><td>2</td></tr>
-    <tr><td>2022</td><td>济莱高铁</td><td>济南 → 莱芜</td><td>117</td><td>山东</td><td>2</td></tr>
-    <tr><td>2022</td><td>郑渝高铁</td><td>郑州 → 重庆</td><td>1068</td><td>河南、湖北、重庆</td><td>6</td></tr>
-    <tr><td>2023</td><td>广汕高铁</td><td>广州 → 汕尾</td><td>200</td><td>广东</td><td>3</td></tr>
-    <tr><td>2023</td><td>昌景黄高铁</td><td>南昌 → 黄山</td><td>290</td><td>江西、安徽</td><td>3</td></tr>
-    <tr><td>2023</td><td>汕汕高铁</td><td>汕头 → 汕尾</td><td>162</td><td>广东</td><td>3</td></tr>
-    <tr><td>2023</td><td>沪宁沿江高铁</td><td>南京 → 太仓</td><td>279</td><td>江苏</td><td>4</td></tr>
-    <tr><td>2023</td><td>福厦高铁</td><td>福州 → 漳州</td><td>277</td><td>福建</td><td>6</td></tr>
-    <tr><td>2024</td><td>南玉高铁</td><td>南宁 → 玉林</td><td>193</td><td>广西</td><td>2</td></tr>
-    <tr><td>2024</td><td>沪苏湖高铁</td><td>上海 → 湖州</td><td>163</td><td>上海、江苏、浙江</td><td>3</td></tr>
-    <tr><td>2024</td><td>渝昆高铁渝宜段</td><td>重庆 → 宜宾</td><td>192</td><td>重庆、四川</td><td>2</td></tr>
-    <tr><td>2024</td><td>潍烟高铁</td><td>潍坊 → 烟台</td><td>237</td><td>山东</td><td>2</td></tr>
-    <tr><td>2024</td><td>荆荆高铁</td><td>荆州 → 荆门</td><td>77</td><td>湖北</td><td>2</td></tr>
-    <tr><td>2024</td><td>集大原高铁</td><td>乌兰察布 → 原平</td><td>309</td><td>内蒙古、山西</td><td>4</td></tr>
-    <tr><td>2025</td><td>沿江高铁武宜段</td><td>武汉 → 宜昌</td><td>314</td><td>湖北</td><td>4</td></tr>
-    <tr><td>2025</td><td>渝厦高铁</td><td>重庆 → 长沙</td><td>735</td><td>重庆、湖北、湖南</td><td>5</td></tr>
-    <tr><td>2026</td><td>京港高铁雄商段</td><td>雄安新区 → 商丘</td><td>552</td><td>河北、山东、河南</td><td>4</td></tr>
-    <tr><td>2026</td><td>哈伊高铁</td><td>哈尔滨 → 伊春</td><td>318</td><td>黑龙江</td><td>3</td></tr>
-    <tr><td>2026</td><td>西康高铁</td><td>西安 → 安康</td><td>171</td><td>陕西</td><td>2</td></tr>
-  </tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 七、继续看
 

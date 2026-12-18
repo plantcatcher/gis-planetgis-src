@@ -58,23 +58,18 @@ export function withLang(pathname: string, lang: Lang): string {
 /** 是否为英文路径（含 /en 本身） */
 export const isEnPath = (pathname: string): boolean => langFromPath(pathname) === 'en';
 
-// 英文内容索引（src/data/content-index.en.json）：由 gen-content-index.mjs 扫描
-// content/en/<folder>/<slug>.md 生成。「某篇详情页有没有英文版」的唯一判据就是
-// 这份索引里有没有同 slug 的记录 —— 与预渲染清单（site-routes.mjs）、英文正文
-// 加载（content.ts）同源，三处不可能漂移。文件缺失（首次 clone 尚未 gen）时按空处理。
-import enContentIndexRaw from '../data/content-index.en.json';
+// 英文内容键清单（src/data/content-index.en.keys.json）：由 gen-content-index.mjs 扫描
+// content/en/<folder>/<slug>.md 生成，是英文索引（content-index.en.json）的轻量投影。
+// 「某篇详情页有没有英文版」的唯一判据就是这份清单里有没有同 slug 的键 ——
+// 与预渲染清单（site-routes.mjs）、英文正文加载（content.ts）同源，不可能漂移。
+// 这里只放键 + 各目录计数，完整英文索引由 content.ts 按需动态加载，不进主 bundle。
+// 文件缺失（首次 clone 尚未 gen）时按空处理。
+import enKeysRaw from '../data/content-index.en.keys.json';
 
-interface EnIndexRow {
-  folder: string;
-  filename: string;
-  fm: Record<string, string>;
-}
-const EN_CONTENT_INDEX = (enContentIndexRaw as unknown as EnIndexRow[]) || [];
+const EN_KEYS = (enKeysRaw as unknown as { keys?: string[]; counts?: Record<string, number> }) || {};
 
 /** `<板块路径前缀>/<slug>` -> true，如 `learn/china-ancient-capitals`。 */
-const EN_DETAIL_KEYS = new Set(
-  EN_CONTENT_INDEX.map((r) => `${r.folder}/${r.fm.slug || r.filename}`),
-);
+const EN_DETAIL_KEYS = new Set(EN_KEYS.keys || []);
 
 /** 该板块 + slug 是否有英文正文（content/en/ 下存在对应 md） */
 export function hasEnglishDetail(folder: string, slug: string): boolean {
@@ -115,11 +110,7 @@ const EN_STATIC_ROUTES = new Set([
  * 英文列表页只展示有英文正文的条目（englishPool），所以英文分页页数按它算，
  * 与 scripts/site-routes.mjs 的 enPagedRoutes 同源。
  */
-const EN_COUNT_BY_FOLDER = (() => {
-  const m: Record<string, number> = {};
-  for (const row of EN_CONTENT_INDEX) m[row.folder] = (m[row.folder] || 0) + 1;
-  return m;
-})();
+const EN_COUNT_BY_FOLDER: Record<string, number> = EN_KEYS.counts || {};
 
 /** 列表页每页条数（与 src/lib/pagination.ts 的 PAGE_SIZE、site-routes 的 PAGE_SIZES 一致） */
 const EN_PAGE_SIZE: Record<string, number> = {

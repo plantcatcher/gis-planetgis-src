@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Home, BookOpen, Map as MapIcon, Download, Wrench, ExternalLink, Search } from "lucide-react";
 import PageMeta from "@/components/common/PageMeta";
 import { useI18n } from "@/i18n/LocaleContext";
@@ -48,12 +47,9 @@ export default function NotFound() {
         description={t('notfound.metaDesc')}
       />
       <div className="relative flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden z-1">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mx-auto w-full max-w-[560px] text-center"
-        >
+        {/* 不用 framer-motion：NotFound 在 AppRoutes 里是静态 import（兜底路由，不在 lazyPage 清单里），
+            引 framer-motion 会把整个动画运行时拖进主 bundle。淡入上移用 tailwind 的 animate-fade-in。 */}
+        <div className="mx-auto w-full max-w-[560px] text-center animate-fade-in">
           <img src="/images/error/404.svg" alt="404" className="dark:hidden mx-auto" />
           <img
             src="/images/error/404-dark.svg"
@@ -120,7 +116,7 @@ export default function NotFound() {
             {t('notfound.nav.blog')}
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        </motion.div>
+        </div>
       </div>
     </>
   );

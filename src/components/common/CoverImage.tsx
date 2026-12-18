@@ -37,6 +37,7 @@ const CoverImage: React.FC<CoverImageProps> = ({ cover, title, className = '', l
         alt={`${title} - ${t('cover.image')}`}
         loading={lazy ? 'lazy' : undefined}
         decoding="async"
+        {...(lazy ? {} : { fetchpriority: 'high' })}
         className={`w-full h-full object-cover ${className}`}
       />
     );
@@ -50,6 +51,7 @@ const CoverImage: React.FC<CoverImageProps> = ({ cover, title, className = '', l
         alt={`${title} - ${t('cover.default')}`}
         loading={lazy ? 'lazy' : undefined}
         decoding="async"
+        {...(lazy ? {} : { fetchpriority: 'high' })}
         onError={() => setImgFailed(true)}
         className={`w-full h-full object-cover ${className}`}
       />

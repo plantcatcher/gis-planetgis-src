@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """生成 geoshape 应用作用域词典 -> scripts/i18n-maps-src/apps/geoshape.json
 
-数据来源：public/games/geoshape/assets/index-x0NFrfXw.js（自带 name / name_zh / name_en）
+数据来源：public/games/geoshape/assets/index-gsfix1.js（index.html 实际加载的 bundle，自带 name / name_zh / name_en；
+旧文件名 index-x0NFrfXw.js 与它只差 basename 一处，已删除重复副本）
 策略：
   · 国名 / 省名 / 城市名 / 邻国名：直接从 bundle 提取 name_zh -> name 配对（240+64 条）
   · 界面文案：scripts/i18n-games-src/geoshape_ui.py（唯一手写来源）
@@ -17,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'i18n-games-src'))
 from geoshape_ui import UI as GEOSHAPE_UI  # noqa: E402
 
-BUNDLE = os.path.join(ROOT, 'public', 'games', 'geoshape', 'assets', 'index-x0NFrfXw.js')
+BUNDLE = os.path.join(ROOT, 'public', 'games', 'geoshape', 'assets', 'index-gsfix1.js')
 OUT = os.path.join(ROOT, 'scripts', 'i18n-maps-src', 'apps', 'geoshape.json')
 
 t = open(BUNDLE, encoding='utf-8').read()

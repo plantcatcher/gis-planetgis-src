@@ -1,9 +1,9 @@
 // 知识层增强：在 content.ts 之上提供"地理学习站"所需要的知识密度能力——
-// 阅读时长估算、跨类型全文搜索、按标签的交叉引用（参见）、信息盒数据、学科统计。
+// 阅读时长估算、跨类型全文搜索、按标签的交叉引用（参见）、信息盒数据。
 // 全部纯前端、零依赖，预渲染期即可直接计算并打进静态 HTML。
 
 import type { ContentItem, ContentType } from './content';
-import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH, LEARN_SUBJECTS, SUBJECT_META } from './content';
+import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH } from './content';
 import { getVizMap } from './vizmaps';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
 import type { Lang } from '@/i18n/config';
@@ -325,38 +325,6 @@ export const buildInfobox = (
     });
   }
   return rows;
-};
-
-export interface SubjectStat {
-  name: string;
-  desc: string;
-  icon: string;
-  count: number;
-  /** 该学科下出现最多的标签，作为"子主题"预览 */
-  subtopics: string[];
-}
-
-/** 学科统计：供首页"知识地图"网格使用（计数 + 子主题预览） */
-export const getSubjectStats = (): SubjectStat[] => {
-  const learns = getLearns();
-  return LEARN_SUBJECTS.map((name) => {
-    const inSubject = learns.filter((i) => i.subject === name);
-    const tagCount = new Map<string, number>();
-    for (const i of inSubject) {
-      for (const t of i.tags || []) tagCount.set(t, (tagCount.get(t) || 0) + 1);
-    }
-    const subtopics = Array.from(tagCount.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 4)
-      .map(([t]) => t);
-    return {
-      name,
-      desc: SUBJECT_META[name]?.desc || '',
-      icon: SUBJECT_META[name]?.icon || 'Globe',
-      count: inSubject.length,
-      subtopics,
-    };
-  });
 };
 
 /** 路由 base 映射 */

@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <!-- 连接预建立：首屏封面图与各统计脚本的域名提前完成 DNS/TCP/TLS，减少首屏等待。
+         blogphoto 为图床（封面/OG 图大量来自这里），其余为 head 里异步加载的第三方脚本。 -->
+    <link rel="preconnect" href="https://blogphoto.planetgis.cn" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://hm.baidu.com" />
+    <link rel="dns-prefetch" href="https://busuanzi.ibruce.info" />
+    <link rel="dns-prefetch" href="https://embed.tawk.to" />
 
     <!-- 标题衬线字体（思源宋体）已自托管：由 src/main.tsx 引入 @fontsource/noto-serif-sc（仅简体中文子集 600/700），字体随本站资源打包，不依赖任何外部字体源 -->
 

@@ -521,8 +521,10 @@ const ResourceDetail: React.FC = () => {
             )}
           </aside>
 
-          {/* ── 右栏：详情介绍 + 下载门禁 ── */}
-          <main>
+          {/* ── 右栏：详情介绍 + 下载门禁 ──
+              AppShell 已有外层 <main>，这里不能嵌套 <main>（HTML 规范只允许一个 main），
+              用 div 承载右栏即可。 */}
+          <div>
             <header className="mb-6">
               <p className="kicker mb-3">{item.category || t('res.breadcrumb')}</p>
               <h1 className="text-2xl md:text-3xl font-bold mb-4 leading-tight tracking-tight">{item.title}</h1>
@@ -728,7 +730,7 @@ const ResourceDetail: React.FC = () => {
                 </div>
               )}
             </section>
-          </main>
+          </div>
         </div>
 
         {/* 广告位：放在下载区之后，不靠近下载按钮 / 公众号解锁面板，避免误点与抢转化 */}

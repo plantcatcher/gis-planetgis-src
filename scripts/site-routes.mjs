@@ -205,6 +205,7 @@ function pageRoutes(base, total, size) {
 export async function collectRoutes(vite) {
   patchSsrLoadModuleTimeout(vite);
   const {
+    ensureContentIndex,
     getAllDetailPaths,
     getAllTagPaths,
     getEnDetailPaths,
@@ -215,6 +216,8 @@ export async function collectRoutes(vite) {
     getWorks,
     englishPool,
   } = await vite.ssrLoadModule('/src/lib/content.ts');
+  // 内容索引已改为按需动态加载（不进主 bundle），构建脚本里先显式加载再调 getter。
+  await ensureContentIndex(true);
   // 互动地图全屏壳页也需预渲染，否则直接访问 /maps/<slug> 会落到 404.html
   const { getVizMapPaths } = await vite.ssrLoadModule('/src/lib/vizmaps.ts');
   const pagedRoutes = [

@@ -1,6 +1,7 @@
 /* 中国绿地分布互动地图 · 表现层
    数据：public/maps/cn-greenland-shp-2024/data/greenland.json
-        （由 cn-greenland-shp-2024 SHP 按 89m 容差简化、滤除 <4000㎡ 碎面，约 4 万较大面）
+        （由 cn-greenland-shp-2024 SHP 按 89m 容差简化、滤除 <4000㎡ 碎面，约 4 万较大面；
+         紧凑编码：坐标 1e-4° 量化 + varint 差分 base64，由 scripts/map_compact.py 生成，见 decodeCompact）
    边界：/maps/_shared/china-provinces.json（省界，复用全站共用数据）
         /maps/house-price/data/cities-geo.json（70 个地级市界，复用共用数据）
    坐标系：数据一律 WGS84 入库；底图是高德 GCJ-02，故**渲染前统一 wgs84ToGcj02 配准**
@@ -250,6 +251,50 @@
   var cityCenter = {};        // 城市 adcode -> 行政中心（GCJ-02，已配准）
   var cgjFeatures = [];       // 城市要素（供级联重建城市下拉）
   var CITY_PARENT = {};       // 城市 adcode -> 所属省 adcode（前 2 位 + "0000"）
+
+  /* ── 紧凑数据解码 ──
+     线上 data/greenland.json 不是 GeoJSON 文本，而是 scripts/map_compact.py 生成的压缩格式：
+     坐标按 1e-4° 量化 + zigzag varint 差分 + base64，属性走字典索引。
+     23.5MB 的 GeoJSON 文本 → 2.4MB（gzip 1.2MB），JSON.parse 的文本量降一个数量级。
+     这里还原成与原先等价的 GeoJSON Feature 数组，下游逻辑无需改动。 */
+  function b64Varints(s) {
+    var bin = atob(s), out = [], i = 0, n = bin.length;
+    while (i < n) {
+      var z = 0, sh = 0, b;
+      do { b = bin.charCodeAt(i++); z += (b & 127) * Math.pow(2, sh); sh += 7; } while (b & 128);
+      out.push(z % 2 ? -(z + 1) / 2 : z / 2);
+    }
+    return out;
+  }
+  function decodeCompact(geo) {
+    var q = geo.q, fc = geo.fc, pn = geo.pn, fi = geo.fi ? b64Varints(geo.fi) : null;
+    var ni = b64Varints(geo.ni), fr = b64Varints(geo.fr), c = b64Varints(geo.c);
+    var out = new Array(ni.length), ci = 0, ri = 0, px = 0, py = 0;
+    for (var i = 0; i < ni.length; i++) {
+      var props = { fclass: fc[fi ? fi[i] : 0] };
+      if (ni[i] > 0) props.name = pn[ni[i] - 1];
+      // fr 流：首值 > 0 = Polygon（值为环数）；< 0 = MultiPolygon（绝对值为多边形数，随后逐个写环数）；再是每环顶点数
+      var t = fr[ri++], np = t > 0 ? 1 : -t, polys = new Array(np);
+      for (var p = 0; p < np; p++) {
+        var nr = p === 0 && t > 0 ? t : fr[ri++], rings = new Array(nr);
+        for (var r = 0; r < nr; r++) {
+          var len = fr[ri++], ring = new Array(len);
+          for (var j = 0; j < len; j++) {
+            px += c[ci++]; py += c[ci++];
+            ring[j] = [px / q, py / q];
+          }
+          rings[r] = ring;
+        }
+        polys[p] = rings;
+      }
+      out[i] = {
+        type: "Feature",
+        geometry: t > 0 ? { type: "Polygon", coordinates: polys[0] } : { type: "MultiPolygon", coordinates: polys },
+        properties: props
+      };
+    }
+    return out;
+  }
 
   function updateCount(n) {
     var el = document.getElementById("countLabel");
@@ -610,7 +655,7 @@
       //    下游的渲染、fitBounds、点面判定都基于转换后的同一套坐标，故仍然自洽。
       shiftFeatures(pgj);
       shiftFeatures(cgj);
-      allFeatures = geo.features;
+      allFeatures = decodeCompact(geo);
       totalCount = allFeatures.length;
       allCentroids = [];
       for (var gi = 0; gi < allFeatures.length; gi++) {

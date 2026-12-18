@@ -6,6 +6,7 @@ import AppRoutes from './AppRoutes';
 import TawkChat from '@/components/common/TawkChat';
 import LangBanner from '@/components/common/LangBanner';
 import InlineSlot from '@/components/common/InlineSlot';
+import { useI18n } from '@/i18n/LocaleContext';
 
 // 游戏内嵌页（/geoquiz /geoshape /geotype /chinapuzzle）占满视口、隐藏站点
 // Navbar/Footer，由 iframe 全屏承载游戏本身，避免游戏自带全局样式污染主站。
@@ -30,12 +31,20 @@ const isMapFullscreen = (pathname: string) => /^\/maps\/[^/]+\/full$/.test(pathn
  */
 const AppShell: React.FC = () => {
   const { pathname } = useLocation();
+  const { t } = useI18n();
   const isGame = GAME_PATHS.includes(pathname);
   const isFullscreen = isGame || isMapFullscreen(pathname);
   return (
     <div className="flex flex-col min-h-screen">
+      {/* 键盘无障碍跳转链接：Tab 聚焦后出现，跳过导航直达正文 */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+      >
+        {t('common.skipToContent')}
+      </a>
       {!isFullscreen && <Navbar />}
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <AppRoutes />
       </main>
       {!isFullscreen && <Footer />}

@@ -26,6 +26,7 @@ export const zh = {
   'common.hot': 'HOT',
   'common.visitors': '访客',
   'common.pageViews': '访问量',
+  'common.skipToContent': '跳到正文',
 
   // ===== 主导航 =====
   'nav.home': '站点导览',

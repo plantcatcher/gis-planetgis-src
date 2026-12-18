@@ -106,7 +106,8 @@ try {
   // 内容页用 frontmatter 里的真实 date；取不到（或静态路由）才回退到构建当天。
   // 全站统一填构建日期是失真信号，会让搜索引擎忽略 lastmod 字段。
   // collectRoutes 内已把 ssrLoadModule 换成慢通道容忍版（60s → 10min），此处沿用。
-  const { getDetailLastmodMap } = await vite.ssrLoadModule('/src/lib/content.ts');
+  const { ensureContentIndex, getDetailLastmodMap } = await vite.ssrLoadModule('/src/lib/content.ts');
+  await ensureContentIndex(true);
   const lastmodMap = getDetailLastmodMap();
   // 与 prerender 同源的薄内容清单：这些页已被标 noindex, follow，
   // sitemap 里绝不能再出现（否则是「请收录我」与「别收录我」的矛盾信号）。

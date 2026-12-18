@@ -22,6 +22,8 @@ interface Props {
   body: string;
   /** 每页定制的提示语（frontmatter `tableSearchPlaceholder`），缺省用词典里的通用文案 */
   placeholder?: string;
+  /** 外置大表加载完成后递增；触发重筛以覆盖「先输入查询、后加载表格」的情况 */
+  tablesVersion?: number;
 }
 
 const HIDDEN_ATTR = 'data-table-search-hidden';
@@ -73,7 +75,7 @@ function splitSections(blocks: HTMLElement[]): Section[] {
   return secs;
 }
 
-export default function TableSearch({ bodyRef, body, placeholder }: Props) {
+export default function TableSearch({ bodyRef, body, placeholder, tablesVersion = 0 }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [matched, setMatched] = useState<number | null>(null);
@@ -142,7 +144,7 @@ export default function TableSearch({ bodyRef, body, placeholder }: Props) {
         for (const b of s.blocks) if (!hitBlock(b)) hide(b);
       }
     }
-  }, [debounced, body, bodyRef]);
+  }, [debounced, body, bodyRef, tablesVersion]);
 
   const label = placeholder || t('detail.tableSearch.placeholder');
 

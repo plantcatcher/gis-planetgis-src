@@ -32,6 +32,7 @@ export const en: Record<keyof Dict, string> = {
   'common.hot': 'HOT',
   'common.visitors': 'Visitors',
   'common.pageViews': 'Views',
+  'common.skipToContent': 'Skip to content',
 
   // ===== 主导航 =====
   'nav.home': 'Home',

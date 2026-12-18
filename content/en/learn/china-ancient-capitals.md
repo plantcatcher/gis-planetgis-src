@@ -98,56 +98,7 @@ note: Xia, Shang and Western Zhou dates are approximate. The Eastern Zhou's 514 
 
 The shortest are the Later Han at 4 years, Later Zhou at 9 and Later Jin at 11. The five dynasties of that era averaged barely a decade each, shuttling their capitals between Kaifeng and Luoyang. On the timeline this period flickers — a fitting image of the chaotic Five Dynasties and Ten Kingdoms.
 
-<div class="admin-table-wrapper">
-<table>
-<thead><tr><th>Rank</th><th>Regime</th><th>Capital (historic name)</th><th>Modern location</th><th>Years</th><th>Duration</th><th>Era</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Eastern Zhou</td><td>Luoyi</td><td>Luoyang</td><td>770–256 BC</td><td>514 yrs</td><td>Pre-Qin</td></tr>
-<tr><td>2</td><td>Xia</td><td>Yangcheng</td><td>Dengfeng</td><td>2070–1600 BC</td><td>470 yrs</td><td>Pre-Qin</td></tr>
-<tr><td>3</td><td>Shang</td><td>Bo</td><td>Shangqiu</td><td>1600–1300 BC</td><td>300 yrs</td><td>Pre-Qin</td></tr>
-<tr><td>4</td><td>Tang</td><td>Chang'an</td><td>Xi'an</td><td>618–907</td><td>289 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>5</td><td>Qing</td><td>Beijing</td><td>Beijing</td><td>1636–1912</td><td>276 yrs</td><td>Yuan-Ming-Qing</td></tr>
-<tr><td>6</td><td>Western Zhou</td><td>Haojing</td><td>Xi'an</td><td>1046–771 BC</td><td>275 yrs</td><td>Pre-Qin</td></tr>
-<tr><td>7</td><td>Shang</td><td>Yin</td><td>Anyang</td><td>1300–1046 BC</td><td>254 yrs</td><td>Pre-Qin</td></tr>
-<tr><td>8</td><td>Ming</td><td>Shuntianfu</td><td>Beijing</td><td>1421–1644</td><td>223 yrs</td><td>Yuan-Ming-Qing</td></tr>
-<tr><td>9</td><td>Liao</td><td>Supreme Capital</td><td>Baarin Left Banner</td><td>907–1125</td><td>218 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>10</td><td>Western Han</td><td>Chang'an</td><td>Xi'an</td><td>202 BC–8 AD</td><td>210 yrs</td><td>Qin-Han</td></tr>
-<tr><td>11</td><td>Eastern Han</td><td>Luoyang</td><td>Luoyang</td><td>25–220</td><td>195 yrs</td><td>Qin-Han</td></tr>
-<tr><td>12</td><td>Xixia</td><td>Xingqing</td><td>Yinchuan</td><td>1038–1227</td><td>189 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>13</td><td>Northern Song</td><td>Bianjing</td><td>Kaifeng</td><td>960–1127</td><td>167 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>14</td><td>Southern Song</td><td>Lin'an</td><td>Hangzhou</td><td>1127–1279</td><td>152 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>15</td><td>Northern Wei</td><td>Pingcheng</td><td>Datong</td><td>386–493</td><td>107 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>16</td><td>Eastern Jin</td><td>Jiankang</td><td>Nanjing</td><td>317–420</td><td>103 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>17</td><td>Yuan</td><td>Dadu</td><td>Beijing</td><td>1271–1368</td><td>97 yrs</td><td>Yuan-Ming-Qing</td></tr>
-<tr><td>18</td><td>Jin</td><td>Zhongdu</td><td>Beijing</td><td>1153–1214</td><td>61 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>19</td><td>Liu Song</td><td>Jiankang</td><td>Nanjing</td><td>420–479</td><td>59 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>20</td><td>Liang</td><td>Jiankang</td><td>Nanjing</td><td>502–557</td><td>55 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>21</td><td>Ming</td><td>Yingtianfu</td><td>Nanjing</td><td>1368–1421</td><td>53 yrs</td><td>Yuan-Ming-Qing</td></tr>
-<tr><td>22</td><td>Wu</td><td>Jianye</td><td>Nanjing</td><td>229–280</td><td>51 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>23</td><td>Western Jin</td><td>Luoyang</td><td>Luoyang</td><td>265–316</td><td>51 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>24</td><td>Cao Wei</td><td>Luoyang</td><td>Luoyang</td><td>220–265</td><td>45 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>25</td><td>Shu Han</td><td>Chengdu</td><td>Chengdu</td><td>221–263</td><td>42 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>26</td><td>Northern Wei</td><td>Luoyang</td><td>Luoyang</td><td>493–534</td><td>41 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>27</td><td>Jin</td><td>Huining</td><td>Acheng</td><td>1115–1153</td><td>38 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>28</td><td>Sui</td><td>Daxing</td><td>Xi'an</td><td>581–618</td><td>37 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>29</td><td>Chen</td><td>Jiankang</td><td>Nanjing</td><td>557–589</td><td>32 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>30</td><td>Northern Qi</td><td>Ye</td><td>Linzhang</td><td>550–577</td><td>27 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>31</td><td>Northern Zhou</td><td>Chang'an</td><td>Xi'an</td><td>557–581</td><td>24 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>32</td><td>Southern Qi</td><td>Jiankang</td><td>Nanjing</td><td>479–502</td><td>23 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>33</td><td>Western Wei</td><td>Chang'an</td><td>Xi'an</td><td>535–557</td><td>22 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>34</td><td>Jin</td><td>Bianjing</td><td>Kaifeng</td><td>1214–1234</td><td>20 yrs</td><td>Song-Liao-Jin-Xixia</td></tr>
-<tr><td>35</td><td>Eastern Wei</td><td>Ye</td><td>Linzhang</td><td>534–550</td><td>16 yrs</td><td>Wei-Jin-N/S Dynasties</td></tr>
-<tr><td>36</td><td>Later Liang</td><td>Bian</td><td>Kaifeng</td><td>907–923</td><td>16 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>37</td><td>Wu Zhou</td><td>Shendu</td><td>Luoyang</td><td>690–705</td><td>15 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>38</td><td>Qin</td><td>Xianyang</td><td>Xianyang</td><td>221–207 BC</td><td>14 yrs</td><td>Qin-Han</td></tr>
-<tr><td>39</td><td>Xin</td><td>Chang'an</td><td>Xi'an</td><td>9–23</td><td>14 yrs</td><td>Qin-Han</td></tr>
-<tr><td>40</td><td>Later Tang</td><td>Luoyang</td><td>Luoyang</td><td>923–936</td><td>13 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>41</td><td>Later Jin</td><td>Bian</td><td>Kaifeng</td><td>936–947</td><td>11 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>42</td><td>Later Zhou</td><td>Bian</td><td>Kaifeng</td><td>951–960</td><td>9 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-<tr><td>43</td><td>Later Han</td><td>Bian</td><td>Kaifeng</td><td>947–951</td><td>4 yrs</td><td>Sui-Tang-Five Dynasties</td></tr>
-</tbody>
-</table>
-</div>
+<div data-lazy-table="0"></div>
 
 ## 7. Full Data for All 16 Ancient Capitals
 

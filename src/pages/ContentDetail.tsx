@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
@@ -23,6 +23,7 @@ import { PageViewCount } from '@/lib/busuanzi';
 import FactBox from '@/components/knowledge/FactBox';
 import SeeAlso from '@/components/knowledge/SeeAlso';
 import TableSearch from '@/components/knowledge/TableSearch';
+import LazyTables from '@/components/knowledge/LazyTables';
 import TocNav from '@/components/knowledge/TocNav';
 import { buildInfobox, getSeeAlso, getReadingTime, getWordCount, getRelatedInBoard } from '@/lib/knowledge';
 
@@ -362,6 +363,12 @@ export default function ContentDetail({ type }: Props) {
   const mdOpts = lang === 'en' ? { preprocess: rewriteInternalLinksForEn } : undefined;
   // .md-body 容器：tableSearch 页的行级筛选作用域（见 components/knowledge/TableSearch）
   const bodyRef = useRef<HTMLDivElement>(null);
+  // 外置大表（scripts/gen-table-data.mjs）加载完成后 +1，让 TableSearch 重跑当前查询。
+  const [tablesVersion, setTablesVersion] = useState(0);
+  const onTablesReady = useCallback(() => setTablesVersion((v) => v + 1), []);
+  const tableDataKey = body.includes('data-lazy-table') && rawItem
+    ? `${lang === 'en' ? 'en' : 'zh'}/${rawItem.slug}`
+    : '';
 
   if (!item) return <NotFound />;
 
@@ -514,6 +521,8 @@ export default function ContentDetail({ type }: Props) {
           decoding="async"
           alt={item.title}
           onClick={onImageClick}
+          // 详情页头图通常是 LCP 元素：React 18 不识别 fetchPriority 驼峰，用小写属性透传
+          {...{ fetchpriority: 'high' }}
           className="w-full rounded-2xl mb-8 object-cover max-h-[520px] cursor-zoom-in"
         />
       )}
@@ -539,7 +548,12 @@ export default function ContentDetail({ type }: Props) {
       {showAds && <InlineSlot slot="mobile-detail" className="mb-8 md:hidden" />}
 
       {item.tableSearch && (
-        <TableSearch bodyRef={bodyRef} body={body} placeholder={item.tableSearchPlaceholder} />
+        <TableSearch
+          bodyRef={bodyRef}
+          body={body}
+          placeholder={item.tableSearchPlaceholder}
+          tablesVersion={tablesVersion}
+        />
       )}
 
       <div ref={bodyRef}>
@@ -576,6 +590,9 @@ export default function ContentDetail({ type }: Props) {
         />
       )}
       </div>
+      {tableDataKey && !loading && (
+        <LazyTables body={body} bodyRef={bodyRef} dataKey={tableDataKey} onReady={onTablesReady} />
+      )}
       <ImageLightbox state={lightbox} onClose={closeLightbox} onNav={navLightbox} />
 
       {item.tags && item.tags.length > 0 && (

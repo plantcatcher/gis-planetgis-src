@@ -366,8 +366,10 @@ const Search: React.FC = () => {
       <Breadcrumb />
       <div className="min-h-screen bg-background text-foreground">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-          {/* 页面标题不渲染——面包屑已表达位置，标题与搜索框并排只会重复
-              （h1 仍由 PageMeta 供给 <title>，不影响 SEO/无障碍） */}
+          {/* 页面标题视觉上不渲染——面包屑已表达位置，标题与搜索框并排只会重复。
+              但仍要保留一个对屏幕阅读器可见的 <h1>：PageMeta 的 <title> 不等于页面里的
+              主标题，缺了 h1 会让无障碍大纲与搜索引擎的标题层级判断都缺一级。 */}
+          <h1 className="sr-only">{t('search.title')}</h1>
 
           {/* 搜索框：边输边搜（与列表页一致），600ms 防抖写回 URL */}
           <div className="relative max-w-2xl mb-6">

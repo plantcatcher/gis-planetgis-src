@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Menu, X, User, ChevronDown, Search } from 'lucide-react';
@@ -121,43 +120,30 @@ const Navbar = () => {
   }, [moreOpen]);
 
   return (
-    // initial={false}：直接以 animate 的目标值渲染，不产出 opacity:0 的初始态。
-    // 预渲染 HTML 里若带 style="opacity:0"，在关闭 JS 或脚本加载失败时导航栏会
-    // 整块「隐形」——内容在 DOM 里却看不见。导航是站内链接的主要入口，必须默认可见。
-    <motion.nav
-      initial={false}
-      animate={{ y: hidden ? '-100%' : 0, opacity: 1 }}
-      transition={{ duration: hidden ? 0.3 : 0.4, ease: 'easeOut' }}
-      className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b"
+    // 不用 framer-motion（它会随 Navbar 打进主 bundle）：隐藏/显示改用 CSS transform 过渡。
+    // 初始 hidden=false，所以预渲染 HTML 默认就是 translate-y-0 的可见态——
+    // 关闭 JS 或脚本加载失败时导航栏不会「隐形」（导航是站内链接的主要入口，必须默认可见）。
+    <nav
+      className={`fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b transition-transform ease-out motion-reduce:transition-none ${
+        hidden ? '-translate-y-full duration-300' : 'translate-y-0 duration-[400ms]'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <motion.img
+          <img
             src="https://blogphoto.planetgis.cn/PicGo/2026-02-27-favicon-dec42c.png"
             alt="Logo"
-            className="w-8 h-8 rounded-full"
-            initial={false}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-            whileHover={{ rotate: 360, transition: { duration: 0.5 } }}
+            width={32}
+            height={32}
+            className="w-8 h-8 rounded-full transition-transform duration-500 hover:rotate-[360deg]"
           />
-          <motion.span
-            className="font-serif font-bold text-xl tracking-tight"
-            initial={false}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
-          >
+          <span className="font-serif font-bold text-xl tracking-tight">
             {t('brand.name')}
-          </motion.span>
+          </span>
         </Link>
 
         {/* Desktop nav */}
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
-          className="hidden md:flex items-center gap-8"
-        >
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -190,34 +176,26 @@ const Navbar = () => {
                 className={`w-4 h-4 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`}
               />
             </button>
-            <AnimatePresence>
-              {moreOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="absolute right-0 top-full mt-3 w-40 rounded-lg border bg-background shadow-lg p-1.5"
-                >
-                  {moreLinks.map((link) => (
-                    <Link
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMoreOpen(false)}
-                      className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                        isActive(link.path)
-                          ? 'text-primary bg-primary/10'
-                          : 'hover:bg-muted hover:text-primary'
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-3 w-40 rounded-lg border bg-background shadow-lg p-1.5 animate-dropdown-in">
+                {moreLinks.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMoreOpen(false)}
+                    className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                      isActive(link.path)
+                        ? 'text-primary bg-primary/10'
+                        : 'hover:bg-muted hover:text-primary'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
-        </motion.div>
+        </div>
 
         <div className="flex items-center gap-3">
           {/* 全站搜索入口：桌面与移动端共用。此前只有首页侧栏有搜索框，
@@ -262,77 +240,61 @@ const Navbar = () => {
       </div>
 
       {/* Mobile nav */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="md:hidden overflow-hidden bg-background border-b"
-          >
-            <div className="px-4 py-4 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={(e) => handleNav(e, link.path)}
-                  className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
-                    isActive(link.path)
-                      ? 'text-primary'
-                      : 'hover:text-primary'
-                  }`}
-                >
-                  {link.name}
-                  {link.hot && <HotBadge />}
-                </Link>
-              ))}
-
-              {/* 移动端：更多（可折叠） */}
-              <button
-                type="button"
-                onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
-                aria-expanded={mobileMoreOpen}
-                className={`inline-flex items-center justify-between text-sm font-medium transition-colors ${
-                  moreActive || mobileMoreOpen ? 'text-primary' : 'hover:text-primary'
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-background border-b animate-menu-in">
+          <div className="px-4 py-4 flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={(e) => handleNav(e, link.path)}
+                className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+                  isActive(link.path)
+                    ? 'text-primary'
+                    : 'hover:text-primary'
                 }`}
               >
-                {t('nav.more')}
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${mobileMoreOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-              <AnimatePresence>
-                {mobileMoreOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pl-4 flex flex-col gap-3 border-l">
-                      {moreLinks.map((link) => (
-                        <Link
-                          key={link.path}
-                          to={link.path}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`text-sm font-medium transition-colors ${
-                            isActive(link.path) ? 'text-primary' : 'hover:text-primary'
-                          }`}
-                        >
-                          {link.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+                {link.name}
+                {link.hot && <HotBadge />}
+              </Link>
+            ))}
+
+            {/* 移动端：更多（可折叠） */}
+            <button
+              type="button"
+              onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
+              aria-expanded={mobileMoreOpen}
+              className={`inline-flex items-center justify-between text-sm font-medium transition-colors ${
+                moreActive || mobileMoreOpen ? 'text-primary' : 'hover:text-primary'
+              }`}
+            >
+              {t('nav.more')}
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${mobileMoreOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+            {mobileMoreOpen && (
+              <div className="animate-dropdown-in">
+                <div className="pl-4 flex flex-col gap-3 border-l">
+                  {moreLinks.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-sm font-medium transition-colors ${
+                        isActive(link.path) ? 'text-primary' : 'hover:text-primary'
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </nav>
   );
 };
 
