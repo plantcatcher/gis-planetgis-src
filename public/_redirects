@@ -110,6 +110,7 @@
 /en/maps/cn-greenland-shp-2024/full  /maps/cn-greenland-shp-2024/full  301
 /en/maps/cn-hema/full  /maps/cn-hema/full  301
 /en/maps/cn-highspeed-rail/full  /maps/cn-highspeed-rail/full  301
+/en/maps/cn-hot-springs/full  /maps/cn-hot-springs/full  301
 /en/maps/cn-ikea/full  /maps/cn-ikea/full  301
 /en/maps/cn-kuangchan-2021/full  /maps/cn-kuangchan-2021/full  301
 /en/maps/cn-lawson/full  /maps/cn-lawson/full  301
@@ -434,6 +435,7 @@
 /en/maps/cn-greenland-shp-2024  /maps/cn-greenland-shp-2024  301
 /en/maps/cn-hema  /maps/cn-hema  301
 /en/maps/cn-highspeed-rail  /maps/cn-highspeed-rail  301
+/en/maps/cn-hot-springs  /maps/cn-hot-springs  301
 /en/maps/cn-ikea  /maps/cn-ikea  301
 /en/maps/cn-kuangchan-2021  /maps/cn-kuangchan-2021  301
 /en/maps/cn-lawson  /maps/cn-lawson  301
@@ -843,6 +845,7 @@
 /en/maps/cn-greenland-shp-2024/*  /maps/cn-greenland-shp-2024/:splat  301
 /en/maps/cn-hema/*  /maps/cn-hema/:splat  301
 /en/maps/cn-highspeed-rail/*  /maps/cn-highspeed-rail/:splat  301
+/en/maps/cn-hot-springs/*  /maps/cn-hot-springs/:splat  301
 /en/maps/cn-ikea/*  /maps/cn-ikea/:splat  301
 /en/maps/cn-kuangchan-2021/*  /maps/cn-kuangchan-2021/:splat  301
 /en/maps/cn-lawson/*  /maps/cn-lawson/:splat  301

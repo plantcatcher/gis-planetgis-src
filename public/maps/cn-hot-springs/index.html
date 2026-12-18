@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国温泉胜地分布图 · 128 处温泉 6 类泉区</title>
+  <meta name="description" content="全国 128 处代表性温泉胜地分布在一张互动地图上：地热奇泉、历史名泉、山岳森林、滨海海岛、高原雪域、城郊汤泉六类泉区，覆盖 32 个省级行政区。可按名称、省份、城市或关键词搜索，点选查看简介与同省温泉。" />
+  <meta name="keywords" content="中国温泉地图,温泉胜地,温泉分布,温泉旅游,泡汤,地热温泉,火山温泉,华清池,腾冲热海,长白山温泉,羊八井,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/cn-hot-springs" />
+</head>
+<body>
+
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/cn-hot-springs" target="_top"><i>&#8249;</i> 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>&#9673;</i> 全国总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>中国温泉胜地分布图</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> CHINA HOT SPRINGS · 128 DESTINATIONS</small>
+      <h1><span>中国温泉</span><b>胜地分布图</b></h1>
+      <p class="lead">从腾冲的滚烫沸泉到江南的千年古汤，从雪山脚下的高原汤池到海岸线上的滨海温泉。<b>点圆点看胜地详情，点省份看省内温泉</b>——128 处目的地，按名称、省市或关键词都能搜。</p>
+
+      <div class="facts">
+        <span><small>收录胜地</small><b><span class="v"><em id="fCount">—</em></span><i>处</i></b></span>
+        <span><small>覆盖省级</small><b><span class="v"><em id="fProv">—</em></span><i>个</i></b></span>
+        <span><small>泉区类型</small><b><span class="v"><em id="fKind">—</em></span><i>类</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small>按名称 / 省市 / 关键词搜索</small><small class="hint-n">如 腾冲 / 火山 / 古汤</small></header>
+        <div class="searchbox">
+          <input type="search" id="searchInput" placeholder="输入温泉名、省份、城市或标签…" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="block">
+        <header>
+          <small>泉区类型</small>
+          <span class="hdr-tools">
+            <small class="hint-n" id="kindHint">点击筛选</small>
+            <button type="button" class="link-btn" id="kindReset" hidden>显示全部</button>
+          </span>
+        </header>
+        <div class="kind-grid" id="kindLegend"></div>
+      </section>
+
+      <section class="block">
+        <header><small>省级分布 · 按当前筛选</small><small class="hint-n">前 12 · 点击定位</small></header>
+        <div class="chart prov-rank" id="provRank"></div>
+      </section>
+
+      <section class="block">
+        <header>
+          <small>胜地目录 <span class="list-hint" id="listHint"></span></small>
+          <button type="button" class="link-btn" id="btnRandom">随机一泉</button>
+        </header>
+        <div class="unit-list" id="unitList"></div>
+      </section>
+
+      <section class="block src">
+        <p><b>数据口径</b>：收录 128 处公开资料中较有代表性的中国温泉目的地，覆盖 32 个省级行政区（不含香港、澳门），属旅行地理整理，<b>不是官方榜单或评级</b>。六类泉区与「全国知名 / 省域名泉 / 特色胜地」三级均为本图编辑口径，每处只归一类、一级。点位为景区或所在城镇的近似参考坐标，仅供分布浏览，不作导航或界桩依据；出行前请以景区与地方文旅部门最新信息为准。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/maps/cn-hot-springs" target="_top">作品介绍</a>
+        <a href="/maps" target="_top">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtLevel">—</small>
+      <div class="dt-actions"><button type="button" id="dtClose" title="关闭（Esc）">✕</button></div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+
+    <div class="dt-metrics" id="dtMetrics"></div>
+    <div class="dt-tags" id="dtTags"></div>
+
+    <section class="dt-desc" id="dtDescBox">
+      <small>胜地简介</small>
+      <p id="dtDesc">—</p>
+    </section>
+
+    <section class="dt-desc" id="dtListBox">
+      <small id="dtListLabel">同省温泉</small>
+      <div class="county-list" id="springList"></div>
+    </section>
+
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head">
+      <span>图层与底图</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起（Esc）">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckPoints" checked /><span>温泉胜地圆点</span></label>
+      <label class="row"><input type="checkbox" id="ckProv" checked /><span>省域收录热力填色</span></label>
+      <label class="row"><input type="checkbox" id="ckBorder" checked /><span>省界</span></label>
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>缩放自动标注</span></label>
+      <div class="row-sub">全国：省名；放大：全国知名 → 省域名泉 → 全部胜地。</div>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>2° 经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span>深色</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">圆点按六类泉区着色，大小按收录分级；色块是当前筛选下各省的收录数（越亮越多）。点选后地址栏带 <b>#s/胜地</b> 或 <b>#p/省份</b>，可直接分享。<b>Esc</b> 回到全国总览。</p>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

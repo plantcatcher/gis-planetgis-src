@@ -175,7 +175,7 @@ const LEGACY_UI = {
 const extraHide = LEGACY_UI[slug] || '';
 
 const hideCss = `
-  .intro, .detail, .dock, .panel, .maplibregl-ctrl-bottom-right, .timeline, .playbar,
+  .intro, .detail, .dock, .panel, .panel-gear, .maplibregl-ctrl-bottom-right, .timeline, .playbar,
   .maplibregl-ctrl-top-right, .maplibregl-ctrl-top-left, .brand, #ctrlOpen, .ctrl-open,
   .cartouche
   { display: none !important; }
