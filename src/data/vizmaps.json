@@ -4392,6 +4392,40 @@
         "desc": "跨地图复用的合规省级边界（GCJ-02，含台湾省与九段线、港澳），按当前筛选下已收录温泉数计算省域热门填色；九段线不填色、不参与交互与统计"
       }
     ]
+  },
+  {
+    "slug": "g20-summits",
+    "entry": "/maps/g20-summits/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（主办城市为公开峰会举办地近似坐标，全球视角按 lng+k*360 投影世界副本；国界沿用站内统一 Natural Earth 110m 底图，台湾并入中国，无偏移）",
+    "basemap": "深色无底图（默认，墨蓝档案底色 + Natural Earth 110m 国界填充，不加载任何第三方瓦片底图）",
+    "source": "G20 历届峰会公开资料整理（G20 官网、历届主席国政府与主办城市公告、新华社等公开报道）。2026-12-19 快照：2008 华盛顿—2026 迈阿密共 21 届领导人峰会已举行（2009 伦敦/匹兹堡、2010 多伦多/首尔各两届），2027 曼彻斯特为第 22 届、已确认主办但尚未举行，计入主办城市与主办次数，不计入已举行届数；2028 韩国、2029 墨西哥、2030 沙特为已确认接任主席国，暂不落城市点。成员口径为 19 国 + 欧盟 + 非盟（非盟自 2023 新德里峰会起成为常任成员）；俄罗斯为主席国序列中的 19 国之一，2014 年起被暂停出席但成员身份未取消。欧盟 27 国、非盟成员国在底图上以浅色示意“由组织代表”，不重复计为成员。2027 曼彻斯特日期（11 月 27–28 日）与场地（Manchester Central）以英国政府公告为准。构建脚本 scripts/build_g20_summits.py，底图取自 public/maps/world-top-games/data/countries.geojson。",
+    "updated": "2026-12-19",
+    "viewport": "全球取景：renderWorldCopies=true，桌面 center=[-8,20] zoom=1.32、minZoom=0.85，竖屏 center=[-30,12]（MapLibre 自动夹紧到世界纵向全高）zoom≈0.72、minZoom=0.2；标注层按 lng+k*360 投影世界副本并用 DOM 碰撞网格避让（不依赖 glyph 字体服务），世界视图优先显示当前届与 16 个以内主办城市标签，缩放 ≥2.2 后叠加 19 个成员国标签。时间轴 2008—2027 逐届回放，播放时自动切换到下一届并更新接力金线（active-route 用 line-dasharray 序列做流动虚线，尊重 prefers-reduced-motion）；成员版图 / 主办次数双着色用 setPaintProperty 切换 fill-color 表达式；峰会与成员详情卡、图层开关（弧线 / 城市节点 / 标注 / 30° 经纬网）实时生效；地址栏 #s=届次序号&mode=count&tab=members&m=成员代码&layers=... 可分享当前视角。",
+    "data": [
+      {
+        "file": "maps/g20-summits/data/summits.json",
+        "features": 22,
+        "unit": "届峰会（21 已举行 + 1 已确认待办）",
+        "desc": "meta / regions(8) / orgColors / members(21=19 国 + 欧盟 + 非盟) / summits(22)：每届含 id、ordinal、year、city、country、iso2、lat、lon、dates、venue、theme、outcome、online、upcoming 等双语字段，驱动时间轴回放、接力弧线、主办城市节点、搜索与详情卡；成员含 region、center、zoom、hosted 与口径注记"
+      },
+      {
+        "file": "maps/g20-summits/data/countries.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（保留 name_zh，台湾并入中国）：构建期注入 g20（1=成员国 2=欧盟成员国 3=非盟成员国 0=其他）、regionKey / regionName / regionNameEn、hostCount / hostYears / hostIds；驱动成员版图与主办次数双着色、悬停提示、点击高亮与成员详情"
+      },
+      {
+        "file": "maps/g20-summits/data/graticule.geojson",
+        "features": 12,
+        "unit": "条 30° 经纬网线",
+        "desc": "30° 间隔经纬网参考线，低对比度叠加，可在图层面板开关"
+      }
+    ]
   }
 ]
 }

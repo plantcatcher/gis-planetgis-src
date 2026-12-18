@@ -145,6 +145,7 @@
 /en/maps/eth-regions/full  /maps/eth-regions/full  301
 /en/maps/fin-regions/full  /maps/fin-regions/full  301
 /en/maps/fra-regions/full  /maps/fra-regions/full  301
+/en/maps/g20-summits/full  /maps/g20-summits/full  301
 /en/maps/gba-cities/full  /maps/gba-cities/full  301
 /en/maps/gha-regions/full  /maps/gha-regions/full  301
 /en/maps/grc-regions/full  /maps/grc-regions/full  301
@@ -392,6 +393,7 @@
 /en/learn/fd90c9bf  /learn/fd90c9bf  301
 /en/learn/fffb3ac9  /learn/fffb3ac9  301
 /en/learn/foehn-effect  /learn/foehn-effect  301
+/en/learn/g20-summits-geography  /learn/g20-summits-geography  301
 /en/learn/huawei-honor-mobile-share  /learn/huawei-honor-mobile-share  301
 /en/learn/india-chinese-mobile-brands  /learn/india-chinese-mobile-brands  301
 /en/learn/japan-postal-codes  /learn/japan-postal-codes  301
@@ -462,6 +464,7 @@
 /en/maps/douban-top250  /maps/douban-top250  301
 /en/maps/eth-regions  /maps/eth-regions  301
 /en/maps/fin-regions  /maps/fin-regions  301
+/en/maps/g20-summits  /maps/g20-summits  301
 /en/maps/gba-cities  /maps/gba-cities  301
 /en/maps/gha-regions  /maps/gha-regions  301
 /en/maps/grc-regions  /maps/grc-regions  301
@@ -881,6 +884,7 @@
 /en/maps/eth-regions/*  /maps/eth-regions/:splat  301
 /en/maps/fin-regions/*  /maps/fin-regions/:splat  301
 /en/maps/fra-regions/*  /maps/fra-regions/:splat  301
+/en/maps/g20-summits/*  /maps/g20-summits/:splat  301
 /en/maps/gba-cities/*  /maps/gba-cities/:splat  301
 /en/maps/gha-regions/*  /maps/gha-regions/:splat  301
 /en/maps/grc-regions/*  /maps/grc-regions/:splat  301
