@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>东盟成员国分布图 · 1967—2025 入盟进程与十一国版图</title>
+  <meta name="description" content="一张可以按时间轴播放的东盟成员国互动地图：从 1967 年曼谷《东盟宣言》到 2025 年吉隆坡东帝汶入盟，9 个入盟与一体化里程碑串起十一国版图；点国家看入盟时间、人口、面积与首都，切人口规模看成员国量级。" />
+  <meta name="keywords" content="东盟,东盟成员国,东南亚国家联盟,东盟地图,东盟版图,入盟时间,东盟共同体,曼谷宣言,互动地图,东南亚地理" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.v1.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/asean-members" />
+</head>
+<body>
+  <div id="map"></div>
+  <div class="map-vignette" aria-hidden="true"></div>
+  <div id="labels"></div>
+
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开成员国档案" aria-expanded="false"></button>
+
+  <aside class="side-panel" id="side-panel" aria-label="东盟成员国档案">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="收起或展开档案面板" aria-expanded="true"><i></i></button>
+    <div class="side-content" id="side-content"></div>
+  </aside>
+
+  <div class="top-right">
+    <button class="top-btn" id="reset-view-btn" type="button" aria-label="回到全球视角" title="回到全球视角">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="top-btn" id="opts-btn" type="button" aria-label="图层与显示设置" aria-expanded="false" title="图层与显示">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h5M13 17h7"/><circle cx="13" cy="7" r="2.2"/><circle cx="11" cy="17" r="2.2"/></svg>
+    </button>
+    <div class="opts-panel" id="opts-panel" role="dialog" aria-label="图层与显示设置"></div>
+  </div>
+
+  <div class="timeline" id="timeline" role="group" aria-label="东盟入盟进程时间轴"></div>
+
+  <aside class="detail-card" id="detail-card" role="dialog" aria-label="成员国与里程碑档案" aria-hidden="true"></aside>
+
+  <div class="data-note" id="data-note"></div>
+  <div class="hover-tip" id="hover-tip" aria-hidden="true"></div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.v1.js"></script>
+</body>
+</html>

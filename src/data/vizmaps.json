@@ -4463,6 +4463,40 @@
         "desc": "30° 间隔经纬网参考线，低对比度叠加，可在图层面板开关"
       }
     ]
+  },
+  {
+    "slug": "asean-members",
+    "entry": "/maps/asean-members/index.html",
+    "bbox": [
+      92.0,
+      -12.0,
+      142.0,
+      29.0
+    ],
+    "crs": "WGS84 / EPSG:4326（里程碑城市为公开举办地近似坐标，全球副本按 lng+k*360 投影；国界沿用站内统一 Natural Earth 110m 底图，台湾并入中国；新加坡在 110m 底图无面，补微型示意圆面）",
+    "basemap": "深色无底图（默认，墨蓝档案底色 + Natural Earth 110m 国界填充，不加载任何第三方瓦片底图）",
+    "source": "东盟官方网站 asean.org（成员国、入盟日期、《东盟宣言》《东盟宪章》、东盟共同体）、联合国人口司 WPP 2024 / 世界银行 WDI（2024 年人口估计值）、各国政府与 CIA World Factbook（面积、首都、官方语言）。构建脚本 scripts/build_asean_members.py，底图取自 public/maps/world-top-games/data/countries.geojson。口径：计 11 个正式成员国，东帝汶自 2025-10-26 起计入并涂色；人口取整到万，只表达量级不表达发展水平；里程碑是区域一体化关键节点，不是峰会主办次数。",
+    "updated": "2026-12-19",
+    "viewport": "东南亚区域取景：renderWorldCopies=true，桌面与竖屏均 center=[117,8] zoom=2.4 / 1.9，minZoom 允许缩到全球；标注层按 lng+k*360 投影世界副本并用 DOM 碰撞网格避让，默认只显示 9 个里程碑城市标签，放大到 zoom≥3.2 叠加 11 个成员国标签。时间轴 1967—2025 九站逐站回放（播放时飞到对应城市并更新接力金线，active-route 用 line-dasharray 流动虚线，尊重 prefers-reduced-motion）；入盟批次 / 人口规模双着色用 setPaintProperty 切换 fill-color 表达式；里程碑与成员国详情卡、图层开关（连线 / 节点 / 标注 / 30° 经纬网）实时生效；地址栏 #s=站点序号&mode=count&tab=members&m=成员代码&layers=... 可分享当前视角。",
+    "data": [
+      {
+        "file": "maps/asean-members/data/asean.json",
+        "features": 9,
+        "unit": "个入盟与一体化里程碑",
+        "desc": "meta / regions(2=中南半岛+马来群岛) / members(11) / summits(9)：里程碑含 id、ordinal、year、city、country、iso2、lat、lon、dates、venue、theme、outcome 双语字段，驱动时间轴回放、接力弧线、举办地节点与详情卡；成员含 since、joinMilestone、joinBatch、population、areaKm2、capital、language、center、zoom 与口径注记"
+      },
+      {
+        "file": "maps/asean-members/data/countries.geojson",
+        "features": 177,
+        "desc": "Natural Earth 110m 国界面（保留 name_zh，台湾并入中国）：构建期注入 asean（1=成员国 0=其他）、regionKey / regionName / regionNameEn、joinBatch / joinYear / popTier、siteCount / siteYears；新加坡为补充的微型示意圆面（schematic=1）；驱动入盟批次与人口规模双着色、悬停提示、点击高亮与成员详情"
+      },
+      {
+        "file": "maps/asean-members/data/graticule.geojson",
+        "features": 12,
+        "unit": "条 30° 经纬网线",
+        "desc": "30° 间隔经纬网参考线，低对比度叠加，可在图层面板开关"
+      }
+    ]
   }
 ]
 }
