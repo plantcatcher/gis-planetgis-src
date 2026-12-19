@@ -159,6 +159,7 @@ await sleep(Number(process.env.WAIT2 || 1200));
    新增老图封面时把它的顶层 UI class 追加到对应分组即可。*/
 const LEGACY_UI = {
   'cn-provinces': '.topbar, .card-panel, .legend, .map-nav, .catalog, .brand, .src-note',
+  'world-costco': '.topbar, .side-panel, .top-right, .panel-open',
   'cn-costco': '.topbar, .side-panel, .top-right, .panel-open',
   'cn-hema': '.topbar, .side-panel, .top-right, .panel-open, .legend',
   'cn-starbucks': '.topbar, .side-panel, .top-right, .panel-open',

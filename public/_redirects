@@ -210,6 +210,7 @@
 /en/maps/world-711/full  /maps/world-711/full  301
 /en/maps/world-ai-compute/full  /maps/world-ai-compute/full  301
 /en/maps/world-condom-use/full  /maps/world-condom-use/full  301
+/en/maps/world-costco/full  /maps/world-costco/full  301
 /en/maps/world-currents/full  /maps/world-currents/full  301
 /en/maps/world-developed-countries/full  /maps/world-developed-countries/full  301
 /en/maps/world-fertility-rate/full  /maps/world-fertility-rate/full  301
@@ -949,6 +950,7 @@
 /en/maps/world-711/*  /maps/world-711/:splat  301
 /en/maps/world-ai-compute/*  /maps/world-ai-compute/:splat  301
 /en/maps/world-condom-use/*  /maps/world-condom-use/:splat  301
+/en/maps/world-costco/*  /maps/world-costco/:splat  301
 /en/maps/world-currents/*  /maps/world-currents/:splat  301
 /en/maps/world-developed-countries/*  /maps/world-developed-countries/:splat  301
 /en/maps/world-fertility-rate/*  /maps/world-fertility-rate/:splat  301
