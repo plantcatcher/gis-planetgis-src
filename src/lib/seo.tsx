@@ -169,8 +169,21 @@ export function clampDescription(desc: string, max = META_DESC_MAX): string {
   return end >= max * 0.6 ? cut.slice(0, end + 1) : `${cut.slice(0, max - 1)}…`;
 }
 
+/** 英文标题过长（en/downloads 的长文件名、content/en frontmatter 原样传入）会在 SERP 被截断；
+ *  只截 <title>/og/twitter/meta，正文 H1、JSON-LD 仍显示完整标题。尽量断在单词/分隔符边界。
+ *  中文标题本身很短，不传 lang='en' 时原样返回。 */
+const TITLE_MAX_EN = 70;
+export function clampTitle(title: string, lang: 'zh' | 'en' = 'zh'): string {
+  if (lang !== 'en' || title.length <= TITLE_MAX_EN) return title;
+  const cut = title.slice(0, TITLE_MAX_EN - 1);
+  const boundary = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('/'), cut.lastIndexOf('—'));
+  return `${(boundary >= TITLE_MAX_EN * 0.5 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
+}
+
 export function PageMeta({ title, description: rawDescription, canonical, image, type = 'website', keywords, publishedTime, modifiedTime }: PageMetaProps) {
+  const { lang } = useI18n();
   const description = clampDescription(rawDescription);
+  const pageTitle = clampTitle(title, lang);
   // 缺省 canonical 由当前路由生成，保证「自引用」。
   // 旧实现是用页面标题拼 URL（`${SITE}/${title.split(' ')[0]}`），会产出
   // https://planetgis.cn/星球小捕手 这类根本不存在的地址，被搜索引擎判定为
@@ -180,7 +193,6 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
   //    直接拿它算 canonical 会让英文页把中文 URL 声明成自己的规范地址。
   //    必须先用 withLang 补回语言前缀。
   const { pathname } = useLocation();
-  const { lang } = useI18n();
   const canonicalUrl = canonical
     ? localizeCanonical(canonical, lang)
     : buildCanonical(withLang(pathname, lang));
@@ -200,13 +212,13 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
   // 它的 effect 声明在前、先于 PageMeta 的 effect 执行，读 document.title 会读到上一页。
   // 而 document.title 本身还会被 Tawk.to 客服挂件每秒改写（「N 条新消息」）。
   // 只登记、不读 document.title，标题就只来自这一个来源。
-  if (typeof window !== 'undefined') registerPageTitle(pathname, title);
+  if (typeof window !== 'undefined') registerPageTitle(pathname, pageTitle);
 
   // 客户端：直接操作 document.head
   useEffect(() => {
-    document.title = title;
+    document.title = pageTitle;
     setMeta('description', description);
-    setMeta('og:title', title, 'property');
+    setMeta('og:title', pageTitle, 'property');
     setMeta('og:description', description, 'property');
     setMeta('og:url', canonicalUrl, 'property');
     setMeta('og:image', ogImage, 'property');
@@ -224,7 +236,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     setMeta('og:site_name', brand, 'property');
     setMeta('og:locale', OG_LOCALE[lang] || OG_LOCALE.zh, 'property');
     setMeta('twitter:card', 'summary_large_image');
-    setMeta('twitter:title', title);
+    setMeta('twitter:title', pageTitle);
     setMeta('twitter:description', description);
     setMeta('twitter:image', ogImage);
     setCanonical(canonicalUrl);
@@ -232,19 +244,19 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     setJsonLd({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: title,
+      name: pageTitle,
       description,
       url: canonicalUrl,
       inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
       isPartOf: { '@type': 'WebSite', name: brand, url: SITE },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, description, canonicalUrl, ogImage, lang, brand, type, keywords?.join(','), publishedTime, modifiedTime]);
+  }, [pageTitle, description, canonicalUrl, ogImage, lang, brand, type, keywords?.join(','), publishedTime, modifiedTime]);
 
   // 服务端：收集到模块级单例
   if (typeof window === 'undefined') {
     ssrHead = {
-      title,
+      title: pageTitle,
       description,
       canonical: canonicalUrl,
       image: ogImage,
@@ -257,7 +269,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     ssrJsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: title,
+      name: pageTitle,
       description,
       url: canonicalUrl,
       inLanguage: HTML_LANG[lang] || HTML_LANG.zh,

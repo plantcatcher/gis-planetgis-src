@@ -181,6 +181,13 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
     // 内容原样输出，不做二次 markdown 解析。
     if (/^\s*<div\b/.test(line)) {
       closeList();
+      // 单行自闭合 <div …></div>（大表外置占位符）：直接输出，不能进入下面的深度扫描，
+      // 否则 depth 永远不会归零，会把后面所有正文（FAQ / 后续章节）吞进 buf。
+      if (/^\s*<div\b[^>]*>\s*<\/div>\s*$/.test(line)) {
+        html.push(line);
+        i++;
+        continue;
+      }
       const buf: string[] = [line];
       i++; // 起始 <div> 行已计入 buf，先前进指针，否则会在循环里被重复计 depth
       let depth = 1;
@@ -198,11 +205,14 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
       continue;
     }
 
-    // 标题
+    // 标题：正文里的一级标题渲染为 <h2>——页面 <title> + 内容组件已经提供了唯一的
+    // <h1>（如 ContentDetail 的 item.title），正文再用 <h1> 会造成一页多个 H1
+    //（Bing Webmaster 也把 earth-is-pear 这类文章报成 multiple h1）。
+    // 二~四级顺延为 h3~h5，保留层级关系；Markdown 源不需要改。
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       closeList();
-      const lvl = h[1].length;
+      const lvl = Math.min(h[1].length + 1, 6);
       const text = h[2].trim();
       html.push(`<h${lvl} id="${makeId(text)}">${inline(text)}</h${lvl}>`);
       i++;
@@ -214,6 +224,36 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
       closeList();
       html.push('<hr />');
       i++;
+      continue;
+    }
+
+    // GFM 管道表格：速查页少量手写小表（如「20 个常见站」）使用此语法，
+    // 渲染器此前不支持，会整块显示为字面 `|`。这里把连续的管道行渲染成
+    // 与生成脚本输出一致的 <div class="admin-table-wrapper"><table>，沿用表格样式与筛选。
+    if (/^\s*\|.*\|\s*$/.test(line) && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1] || '')) {
+      closeList();
+      const cells = (s: string) =>
+        s.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const headers = cells(line);
+      i += 2; // 跳过表头与分隔行
+      const rows: string[][] = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+        rows.push(cells(lines[i]));
+        i++;
+      }
+      const htmlTable = [
+        '<div class="admin-table-wrapper">',
+        '<table>',
+        '  <thead>',
+        `    <tr>${headers.map((h) => `<th>${inline(h)}</th>`).join('')}</tr>`,
+        '  </thead>',
+        '  <tbody>',
+        ...rows.map((r) => `    <tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`),
+        '  </tbody>',
+        '</table>',
+        '</div>',
+      ].join('\n');
+      html.push(htmlTable);
       continue;
     }
 
