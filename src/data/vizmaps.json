@@ -3832,6 +3832,43 @@
     ]
   },
   {
+    "slug": "world-costco",
+    "entry": "/maps/world-costco/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 80.0],
+    "crs": "WGS84 / EPSG:4326（门店数按国家/地区统计，坐标为市场代表点或州代表点，非门址；与 Esri 全球底图直接对齐。国界数据已将台湾并入中国）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界 choropleth / 美国各州州界 choropleth）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "全球门店数取 Costco FY2026 Form 10-K（截至 2026-08-30）：全球 939 家仓储会员店，逐市场转录求和一致——美国（含波多黎各）647、加拿大 115、墨西哥 43、日本 37、英国 29、韩国 20、澳大利亚 15、中国 21、西班牙 5、法国 3、瑞典 2、冰岛 1、新西兰 1。首店年份取 Costco 投资者关系官方发展大事记（1983 西雅图、1985 加拿大、1992 墨西哥 Price Club、1993 英国、1994 韩国、1997 中国台湾高雄、1999 日本久山、2009 澳大利亚墨尔本、2014 西班牙塞维利亚、2017 法国与冰岛、2022 瑞典与新西兰），时间轴回放 1983—2026 全球化。合规：中国大陆 7 家 + 中国台湾 14 家按一个中国原则合并为「中国」市场，首店年份取大陆 2019-08 上海闵行口径并在 note 写明台湾 1997 高雄首店；国界底图沿用含台湾并入中国的统一数据。美国各州视角另行取 Costco 官网 Warehouses By State 页面快照，49 个州/属地合计 637 家（加州 136、得州 49、佛州 35、华盛顿州 33、伊利诺伊 23），与财年末 647 家存在 10 家时点差异，两套口径在图内、弹卡与文章分别标注绝不混算；按美国人口普查四大区 + 海外领地筛选。坐标为市场/州代表点，财报未公开逐店坐标。时间轴累计值为已进入市场按 2026 年门店数求和，不是当年真实门店数。",
+    "updated": "2026-12-19",
+    "viewport": "全球视角沿用 world-walmart：renderWorldCopies=true 跨 180° 日界线，桌面初始 center=[-30,28] zoom=1.5，竖屏 zoom=0.15；美国各州视角 flyTo center=[-96,38] zoom=3.4（竖屏 [-98,39] zoom=2.6），可按需缩放到门址级街区。美国 68.9% 门店集中在美国，桌面全球取景略向西偏以兼顾美洲内容重心。",
+    "data": [
+      {
+        "file": "maps/world-costco/data/stores.geojson",
+        "features": 13,
+        "desc": "市场气泡点（WGS84）：13 个市场，含 id / 中文名 / 英文名 / 大洲双语 / 门店数 count / 首店年份 enterYear / 年份来源 / 全球占比 share / note 双语备注；半径与颜色由 count 驱动"
+      },
+      {
+        "file": "maps/world-costco/data/markets.json",
+        "features": 13,
+        "desc": "市场聚合目录：13 个市场双语名称与大洲、门店数、首店年份、经纬度、备注，驱动排行/筛选/搜索/时间轴；含 continentCount 四大洲汇总与 meta（total=939、yearMin=1983、yearMax=2026）"
+      },
+      {
+        "file": "maps/world-costco/data/country-fills.geojson",
+        "features": 176,
+        "desc": "Natural Earth 110m 国界面（含 name_zh，台湾已并入中国）：注入 storeCount 与 costcoIso 按国家门店数 choropleth；运行时按时间轴年份重算后 setData"
+      },
+      {
+        "file": "maps/world-costco/data/us-states.geojson",
+        "features": 48,
+        "desc": "美国州界多边形（复用 usa-regions 边界，WGS84）：47 州 + 华盛顿特区挂 costcoCount/区域双语字段做各州 choropleth；波多黎各无多边形，仅出气泡点"
+      },
+      {
+        "file": "maps/world-costco/data/us-bubbles.geojson",
+        "features": 49,
+        "desc": "美国各州/属地气泡点：49 个州与属地（含波多黎各、华盛顿特区），含门店数、全美占比、人口普查四大区双语字段；快照合计 637 家"
+      }
+    ]
+  },
+  {
     "slug": "world-walmart",
     "entry": "/maps/world-walmart/index.html",
     "bbox": [
