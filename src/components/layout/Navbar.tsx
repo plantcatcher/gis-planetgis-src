@@ -19,6 +19,7 @@ const Navbar = () => {
   const navLinks: { name: string; path: string; hot?: boolean }[] = [
     { name: t('nav.learn'), path: '/learn' },
     { name: t('nav.maps'), path: '/maps' },
+    { name: t('nav.currencyMap'), path: '/currency-map' },
     { name: t('nav.games'), path: '/games' },
     { name: t('nav.tools'), path: '/tools' },
     { name: t('nav.works'), path: '/works' },

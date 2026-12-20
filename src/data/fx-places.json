@@ -1,0 +1,873 @@
+{
+  "currencyByA2": {
+    "AF": "AFN",
+    "AL": "ALL",
+    "DZ": "DZD",
+    "AO": "AOA",
+    "AR": "ARS",
+    "AM": "AMD",
+    "AU": "AUD",
+    "AT": "EUR",
+    "AZ": "AZN",
+    "BS": "BSD",
+    "BD": "BDT",
+    "BY": "BYN",
+    "BE": "EUR",
+    "BZ": "BZD",
+    "BJ": "XOF",
+    "BT": "BTN",
+    "BO": "BOB",
+    "BA": "BAM",
+    "BW": "BWP",
+    "BR": "BRL",
+    "BN": "BND",
+    "BG": "EUR",
+    "BF": "XOF",
+    "BI": "BIF",
+    "KH": "KHR",
+    "CM": "XAF",
+    "CA": "CAD",
+    "CF": "XAF",
+    "TD": "XAF",
+    "CL": "CLP",
+    "CN": "CNY",
+    "CO": "COP",
+    "CG": "XAF",
+    "CR": "CRC",
+    "HR": "EUR",
+    "CU": "CUP",
+    "CY": "EUR",
+    "CZ": "CZK",
+    "CI": "XOF",
+    "CD": "CDF",
+    "DK": "DKK",
+    "DJ": "DJF",
+    "DO": "DOP",
+    "EC": "USD",
+    "EG": "EGP",
+    "SV": "USD",
+    "GQ": "XAF",
+    "ER": "ERN",
+    "EE": "EUR",
+    "ET": "ETB",
+    "FK": "FKP",
+    "FJ": "FJD",
+    "FI": "EUR",
+    "FR": "EUR",
+    "GA": "XAF",
+    "GM": "GMD",
+    "GE": "GEL",
+    "DE": "EUR",
+    "GH": "GHS",
+    "GR": "EUR",
+    "GL": "DKK",
+    "GT": "GTQ",
+    "GN": "GNF",
+    "GW": "XOF",
+    "GY": "GYD",
+    "HT": "HTG",
+    "HN": "HNL",
+    "HU": "HUF",
+    "IS": "ISK",
+    "IN": "INR",
+    "ID": "IDR",
+    "IR": "IRR",
+    "IQ": "IQD",
+    "IE": "EUR",
+    "IL": "ILS",
+    "IT": "EUR",
+    "JM": "JMD",
+    "JP": "JPY",
+    "JO": "JOD",
+    "KZ": "KZT",
+    "KE": "KES",
+    "XK": "EUR",
+    "KW": "KWD",
+    "KG": "KGS",
+    "LA": "LAK",
+    "LV": "EUR",
+    "LB": "LBP",
+    "LS": "LSL",
+    "LR": "LRD",
+    "LY": "LYD",
+    "LT": "EUR",
+    "LU": "EUR",
+    "MK": "MKD",
+    "MG": "MGA",
+    "MW": "MWK",
+    "MY": "MYR",
+    "ML": "XOF",
+    "MR": "MRU",
+    "MX": "MXN",
+    "MD": "MDL",
+    "MN": "MNT",
+    "ME": "EUR",
+    "MA": "MAD",
+    "MZ": "MZN",
+    "MM": "MMK",
+    "NA": "NAD",
+    "NP": "NPR",
+    "NL": "EUR",
+    "NC": "XPF",
+    "NZ": "NZD",
+    "NI": "NIO",
+    "NE": "XOF",
+    "NG": "NGN",
+    "NO": "NOK",
+    "OM": "OMR",
+    "PK": "PKR",
+    "PS": "ILS",
+    "PA": "USD",
+    "PG": "PGK",
+    "PY": "PYG",
+    "PE": "PEN",
+    "PH": "PHP",
+    "PL": "PLN",
+    "PT": "EUR",
+    "PR": "USD",
+    "QA": "QAR",
+    "RO": "RON",
+    "RU": "RUB",
+    "RW": "RWF",
+    "SS": "SSP",
+    "SA": "SAR",
+    "SN": "XOF",
+    "RS": "RSD",
+    "SL": "SLE",
+    "SK": "EUR",
+    "SI": "EUR",
+    "SB": "SBD",
+    "SO": "SOS",
+    "ZA": "ZAR",
+    "KR": "KRW",
+    "ES": "EUR",
+    "LK": "LKR",
+    "SD": "SDG",
+    "SR": "SRD",
+    "SE": "SEK",
+    "CH": "CHF",
+    "SY": "SYP",
+    "TJ": "TJS",
+    "TZ": "TZS",
+    "TH": "THB",
+    "TL": "USD",
+    "TG": "XOF",
+    "TT": "TTD",
+    "TN": "TND",
+    "TR": "TRY",
+    "TM": "TMT",
+    "UG": "UGX",
+    "UA": "UAH",
+    "AE": "AED",
+    "GB": "GBP",
+    "US": "USD",
+    "UY": "UYU",
+    "UZ": "UZS",
+    "VU": "VUV",
+    "VE": "VES",
+    "VN": "VND",
+    "EH": "MAD",
+    "YE": "YER",
+    "ZM": "ZMW",
+    "ZW": "ZWG",
+    "SZ": "SZL"
+  },
+  "extraPlaces": [
+    {
+      "id": "HK",
+      "zh": "中国香港",
+      "en": "Hong Kong, China",
+      "currency": "HKD",
+      "lon": 114.17,
+      "lat": 22.32,
+      "aliases": [
+        "hongkong",
+        "hong kong",
+        "香港"
+      ]
+    },
+    {
+      "id": "MO",
+      "zh": "中国澳门",
+      "en": "Macao, China",
+      "currency": "MOP",
+      "lon": 113.55,
+      "lat": 22.19,
+      "aliases": [
+        "macau",
+        "macao",
+        "澳门"
+      ]
+    },
+    {
+      "id": "TW",
+      "zh": "中国台湾",
+      "en": "Taiwan, China",
+      "currency": "TWD",
+      "lon": 121.0,
+      "lat": 23.7,
+      "aliases": [
+        "taiwan",
+        "台湾"
+      ]
+    },
+    {
+      "id": "SG",
+      "zh": "新加坡",
+      "en": "Singapore",
+      "currency": "SGD",
+      "lon": 103.82,
+      "lat": 1.35
+    },
+    {
+      "id": "BH",
+      "zh": "巴林",
+      "en": "Bahrain",
+      "currency": "BHD",
+      "lon": 50.58,
+      "lat": 26.23
+    },
+    {
+      "id": "MT",
+      "zh": "马耳他",
+      "en": "Malta",
+      "currency": "EUR",
+      "lon": 14.51,
+      "lat": 35.9
+    },
+    {
+      "id": "AD",
+      "zh": "安道尔",
+      "en": "Andorra",
+      "currency": "EUR",
+      "lon": 1.52,
+      "lat": 42.51
+    },
+    {
+      "id": "MC",
+      "zh": "摩纳哥",
+      "en": "Monaco",
+      "currency": "EUR",
+      "lon": 7.42,
+      "lat": 43.74
+    },
+    {
+      "id": "SM",
+      "zh": "圣马力诺",
+      "en": "San Marino",
+      "currency": "EUR",
+      "lon": 12.46,
+      "lat": 43.94
+    },
+    {
+      "id": "VA",
+      "zh": "梵蒂冈",
+      "en": "Vatican City",
+      "currency": "EUR",
+      "lon": 12.45,
+      "lat": 41.9
+    },
+    {
+      "id": "LI",
+      "zh": "列支敦士登",
+      "en": "Liechtenstein",
+      "currency": "CHF",
+      "lon": 9.55,
+      "lat": 47.17
+    },
+    {
+      "id": "MV",
+      "zh": "马尔代夫",
+      "en": "Maldives",
+      "currency": "MVR",
+      "lon": 73.5,
+      "lat": 3.2
+    },
+    {
+      "id": "SC",
+      "zh": "塞舌尔",
+      "en": "Seychelles",
+      "currency": "SCR",
+      "lon": 55.45,
+      "lat": -4.62
+    },
+    {
+      "id": "MU",
+      "zh": "毛里求斯",
+      "en": "Mauritius",
+      "currency": "MUR",
+      "lon": 57.55,
+      "lat": -20.28
+    },
+    {
+      "id": "CV",
+      "zh": "佛得角",
+      "en": "Cabo Verde",
+      "currency": "CVE",
+      "lon": -23.6,
+      "lat": 15.1
+    },
+    {
+      "id": "KM",
+      "zh": "科摩罗",
+      "en": "Comoros",
+      "currency": "KMF",
+      "lon": 43.87,
+      "lat": -11.87
+    },
+    {
+      "id": "ST",
+      "zh": "圣多美和普林西比",
+      "en": "São Tomé and Príncipe",
+      "currency": "STN",
+      "lon": 6.73,
+      "lat": 0.34
+    },
+    {
+      "id": "BB",
+      "zh": "巴巴多斯",
+      "en": "Barbados",
+      "currency": "BBD",
+      "lon": -59.54,
+      "lat": 13.19
+    },
+    {
+      "id": "LC",
+      "zh": "圣卢西亚",
+      "en": "Saint Lucia",
+      "currency": "XCD",
+      "lon": -60.98,
+      "lat": 13.91
+    },
+    {
+      "id": "GD",
+      "zh": "格林纳达",
+      "en": "Grenada",
+      "currency": "XCD",
+      "lon": -61.68,
+      "lat": 12.12
+    },
+    {
+      "id": "VC",
+      "zh": "圣文森特和格林纳丁斯",
+      "en": "Saint Vincent and the Grenadines",
+      "currency": "XCD",
+      "lon": -61.2,
+      "lat": 13.25
+    },
+    {
+      "id": "AG",
+      "zh": "安提瓜和巴布达",
+      "en": "Antigua and Barbuda",
+      "currency": "XCD",
+      "lon": -61.8,
+      "lat": 17.06
+    },
+    {
+      "id": "KN",
+      "zh": "圣基茨和尼维斯",
+      "en": "Saint Kitts and Nevis",
+      "currency": "XCD",
+      "lon": -62.78,
+      "lat": 17.3
+    },
+    {
+      "id": "DM",
+      "zh": "多米尼克",
+      "en": "Dominica",
+      "currency": "XCD",
+      "lon": -61.37,
+      "lat": 15.41
+    },
+    {
+      "id": "WS",
+      "zh": "萨摩亚",
+      "en": "Samoa",
+      "currency": "WST",
+      "lon": -172.1,
+      "lat": -13.76
+    },
+    {
+      "id": "TO",
+      "zh": "汤加",
+      "en": "Tonga",
+      "currency": "TOP",
+      "lon": -175.2,
+      "lat": -21.18
+    },
+    {
+      "id": "KI",
+      "zh": "基里巴斯",
+      "en": "Kiribati",
+      "currency": "AUD",
+      "lon": 173.0,
+      "lat": 1.45
+    },
+    {
+      "id": "TV",
+      "zh": "图瓦卢",
+      "en": "Tuvalu",
+      "currency": "AUD",
+      "lon": 179.2,
+      "lat": -8.52
+    },
+    {
+      "id": "NR",
+      "zh": "瑙鲁",
+      "en": "Nauru",
+      "currency": "AUD",
+      "lon": 166.93,
+      "lat": -0.52
+    },
+    {
+      "id": "MH",
+      "zh": "马绍尔群岛",
+      "en": "Marshall Islands",
+      "currency": "USD",
+      "lon": 171.18,
+      "lat": 7.09
+    },
+    {
+      "id": "FM",
+      "zh": "密克罗尼西亚联邦",
+      "en": "Micronesia",
+      "currency": "USD",
+      "lon": 158.2,
+      "lat": 6.9
+    },
+    {
+      "id": "PW",
+      "zh": "帕劳",
+      "en": "Palau",
+      "currency": "USD",
+      "lon": 134.58,
+      "lat": 7.5
+    },
+    {
+      "id": "CK",
+      "zh": "库克群岛",
+      "en": "Cook Islands",
+      "currency": "NZD",
+      "lon": -159.78,
+      "lat": -21.24
+    },
+    {
+      "id": "NU",
+      "zh": "纽埃",
+      "en": "Niue",
+      "currency": "NZD",
+      "lon": -169.87,
+      "lat": -19.05
+    }
+  ],
+  "nameOverrides": {
+    "US": [
+      "美国",
+      "United States"
+    ],
+    "GB": [
+      "英国",
+      "United Kingdom"
+    ],
+    "KR": [
+      "韩国",
+      "South Korea"
+    ],
+    "KP": [
+      "朝鲜",
+      "North Korea"
+    ],
+    "RU": [
+      "俄罗斯",
+      "Russia"
+    ],
+    "AE": [
+      "阿联酋",
+      "United Arab Emirates"
+    ],
+    "CI": [
+      "科特迪瓦",
+      "Côte d'Ivoire"
+    ],
+    "MK": [
+      "北马其顿",
+      "North Macedonia"
+    ],
+    "CD": [
+      "刚果（金）",
+      "DR Congo"
+    ],
+    "CG": [
+      "刚果（布）",
+      "Republic of the Congo"
+    ],
+    "BA": [
+      "波黑",
+      "Bosnia and Herzegovina"
+    ],
+    "SZ": [
+      "斯威士兰",
+      "Eswatini"
+    ],
+    "TL": [
+      "东帝汶",
+      "Timor-Leste"
+    ],
+    "CF": [
+      "中非共和国",
+      "Central African Republic"
+    ],
+    "GQ": [
+      "赤道几内亚",
+      "Equatorial Guinea"
+    ],
+    "FK": [
+      "福克兰群岛",
+      "Falkland Islands"
+    ],
+    "SB": [
+      "所罗门群岛",
+      "Solomon Islands"
+    ],
+    "EH": [
+      "西撒哈拉",
+      "Western Sahara"
+    ],
+    "PS": [
+      "巴勒斯坦",
+      "Palestine"
+    ],
+    "GL": [
+      "格陵兰",
+      "Greenland"
+    ],
+    "PR": [
+      "波多黎各",
+      "Puerto Rico"
+    ],
+    "NC": [
+      "新喀里多尼亚",
+      "New Caledonia"
+    ]
+  },
+  "aliases": {
+    "CN": [
+      "china",
+      "rmb",
+      "yuan",
+      "人民币"
+    ],
+    "US": [
+      "usa",
+      "america",
+      "dollar",
+      "美元"
+    ],
+    "GB": [
+      "uk",
+      "britain",
+      "england",
+      "pound",
+      "英镑"
+    ],
+    "JP": [
+      "japan",
+      "yen",
+      "日元",
+      "日圆"
+    ],
+    "DE": [
+      "germany",
+      "euro",
+      "欧元"
+    ],
+    "FR": [
+      "france",
+      "euro",
+      "欧元"
+    ],
+    "IT": [
+      "italy",
+      "euro",
+      "欧元"
+    ],
+    "ES": [
+      "spain",
+      "euro",
+      "欧元"
+    ],
+    "EU": [
+      "euro",
+      "欧元区"
+    ],
+    "KR": [
+      "korea",
+      "won",
+      "韩元"
+    ],
+    "AU": [
+      "australia",
+      "澳元"
+    ],
+    "CA": [
+      "canada",
+      "加元"
+    ],
+    "CH": [
+      "switzerland",
+      "franc",
+      "瑞郎"
+    ],
+    "IN": [
+      "india",
+      "rupee",
+      "卢比"
+    ],
+    "RU": [
+      "russia",
+      "ruble",
+      "卢布"
+    ],
+    "BR": [
+      "brazil",
+      "real",
+      "雷亚尔"
+    ],
+    "SA": [
+      "saudi",
+      "riyal"
+    ],
+    "AE": [
+      "uae",
+      "emirates",
+      "dirham",
+      "迪拉姆"
+    ],
+    "TH": [
+      "thailand",
+      "baht",
+      "泰铢"
+    ],
+    "VN": [
+      "vietnam",
+      "dong",
+      "越南盾"
+    ],
+    "SG": [
+      "singapore",
+      "新元",
+      "坡币"
+    ],
+    "MY": [
+      "malaysia",
+      "ringgit",
+      "林吉特"
+    ],
+    "KRW": [
+      "won"
+    ]
+  },
+  "currencyNameOverrides": {
+    "ZWG": [
+      "津巴布韦金",
+      "Zimbabwe Gold"
+    ],
+    "SLE": [
+      "塞拉利昂利昂",
+      "Sierra Leonean Leone"
+    ],
+    "MKD": [
+      "北马其顿第纳尔",
+      "Macedonian Denar"
+    ],
+    "BAM": [
+      "波黑可兑换马克",
+      "Bosnia-Herzegovina Convertible Mark"
+    ],
+    "VES": [
+      "委内瑞拉玻利瓦尔",
+      "Venezuelan Bolívar"
+    ],
+    "MRU": [
+      "毛里塔尼亚乌吉亚",
+      "Mauritanian Ouguiya"
+    ],
+    "STN": [
+      "圣多美和普林西比多布拉",
+      "São Tomé and Príncipe Dobra"
+    ],
+    "ERN": [
+      "厄立特里亚纳克法",
+      "Eritrean Nakfa"
+    ],
+    "XOF": [
+      "西非法郎",
+      "West African CFA Franc"
+    ],
+    "XAF": [
+      "中非法郎",
+      "Central African CFA Franc"
+    ],
+    "XCD": [
+      "东加勒比元",
+      "East Caribbean Dollar"
+    ],
+    "XPF": [
+      "太平洋法郎",
+      "CFP Franc"
+    ]
+  },
+  "symbolOverrides": {
+    "XOF": "FCFA",
+    "XAF": "FCFA",
+    "XPF": "₣",
+    "XCD": "EC$",
+    "HKD": "HK$",
+    "SGD": "S$",
+    "AUD": "A$",
+    "CAD": "C$",
+    "NZD": "NZ$",
+    "MXN": "MX$",
+    "TWD": "NT$",
+    "BSD": "B$",
+    "BBD": "Bds$",
+    "BMD": "BD$",
+    "BZD": "BZ$",
+    "FJD": "FJ$",
+    "GYD": "G$",
+    "JMD": "J$",
+    "LRD": "L$",
+    "NAD": "N$",
+    "SRD": "Sr$",
+    "TTD": "TT$",
+    "UYU": "$U",
+    "ARS": "AR$",
+    "CLP": "CL$",
+    "COP": "CO$",
+    "CUP": "CUP$",
+    "DOP": "RD$",
+    "PHP": "₱"
+  },
+  "popular": [
+    "CN",
+    "US",
+    "JP",
+    "GB",
+    "DE",
+    "FR",
+    "HK",
+    "TW",
+    "SG",
+    "KR",
+    "AU",
+    "CA",
+    "CH",
+    "IN",
+    "TH",
+    "AE",
+    "MY",
+    "VN",
+    "IT",
+    "ES"
+  ],
+  "pins": [
+    {
+      "id": "US",
+      "lon": -98.5,
+      "lat": 39.5,
+      "pos": "bottom",
+      "priority": 1
+    },
+    {
+      "id": "DE",
+      "lon": 10.4,
+      "lat": 51.2,
+      "pos": "right",
+      "priority": 1
+    },
+    {
+      "id": "CN",
+      "lon": 103.5,
+      "lat": 35.5,
+      "pos": "top",
+      "priority": 1
+    },
+    {
+      "id": "JP",
+      "lon": 138.5,
+      "lat": 36.0,
+      "pos": "bottom",
+      "priority": 1
+    },
+    {
+      "id": "BR",
+      "lon": -52.0,
+      "lat": -11.0,
+      "pos": "bottom",
+      "priority": 2
+    },
+    {
+      "id": "GB",
+      "lon": -2.3,
+      "lat": 53.8,
+      "pos": "left",
+      "priority": 2
+    },
+    {
+      "id": "IN",
+      "lon": 78.5,
+      "lat": 22.0,
+      "pos": "right",
+      "priority": 2
+    },
+    {
+      "id": "RU",
+      "lon": 92.0,
+      "lat": 62.0,
+      "pos": "top",
+      "priority": 2
+    },
+    {
+      "id": "AU",
+      "lon": 134.0,
+      "lat": -25.5,
+      "pos": "bottom",
+      "priority": 2
+    },
+    {
+      "id": "CA",
+      "lon": -104.0,
+      "lat": 57.0,
+      "pos": "top",
+      "priority": 3
+    },
+    {
+      "id": "ID",
+      "lon": 118.0,
+      "lat": -1.5,
+      "pos": "bottom",
+      "priority": 3
+    },
+    {
+      "id": "ZA",
+      "lon": 25.0,
+      "lat": -29.0,
+      "pos": "bottom",
+      "priority": 3
+    },
+    {
+      "id": "SA",
+      "lon": 45.0,
+      "lat": 24.0,
+      "pos": "bottom",
+      "priority": 3
+    },
+    {
+      "id": "MX",
+      "lon": -102.0,
+      "lat": 23.0,
+      "pos": "left",
+      "priority": 3
+    }
+  ]
+}

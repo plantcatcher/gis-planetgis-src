@@ -26,6 +26,8 @@ const STATIC_PRIORITY = {
   '/tools': 0.8,
   '/games': 0.8,
   '/maps': 0.8,
+  '/currency-map': 0.8,
+  '/currency-map/currencies': 0.7,
   '/geography-for-kids': 0.8,
   '/worksheets': 0.8,
   '/quiz/flags': 0.7,
@@ -219,7 +221,9 @@ try {
     //（别 noindex、别 canonical 到第 1 页），只是不主动「请求收录」。
     if (/\/page\/\d+$/.test(bare)) continue;
 
+    const isCurrencyDetail = /^\/currency-map\/[a-z]{3}$/.test(bare);
     const isDetail =
+      isCurrencyDetail ||
       bare.startsWith('/works/') ||
         bare.startsWith('/maps/') ||
         bare.startsWith('/games/') ||

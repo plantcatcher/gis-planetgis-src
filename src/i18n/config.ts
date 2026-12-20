@@ -94,6 +94,7 @@ export function hasZhHantVersion(_pathname: string): boolean {
 // 这里只放键 + 各目录计数，完整英文索引由 content.ts 按需动态加载，不进主 bundle。
 // 文件缺失（首次 clone 尚未 gen）时按空处理。
 import enKeysRaw from '../data/content-index.en.keys.json';
+import fxCurrencyCodesRaw from '../data/fx-currency-codes.json';
 
 const EN_KEYS = (enKeysRaw as unknown as { keys?: string[]; counts?: Record<string, number> }) || {};
 
@@ -116,6 +117,10 @@ export function hasEnglishDetail(folder: string, slug: string): boolean {
  * 静态页与列表页整目录放开；内容详情页按「该 slug 是否真有 content/en/ 下的 md」
  * 逐篇判断（见 hasEnglishVersion），有多少篇英文内容就放开多少篇。
  */
+const FX_CURRENCY_CODE_SET = new Set<string>(
+  Array.isArray(fxCurrencyCodesRaw) ? (fxCurrencyCodesRaw as string[]) : [],
+);
+
 const EN_STATIC_ROUTES = new Set([
   '/',
   '/about',
@@ -127,6 +132,8 @@ const EN_STATIC_ROUTES = new Set([
   '/tools',
   '/games',
   '/maps',
+  '/currency-map',
+  '/currency-map/currencies',
   '/my',
   '/subdomains',
   '/downloads',
@@ -199,6 +206,10 @@ export function hasEnglishVersion(pathname: string): boolean {
   const stripped = p.replace(/\/page\/\d+\/?$/, '') || '/';
   const base = stripped === '/' ? '/' : stripped.replace(/\/+$/, '');
   if (EN_STATIC_ROUTES.has(base)) return true;
+  // 货币介绍页（/currency-map/usd 等）：145 种货币三语都有正文，与 site-routes 的
+  // getCurrencyRoutes() 同源于 fx-currency-codes.json。
+  const currencyMatch = /^\/currency-map\/([a-z]{3})$/.exec(base);
+  if (currencyMatch) return FX_CURRENCY_CODE_SET.has(currencyMatch[1].toUpperCase());
   // 内容详情页（/learn/xxx 等单级路径）：只有 content/en/ 下真实存在同 slug 的
   // 英文 md 才有英文版。有英文正文才预渲染 /en 详情页（site-routes.mjs 同源判断），
   // 因此 hreflang="en" 永不指向死链。多级路径（/maps/x/full、/tag/x）天然落空。

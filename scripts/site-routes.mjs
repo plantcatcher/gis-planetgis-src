@@ -53,6 +53,10 @@ export const staticRoutes = [
   '/tools',
   '/games',
   '/maps',
+  // 全球汇率地图：中英繁三版都有正文（英文版纳入 EN_STATIC_ROUTES 白名单）
+  '/currency-map',
+  // 世界货币大全（货币介绍页索引）；145 个货币介绍页 /currency-map/<code> 由 getCurrencyRoutes() 生成
+  '/currency-map/currencies',
   '/my',
   '/subdomains',
   '/wiki',
@@ -125,6 +129,19 @@ export function toHantRoute(route) {
 /** 简体中文路由清单 -> 繁体中文路由清单（繁中站是简中站的全量镜像） */
 export function hantRoutes(routes) {
   return routes.map(toHantRoute);
+}
+
+/**
+ * 由轻量代码清单生成 145 个货币介绍页路由（/currency-map/usd 等，小写 ISO 4217 代码）。
+ * 与 src/i18n/config.ts 的 hasEnglishVersion 同源，三语版本都有正文。
+ */
+export function getCurrencyRoutes() {
+  try {
+    const codes = JSON.parse(readFileSync(join(process.cwd(), 'src/data/fx-currency-codes.json'), 'utf-8'));
+    return (Array.isArray(codes) ? codes : []).map((code) => `/currency-map/${String(code).toLowerCase()}`);
+  } catch {
+    return [];
+  }
 }
 
 /** 由中文路由清单生成英文版路由清单 */
@@ -258,9 +275,11 @@ export async function collectRoutes(vite) {
     ...pageRoutes('/games', getGames().length, PAGE_SIZES.games),
     ...pageRoutes('/works', getWorks().length, PAGE_SIZES.works),
   ];
+  const currencyRoutes = getCurrencyRoutes();
   const zhRoutes = [
     ...staticRoutes,
     ...pagedRoutes,
+    ...currencyRoutes,
     ...getAllDetailPaths(),
     ...getAllTagPaths(),
     ...getVizMapPaths(),
@@ -282,7 +301,7 @@ export async function collectRoutes(vite) {
     ...pageRoutes('/games', englishPool(getGames()).length, PAGE_SIZES.games),
     ...pageRoutes('/works', englishPool(getWorks()).length, PAGE_SIZES.works),
   ];
-  const enStatic = [...staticRoutes, ...enPagedRoutes, ...getEnDetailPaths()];
+  const enStatic = [...staticRoutes, ...enPagedRoutes, ...currencyRoutes, ...getEnDetailPaths()];
   const all = [...zhRoutes, ...hantRoutes(zhRoutes), ...enRoutes(enStatic)];
   return [...new Set(all)];
 }

@@ -264,7 +264,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     setMeta('twitter:image', ogImage);
     setCanonical(canonicalUrl);
     setAlternates(alternates);
-    setJsonLd({
+    const webPageLd = {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       name: pageTitle,
@@ -272,7 +272,10 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
       url: canonicalUrl,
       inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
       isPartOf: { '@type': 'WebSite', name: brand, url: SITE },
-    });
+    };
+    setJsonLd(webPageLd);
+    // 站内跳转 / 卸载时移除本页的 WebPage 结构化数据，避免旧页面的节点在 <head> 里累积
+    return () => removeJsonLd(JSON.stringify(webPageLd));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageTitle, description, canonicalUrl, ogImage, lang, brand, type, resolvedKeywords.join(','), publishedTime, modifiedTime]);
 
@@ -368,9 +371,21 @@ function setAlternates(list: AlternateLink[]) {
 function setJsonLd(obj: object) {
   if (typeof document === 'undefined') return;
   const key = JSON.stringify(obj);
+  const id = hashKey(key);
   let el = document.head.querySelector<HTMLScriptElement>(
-    `script[data-jsonld="${hashKey(key)}"]`
+    `script[data-jsonld="${id}"]`
   );
+  if (!el) {
+    // SSG 预渲染已把结构化数据直接写进 <head>（未带 data-jsonld 标记）。
+    // 水合后若内容完全一致，直接复用该节点并打标，避免同一份 JSON-LD 在页面里出现两次。
+    const existing = Array.from(
+      document.head.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]:not([data-jsonld])')
+    ).find((s) => (s.textContent || '').trim() === key);
+    if (existing) {
+      existing.setAttribute('data-jsonld', id);
+      el = existing;
+    }
+  }
   if (!el) {
     el = document.createElement('script');
     el.type = 'application/ld+json';

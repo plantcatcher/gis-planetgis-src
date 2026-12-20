@@ -20,6 +20,9 @@ const GameEmbed = lazyPage(() => import('./pages/GameEmbed'), 'src/pages/GameEmb
 const ResourceDetail = lazyPage(() => import('./pages/ResourceDetail'), 'src/pages/ResourceDetail.tsx');
 const Games = lazyPage(() => import('./pages/Games'), 'src/pages/Games.tsx');
 const Maps = lazyPage(() => import('./pages/Maps'), 'src/pages/Maps.tsx');
+const CurrencyMap = lazyPage(() => import('./pages/CurrencyMap'), 'src/pages/CurrencyMap.tsx');
+const CurrencyHub = lazyPage(() => import('./pages/CurrencyHub'), 'src/pages/CurrencyHub.tsx');
+const CurrencyDetail = lazyPage(() => import('./pages/CurrencyDetail'), 'src/pages/CurrencyDetail.tsx');
 const MapEmbed = lazyPage(() => import('./pages/MapEmbed'), 'src/pages/MapEmbed.tsx');
 const Search = lazyPage(() => import('./pages/Search'), 'src/pages/Search.tsx');
 const GeographyForKids = lazyPage(() => import('./pages/GeographyForKids'), 'src/pages/GeographyForKids.tsx');
@@ -181,6 +184,22 @@ const routes: RouteConfig[] = [
     name: '可视化互动地图',
     path: '/maps',
     element: <Maps />,
+  },
+  {
+    name: '全球汇率地图',
+    path: '/currency-map',
+    element: <CurrencyMap />,
+  },
+  {
+    name: '世界货币大全',
+    path: '/currency-map/currencies',
+    element: <CurrencyHub />,
+  },
+  {
+    name: '货币介绍',
+    path: '/currency-map/:code',
+    element: <CurrencyDetail />,
+    visible: false,
   },
   {
     name: '儿童地理启蒙',

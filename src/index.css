@@ -545,3 +545,21 @@ aside::-webkit-scrollbar-track {
     font-size: 0.875rem;
   }
 }
+
+/* 全球汇率地图（/currency-map）：国家多边形交互与悬停高亮 */
+.fx-country {
+  transition: fill 0.35s ease, stroke 0.2s ease, filter 0.2s ease;
+}
+.fx-country[data-country] {
+  cursor: pointer;
+}
+.fx-country[data-country]:not(.fx-country--active):hover {
+  stroke: #e2e8f0;
+  stroke-width: 1.4px;
+  filter: brightness(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-country {
+    transition: none;
+  }
+}
