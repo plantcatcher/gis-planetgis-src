@@ -47,6 +47,14 @@ export const zh = {
   'nav.wiki': 'GIS 资源导航',
   'nav.page': '页面',
   'nav.breadcrumb': '面包屑导航',
+  // 儿童地理 / 教师资源：Navbar「更多」分组、Footer 静态入口行、首页 kids 板块共用
+  'nav.kidsGroup': '儿童地理',
+  'nav.kidsHub': '儿童地理首页',
+  'nav.quizBank': '地理题库（120 题）',
+  'nav.usStatesQuiz': '美国 50 州测验',
+  'nav.countries': '国别事实页',
+  'nav.worksheets': '可打印练习册',
+  'nav.teacherResources': '教师资源',
 
   // ===== 分页 =====
   'pager.nav': '分页导航',
@@ -118,6 +126,7 @@ export const zh = {
   'footer.changelog': '更新日志',
   'footer.terms': '服务条款',
   'footer.contact': '联系我们',
+  'footer.kidsTitle': '儿童地理与教师资源',
   'footer.supportTitle': '支持创作者',
   'footer.supportDesc': '如果这里的地理内容帮到了你，欢迎请作者喝杯咖啡。',
   'footer.rewardAlt': '微信赞赏码',
@@ -151,6 +160,17 @@ export const zh = {
   'home.fact.next': '换一条',
 
   // ===== 首页 · 各板块 =====
+  // 儿童地理入口板块（与 Navbar / Footer 共用 KIDS_NAV 清单）
+  'home.kids.title': '带孩子一起认识世界',
+  'home.kids.lead':
+    '从国旗、首都到大洲与地图，把地理变成孩子能玩、老师能用的内容：测验、题库、国别事实、练习册与课堂活动一站直达。',
+  'home.kids.desc.hub': '儿童地理总入口：测验、练习册、入门文章与互动地图。',
+  'home.kids.desc.quiz': '120 道中英双语地理题，按主题、难度筛选，逐题附答案与解析。',
+  'home.kids.desc.states': '看州名猜首府、看首府猜州名，附 50 州速查表。',
+  'home.kids.desc.countries': '8 个国家的面积、人口、货币与行政区地图，附自测题。',
+  'home.kids.desc.worksheets': '可打印的国旗配对、首都填空与大洲归类练习，含答案页。',
+  'home.kids.desc.teacher': '5 分钟课堂活动、五天课程计划与打印建议。',
+
   'home.works.title': '精选作品',
   'home.works.lead':
     '精选的地理可视化作品，用数据讲述地球的尺度与变迁——从海平面模拟到更多交互实验。',

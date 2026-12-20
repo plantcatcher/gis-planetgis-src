@@ -28,6 +28,7 @@ import SectionLabel from '@/components/knowledge/SectionLabel';
 import { useI18n } from '@/i18n/LocaleContext';
 import { HTML_LANG } from '@/i18n/config';
 import { GEO_FACTS } from '@/i18n/geoFacts';
+import { KIDS_NAV } from '@/data/kidsNav';
 import { localizeLabel } from '@/i18n/labels';
 
 const iconMap: Record<string, any> = {
@@ -194,6 +195,8 @@ const Home = () => {
   // 英文首页里直接列中文条目标题会造成整段中文残留。
   const sections: SectionConfig[] = [
     { key: 'profile' },
+    // 儿童地理 / 教师资源：站点级入口，紧跟首屏导语露出
+    { key: 'kids' },
     { key: 'learn' },
     { key: 'works' },
     { key: 'maps' },
@@ -255,6 +258,7 @@ const Home = () => {
   // group 用于在侧栏里分组，避免 11 项平铺成一条长龙。
   const navItems = [
     { id: 'profile', label: t('nav.home'), group: t('home.sidebar.groupContent') },
+    { id: 'kids', label: t('nav.kidsGroup'), group: t('home.sidebar.groupContent') },
     // 学科方向作为「地理知识库」的二级项出现，不再单列一段（顶部导航已有 /learn）
     { id: 'learn', label: t('nav.learn'), meta: String(learns.length), group: t('home.sidebar.groupContent'), subjects },
     { id: 'works', label: t('nav.works'), meta: String(worksShown.length), group: t('home.sidebar.groupContent') },
@@ -558,6 +562,32 @@ const Home = () => {
                 </CardAnim>
                 );
               })}
+            </div>
+          </SectionWrapper>
+        );
+      case 'kids':
+        return (
+          <SectionWrapper
+            id="kids"
+            title={t('home.kids.title')}
+            lead={t('home.kids.lead')}
+            className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {KIDS_NAV.map((link, i) => (
+                <CardAnim key={link.path} delay={i * 0.05}>
+                  <Link
+                    to={link.path}
+                    className="group flex h-full flex-col gap-2 rounded-xl border border-border/60 bg-background p-5 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-base font-semibold leading-snug">{t(link.labelKey)}</h3>
+                      <ArrowRight className="w-4 h-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{t(link.descKey)}</p>
+                  </Link>
+                </CardAnim>
+              ))}
             </div>
           </SectionWrapper>
         );

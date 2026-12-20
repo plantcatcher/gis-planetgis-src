@@ -82,6 +82,7 @@
 /en/maps/antarctic-stations/full  /maps/antarctic-stations/full  301
 /en/maps/are-regions/full  /maps/are-regions/full  301
 /en/maps/arg-regions/full  /maps/arg-regions/full  301
+/en/maps/asean-members/full  /maps/asean-members/full  301
 /en/maps/au-regions/full  /maps/au-regions/full  301
 /en/maps/bra-regions/full  /maps/bra-regions/full  301
 /en/maps/ca-postal-codes/full  /maps/ca-postal-codes/full  301
@@ -143,6 +144,7 @@
 /en/maps/eo-satellites/full  /maps/eo-satellites/full  301
 /en/maps/esp-regions/full  /maps/esp-regions/full  301
 /en/maps/eth-regions/full  /maps/eth-regions/full  301
+/en/maps/eu-members/full  /maps/eu-members/full  301
 /en/maps/fin-regions/full  /maps/fin-regions/full  301
 /en/maps/fra-regions/full  /maps/fra-regions/full  301
 /en/maps/g20-summits/full  /maps/g20-summits/full  301
@@ -328,6 +330,7 @@
 /en/learn/aba8fa7f  /learn/aba8fa7f  301
 /en/learn/ae44cb30  /learn/ae44cb30  301
 /en/learn/aeada9c5  /learn/aeada9c5  301
+/en/learn/asean-members-geography  /learn/asean-members-geography  301
 /en/learn/b22aa644  /learn/b22aa644  301
 /en/learn/b47ebddf  /learn/b47ebddf  301
 /en/learn/b7f443b6  /learn/b7f443b6  301
@@ -382,6 +385,7 @@
 /en/learn/ec7b1267  /learn/ec7b1267  301
 /en/learn/ee2acd94  /learn/ee2acd94  301
 /en/learn/eee7e730  /learn/eee7e730  301
+/en/learn/eu-members-geography  /learn/eu-members-geography  301
 /en/learn/f462019f  /learn/f462019f  301
 /en/learn/f4a08228  /learn/f4a08228  301
 /en/learn/f5dfde09  /learn/f5dfde09  301
@@ -419,6 +423,7 @@
 /en/learn/xiaomi-global-share  /learn/xiaomi-global-share  301
 /en/maps/are-regions  /maps/are-regions  301
 /en/maps/arg-regions  /maps/arg-regions  301
+/en/maps/asean-members  /maps/asean-members  301
 /en/maps/ca-postal-codes  /maps/ca-postal-codes  301
 /en/maps/che-regions  /maps/che-regions  301
 /en/maps/china-dialects  /maps/china-dialects  301
@@ -464,6 +469,7 @@
 /en/maps/de-postal-codes  /maps/de-postal-codes  301
 /en/maps/douban-top250  /maps/douban-top250  301
 /en/maps/eth-regions  /maps/eth-regions  301
+/en/maps/eu-members  /maps/eu-members  301
 /en/maps/fin-regions  /maps/fin-regions  301
 /en/maps/g20-summits  /maps/g20-summits  301
 /en/maps/gba-cities  /maps/gba-cities  301
@@ -822,6 +828,7 @@
 /en/maps/antarctic-stations/*  /maps/antarctic-stations/:splat  301
 /en/maps/are-regions/*  /maps/are-regions/:splat  301
 /en/maps/arg-regions/*  /maps/arg-regions/:splat  301
+/en/maps/asean-members/*  /maps/asean-members/:splat  301
 /en/maps/au-regions/*  /maps/au-regions/:splat  301
 /en/maps/bra-regions/*  /maps/bra-regions/:splat  301
 /en/maps/ca-postal-codes/*  /maps/ca-postal-codes/:splat  301
@@ -883,6 +890,7 @@
 /en/maps/eo-satellites/*  /maps/eo-satellites/:splat  301
 /en/maps/esp-regions/*  /maps/esp-regions/:splat  301
 /en/maps/eth-regions/*  /maps/eth-regions/:splat  301
+/en/maps/eu-members/*  /maps/eu-members/:splat  301
 /en/maps/fin-regions/*  /maps/fin-regions/:splat  301
 /en/maps/fra-regions/*  /maps/fra-regions/:splat  301
 /en/maps/g20-summits/*  /maps/g20-summits/:splat  301

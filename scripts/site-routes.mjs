@@ -63,6 +63,27 @@ export const staticRoutes = [
   '/geotype',
   '/chinapuzzle',
   '/geodaily',
+  // 儿童地理板块（P0）：枢纽页 + 三套在线测验 + 可打印练习册。中英两版都有正文，
+  // 不在 EN_EXCLUDE 里，enRoutes() 会自动产出 /en 版本（hreflang 白名单见 i18n/config.ts）。
+  '/geography-for-kids',
+  '/quiz/flags',
+  '/quiz/capitals',
+  '/quiz/continents',
+  '/worksheets',
+  // 教师/学生板块（P1）：题库、美国 50 州测验、八国事实页（含 8 个详情）、教师资源。
+  // 中英两版都有正文，不在 EN_EXCLUDE 里，enRoutes() 会自动产出 /en 版本。
+  '/geography-quiz',
+  '/quiz/us-states',
+  '/countries',
+  '/countries/usa',
+  '/countries/uk',
+  '/countries/canada',
+  '/countries/india',
+  '/countries/australia',
+  '/countries/japan',
+  '/countries/germany',
+  '/countries/france',
+  '/teacher-resources',
   // 全站搜索页：预渲染保证直链可访问，但整页 noindex + 不进 sitemap
   //（裸 /search 没有可索引内容，结果全靠 ?q= query，而 query 不参与文件映射）。
   '/search',

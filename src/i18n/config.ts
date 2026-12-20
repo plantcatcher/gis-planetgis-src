@@ -101,6 +101,25 @@ const EN_STATIC_ROUTES = new Set([
   '/my',
   '/subdomains',
   '/downloads',
+  // 儿童地理板块（P0）：与 scripts/site-routes.mjs 的 staticRoutes 同口径
+  '/geography-for-kids',
+  '/quiz/flags',
+  '/quiz/capitals',
+  '/quiz/continents',
+  '/worksheets',
+  // 教师/学生板块（P1）：与 scripts/site-routes.mjs 的 staticRoutes 同口径
+  '/geography-quiz',
+  '/quiz/us-states',
+  '/countries',
+  '/countries/usa',
+  '/countries/uk',
+  '/countries/canada',
+  '/countries/india',
+  '/countries/australia',
+  '/countries/japan',
+  '/countries/germany',
+  '/countries/france',
+  '/teacher-resources',
   // 全站搜索页同样有英文版（noindex 页不输出 hreflang，这里只是让预渲染与重定向口径一致）
   '/search',
 ]);

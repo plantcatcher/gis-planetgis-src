@@ -53,6 +53,15 @@ export const en: Record<keyof Dict, string> = {
   'nav.wiki': 'GIS Resources',
   'nav.page': 'Page',
   'nav.breadcrumb': 'Breadcrumb',
+  // Kids geography / teacher resources: shared by the Navbar "More" group,
+  // the always-rendered Footer row and the Home "kids" section (KIDS_NAV).
+  'nav.kidsGroup': 'Kids & Teachers',
+  'nav.kidsHub': 'Geography for Kids',
+  'nav.quizBank': 'Quiz Bank (120 Q&A)',
+  'nav.usStatesQuiz': 'US States Quiz',
+  'nav.countries': 'Country Facts',
+  'nav.worksheets': 'Printable Worksheets',
+  'nav.teacherResources': 'Teacher Resources',
 
   // ===== Pagination =====
   'pager.nav': 'Pagination',
@@ -124,6 +133,7 @@ export const en: Record<keyof Dict, string> = {
   'footer.changelog': 'Changelog',
   'footer.terms': 'Terms of Service',
   'footer.contact': 'Contact',
+  'footer.kidsTitle': 'For Kids & Teachers',
   'footer.supportTitle': 'Support the creator',
   'footer.supportDesc': 'If the geography here helped you, you can buy the author a coffee.',
   'footer.rewardAlt': 'WeChat reward QR code',
@@ -158,6 +168,17 @@ export const en: Record<keyof Dict, string> = {
   'home.fact.next': 'Another one',
 
   // ===== 首页 · 各板块 =====
+  // Kids entry section (shares the KIDS_NAV list with Navbar / Footer)
+  'home.kids.title': 'Explore the world with kids',
+  'home.kids.lead':
+    'Flags, capitals, continents and map skills — quizzes, a question bank, country facts, worksheets and classroom activities, all in one place for kids and teachers.',
+  'home.kids.desc.hub': 'The kids hub: quizzes, worksheets, starter guides and interactive maps.',
+  'home.kids.desc.quiz': '120 bilingual questions by topic and level, each with an answer and explanation.',
+  'home.kids.desc.states': 'Name the capital or the state, with a quick reference table of all 50 states.',
+  'home.kids.desc.countries': 'Population, area, currency and district maps for eight countries, with self-check questions.',
+  'home.kids.desc.worksheets': 'Printable flag matching, capital fill-in and continent sorting sheets with answer keys.',
+  'home.kids.desc.teacher': 'Five-minute activities, a five-day lesson plan and printing tips.',
+
   'home.works.title': 'Featured Works',
   'home.works.lead':
     'Selected data-visualization projects that show the scale and change of our planet — from sea-level simulation to further interactive experiments.',

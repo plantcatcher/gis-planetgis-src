@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Globe, Heart } from 'lucide-react';
 import { useI18n } from '@/i18n/LocaleContext';
+import { KIDS_NAV } from '@/data/kidsNav';
 
 const Footer = () => {
   const { t, lang } = useI18n();
@@ -64,6 +65,19 @@ const Footer = () => {
                 <span className="text-[11px] text-muted-foreground">{t('footer.rewardTip')}</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 全站静态入口：导航栏「更多」下拉是点击后才挂载的，爬虫读不到；
+            儿童地理 / 教师资源这几个页面必须有每页都渲染的静态链接。 */}
+        <div className="mt-10 pt-6 border-t border-border/50">
+          <h4 className="font-semibold text-sm mb-3">{t('footer.kidsTitle')}</h4>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            {KIDS_NAV.map((link) => (
+              <Link key={link.path} to={link.path} className="hover:text-primary transition-colors">
+                {t(link.labelKey)}
+              </Link>
+            ))}
           </div>
         </div>
 

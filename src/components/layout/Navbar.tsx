@@ -8,6 +8,7 @@ import LanguageSwitcher from '@/components/common/LanguageSwitcher';
 import { useLearningData } from '@/hooks/useLearning';
 import { computeStreak } from '@/services/learningService';
 import { useI18n } from '@/i18n/LocaleContext';
+import { KIDS_NAV } from '@/data/kidsNav';
 
 const Navbar = () => {
   const location = useLocation();
@@ -49,7 +50,7 @@ const Navbar = () => {
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 
-  const moreActive = moreLinks.some((l) => isActive(l.path));
+  const moreActive = [...moreLinks, ...KIDS_NAV].some((l) => isActive(l.path));
 
   // 学习连续天数徽标：有连学记录时在「我的学习」图标上显示天数，形成回访钩子。
   // SSG 阶段 useLearningData 返回服务快照（空），streak=0，与客户端首帧一致，无 hydration 错位。
@@ -177,7 +178,7 @@ const Navbar = () => {
               />
             </button>
             {moreOpen && (
-              <div className="absolute right-0 top-full mt-3 w-40 rounded-lg border bg-background shadow-lg p-1.5 animate-dropdown-in">
+              <div className="absolute right-0 top-full mt-3 w-56 rounded-lg border bg-background shadow-lg p-1.5 animate-dropdown-in">
                 {moreLinks.map((link) => (
                   <Link
                     key={link.path}
@@ -190,6 +191,25 @@ const Navbar = () => {
                     }`}
                   >
                     {link.name}
+                  </Link>
+                ))}
+                {/* 儿童地理 / 教师资源入口：静态链接也由 Footer 与首页 kids 板块提供，
+                    下拉只在点击后挂载，不作为爬虫发现页面的唯一来源。 */}
+                <div className="mt-1 border-t border-border/60 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t('nav.kidsGroup')}
+                </div>
+                {KIDS_NAV.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMoreOpen(false)}
+                    className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                      isActive(link.path)
+                        ? 'text-primary bg-primary/10'
+                        : 'hover:bg-muted hover:text-primary'
+                    }`}
+                  >
+                    {t(link.labelKey)}
                   </Link>
                 ))}
               </div>
@@ -286,6 +306,21 @@ const Navbar = () => {
                       }`}
                     >
                       {link.name}
+                    </Link>
+                  ))}
+                  <div className="pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {t('nav.kidsGroup')}
+                  </div>
+                  {KIDS_NAV.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-sm font-medium transition-colors ${
+                        isActive(link.path) ? 'text-primary' : 'hover:text-primary'
+                      }`}
+                    >
+                      {t(link.labelKey)}
                     </Link>
                   ))}
                 </div>

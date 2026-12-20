@@ -26,6 +26,15 @@ const STATIC_PRIORITY = {
   '/tools': 0.8,
   '/games': 0.8,
   '/maps': 0.8,
+  '/geography-for-kids': 0.8,
+  '/worksheets': 0.8,
+  '/quiz/flags': 0.7,
+  '/quiz/capitals': 0.7,
+  '/quiz/continents': 0.7,
+  '/quiz/us-states': 0.7,
+  '/geography-quiz': 0.8,
+  '/countries': 0.7,
+  '/teacher-resources': 0.7,
   '/about': 0.7,
   '/subdomains': 0.6,
   '/changelog': 0.5,
@@ -178,7 +187,9 @@ try {
         bare.startsWith('/learn/') ||
         // 下载详情页也是有正文的长尾落地页，此前漏在这一串之外，
         // 于是它们拿到了 0.6 / weekly（列表页待遇）而不是 0.7 / monthly。
-        bare.startsWith('/downloads/');
+        bare.startsWith('/downloads/') ||
+        // 国别事实详情页（/countries/<slug>）同样是正文页（0.7 / monthly）
+        bare.startsWith('/countries/');
     // 英文版内容尚在补全（详情页还没英文正文），整体压低一档权重，
     // 让搜索引擎先抓中文站，英文站慢慢放量。
     const basePriority = isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);

@@ -22,6 +22,14 @@ const Games = lazyPage(() => import('./pages/Games'), 'src/pages/Games.tsx');
 const Maps = lazyPage(() => import('./pages/Maps'), 'src/pages/Maps.tsx');
 const MapEmbed = lazyPage(() => import('./pages/MapEmbed'), 'src/pages/MapEmbed.tsx');
 const Search = lazyPage(() => import('./pages/Search'), 'src/pages/Search.tsx');
+const GeographyForKids = lazyPage(() => import('./pages/GeographyForKids'), 'src/pages/GeographyForKids.tsx');
+const QuizPage = lazyPage(() => import('./pages/QuizPage'), 'src/pages/QuizPage.tsx');
+const UsStatesQuiz = lazyPage(() => import('./pages/UsStatesQuiz'), 'src/pages/UsStatesQuiz.tsx');
+const Worksheets = lazyPage(() => import('./pages/Worksheets'), 'src/pages/Worksheets.tsx');
+const GeographyQuiz = lazyPage(() => import('./pages/GeographyQuiz'), 'src/pages/GeographyQuiz.tsx');
+const Countries = lazyPage(() => import('./pages/Countries'), 'src/pages/Countries.tsx');
+const CountryPage = lazyPage(() => import('./pages/CountryPage'), 'src/pages/CountryPage.tsx');
+const TeacherResources = lazyPage(() => import('./pages/TeacherResources'), 'src/pages/TeacherResources.tsx');
 
 
 
@@ -173,6 +181,61 @@ const routes: RouteConfig[] = [
     name: '可视化互动地图',
     path: '/maps',
     element: <Maps />,
+  },
+  {
+    name: '儿童地理启蒙',
+    path: '/geography-for-kids',
+    element: <GeographyForKids />,
+  },
+  {
+    name: '国旗测验',
+    path: '/quiz/flags',
+    element: <QuizPage mode="flags" />,
+    visible: false,
+  },
+  {
+    name: '首都测验',
+    path: '/quiz/capitals',
+    element: <QuizPage mode="capitals" />,
+    visible: false,
+  },
+  {
+    name: '大洲测验',
+    path: '/quiz/continents',
+    element: <QuizPage mode="continents" />,
+    visible: false,
+  },
+  {
+    name: '地理练习册',
+    path: '/worksheets',
+    element: <Worksheets />,
+  },
+  {
+    name: '美国 50 州测验',
+    path: '/quiz/us-states',
+    element: <UsStatesQuiz />,
+    visible: false,
+  },
+  {
+    name: '地理测验题库',
+    path: '/geography-quiz',
+    element: <GeographyQuiz />,
+  },
+  {
+    name: '国别事实',
+    path: '/countries',
+    element: <Countries />,
+  },
+  {
+    name: '国别事实详情',
+    path: '/countries/:slug',
+    element: <CountryPage />,
+    visible: false,
+  },
+  {
+    name: '教师资源',
+    path: '/teacher-resources',
+    element: <TeacherResources />,
   },
   {
     name: '互动地图全屏',
