@@ -53,6 +53,7 @@ export const en: Record<keyof Dict, string> = {
   'nav.wiki': 'GIS Resources',
   'nav.page': 'Page',
   'nav.breadcrumb': 'Breadcrumb',
+  'nav.groupSite': 'About the site',
   // Kids geography / teacher resources: shared by the Navbar "More" group,
   // the always-rendered Footer row and the Home "kids" section (KIDS_NAV).
   'nav.kidsGroup': 'Kids & Teachers',
@@ -267,8 +268,11 @@ export const en: Record<keyof Dict, string> = {
 
   // ===== 首页 · 侧栏 =====
   'home.sidebar.toc': 'On this page',
-  'home.sidebar.groupContent': 'Sections',
-  'home.sidebar.groupAbout': 'About & updates',
+  'home.sidebar.overview': 'Overview',
+  'home.sidebar.searchPlaceholder': 'Search the site…',
+  'home.sidebar.subjects': 'Browse by subject',
+  'home.sidebar.groupContent': 'Explore',
+  'home.sidebar.groupAbout': 'About',
   'home.sidebar.fullLog': 'Read the full log',
 
   // ===== Social platform names (home social bar, short) =====

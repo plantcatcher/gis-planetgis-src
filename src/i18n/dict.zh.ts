@@ -29,7 +29,7 @@ export const zh = {
   'common.skipToContent': '跳到正文',
 
   // ===== 主导航 =====
-  'nav.home': '站点导览',
+  'nav.home': '首页',
   'nav.learn': '地理知识库',
   'nav.works': '精选作品',
   'nav.maps': '互动地图',
@@ -47,6 +47,7 @@ export const zh = {
   'nav.wiki': 'GIS 资源导航',
   'nav.page': '页面',
   'nav.breadcrumb': '面包屑导航',
+  'nav.groupSite': '关于站点',
   // 儿童地理 / 教师资源：Navbar「更多」分组、Footer 静态入口行、首页 kids 板块共用
   'nav.kidsGroup': '儿童地理',
   'nav.kidsHub': '儿童地理首页',
@@ -255,8 +256,11 @@ export const zh = {
 
   // ===== 首页 · 侧栏 =====
   'home.sidebar.toc': '本页目录',
-  'home.sidebar.groupContent': '内容板块',
-  'home.sidebar.groupAbout': '关于与动态',
+  'home.sidebar.overview': '首页概览',
+  'home.sidebar.searchPlaceholder': '搜索全站…',
+  'home.sidebar.subjects': '按学科浏览',
+  'home.sidebar.groupContent': '内容导航',
+  'home.sidebar.groupAbout': '关于本站',
   'home.sidebar.fullLog': '查看完整日志',
 
   // ===== 社交平台名（首页社交栏，短名）=====

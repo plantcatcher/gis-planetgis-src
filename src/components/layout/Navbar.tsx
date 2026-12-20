@@ -14,30 +14,30 @@ const Navbar = () => {
   const location = useLocation();
   const { t, lang } = useI18n();
 
-  // 导航文案随语言走，所以数组必须在组件内构造（不能在模块级写死中文）。
-  // 路径保持语言无关：英文站由 Router 的 /en basename 自动补前缀。
+  // 一级导航只留五大内容入口 + 资料下载，避免 8 个等权重链接挤成一排。
+  // 文案随语言走（不能在模块级写死中文）；路径保持语言无关：英文站由 Router 的 /en basename 自动补前缀。
   const navLinks: { name: string; path: string; hot?: boolean }[] = [
-    { name: t('nav.home'), path: '/' },
     { name: t('nav.learn'), path: '/learn' },
-    { name: t('nav.works'), path: '/works' },
     { name: t('nav.maps'), path: '/maps' },
     { name: t('nav.games'), path: '/games' },
     { name: t('nav.tools'), path: '/tools' },
+    { name: t('nav.works'), path: '/works' },
     { name: t('nav.downloads'), path: '/downloads', hot: true },
   ];
 
-  // 收敛进「更多」下拉：子站导航 / 关于我们 / 动态与规划
-  // 英文站不挂「动态与规划」：content/changelog.md 只有中文维护，/en/changelog
-  // 会是一整页中文（英文首页也已隐藏该版块），入口一并撤掉，免得把英文读者带进中文页。
-  const moreLinks: { name: string; path: string }[] = [
+  // 「更多」下拉：按「儿童地理 / 关于站点」两组收纳次级入口。
+  // 面板始终挂载在 DOM 里（只用 CSS 隐藏），预渲染 HTML 中保留全部站内链接，爬虫不依赖点击。
+  // 英文站不挂「动态与规划」「GIS 资源导航」：这两页只有中文，/en 下会 301 回中文。
+  const siteLinks: { name: string; path: string }[] = [
     { name: t('nav.subdomains'), path: '/subdomains' },
+    ...(lang === 'en' ? [] : [{ name: t('nav.wiki'), path: '/wiki' }]),
     { name: t('nav.about'), path: '/about' },
     ...(lang === 'en' ? [] : [{ name: t('nav.changelog'), path: '/changelog' }]),
   ];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const moreRef = React.useRef<HTMLDivElement>(null);
+  const lastPointerType = React.useRef<string>('mouse');
   const [hidden, setHidden] = useState(false);
   const lastY = React.useRef(0);
 
@@ -50,7 +50,11 @@ const Navbar = () => {
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 
-  const moreActive = [...moreLinks, ...KIDS_NAV].some((l) => isActive(l.path));
+  const moreActive = [...siteLinks, ...KIDS_NAV].some((l) => isActive(l.path));
+
+  // 英文标签比中文长，桌面导航要更宽一档才放得下（xl 起展开），避免在 1024px 折行。
+  const desktopNavCls = lang === 'en' ? 'hidden xl:flex' : 'hidden lg:flex';
+  const menuBtnCls = lang === 'en' ? 'xl:hidden' : 'lg:hidden';
 
   // 学习连续天数徽标：有连学记录时在「我的学习」图标上显示天数，形成回访钩子。
   // SSG 阶段 useLearningData 返回服务快照（空），streak=0，与客户端首帧一致，无 hydration 错位。
@@ -100,7 +104,6 @@ const Navbar = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setMoreOpen(false);
-    setMobileMoreOpen(false);
   }, [location.pathname]);
 
   // 点击外部 / Esc 关闭「更多」下拉
@@ -120,6 +123,16 @@ const Navbar = () => {
     };
   }, [moreOpen]);
 
+  const linkClass = (path: string) =>
+    `inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors ${
+      isActive(path) ? 'text-primary' : 'hover:text-primary'
+    }`;
+
+  const moreLinkClass = (path: string) =>
+    `block rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+      isActive(path) ? 'text-primary bg-primary/10' : 'hover:bg-muted hover:text-primary'
+    }`;
+
   return (
     // 不用 framer-motion（它会随 Navbar 打进主 bundle）：隐藏/显示改用 CSS transform 过渡。
     // 初始 hidden=false，所以预渲染 HTML 默认就是 translate-y-0 的可见态——
@@ -129,8 +142,8 @@ const Navbar = () => {
         hidden ? '-translate-y-full duration-300' : 'translate-y-0 duration-[400ms]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <Link to="/" className="flex shrink-0 items-center gap-2" aria-label={t('nav.home')}>
           <img
             src="https://blogphoto.planetgis.cn/PicGo/2026-02-27-favicon-dec42c.png"
             alt="Logo"
@@ -138,37 +151,53 @@ const Navbar = () => {
             height={32}
             className="w-8 h-8 rounded-full transition-transform duration-500 hover:rotate-[360deg]"
           />
-          <span className="font-serif font-bold text-xl tracking-tight">
+          <span className="font-serif font-bold text-xl tracking-tight whitespace-nowrap">
             {t('brand.name')}
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop nav：中文 lg 起展开、英文 xl 起展开，更窄的宽度走移动端菜单，避免标签折行 */}
+        <div className={`${desktopNavCls} items-center lg:gap-4 xl:gap-6`}>
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               onClick={(e) => handleNav(e, link.path)}
-              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
-                isActive(link.path)
-                  ? 'text-primary'
-                  : 'hover:text-primary'
-              }`}
+              className={linkClass(link.path)}
             >
               {link.name}
               {link.hot && <HotBadge />}
             </Link>
           ))}
 
-          {/* 更多：子站导航 / 关于我们 / 动态与规划 */}
-          <div className="relative" ref={moreRef}>
+          {/* 更多：儿童地理 / 关于站点（鼠标悬停或点击展开；面板常驻 DOM） */}
+          <div
+            className="relative"
+            ref={moreRef}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setMoreOpen(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setMoreOpen(false);
+            }}
+          >
             <button
               type="button"
-              onClick={() => setMoreOpen(!moreOpen)}
+              onPointerDown={(e) => {
+                lastPointerType.current = e.pointerType || 'mouse';
+              }}
+              onClick={(e) => {
+                // 键盘（detail=0）和触屏点击负责开合；鼠标点击只负责展开，
+                // 否则 hover 刚把菜单打开、click 又立刻把它关掉。
+                if (e.detail === 0 || lastPointerType.current !== 'mouse') {
+                  setMoreOpen((v) => !v);
+                } else {
+                  setMoreOpen(true);
+                }
+              }}
               aria-haspopup="true"
               aria-expanded={moreOpen}
-              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors ${
                 moreActive || moreOpen ? 'text-primary' : 'hover:text-primary'
               }`}
             >
@@ -177,47 +206,54 @@ const Navbar = () => {
                 className={`w-4 h-4 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`}
               />
             </button>
-            {moreOpen && (
-              <div className="absolute right-0 top-full mt-3 w-56 rounded-lg border bg-background shadow-lg p-1.5 animate-dropdown-in">
-                {moreLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setMoreOpen(false)}
-                    className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive(link.path)
-                        ? 'text-primary bg-primary/10'
-                        : 'hover:bg-muted hover:text-primary'
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-                {/* 儿童地理 / 教师资源入口：静态链接也由 Footer 与首页 kids 板块提供，
-                    下拉只在点击后挂载，不作为爬虫发现页面的唯一来源。 */}
-                <div className="mt-1 border-t border-border/60 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t('nav.kidsGroup')}
+            <div
+              className={`absolute right-0 top-full z-50 w-[480px] max-w-[90vw] pt-2 transition-all duration-150 ${
+                moreOpen
+                  ? 'visible opacity-100 translate-y-0 pointer-events-auto'
+                  : 'invisible opacity-0 -translate-y-1 pointer-events-none'
+              }`}
+            >
+              <div className="rounded-xl border bg-background shadow-xl p-4 grid grid-cols-2 gap-4">
+                <div>
+                  <div className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {t('nav.kidsGroup')}
+                  </div>
+                  <div className="space-y-0.5">
+                    {KIDS_NAV.map((link) => (
+                      <Link
+                        key={link.path}
+                        to={link.path}
+                        onClick={() => setMoreOpen(false)}
+                        className={moreLinkClass(link.path)}
+                      >
+                        {t(link.labelKey)}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                {KIDS_NAV.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setMoreOpen(false)}
-                    className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive(link.path)
-                        ? 'text-primary bg-primary/10'
-                        : 'hover:bg-muted hover:text-primary'
-                    }`}
-                  >
-                    {t(link.labelKey)}
-                  </Link>
-                ))}
+                <div>
+                  <div className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {t('nav.groupSite')}
+                  </div>
+                  <div className="space-y-0.5">
+                    {siteLinks.map((link) => (
+                      <Link
+                        key={link.path}
+                        to={link.path}
+                        onClick={() => setMoreOpen(false)}
+                        className={moreLinkClass(link.path)}
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           {/* 全站搜索入口：桌面与移动端共用。此前只有首页侧栏有搜索框，
               进入其他页面（尤其移动端）就完全无法搜索。 */}
           <Button
@@ -250,7 +286,7 @@ const Navbar = () => {
             </Link>
           </Button>
           <button
-            className="md:hidden"
+            className={menuBtnCls}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           >
@@ -259,73 +295,76 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile nav */}
+      {/* Mobile nav：所有入口按组直出，不再藏在第二层折叠里 */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-background border-b animate-menu-in">
-          <div className="px-4 py-4 flex flex-col gap-4">
-            {navLinks.map((link) => (
+        <div className={`${menuBtnCls} bg-background border-b animate-menu-in max-h-[calc(100vh-4rem)] overflow-y-auto`}>
+          <div className="px-4 py-4 flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               <Link
-                key={link.path}
-                to={link.path}
-                onClick={(e) => handleNav(e, link.path)}
-                className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
-                  isActive(link.path)
-                    ? 'text-primary'
-                    : 'hover:text-primary'
-                }`}
+                to="/"
+                onClick={(e) => {
+                  handleNav(e, '/');
+                  setMobileMenuOpen(false);
+                }}
+                className={`text-sm font-medium ${isActive('/') ? 'text-primary' : 'hover:text-primary'}`}
               >
-                {link.name}
-                {link.hot && <HotBadge />}
+                {t('nav.home')}
               </Link>
-            ))}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={(e) => {
+                    handleNav(e, link.path);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={linkClass(link.path)}
+                >
+                  {link.name}
+                  {link.hot && <HotBadge />}
+                </Link>
+              ))}
+            </div>
 
-            {/* 移动端：更多（可折叠） */}
-            <button
-              type="button"
-              onClick={() => setMobileMoreOpen(!mobileMoreOpen)}
-              aria-expanded={mobileMoreOpen}
-              className={`inline-flex items-center justify-between text-sm font-medium transition-colors ${
-                moreActive || mobileMoreOpen ? 'text-primary' : 'hover:text-primary'
-              }`}
-            >
-              {t('nav.more')}
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${mobileMoreOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {mobileMoreOpen && (
-              <div className="animate-dropdown-in">
-                <div className="pl-4 flex flex-col gap-3 border-l">
-                  {moreLinks.map((link) => (
-                    <Link
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-sm font-medium transition-colors ${
-                        isActive(link.path) ? 'text-primary' : 'hover:text-primary'
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                  <div className="pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t('nav.kidsGroup')}
-                  </div>
-                  {KIDS_NAV.map((link) => (
-                    <Link
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-sm font-medium transition-colors ${
-                        isActive(link.path) ? 'text-primary' : 'hover:text-primary'
-                      }`}
-                    >
-                      {t(link.labelKey)}
-                    </Link>
-                  ))}
-                </div>
+            <div className="pt-4 border-t border-border/60">
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {t('nav.kidsGroup')}
               </div>
-            )}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                {KIDS_NAV.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`text-sm font-medium transition-colors ${
+                      isActive(link.path) ? 'text-primary' : 'hover:text-primary'
+                    }`}
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-border/60">
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {t('nav.groupSite')}
+              </div>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                {siteLinks.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`text-sm font-medium transition-colors ${
+                      isActive(link.path) ? 'text-primary' : 'hover:text-primary'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}

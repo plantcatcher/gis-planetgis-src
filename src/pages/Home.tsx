@@ -259,7 +259,7 @@ const Home = () => {
   // 左栏目录（与右侧 section 一一对应，滚动高亮）。
   // group 用于在侧栏里分组，避免 11 项平铺成一条长龙。
   const navItems = [
-    { id: 'profile', label: t('nav.home'), group: t('home.sidebar.groupContent') },
+    { id: 'profile', label: t('home.sidebar.overview'), group: t('home.sidebar.groupContent') },
     { id: 'kids', label: t('nav.kidsGroup'), group: t('home.sidebar.groupContent') },
     // 学科方向作为「地理知识库」的二级项出现，不再单列一段（顶部导航已有 /learn）
     { id: 'learn', label: t('nav.learn'), meta: String(learns.length), group: t('home.sidebar.groupContent'), subjects },
@@ -271,7 +271,10 @@ const Home = () => {
     { id: 'subdomains', label: t('nav.subdomains'), meta: String(subdomains.length), group: t('home.sidebar.groupAbout') },
     { id: 'social', label: t('home.social.title'), group: t('home.sidebar.groupAbout') },
     { id: 'about', label: t('home.about.title'), group: t('home.sidebar.groupAbout') },
-    { id: 'updates', label: t('home.updates.title'), group: t('home.sidebar.groupAbout') },
+    // 英文首页不渲染「动态与规划」板块，目录里也不再挂一个点不到的空项
+    ...(lang === 'en'
+      ? []
+      : [{ id: 'updates', label: t('home.updates.title'), group: t('home.sidebar.groupAbout') }]),
   ];
   const activeSection = useScrollSpy(navItems.map((n) => n.id));
 
@@ -996,12 +999,8 @@ const Home = () => {
       {/* 不能再用 <main>：AppShell 已经给整页套了一层 <main>，嵌套 main 是无效 HTML
           （每个文档只允许一个可见的 main landmark）。这里换成带同样样式的 div。 */}
       <div className="pt-16">
-        <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:grid lg:grid-cols-[220px_minmax(0,1fr)]">
-          <HomeSidebar
-            items={navItems}
-            active={activeSection}
-            updates={updateLog.slice(0, 3)}
-          />
+        <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+          <HomeSidebar items={navItems} active={activeSection} />
           <div className="min-w-0 lg:pl-10">
             {sections.map((sec) => (
               <React.Fragment key={sec.key}>
