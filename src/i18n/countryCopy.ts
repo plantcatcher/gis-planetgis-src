@@ -2,6 +2,7 @@
 // 国家数据见 src/data/countryFacts.ts；这里只放页面 UI 标签、对比页说明与 FAQ。
 
 import type { Lang } from './config';
+import { hant, hantDeep } from '@/lib/hant';
 import type { CountryFact } from '@/data/countryFacts';
 
 export type FactKey =
@@ -367,13 +368,14 @@ const ZH_PAGE: CountryPageCopy = {
   flagAlt: (name) => `${name}国旗`,
 };
 
-export const COUNTRIES_HUB_COPY: Record<Lang, CountriesHubCopy> = { zh: ZH_HUB, en: EN_HUB };
+export const COUNTRIES_HUB_COPY: Record<Lang, CountriesHubCopy> = { zh: ZH_HUB, 'zh-hant': ZH_HUB, en: EN_HUB };
 export const getCountriesHubCopy = (lang: Lang): CountriesHubCopy =>
-  COUNTRIES_HUB_COPY[lang] || COUNTRIES_HUB_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH_HUB) : COUNTRIES_HUB_COPY[lang] || COUNTRIES_HUB_COPY.en;
 
-export const COUNTRY_PAGE_COPY: Record<Lang, CountryPageCopy> = { zh: ZH_PAGE, en: EN_PAGE };
+export const COUNTRY_PAGE_COPY: Record<Lang, CountryPageCopy> = { zh: ZH_PAGE, 'zh-hant': ZH_PAGE, en: EN_PAGE };
 export const getCountryPageCopy = (lang: Lang): CountryPageCopy =>
-  COUNTRY_PAGE_COPY[lang] || COUNTRY_PAGE_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH_PAGE) : COUNTRY_PAGE_COPY[lang] || COUNTRY_PAGE_COPY.en;
 
 /** 取某国某字段的本地化文本 */
-export const factValue = (country: CountryFact, key: FactKey, lang: Lang): string => country[key][lang];
+export const factValue = (country: CountryFact, key: FactKey, lang: Lang): string =>
+  lang === 'zh-hant' ? hant(country[key].zh) : country[key][lang];

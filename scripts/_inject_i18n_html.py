@@ -4,8 +4,9 @@
 放在 <head> 之后、首个 <script> 之前（若存在 ga-bridge.js 则紧跟其后），
 保证 window.__mapI18nOn 在应用 JS 读取前已置位。
 
-**geoquiz 例外**：它自带完整的 data-i18n 中英系统（public/games/geoquiz/i18n.js，
-已支持 ?lang=en），通用引擎对它冗余且会与它自己的 lang 属性抢写，故不注入。
+**geoquiz**：它自带 data-i18n 中英系统（public/games/geoquiz/i18n.js），
+通用引擎检测到该路径会跳过英文层（避免与它自己的 lang 属性抢写），
+但保留脚本注入以支持 ?lang=zh-hant 的共享繁中转换层。
 
 用法：python scripts/_inject_i18n_html.py
 """
@@ -14,8 +15,8 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT_LINE = '  <script src="/shared/map-i18n.js"></script>\n'
-# 自带 i18n 系统、不需要通用引擎的游戏
-SKIP_APPS = {'geoquiz'}
+# 已无需跳过的游戏（geoquiz 引擎内部会跳过英文分支，仅保留繁中入口）
+SKIP_APPS = set()
 
 files = sorted(glob.glob(os.path.join(ROOT, 'public', 'maps', '*', 'index.html'))) + \
         [f for f in sorted(glob.glob(os.path.join(ROOT, 'public', 'games', '*', 'index.html')))

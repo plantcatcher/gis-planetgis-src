@@ -22,7 +22,7 @@ const App: React.FC = () => {
   const lang = langFromPath(window.location.pathname);
 
   return (
-    <Router basename={lang === 'en' ? '/en' : ''}>
+    <Router basename={lang === 'zh' ? '' : lang === 'zh-hant' ? '/zh-hant' : '/en'}>
       <ScrollToTop />
       <AnalyticsTracker />
       <IntersectObserver />

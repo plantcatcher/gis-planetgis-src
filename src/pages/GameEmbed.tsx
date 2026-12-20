@@ -4,6 +4,7 @@ import { LayoutGrid } from 'lucide-react';
 import PageMeta from '@/components/common/PageMeta';
 import ShareButton from '@/components/common/ShareButton';
 import { useI18n } from '@/i18n/LocaleContext';
+import { hant, hantDeep } from '@/lib/hant';
 
 type GameKey = 'geoquiz' | 'geoshape' | 'geotype' | 'chinapuzzle' | 'geodaily';
 
@@ -60,7 +61,8 @@ const GAME_INTRO: Record<GameKey, string> = {
  */
 const GameEmbed: React.FC<{ game: GameKey }> = ({ game }) => {
   const { lang } = useI18n();
-  const meta = META[game];
+  const meta = lang === 'zh-hant' ? hantDeep(META[game]) : META[game];
+  const intro = lang === 'zh-hant' ? hantDeep(GAME_INTRO[game]) : GAME_INTRO[game];
   const { search } = useLocation();
   // 英文 locale：给独立游戏应用追加 ?lang=en，触发共享运行时英译层
   // （public/shared/map-i18n.js）。中文站不加任何参数，零副作用。
@@ -68,6 +70,7 @@ const GameEmbed: React.FC<{ game: GameKey }> = ({ game }) => {
   // iframe 不继承父页查询串，必须手动带上，否则对战链接打开后仍是每日题 / 看不到对手分数。
   const query: string[] = [];
   if (lang === 'en') query.push('lang=en');
+  else if (lang === 'zh-hant') query.push('lang=zh-hant');
   const params = new URLSearchParams(search);
   const vs = params.get('vs');
   if (game === 'geodaily' && vs) {
@@ -81,7 +84,7 @@ const GameEmbed: React.FC<{ game: GameKey }> = ({ game }) => {
       {/* 壳页也要有 title / description：浏览器标签页、搜索引擎与 GA4 的
           page_title 都取自这里，缺了会让游戏页在统计里变成空白标题。 */}
       <PageMeta
-        title={`${meta.title} · 星球小捕手`}
+        title={`${meta.title} · ${lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手'}`}
         description={meta.description}
         canonical={`https://planetgis.cn/${game}`}
       />
@@ -94,15 +97,15 @@ const GameEmbed: React.FC<{ game: GameKey }> = ({ game }) => {
       {/* 对爬虫 / 读屏器可见、但不在游戏画面上显示的说明文字 */}
       <section className="sr-only" aria-label={meta.title}>
         <h1>{meta.title}</h1>
-        <p>{GAME_INTRO[game]}</p>
+        <p>{intro}</p>
       </section>
       <Link
         to="/games"
-        aria-label="全部游戏"
+        aria-label={lang === 'zh-hant' ? hant('全部游戏') : '全部游戏'}
         className="hidden sm:inline-flex fixed bottom-4 right-4 z-50 items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black/75"
       >
         <LayoutGrid className="h-4 w-4" />
-        <span>全部游戏</span>
+        <span>{lang === 'zh-hant' ? hant('全部游戏') : '全部游戏'}</span>
       </Link>
       <ShareButton
         title={meta.title}

@@ -13,6 +13,9 @@
 
 // 页面热度（浏览量）：由 scripts/gen_heat.mjs 从 GA4 取数生成，构建期 baked 进静态数据。
 import heatRaw from '../data/heat.json';
+import type { Lang } from '@/i18n/config';
+import { langFromPath, stripLang } from '@/i18n/config';
+import { ensureHant, hant, toSimp } from './hant';
 const HEAT: Record<string, number> = (heatRaw as unknown as Record<string, number>) || {};
 
 // 内容元数据索引（不含正文）：由 scripts/gen-content-index.mjs 在 dev/build 前置生成。
@@ -117,10 +120,16 @@ const CANONICAL: Record<string, string> = {
   澳门: '澳门', Macao: '澳门', Macau: '澳门',
 };
 
-/** 把中文规范值或英文等价值折回中文规范值（查不到原样返回）。 */
+/**
+ * 把中文规范值、英文等价值或繁体值折回简体中文规范值（查不到原样返回）。
+ * 繁中站的内容视图会把分类/学科等字段显示为繁体，逻辑比较前先经此折回。
+ */
 export const canonical = (value?: string): string => {
   if (!value) return '';
-  return CANONICAL[value] ?? value;
+  const direct = CANONICAL[value];
+  if (direct) return direct;
+  const simp = toSimp(value);
+  return CANONICAL[simp] ?? simp;
 };
 
 export interface ContentItem {
@@ -352,6 +361,62 @@ let enDetailRows: EnIndexRow[] = [];
 /** `type:slug` -> 英文索引行（folder/filename/完整 frontmatter） */
 const enIndexByKey: Record<string, EnIndexRow> = {};
 
+// ===== 繁体内容视图（/zh-hant）=====
+// 繁中站没有单独的 content/zh-hant 内容源，而是把简中内容在「显示边界」转换一次：
+// 标题 / 摘要 / 要点 / 标签 / 分类等文本字段转繁体，slug / 链接 / 日期 / 验证码等
+// 语言中性字段保持原样。转换结果按原 item 缓存（WeakMap），同一篇不会二次转换
+//（OpenCC s2twp 不幂等：長征 → 長徵 只应发生一次）。
+const hantViewCache = new WeakMap<ContentItem, ContentItem>();
+const hantViews = new WeakSet<ContentItem>();
+
+const HANT_TEXT_FIELDS = [
+  'title',
+  'summary',
+  'lead',
+  'category',
+  'subject',
+  'scope',
+  'format',
+  'size',
+  'author',
+  'publisher',
+  'stdStatus',
+  'stdDate',
+  'pages',
+  'source',
+  'officialName',
+  'standardNo',
+  'trigger',
+  'tableSearchPlaceholder',
+] as const;
+
+const HANT_LIST_FIELDS = ['takeaways', 'topics', 'tags', 'keywordAliases'] as const;
+
+/** 简体 item → 繁体展示副本（缓存；逻辑字段保持原值）。 */
+export function hantItem(item: ContentItem): ContentItem {
+  if (hantViews.has(item)) return item;
+  const hit = hantViewCache.get(item);
+  if (hit) return hit;
+  const out: ContentItem = { ...item };
+  const rec = out as unknown as Record<string, unknown>;
+  for (const k of HANT_TEXT_FIELDS) {
+    const v = item[k];
+    if (typeof v === 'string' && v) rec[k] = hant(v);
+  }
+  for (const k of HANT_LIST_FIELDS) {
+    const v = item[k];
+    if (Array.isArray(v) && v.length) rec[k] = v.map((s) => hant(s));
+  }
+  hantViewCache.set(item, out);
+  hantViews.add(out);
+  return out;
+}
+
+/** 繁体列表池：逐条换成繁体展示视图（zh 原样）。 */
+export function hantPool(list: ContentItem[]): ContentItem[] {
+  return list.map((i) => hantItem(i));
+}
+
 /** 该篇是否有英文版（content/en/ 下存在同 slug 的 md） */
 export const hasEnglishContent = (type: ContentType, slug: string): boolean =>
   `${type}:${slug}` in enIndexByKey;
@@ -396,6 +461,23 @@ export function rewriteInternalLinksForEn(md: string): string {
 }
 
 /**
+ * 繁中正文渲染前的站内链接重写：给站内根相对链接补上 /zh-hant 前缀，
+ * 让繁中读者点击正文里的引用链接后仍留在繁中站（繁中站是全量镜像）。
+ * 外链、锚点、图片/文件等静态资源、以及已带语言前缀的链接不动。
+ */
+export function rewriteInternalLinksForHant(md: string): string {
+  const rewrite = (path: string): string => {
+    if (!path.startsWith('/') || path.startsWith('//')) return path;
+    if (/^\/(en|zh-hant)(\/|$)/.test(path)) return path;
+    if (/\.(png|jpe?g|gif|webp|svg|pdf|zip|geojson|json|csv|xlsx?|docx?|pptx?)($|[?#])/i.test(path)) return path;
+    return `/zh-hant${path}`;
+  };
+  let out = md.replace(/(?<!!)\]\(\s*(\/[^)\s]+)\s*\)/g, (_m, p) => `](${rewrite(p)})`);
+  out = out.replace(/href="(\/[^"\s]+)"/g, (_m, p) => `href="${rewrite(p)}"`);
+  return out;
+}
+
+/**
  * 英文 frontmatter 覆盖中文同名字段后的展示用副本（详情页在 /en 路由下使用）。
  * 只覆盖「有语言」的字段：标题 / 摘要 / 导语 / 要点 / 标签 / 分类等；
  * 日期、封面、下载链接等语言中性的字段沿用中文原版，英文 md 不需要重复填写。
@@ -422,7 +504,11 @@ const RESOURCE_DETAIL_FIELDS = [
   'timeline', 'trigger',
 ] as const;
 
-export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: string): ContentItem {
+export function localizeItem(item: ContentItem, lang: Lang, enBody?: string): ContentItem {
+  if (lang === 'zh-hant') {
+    const view = hantItem(item);
+    return enBody ? { ...view, body: enBody } : view;
+  }
   if (lang !== 'en') return item;
   const row = enIndexByKey[`${item.type}:${item.slug}`];
   if (!row) return item;
@@ -470,7 +556,8 @@ export function localizeItem(item: ContentItem, lang: 'zh' | 'en', enBody?: stri
  *    hrefPrefix 只服务于「绕过 Router 的原生 <a>」场景（目前无此用法）。
  * 注意：仅用于展示层；item 本体仍是中英共享单例，不要改写它。
  */
-export function localizedView(item: ContentItem, lang: 'zh' | 'en'): { view: ContentItem; hrefPrefix: string } {
+export function localizedView(item: ContentItem, lang: Lang): { view: ContentItem; hrefPrefix: string } {
+  if (lang === 'zh-hant') return { view: hantItem(item), hrefPrefix: '/zh-hant' };
   const isEn = lang === 'en' && hasEnglishContent(item.type, item.slug);
   return {
     view: isEn ? localizeItem(item, 'en') : item,
@@ -595,13 +682,36 @@ const enBodyCache = new Map<string, { body: string }>();
 export const getEnBody = (type: ContentType, slug: string): string | undefined =>
   enBodyCache.get(`${type}:${slug}`)?.body;
 
+// 繁体正文缓存：简中正文转换一次后单独存（不写回 item.body，避免污染简中路由）。
+const hantBodyCache = new Map<string, string>();
+
+/** 已缓存的繁体正文（未加载时 undefined） */
+export const getHantBody = (type: ContentType, slug: string): string | undefined =>
+  hantBodyCache.get(`${type}:${slug}`);
+
 /**
  * 载入某篇正文（幂等；并发调用复用同一 Promise）。
  * lang='zh'：写入共享 item.body（中文是默认语言，原有行为）。
+ * lang='zh-hant'：先确保简中正文已载入，再把正文转换一次存入 hantBodyCache。
  * lang='en'：写入 enBodyCache，前提是 content/en/ 下确有该篇英文 md。
  */
-export function loadBody(type: ContentType, slug: string, lang: 'zh' | 'en' = 'zh'): Promise<void> {
+export function loadBody(type: ContentType, slug: string, lang: Lang = 'zh'): Promise<void> {
   const key = `${type}:${slug}`;
+
+  if (lang === 'zh-hant') {
+    if (hantBodyCache.has(key)) return Promise.resolve();
+    const cacheKey = `hant:${key}`;
+    const existing = bodyLoading.get(cacheKey);
+    if (existing) return existing;
+    const p = loadBody(type, slug, 'zh')
+      .then(() => {
+        const item = getItem(type, slug);
+        if (item && item.body) hantBodyCache.set(key, hant(item.body));
+      })
+      .finally(() => bodyLoading.delete(cacheKey));
+    bodyLoading.set(cacheKey, p);
+    return p;
+  }
 
   if (lang === 'en') {
     if (enBodyCache.has(key)) return Promise.resolve();
@@ -647,9 +757,10 @@ export function loadBody(type: ContentType, slug: string, lang: 'zh' | 'en' = 'z
  * 客户端手动拼 URL 的场景，由页面按无英文版处理）。
  */
 export async function preloadRoute(pathname: string): Promise<void> {
-  const isEn = pathname === '/en' || pathname.startsWith('/en/');
-  await ensureContentIndex(isEn);
-  const bare = isEn ? pathname.slice(3) || '/' : pathname;
+  const lang = langFromPath(pathname);
+  if (lang === 'zh-hant') await ensureHant();
+  await ensureContentIndex(lang === 'en');
+  const bare = stripLang(pathname);
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return;
   let slug = m[2];
@@ -658,7 +769,7 @@ export async function preloadRoute(pathname: string): Promise<void> {
   } catch {
     /* 非法编码则按原样查 */
   }
-  await loadBody(folderToType(m[1]), slug, isEn ? 'en' : 'zh');
+  await loadBody(folderToType(m[1]), slug, lang);
 }
 
 export const getWorks = (): ContentItem[] =>
@@ -878,16 +989,18 @@ export const getRelated = (type: ContentType, slug: string, limit = 6, pool?: Co
 // 更新日志：content/changelog.md 单文件（eager，见 changelogGlob）
 const changelogRaw = changelogGlob['../../content/changelog.md'];
 
-export const getChangelog = (): ContentItem | null => {
+export const getChangelog = (lang: Lang = 'zh'): ContentItem | null => {
   if (!changelogRaw) return null;
   const { data, content } = parseFrontmatter(changelogRaw);
+  const isHant = lang === 'zh-hant';
+  const title = data.title || '更新日志';
   return {
     slug: 'changelog',
     type: 'article',
-    title: data.title || '更新日志',
-    summary: data.summary,
+    title: isHant ? hant(title) : title,
+    summary: data.summary ? (isHant ? hant(data.summary) : data.summary) : undefined,
     order: 0,
-    body: content.trim(),
+    body: isHant ? hant(content.trim()) : content.trim(),
   };
 };
 
@@ -897,14 +1010,15 @@ export interface TimelineEntry {
 }
 
 // 从 changelog 正文提取「**YYYY-MM-DD**：标题」格式的最近更新时间线
-export const getChangelogTimeline = (limit = 6): TimelineEntry[] => {
-  const cl = getChangelog();
-  if (!cl) return [];
+export const getChangelogTimeline = (limit = 6, lang: Lang = 'zh'): TimelineEntry[] => {
+  if (!changelogRaw) return [];
+  const { content } = parseFrontmatter(changelogRaw);
   const entries: TimelineEntry[] = [];
   const re = /\*\*(\d{4}-\d{2}-\d{2})\*\*[：:]\s*(.+)/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(cl.body)) !== null) {
-    entries.push({ date: m[1], title: m[2].trim() });
+  while ((m = re.exec(content)) !== null) {
+    const title = m[2].trim();
+    entries.push({ date: m[1], title: lang === 'zh-hant' ? hant(title) : title });
   }
   return entries.slice(0, limit);
 };
@@ -916,16 +1030,20 @@ export interface PlanEntry {
 
 // 从 changelog 正文「## 规划中」小节提取「- **标题**：说明」，与 /changelog 同源，
 // 首页「动态与规划」的规划卡片直接由此渲染，改 md 即两处同步。
-export const getChangelogPlans = (): PlanEntry[] => {
-  const cl = getChangelog();
-  if (!cl) return [];
-  const sec = cl.body.match(/##\s*规划中([\s\S]*?)(?=\n##\s|$)/);
+export const getChangelogPlans = (lang: Lang = 'zh'): PlanEntry[] => {
+  if (!changelogRaw) return [];
+  const { content } = parseFrontmatter(changelogRaw);
+  const sec = content.match(/##\s*规划中([\s\S]*?)(?=\n##\s|$)/);
   if (!sec) return [];
   const out: PlanEntry[] = [];
   const re = /^-\s*\*\*(.+?)\*\*\s*[：:]\s*(.+)$/gm;
   let m: RegExpExecArray | null;
   while ((m = re.exec(sec[1])) !== null) {
-    out.push({ title: m[1].trim(), desc: m[2].trim() });
+    const title = m[1].trim();
+    const desc = m[2].trim();
+    out.push(
+      lang === 'zh-hant' ? { title: hant(title), desc: hant(desc) } : { title, desc },
+    );
   }
   return out;
 };
@@ -980,10 +1098,13 @@ export const getTags = (): TagCount[] => {
     .sort((a, b) => b.count - a.count);
 };
 
-export const getItemsByTag = (tag: string): ContentItem[] =>
-  items
-    .filter((i) => (i.tags || []).includes(tag))
+export const getItemsByTag = (tag: string): ContentItem[] => {
+  // 标签 URL 可能来自繁体站（繁体标签），用 canonical 折回简体规范值比较
+  const target = canonical(tag);
+  return items
+    .filter((i) => (i.tags || []).some((t) => canonical(t) === target))
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+};
 
 // 标签聚合（限定范围）：统计给定资料集合内的标签出现次数（降序）。
 // 列表页的标签栏必须用本函数基于「本页资料」统计——直接用 getTags() 会把

@@ -5,6 +5,8 @@
 // SSR 安全：首屏不带高亮（activeId 初值 null），滚动监听只在 useEffect 里绑定。
 
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '@/i18n/LocaleContext';
+import { hant } from '@/lib/hant';
 
 interface Heading {
   level: number;
@@ -27,6 +29,7 @@ function scrollParent(el: HTMLElement): HTMLElement | null {
 }
 
 export default function TocNav({ headings }: { headings: Heading[] }) {
+  const { lang } = useI18n();
   const [activeId, setActiveId] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -75,7 +78,7 @@ export default function TocNav({ headings }: { headings: Heading[] }) {
   }, [activeId]);
 
   return (
-    <nav ref={navRef} aria-label="本文目录" className="space-y-1.5 text-sm">
+    <nav ref={navRef} aria-label={lang === 'zh-hant' ? hant('本文目录') : '本文目录'} className="space-y-1.5 text-sm">
       {headings.map((h) => {
         const active = h.id === activeId;
         return (

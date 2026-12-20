@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, localizeItem, localizedView, englishPool, hasEnglishContent, rewriteInternalLinksForEn, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, localizedView, englishPool, hasEnglishContent, rewriteInternalLinksForEn, rewriteInternalLinksForHant, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { hant } from '@/lib/hant';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
 import LearningTracker from '@/components/learning/LearningTracker';
@@ -11,7 +12,7 @@ import FavoriteButton from '@/components/learning/FavoriteButton';
 import ShareButton from '@/components/common/ShareButton';
 import RewardCallout from '@/components/common/RewardCallout';
 import InlineSlot from '@/components/common/InlineSlot';
-import { useJsonLd, localizeCanonical, AUTHOR } from '@/lib/seo';
+import { useJsonLd, localizeCanonical, AUTHOR, localizeAuthor } from '@/lib/seo';
 import { useI18n, type LocaleValue } from '@/i18n/LocaleContext';
 import { localizeLabel } from '@/i18n/labels';
 import { HTML_LANG } from '@/i18n/config';
@@ -234,7 +235,7 @@ const ArticleJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ ite
     ...(item.date ? { datePublished: item.date, dateModified: item.updated || item.date } : {}),
     // abstract 的分隔符随语言：中文用全角分号，英文用 ASCII（takeaways 本身已按语言取）
     ...(item.takeaways?.length ? { abstract: item.takeaways.join(lang === 'en' ? '; ' : '；') } : {}),
-    author: AUTHOR,
+    author: localizeAuthor(lang),
     publisher: {
       '@type': 'Organization',
       name: brand,
@@ -242,7 +243,7 @@ const ArticleJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ ite
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     keywords: Array.from(
-      new Set([...(item.tags || []), item.category, lang === 'zh' ? '地理' : 'geography'].filter(Boolean)),
+      new Set([...(item.tags || []), item.category, lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
     ).join(', '),
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
   };
@@ -310,7 +311,7 @@ const MapJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ item, t
     mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
     // tags 里通常已含「互动地图」等分类词，与 scope / category 去重后再拼
     keywords: Array.from(
-      new Set([...(item.tags || []), item.scope, item.category, lang === 'zh' ? '地理' : 'geography'].filter(Boolean)),
+      new Set([...(item.tags || []), item.scope, item.category, lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
     ).join(', '),
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
   });
@@ -360,7 +361,12 @@ export default function ContentDetail({ type }: Props) {
   const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
   // 英文站渲染时重写站内链接：指向已有英文版详情页的链接补 /en 前缀，
   // 让英文读者留在英文站（见 content.ts rewriteInternalLinksForEn）。
-  const mdOpts = lang === 'en' ? { preprocess: rewriteInternalLinksForEn } : undefined;
+  const mdOpts =
+    lang === 'en'
+      ? { preprocess: rewriteInternalLinksForEn }
+      : lang === 'zh-hant'
+        ? { preprocess: rewriteInternalLinksForHant, lang }
+        : undefined;
   // .md-body 容器：tableSearch 页的行级筛选作用域（见 components/knowledge/TableSearch）
   const bodyRef = useRef<HTMLDivElement>(null);
   // 外置大表（scripts/gen-table-data.mjs）加载完成后 +1，让 TableSearch 重跑当前查询。
@@ -403,7 +409,12 @@ export default function ContentDetail({ type }: Props) {
   // 让入口卡仍落在介绍段之后的正文开头，而不是沉到全文末尾。
   // 中英正文的小节标题不同（功能特点 / Features），两套标记都试；
   // 都没有时退到第一个 H2，保证入口卡仍落在介绍段之后。
-  const splitMarks = lang === 'en' ? ['\n## Features', '\n## What It Is'] : ['\n## 功能特点'];
+  const splitMarks =
+    lang === 'en'
+      ? ['\n## Features', '\n## What It Is']
+      : lang === 'zh-hant'
+        ? [hant('\n## 功能特点'), '\n## 功能特點']
+        : ['\n## 功能特点'];
   let splitAt = -1;
   for (const mark of splitMarks) {
     splitAt = body.indexOf(mark);
@@ -591,7 +602,7 @@ export default function ContentDetail({ type }: Props) {
       )}
       </div>
       {tableDataKey && !loading && (
-        <LazyTables body={body} bodyRef={bodyRef} dataKey={tableDataKey} onReady={onTablesReady} />
+        <LazyTables body={body} bodyRef={bodyRef} dataKey={tableDataKey} lang={lang} onReady={onTablesReady} />
       )}
       <ImageLightbox state={lightbox} onClose={closeLightbox} onNav={navLightbox} />
 

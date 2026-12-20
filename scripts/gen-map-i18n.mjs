@@ -92,3 +92,25 @@ mkdirSync(dirname(DST), { recursive: true });
 writeFileSync(DST, out, 'utf-8');
 const kb = (Buffer.byteLength(out, 'utf-8') / 1024).toFixed(1);
 console.log(`map-i18n.js: ${nExact} exact + ${Object.keys(subs).length} sub, ${nApp} app scopes, ${kb} KB -> public/shared/map-i18n.js`);
+
+// ── 繁中运行时（?lang=zh-hant）：内联 OpenCC 转换核心 + 词典 ──
+// 仅繁中 iframe 按需加载；生成物含完整 s2twp 字典（与 src/lib/hant-dict.json 同源）。
+const HANT_TPL = join(ROOT, 'scripts', 'hant-map-engine.js');
+const HANT_DST = join(ROOT, 'public', 'shared', 'hant-map.js');
+const HANT_CORE = join(ROOT, 'src', 'lib', 'hant-core.mjs');
+const HANT_DICT = join(ROOT, 'src', 'lib', 'hant-dict.json');
+const core = readFileSync(HANT_CORE, 'utf-8')
+  .replace(/^export\s+/gm, '')
+  .trim();
+const dictRaw = readFileSync(HANT_DICT, 'utf-8').trim();
+const hantTpl = readFileSync(HANT_TPL, 'utf-8');
+const CORE_MARK = '/*__CORE__*/';
+const HANT_MARK = '/*__DICT__*/null';
+if (!hantTpl.includes(CORE_MARK) || !hantTpl.includes(HANT_MARK)) {
+  console.error('FATAL: 繁中引擎模板缺少占位符');
+  process.exit(1);
+}
+const hantOut = hantTpl.replace(CORE_MARK, () => core).replace(HANT_MARK, () => dictRaw);
+writeFileSync(HANT_DST, hantOut, 'utf-8');
+const hantKb = (Buffer.byteLength(hantOut, 'utf-8') / 1024).toFixed(1);
+console.log(`hant-map.js: ${hantKb} KB -> public/shared/hant-map.js`);

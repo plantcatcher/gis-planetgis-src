@@ -3,12 +3,13 @@ import { useParams, Link } from 'react-router-dom';
 import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import PageMeta from '@/components/common/PageMeta';
-import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, rewriteInternalLinksForEn, canonical, englishPool, getResources, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, localizedView, rewriteInternalLinksForEn, rewriteInternalLinksForHant, canonical, englishPool, getResources, type ContentItem } from '@/lib/content';
 import { recordDownload } from '@/services/learningService';
 import { trackResourceDownload, trackResourceUnlock } from '@/lib/analytics';
 import { renderMarkdown, extractFaq, type FaqEntry } from '@/lib/markdown';
 import { useJsonLd } from '@/lib/seo';
 import { useI18n } from '@/i18n/LocaleContext';
+import { hant, toSimp } from '@/lib/hant';
 import { HTML_LANG } from '@/i18n/config';
 import { useImageLightbox, ImageLightbox } from '@/components/common/ImageLightbox';
 import { useContentBody } from '@/hooks/useContentBody';
@@ -121,11 +122,13 @@ const ResourceDatasetSchema: React.FC<{ item: ContentItem; coverage: string }> =
 };
 
 const ResourceDatasetJsonLd: React.FC<{ item: ContentItem }> = ({ item }) => {
+  const { lang } = useI18n();
   // 英文 frontmatter 的 group 是 Geographic Data，折回中文规范值再比。
   const isDataset = canonical(item.group) === '地理数据' || !!item.dataFormat;
   if (!isDataset) return null;
   // 覆盖范围：region（国内/国外）+ 标题里的国家/区域名，拼成人类可读的地域描述
-  const coverage = [item.region, item.title].filter(Boolean).join(' · ');
+  const region = lang === 'zh-hant' && item.region ? hant(item.region) : item.region;
+  const coverage = [region, item.title].filter(Boolean).join(' · ');
   return <ResourceDatasetSchema item={item} coverage={coverage} />;
 };
 
@@ -174,8 +177,8 @@ const DownloadHint: React.FC<{
   const { t, lang } = useI18n();
   const what =
     mode === 'view'
-      ? [item.format, item.pages].filter(Boolean).join(lang === 'zh' ? '，' : ', ')
-      : [item.format, item.size ? t('res.hint.about', { v: item.size }) : null].filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+      ? [item.format, item.pages].filter(Boolean).join(lang === 'en' ? ', ' : '，')
+      : [item.format, item.size ? t('res.hint.about', { v: item.size }) : null].filter(Boolean).join(lang === 'en' ? ', ' : '，');
   const how =
     mode === 'view'
       ? t('res.hint.view')
@@ -189,7 +192,7 @@ const DownloadHint: React.FC<{
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
       {how}
-      {lang === 'zh' ? (what ? `：${what}。` : '。') : what ? ` (${what}).` : '.'}
+      {lang === 'en' ? (what ? ` (${what}).` : '.') : what ? `：${what}。` : '。'}
     </p>
   );
 };
@@ -213,10 +216,10 @@ const DownloadPanel: React.FC<{ item: ContentItem }> = ({ item }) => {
   const logDownload = (url?: string, type?: string) => {
     recordDownload({
       slug: item.slug,
-      title: item.title,
+      title: toSimp(item.title),
       format: item.format,
       size: item.size,
-      category: item.category,
+      category: item.category ? toSimp(item.category) : undefined,
     });
     trackResourceDownload({
       slug: item.slug,
@@ -330,7 +333,12 @@ const ResourceDetail: React.FC = () => {
   const rawItem = slug ? getItem('resource', slug) : undefined;
   const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
   // 英文站渲染时重写站内链接（指向已有英文版的补 /en 前缀）。
-  const mdOpts = lang === 'en' ? { preprocess: rewriteInternalLinksForEn } : undefined;
+  const mdOpts =
+    lang === 'en'
+      ? { preprocess: rewriteInternalLinksForEn }
+      : lang === 'zh-hant'
+        ? { preprocess: rewriteInternalLinksForHant, lang }
+        : undefined;
 
   // 进入页面（含切换资料）时：按当前 slug 的专属 key 同步解锁状态。
   // 必须显式归位：否则从已解锁的 A 切到未解锁的 B 时，unlocked 会残留为 true。
@@ -357,7 +365,7 @@ const ResourceDetail: React.FC = () => {
     item.slug,
     6,
     lang === 'en' ? englishPool(getResources()) : undefined,
-  );
+  ).map((r) => localizedView(r, lang).view);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -602,7 +610,7 @@ const ResourceDetail: React.FC = () => {
 
                       {WECHAT_QR && (
                         <div className="flex items-center gap-4 p-3 rounded-xl bg-white dark:bg-zinc-900 border border-border shrink-0 self-start">
-                          <img src={WECHAT_QR} alt={`${WECHAT_OFFICIAL} 公众号二维码`} className="w-28 h-28 object-contain rounded-lg" />
+                          <img src={WECHAT_QR} alt={`${WECHAT_OFFICIAL} ${hant('公众号二维码')}`} className="w-28 h-28 object-contain rounded-lg" />
                           <div className="text-xs text-muted-foreground">
                             <p className="font-medium text-foreground mb-1">{t('res.gate.scan')}</p>
                             <p>{WECHAT_OFFICIAL}</p>
@@ -716,7 +724,7 @@ const ResourceDetail: React.FC = () => {
                           src={WECHAT_QR}
                           loading="lazy"
                           decoding="async"
-                          alt={`${WECHAT_OFFICIAL} 公众号二维码`}
+                          alt={`${WECHAT_OFFICIAL} ${hant('公众号二维码')}`}
                           className="h-14 w-14 shrink-0 rounded-lg border border-border bg-white object-contain sm:h-20 sm:w-20"
                         />
                       )}

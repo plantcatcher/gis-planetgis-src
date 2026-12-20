@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getItem, getEnBody, hasEnglishContent, loadBody, type ContentType } from '@/lib/content';
+import { getItem, getEnBody, getHantBody, hasEnglishContent, loadBody, type ContentType } from '@/lib/content';
 import { useI18n } from '@/i18n/LocaleContext';
 
 /**
@@ -34,6 +34,8 @@ export function useContentBody(
     if (lang === 'en') {
       // 无英文版的篇目不发起加载（没有可加载的东西）
       if (!hasEnglishContent(item.type, item.slug) || getEnBody(item.type, item.slug) !== undefined) return;
+    } else if (lang === 'zh-hant') {
+      if (getHantBody(item.type, item.slug) !== undefined) return;
     } else if (item.body) {
       return;
     }
@@ -47,6 +49,15 @@ export function useContentBody(
     // item 以 type/slug/lang 标识：切篇或切语言时重新触发加载
   }, [item?.type, item?.slug, lang]);
 
-  const body = lang === 'en' ? (item && slug ? getEnBody(type, slug) ?? '' : '') : (item?.body ?? '');
+  const body =
+    lang === 'en'
+      ? item && slug
+        ? getEnBody(type, slug) ?? ''
+        : ''
+      : lang === 'zh-hant'
+        ? item && slug
+          ? getHantBody(type, slug) ?? ''
+          : ''
+        : (item?.body ?? '');
   return { body, loading: mounted && !!item && !body };
 }

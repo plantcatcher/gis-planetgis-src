@@ -117,6 +117,16 @@ export function toEnRoute(route) {
   return route === '/' ? '/en' : `/en${route}`;
 }
 
+/** 中文路由 -> 繁体中文路由（加 /zh-hant 前缀；'/' 特殊处理成 '/zh-hant'） */
+export function toHantRoute(route) {
+  return route === '/' ? '/zh-hant' : `/zh-hant${route}`;
+}
+
+/** 简体中文路由清单 -> 繁体中文路由清单（繁中站是简中站的全量镜像） */
+export function hantRoutes(routes) {
+  return routes.map(toHantRoute);
+}
+
 /** 由中文路由清单生成英文版路由清单 */
 export function enRoutes(routes) {
   return routes.filter((r) => !EN_EXCLUDE.has(r)).map(toEnRoute);
@@ -273,7 +283,7 @@ export async function collectRoutes(vite) {
     ...pageRoutes('/works', englishPool(getWorks()).length, PAGE_SIZES.works),
   ];
   const enStatic = [...staticRoutes, ...enPagedRoutes, ...getEnDetailPaths()];
-  const all = [...zhRoutes, ...enRoutes(enStatic)];
+  const all = [...zhRoutes, ...hantRoutes(zhRoutes), ...enRoutes(enStatic)];
   return [...new Set(all)];
 }
 

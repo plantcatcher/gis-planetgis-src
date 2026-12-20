@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { getAllItems, searchAll, TYPE_BASE, type SearchHit } from '@/lib/knowledge';
 import { englishPool, localizedView, type ContentType, type ContentItem } from '@/lib/content';
 import { loadFullText, scanFullText, type FullTextCorpus, type FullTextHit } from '@/lib/fulltext';
+import { toSimp } from '@/lib/hant';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
 import { useI18n, type DictKey } from '@/i18n/LocaleContext';
 import { FACET_ALL, localizeLabel } from '@/i18n/labels';
@@ -105,12 +106,12 @@ const ResultCard: React.FC<{ item: ContentItem; view: 'grid' | 'list'; typeLabel
                 </span>
               )}
               <AccessBadge item={item} />
-              {item.format && (
+              {v.format && (
                 <span
-                  title={item.format}
+                  title={v.format}
                   className="hidden shrink-0 whitespace-nowrap rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary sm:inline-block"
                 >
-                  {item.format}
+                  {v.format}
                 </span>
               )}
             </div>
@@ -247,7 +248,9 @@ const Search: React.FC = () => {
   const pool = useMemo(() => (lang === 'en' ? englishPool(getAllItems()) : getAllItems()), [lang]);
 
   const q = query.trim();
-  const metaHits = useMemo(() => (q ? searchAll(q, pool) : []), [q, pool]);
+  // 繁中站复用简中元数据索引与全文语料：查询词先折回简体再检索
+  const qSearch = lang === 'zh-hant' ? toSimp(q) : q;
+  const metaHits = useMemo(() => (qSearch ? searchAll(qSearch, pool) : []), [qSearch, pool]);
 
   // 全文语料：输入关键词后按需加载一次（异步 chunk，约 1MB gzip），与关键词解耦——
   // 语料只按语言缓存一份，之后的每次输入都是纯内存扫描。
@@ -276,7 +279,7 @@ const Search: React.FC = () => {
   const hits = useMemo((): SearchHit[] => {
     if (!q) return [];
     if (!corpus) return metaHits;
-    const ft: FullTextHit[] = scanFullText(corpus, q);
+    const ft: FullTextHit[] = scanFullText(corpus, qSearch);
     if (!ft.length) return metaHits;
     const byKey = new Map<string, ContentItem>();
     for (const item of pool) byKey.set(`${item.type}:${item.slug}`, item);
@@ -295,7 +298,7 @@ const Search: React.FC = () => {
     return Array.from(merged.values()).sort(
       (a, b) => b.score - a.score || (b.item.date || '').localeCompare(a.item.date || ''),
     );
-  }, [q, metaHits, corpus, pool]);
+  }, [q, qSearch, metaHits, corpus, pool]);
 
   // 按板块分组（组内保持 searchAll 的相关度排序）
   const byType = useMemo(() => {

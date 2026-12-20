@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
 import { englishPool,
+  hantPool,
   type ContentItem,
   getWorks,
   getMaps,
@@ -26,8 +27,9 @@ import { useJsonLd } from '@/lib/seo';
 import KnowledgeCard from '@/components/knowledge/KnowledgeCard';
 import SectionLabel from '@/components/knowledge/SectionLabel';
 import { useI18n } from '@/i18n/LocaleContext';
+import { hantDeep } from '@/lib/hant';
 import { HTML_LANG } from '@/i18n/config';
-import { GEO_FACTS } from '@/i18n/geoFacts';
+import { getGeoFacts } from '@/i18n/geoFacts';
 import { KIDS_NAV } from '@/data/kidsNav';
 import { localizeLabel } from '@/i18n/labels';
 
@@ -184,8 +186,8 @@ const GeoFactCard = ({ facts, kicker, nextLabel }: { facts: { q: string; a: stri
 
 const Home = () => {
   const { lang, t } = useI18n();
-  const facts = GEO_FACTS[lang];
-  const subdomains = (lang === 'en' ? subdomainsEn : subdomainsZh) as {
+  const facts = getGeoFacts(lang);
+  const subdomains = (lang === 'en' ? subdomainsEn : lang === 'zh-hant' ? hantDeep(subdomainsZh) : subdomainsZh) as {
     title: string;
     description: string;
     link: string;
@@ -209,14 +211,14 @@ const Home = () => {
     ...(lang === 'en' ? [] : ([{ key: 'updates' }] as SectionConfig[])),
   ];
 
-  const updateLog = lang === 'en' ? [] : getChangelogTimeline(6);
+  const updateLog = lang === 'en' ? [] : getChangelogTimeline(6, lang);
 
   // 规划项与 /changelog 同源（content/changelog.md 的「## 规划中」），改 md 即两处同步
-  const plannedItems = getChangelogPlans();
+  const plannedItems = getChangelogPlans(lang);
 
   // 英文站各板块只收有英文正文的条目，卡片与计数都基于同一个池；
   // 中文站保持全量（lang 为 zh 时 englishPool 不参与）。
-  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : list);
+  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : lang === 'zh-hant' ? hantPool(list) : list);
   const works = pick(getWorks());
   // 文件夹即归属：content/maps → 互动地图、content/games → 地理小游戏，
   // content/works 剩下的就是模拟实验室等独立作品，三者不重复。

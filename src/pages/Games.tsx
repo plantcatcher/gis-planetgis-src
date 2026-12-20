@@ -13,6 +13,7 @@ import {
   getWorkTopics,
   getWorkScopes,
   englishPool,
+  hantPool,
   canonical,
   type ContentItem,
 } from '@/lib/content';
@@ -79,7 +80,7 @@ const ACCENTS = [
 const Games: React.FC = () => {
   const { lang, t } = useI18n();
   // 英文站只收有英文正文的游戏，卡片文字直接是英文视图；中文站维持全量。
-  const games = useMemo(() => (lang === 'en' ? englishPool(getGames()) : getGames()), [lang]);
+  const games = useMemo(() => (lang === 'en' ? englishPool(getGames()) : lang === 'zh-hant' ? hantPool(getGames()) : getGames()), [lang]);
 
   // 细分筛选：玩法主题（topics）+ 地域题材（scope），与 /maps 同一套组件与数据口径，
   // 均来自 content/games/<slug>.md 的 frontmatter，新增游戏改 md 即生效。

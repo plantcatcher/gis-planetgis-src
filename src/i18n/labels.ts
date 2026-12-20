@@ -8,6 +8,7 @@
 // 也不要把「国土空间规划」译成谁都看不懂的生造词。
 
 import type { Lang } from './config';
+import { hant } from '@/lib/hant';
 
 /** 地理知识库的四大学科方向（content/learn 的 subject 字段） */
 const SUBJECT: Record<string, string> = {
@@ -278,6 +279,7 @@ const UNIT: Record<string, string> = {
  */
 export function localizeUnit(unit: string | undefined, lang: Lang): string {
   if (!unit) return '';
+  if (lang === 'zh-hant') return hant(unit);
   if (lang !== 'en') return unit;
   const head = unit.split(/[（(；;，]/)[0].trim();
   return UNIT[unit] ?? UNIT[head] ?? 'items';
@@ -294,6 +296,7 @@ export const FACET_ALL = '全部';
 
 /** 筛选器标签的显示值：'全部' → All，其余走中文元数据映射表 */
 export function facetLabel(value: string, lang: Lang): string {
+  if (lang === 'zh-hant') return value === FACET_ALL ? hant(value) : localizeLabel(value, lang);
   if (lang !== 'en') return value;
   if (value === FACET_ALL) return 'All';
   return localizeLabel(value, lang);
@@ -301,10 +304,11 @@ export function facetLabel(value: string, lang: Lang): string {
 
 /**
  * 把中文元数据标签转成当前语言。英文站查不到就原样返回（仍是中文），
- * 中文站永远返回原值——中文内容本来就该显示中文。
+ * 简中站永远返回原值，繁中站转成繁体。
  */
 export function localizeLabel(value: string | undefined, lang: Lang): string {
   if (!value) return '';
+  if (lang === 'zh-hant') return hant(value);
   if (lang !== 'en') return value;
   for (const table of TABLES) {
     const hit = table[value];

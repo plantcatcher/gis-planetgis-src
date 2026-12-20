@@ -256,7 +256,7 @@ const I18n = {
 
   setLang(lang) {
     this.currentLang = lang;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'zh-hant' ? 'zh-Hant' : 'en';
     Storage.setGameSetting('language', lang);
     this.applyAll();
   },
@@ -265,7 +265,7 @@ const I18n = {
     // 优先读 URL 参数 ?lang=en / ?lang=zh（主站英文 locale 的 GameEmbed 会传入），
     // 让游戏随主站语言自动切换，不必进游戏内设置。
     const urlLang = new URLSearchParams(window.location.search).get('lang');
-    if (urlLang === 'en' || urlLang === 'zh') return urlLang;
+    if (urlLang === 'en' || urlLang === 'zh' || urlLang === 'zh-hant') return urlLang;
     const savedLang = Storage.getSettings().language;
     if (savedLang && this.translations[savedLang]) return savedLang;
     // 检测浏览器语言

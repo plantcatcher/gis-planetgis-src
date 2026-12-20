@@ -146,6 +146,8 @@ export const en: Record<keyof Dict, string> = {
   'lang.bannerText': 'This site is also available in English.',
   'lang.bannerAction': 'Read in English',
   'lang.bannerDismiss': 'Dismiss',
+  'lang.hantBannerText': 'This site is also available in Traditional Chinese.',
+  'lang.hantBannerAction': 'Read in Traditional Chinese',
 
   // ===== 首页 · 头图 =====
   'home.profile.kicker': 'GEOGRAPHY REVIEW · PLANETGIS',

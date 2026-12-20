@@ -5,14 +5,14 @@
 // 否则切换语言后卡片跳到另一个知识点会让人困惑。
 
 import type { Lang } from './config';
+import { hantDeep } from '@/lib/hant';
 
 export interface GeoFact {
   q: string;
   a: string;
 }
 
-export const GEO_FACTS: Record<Lang, GeoFact[]> = {
-  zh: [
+const ZH_FACTS: GeoFact[] = [
     { q: '地球赤道周长约 40,075 公里', a: '以高铁时速 300 公里计，绕赤道一圈约需 5.6 天。' },
     { q: '珠穆朗玛峰每年仍在缓慢长高', a: '印度洋板块持续挤压欧亚板块，珠峰年均抬升约数毫米。' },
     { q: '太平洋约占地球海洋面积的 46%', a: '它比地球上所有陆地面积加起来还要大。' },
@@ -33,8 +33,9 @@ export const GEO_FACTS: Record<Lang, GeoFact[]> = {
     { q: '经度 1° 的距离随纬度变化', a: '赤道约 111 公里、向两极趋近 0；纬度 1° 全球则近恒定约 111 公里。' },
     { q: '喜马拉雅山曾是大海', a: '海相岩层与化石证明，这里数千万年前还是古地中海的一部分。' },
     { q: '城市热岛让城区更暖', a: '混凝土吸热、植被稀少，大城市夜间可比郊区高 3–5℃。' },
-  ],
-  en: [
+];
+
+const EN_FACTS: GeoFact[] = [
     { q: 'The equator is about 40,075 km around', a: 'At 300 km/h on a high-speed train, one lap would take roughly 5.6 days.' },
     { q: 'Mount Everest is still slowly growing', a: 'The Indian plate keeps pushing into Eurasia, lifting Everest a few millimetres a year.' },
     { q: 'The Pacific holds about 46% of all ocean area', a: 'It is larger than every piece of land on Earth combined.' },
@@ -55,8 +56,13 @@ export const GEO_FACTS: Record<Lang, GeoFact[]> = {
     { q: 'One degree of longitude changes size with latitude', a: 'About 111 km at the equator, shrinking to zero at the poles; a degree of latitude stays near 111 km.' },
     { q: 'The Himalayas were once a sea', a: 'Marine strata and fossils show this was part of an ancient sea tens of millions of years ago.' },
     { q: 'Cities run hotter than their surroundings', a: 'Concrete stores heat and vegetation is scarce — big cities can be 3–5 °C warmer than suburbs at night.' },
-  ],
-};
+];
+
+export const GEO_FACTS: Record<Lang, GeoFact[]> = { zh: ZH_FACTS, 'zh-hant': ZH_FACTS, en: EN_FACTS };
+
+/** 按语言取冷知识（繁中站逐条转换，函数模板无参数，直接整数组转换）。 */
+export const getGeoFacts = (lang: Lang): GeoFact[] =>
+  lang === 'zh-hant' ? hantDeep(ZH_FACTS) : GEO_FACTS[lang] || EN_FACTS;
 
 // DEV 期检查中英文条数一致，防止新增中文后遗漏英文。
 if (import.meta.env.DEV) {

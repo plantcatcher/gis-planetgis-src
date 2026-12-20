@@ -4,6 +4,9 @@ import { ArrowRight, Globe2, MapPin, Sparkles, Table2 } from 'lucide-react';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { biData, dataKey } from '@/i18n/bilingual';
+import { hant } from '@/lib/hant';
 import { getCountriesHubCopy } from '@/i18n/countryCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { flagUrl } from '@/lib/kidsQuiz';
@@ -22,6 +25,10 @@ const num = (n: number): string => n.toLocaleString('en-US');
 const Countries: React.FC = () => {
   const { lang, t } = useI18n();
   const copy = getCountriesHubCopy(lang);
+  const data = useMemo(() => biData(COUNTRIES_BY_POP, lang), [lang]);
+  const lk = dataKey(lang);
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
+  const brand = lang === 'en' ? 'Planet Catcher' : z('星球小捕手');
   const canonical = localizeCanonical(`${SITE}/countries`, lang);
 
   useJsonLd({
@@ -30,12 +37,12 @@ const Countries: React.FC = () => {
     name: copy.schemaName,
     description: copy.schemaDesc,
     url: canonical,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : '星球小捕手', url: SITE },
-    hasPart: COUNTRIES_BY_POP.map((c) => ({
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
+    isPartOf: { '@type': 'WebSite', name: brand, url: SITE },
+    hasPart: data.map((c) => ({
       '@type': 'WebPage',
-      name: lang === 'en' ? `${c.name.en} facts` : c.name.zh,
-      description: c.metaDesc[lang],
+      name: lang === 'en' ? `${c.name.en} facts` : lang === 'zh-hant' ? `${c.name[lk]}${z('事实')}` : c.name.zh,
+      description: c.metaDesc[lk],
       url: localizeCanonical(`${SITE}/countries/${c.slug}`, lang),
     })),
   });
@@ -51,13 +58,13 @@ const Countries: React.FC = () => {
   });
 
   const compactPop = (c: CountryFact): string =>
-    lang === 'en' ? `${(c.pop2024 / 1e6).toFixed(1)}M` : `${(c.pop2024 / 1e8).toFixed(2)} 亿`;
+    lang === 'en' ? `${(c.pop2024 / 1e6).toFixed(1)}M` : `${(c.pop2024 / 1e8).toFixed(2)} ${z('亿')}`;
   const compactArea = (c: CountryFact): string =>
-    lang === 'en' ? `${(c.areaKm2 / 1e6).toFixed(2)}M km²` : `${(c.areaKm2 / 1e4).toFixed(1)} 万 km²`;
+    lang === 'en' ? `${(c.areaKm2 / 1e6).toFixed(2)}M km²` : `${(c.areaKm2 / 1e4).toFixed(1)} ${z('万')} km²`;
 
   const rows = useMemo(
     () =>
-      COUNTRIES_BY_POP.map((c) => ({
+      data.map((c) => ({
         c,
         density: Math.round(c.pop2024 / c.areaKm2),
       })),
@@ -107,7 +114,7 @@ const Countries: React.FC = () => {
           {/* ── 国家卡片 ──────────────────────────────────────────── */}
           <section className="mt-10">
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {COUNTRIES_BY_POP.map((c) => (
+              {data.map((c) => (
                 <Link
                   key={c.slug}
                   to={`/countries/${c.slug}`}
@@ -116,7 +123,7 @@ const Countries: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <img
                       src={flagUrl(c.code)}
-                      alt={lang === 'en' ? `Flag of ${c.name.en}` : `${c.name.zh}国旗`}
+                      alt={lang === 'en' ? `Flag of ${c.name.en}` : `${c.name[lk]}${z('国旗')}`}
                       width={64}
                       height={43}
                       loading="lazy"
@@ -124,18 +131,18 @@ const Countries: React.FC = () => {
                       className="h-10 w-14 rounded-md border border-border/70 bg-white object-contain shadow-sm"
                     />
                     <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                      {c.continent[lang]}
+                      {c.continent[lk]}
                     </span>
                   </div>
                   <h2 className="mt-3 text-lg font-bold leading-snug group-hover:text-primary transition-colors">
-                    {c.name[lang]}
+                    {c.name[lk]}
                   </h2>
                   <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                     <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    {c.capital[lang]}
+                    {c.capital[lk]}
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2 flex-grow">
-                    {c.tagline[lang]}
+                    {c.tagline[lk]}
                   </p>
                   <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-lg bg-muted/50 px-2.5 py-2">
@@ -188,15 +195,15 @@ const Countries: React.FC = () => {
                             decoding="async"
                             className="h-4 w-6 rounded-sm border border-border/70 bg-white object-contain"
                           />
-                          {c.name[lang]}
+                          {c.name[lk]}
                         </Link>
                       </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap">{c.capital[lang]}</td>
+                      <td className="px-4 py-2.5 whitespace-nowrap">{c.capital[lk]}</td>
                       <td className="px-4 py-2.5 font-mono text-xs whitespace-nowrap">{num(c.pop2024)}</td>
                       <td className="px-4 py-2.5 font-mono text-xs whitespace-nowrap">{num(c.areaKm2)}</td>
                       <td className="px-4 py-2.5 font-mono text-xs whitespace-nowrap">{num(density)}</td>
-                      <td className="px-4 py-2.5 whitespace-nowrap">{copy.currencyShort[c.slug] || c.currency[lang]}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">{c.continent[lang]}</td>
+                      <td className="px-4 py-2.5 whitespace-nowrap">{copy.currencyShort[c.slug] || c.currency[lk]}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">{c.continent[lk]}</td>
                     </tr>
                   ))}
                 </tbody>

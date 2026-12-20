@@ -4,6 +4,8 @@
 // 出题与 kidsQuiz 一样必须是确定性的（SSR 与客户端首帧一致），使用 mulberry32 + 固定哈希种子。
 
 import type { Difficulty } from './kidsQuiz';
+import type { Lang } from '@/i18n/config';
+import { hant } from './hant';
 
 export type UsRegion = 'Northeast' | 'Midwest' | 'South' | 'West';
 
@@ -84,11 +86,12 @@ export const STATES: StateRow[] = [
 const BY_CODE: Record<string, StateRow> = Object.fromEntries(STATES.map((s) => [s.code, s]));
 
 export const stateByCode = (code: string): StateRow | undefined => BY_CODE[code];
-export const stateName = (s: StateRow, lang: 'zh' | 'en'): string => (lang === 'en' ? s.name : s.nameZh);
-export const stateCapital = (s: StateRow, lang: 'zh' | 'en'): string =>
-  lang === 'en' ? s.capital : s.capitalZh;
-export const regionLabel = (region: UsRegion, lang: 'zh' | 'en'): string =>
-  lang === 'en' ? region : REGION_ZH[region];
+export const stateName = (s: StateRow, lang: Lang): string =>
+  lang === 'en' ? s.name : lang === 'zh-hant' ? hant(s.nameZh) : s.nameZh;
+export const stateCapital = (s: StateRow, lang: Lang): string =>
+  lang === 'en' ? s.capital : lang === 'zh-hant' ? hant(s.capitalZh) : s.capitalZh;
+export const regionLabel = (region: UsRegion, lang: Lang): string =>
+  lang === 'en' ? region : lang === 'zh-hant' ? hant(REGION_ZH[region]) : REGION_ZH[region];
 
 export const STATES_QUIZ_SIZE = 10;
 
@@ -161,34 +164,36 @@ export function buildStateRound(difficulty: Difficulty, seed: number): StateQues
   });
 }
 
-export function promptText(q: StateQuestion, lang: 'zh' | 'en'): string {
+export function promptText(q: StateQuestion, lang: Lang): string {
   const name = stateName(q.state, lang);
   const capital = stateCapital(q.state, lang);
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (q.kind === 'capital') {
-    return lang === 'en' ? `What is the capital of ${name}?` : `${name}的首府是哪里？`;
+    return lang === 'en' ? `What is the capital of ${name}?` : `${name}${z('的首府是哪里？')}`;
   }
-  return lang === 'en' ? `Which state has its capital at ${capital}?` : `首府位于${capital}的是哪个州？`;
+  return lang === 'en' ? `Which state has its capital at ${capital}?` : `${z('首府位于')}${capital}${z('的是哪个州？')}`;
 }
 
-export function optionLabel(q: StateQuestion, optionId: string, lang: 'zh' | 'en'): string {
+export function optionLabel(q: StateQuestion, optionId: string, lang: Lang): string {
   const s = stateByCode(optionId);
   if (!s) return optionId;
   return q.kind === 'capital' ? stateCapital(s, lang) : stateName(s, lang);
 }
 
-export function answerText(q: StateQuestion, lang: 'zh' | 'en'): string {
+export function answerText(q: StateQuestion, lang: Lang): string {
   const name = stateName(q.state, lang);
   const capital = stateCapital(q.state, lang);
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (q.kind === 'capital') {
     return lang === 'en'
       ? `The capital of ${name} is ${capital} (${q.state.abbr}).`
-      : `${name}的首府是${capital}（${q.state.abbr}）。`;
+      : `${name}${z('的首府是')}${capital}${z('（')}${q.state.abbr}${z('）。')}`;
   }
   return lang === 'en'
     ? `${capital} is the capital of ${name} (${q.state.abbr}).`
-    : `${capital}是${name}的首府（${q.state.abbr}）。`;
+    : `${capital}${z('是')}${name}${z('的首府（')}${q.state.abbr}${z('）。')}`;
 }
 
-export function acceptedAnswerText(q: StateQuestion, lang: 'zh' | 'en'): string {
+export function acceptedAnswerText(q: StateQuestion, lang: Lang): string {
   return q.kind === 'capital' ? stateCapital(q.state, lang) : stateName(q.state, lang);
 }

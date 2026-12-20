@@ -8,6 +8,8 @@
 // 数据就绪后调用 onReady()：TableSearch 借此重新跑一遍当前查询，否则
 // 「先输入关键词、表格后加载完成」时筛选不会应用。
 import { useEffect } from 'react';
+import { hantDeep } from '@/lib/hant';
+import type { Lang } from '@/i18n/config';
 
 type Cell = [html: string, className?: string];
 type Row = Cell[] | { c: string; d: Cell[] };
@@ -22,6 +24,8 @@ interface Props {
   bodyRef: React.RefObject<HTMLElement | null>;
   /** 数据文件键，如 `zh/learn/china-postal-codes`。 */
   dataKey: string;
+  /** 当前语言：繁体站拉简体数据文件后在客户端转繁体 */
+  lang?: Lang;
   onReady?: () => void;
 }
 
@@ -62,7 +66,7 @@ function tableHtml(t: TableData): string {
  * 表格不经过 React 的 VDOM diff；内容为我们自建、单元格 HTML 由 gen-table-data.mjs
  * 从本站 markdown 原样抽取（不是用户输入），与 renderMarkdown 的 dangerouslySetInnerHTML 同源。
  */
-export default function LazyTables({ body, bodyRef, dataKey, onReady }: Props) {
+export default function LazyTables({ body, bodyRef, dataKey, lang, onReady }: Props) {
   useEffect(() => {
     const container = bodyRef.current;
     if (!container) return;
@@ -70,8 +74,9 @@ export default function LazyTables({ body, bodyRef, dataKey, onReady }: Props) {
     if (!holders.length) return;
     let cancelled = false;
     loadTableData(dataKey)
-      .then((tables) => {
+      .then((rawTables) => {
         if (cancelled) return;
+        const tables = lang === 'zh-hant' ? hantDeep(rawTables) : rawTables;
         let changed = false;
         holders.forEach((holder) => {
           if (holder.dataset.lazyTableLoaded) return;
@@ -90,7 +95,7 @@ export default function LazyTables({ body, bodyRef, dataKey, onReady }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [body, bodyRef, dataKey, onReady]);
+  }, [body, bodyRef, dataKey, lang, onReady]);
 
   return null;
 }

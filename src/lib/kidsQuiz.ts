@@ -7,6 +7,8 @@
 // 全部用「种子 -> mulberry32」伪随机；换一轮题目由调用方换 seed（点击事件里取 Date.now()）。
 
 import rawCountries from '@/data/world-countries.json';
+import type { Lang } from '@/i18n/config';
+import { hant } from './hant';
 
 export type QuizMode = 'flags' | 'capitals' | 'continents';
 export type Difficulty = 'easy' | 'challenge';
@@ -46,10 +48,12 @@ const BY_CODE: Record<string, CountryRow> = Object.fromEntries(COUNTRIES.map((c)
 const CONTINENT_ZH: Record<string, string> = Object.fromEntries(CONTINENTS.map((c) => [c.en, c.zh]));
 
 export const countryByCode = (code: string): CountryRow | undefined => BY_CODE[code];
-export const continentLabel = (en: string, lang: 'zh' | 'en'): string =>
-  lang === 'en' ? en : CONTINENT_ZH[en] || en;
-export const countryName = (c: CountryRow, lang: 'zh' | 'en'): string => (lang === 'en' ? c.name : c.nameZh);
-export const capitalName = (c: CountryRow, lang: 'zh' | 'en'): string => (lang === 'en' ? c.capital : c.capitalZh);
+export const continentLabel = (en: string, lang: Lang): string =>
+  lang === 'en' ? en : lang === 'zh-hant' ? hant(CONTINENT_ZH[en] || en) : CONTINENT_ZH[en] || en;
+export const countryName = (c: CountryRow, lang: Lang): string =>
+  lang === 'en' ? c.name : lang === 'zh-hant' ? hant(c.nameZh) : c.nameZh;
+export const capitalName = (c: CountryRow, lang: Lang): string =>
+  lang === 'en' ? c.capital : lang === 'zh-hant' ? hant(c.capitalZh) : c.capitalZh;
 /** 这 10 面旗的 SVG 带复杂国徽（单文件 40KB–250KB），改用 flagcdn 的 320px PNG（1–5KB） */
 const PNG_FLAGS = new Set(['sv', 'ec', 'es', 'do', 'mx', 'cr', 'gt', 'fj', 'sa', 'py']);
 export const flagUrl = (code: string): string => `/flags/${code}.${PNG_FLAGS.has(code) ? 'png' : 'svg'}`;
@@ -128,17 +132,18 @@ export function buildRound(mode: QuizMode, difficulty: Difficulty, seed: number)
 }
 
 /** 题目文本（页面与 Quiz JSON-LD 共用，保证结构化数据与可见正文一致） */
-export function promptText(q: QuizQuestion, mode: QuizMode, lang: 'zh' | 'en'): string {
+export function promptText(q: QuizQuestion, mode: QuizMode, lang: Lang): string {
   const name = countryName(q.country, lang);
-  if (mode === 'flags') return lang === 'en' ? 'Which country does this flag belong to?' : '这面国旗属于哪个国家？';
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
+  if (mode === 'flags') return lang === 'en' ? 'Which country does this flag belong to?' : z('这面国旗属于哪个国家？');
   if (mode === 'capitals') {
-    return lang === 'en' ? `What is the capital of ${name}?` : `${name}的首都是哪里？`;
+    return lang === 'en' ? `What is the capital of ${name}?` : `${name}${z('的首都是哪里？')}`;
   }
-  return lang === 'en' ? `Which continent is ${name} in?` : `${name}位于哪个大洲？`;
+  return lang === 'en' ? `Which continent is ${name} in?` : `${name}${z('位于哪个大洲？')}`;
 }
 
 /** 选项展示文本 */
-export function optionLabel(optionId: string, mode: QuizMode, lang: 'zh' | 'en'): string {
+export function optionLabel(optionId: string, mode: QuizMode, lang: Lang): string {
   if (mode === 'continents') return continentLabel(optionId, lang);
   const c = countryByCode(optionId);
   if (!c) return optionId;
@@ -146,23 +151,25 @@ export function optionLabel(optionId: string, mode: QuizMode, lang: 'zh' | 'en')
 }
 
 /** 答案说明（答完后展示的事实句） */
-export function answerText(q: QuizQuestion, mode: QuizMode, lang: 'zh' | 'en'): string {
+export function answerText(q: QuizQuestion, mode: QuizMode, lang: Lang): string {
   const c = q.country;
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
+  const nz = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (mode === 'flags') {
     return lang === 'en'
       ? `${c.name} — capital ${c.capital}, in ${c.continent}.`
-      : `${c.nameZh}，首都${c.capitalZh}，位于${c.continentZh}。`;
+      : `${nz(c.nameZh)}${z('，首都')}${nz(c.capitalZh)}${z('，位于')}${nz(c.continentZh)}${z('。')}`;
   }
   if (mode === 'capitals') {
     return lang === 'en'
       ? `The capital of ${c.name} is ${c.capital}.`
-      : `${c.nameZh}的首都是${c.capitalZh}。`;
+      : `${nz(c.nameZh)}${z('的首都是')}${nz(c.capitalZh)}${z('。')}`;
   }
-  return lang === 'en' ? `${c.name} is in ${c.continent}.` : `${c.nameZh}位于${c.continentZh}。`;
+  return lang === 'en' ? `${c.name} is in ${c.continent}.` : `${nz(c.nameZh)}${z('位于')}${nz(c.continentZh)}${z('。')}`;
 }
 
 /** 答案的规范文本（Quiz JSON-LD 的 acceptedAnswer） */
-export function acceptedAnswerText(q: QuizQuestion, mode: QuizMode, lang: 'zh' | 'en'): string {
+export function acceptedAnswerText(q: QuizQuestion, mode: QuizMode, lang: Lang): string {
   if (mode === 'continents') return continentLabel(q.correctId, lang);
   const c = countryByCode(q.correctId);
   if (!c) return q.correctId;

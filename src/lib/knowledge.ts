@@ -3,7 +3,8 @@
 // 全部纯前端、零依赖，预渲染期即可直接计算并打进静态 HTML。
 
 import type { ContentItem, ContentType } from './content';
-import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH } from './content';
+import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH, canonical } from './content';
+import { toSimp } from './hant';
 import { getVizMap } from './vizmaps';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
 import type { Lang } from '@/i18n/config';
@@ -49,20 +50,22 @@ export interface SearchHit {
  * 用于列表页搜索框与首页全局搜索。
  */
 export const searchAll = (query: string, pool?: ContentItem[]): SearchHit[] => {
-  const q = query.trim().toLowerCase();
+  const q = toSimp(query.trim().toLowerCase());
   if (!q) return [];
   const list = pool ?? getAllItems();
   const hits: SearchHit[] = [];
+  // 繁中池（已转成繁体视图的条目）与简体查询统一折回简体再比对，简繁输入都能命中
+  const norm = (s: string) => toSimp(s.toLowerCase());
   for (const item of list) {
     let score = 0;
-    if (item.title.toLowerCase().includes(q)) score += 10;
-    if (item.summary && item.summary.toLowerCase().includes(q)) score += 5;
-    if ((item.tags || []).some((t) => t.toLowerCase().includes(q))) score += 3;
-    if (item.category && item.category.toLowerCase().includes(q)) score += 2;
+    if (norm(item.title).includes(q)) score += 10;
+    if (item.summary && norm(item.summary).includes(q)) score += 5;
+    if ((item.tags || []).some((t) => norm(t).includes(q))) score += 3;
+    if (item.category && norm(item.category).includes(q)) score += 2;
     // 正文已改为按篇懒加载，列表页搜索时通常尚未加载，故以构建期预算的 lead（正文摘录）
     // 作为「正文命中」的常驻弱信号；若该篇正文恰好已加载（如从详情页返回），再叠加原 +1 分。
-    if (item.lead && item.lead.toLowerCase().includes(q)) score += 1;
-    if (item.body && item.body.toLowerCase().includes(q)) score += 1;
+    if (item.lead && norm(item.lead).includes(q)) score += 1;
+    if (item.body && norm(item.body).includes(q)) score += 1;
     if (score > 0) hits.push({ item, type: item.type, score });
   }
   return hits.sort((a, b) => {
@@ -81,7 +84,9 @@ export const getSeeAlso = (item: ContentItem, limit = 5, pool?: ContentItem[]): 
   return (pool ?? getAllItems())
     .filter((i) => i.slug !== item.slug && i.type === item.type)
     .map((i) => {
-      const shared = (i.tags || []).filter((t) => tags.includes(t)).length;
+      // 标签按规范值比较：繁中条目的标签已转繁体，折回简体后与简体池互通
+      const tagSet = new Set(tags.map(canonical));
+      const shared = (i.tags || []).filter((t) => tagSet.has(canonical(t))).length;
       return { i, shared };
     })
     .filter((x) => x.shared > 0)
@@ -137,7 +142,8 @@ const REGION_ENTRIES = Object.entries(REGION_DICT)
 const regionOf = (item: ContentItem): string | undefined => {
   // 先看标题（"美国行政区划地图"），标题定不了再看标签。
   // ⚠️ 不能拼在一起匹配：标签里的「哥伦比亚特区」会先命中「哥伦比亚」把美国误判成南美。
-  for (const hay of [item.title, (item.tags || []).join(' ')]) {
+  for (const rawHay of [item.title, (item.tags || []).join(' ')]) {
+    const hay = toSimp(rawHay);
     for (const e of REGION_ENTRIES) if (hay.includes(e.name)) return e.region;
   }
   return undefined;

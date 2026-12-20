@@ -29,6 +29,7 @@ import {
 } from '@/lib/learningStore';
 import { getItem, getLearns, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { trackEvent } from '@/lib/analytics';
+import { hant as import_hant } from '@/lib/hant';
 
 /** 阅读进度达到该比例即标记为「已完成」 */
 export const COMPLETE_THRESHOLD = 0.9;
@@ -839,16 +840,17 @@ export interface InsightItem {
   gameId?: string;
 }
 
-/** 秒 → 时长文本（中英双语） */
-export function formatDuration(sec: number, lang: 'zh' | 'en' = 'zh'): string {
+/** 秒 → 时长文本（中 / 繁 / 英） */
+export function formatDuration(sec: number, lang: import('@/i18n/config').Lang = 'zh'): string {
   const en = lang === 'en';
-  if (sec <= 0) return en ? '0 min' : '0 分钟';
+  const zhText = (s: string) => (lang === 'zh-hant' ? import_hant(s) : s);
+  if (sec <= 0) return en ? '0 min' : zhText('0 分钟');
   if (sec < 3600) {
     const m = Math.max(1, Math.round(sec / 60));
-    return en ? `${m} min` : `${m} 分钟`;
+    return en ? `${m} min` : `${m} ${zhText('分钟')}`;
   }
   const h = (sec / 3600).toFixed(1);
-  return en ? `${h} h` : `${h} 小时`;
+  return en ? `${h} h` : `${h} ${zhText('小时')}`;
 }
 
 /** 洞察最多条数：只留能指导下一步的，复述数字的不要 */

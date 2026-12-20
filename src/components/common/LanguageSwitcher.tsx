@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Languages } from 'lucide-react';
+import { Check, ChevronDown, Languages } from 'lucide-react';
 import { useI18n } from '@/i18n/LocaleContext';
-import { LANG_LABEL, withLang } from '@/i18n/config';
+import { LANGS, LANG_LABEL, withLang, HTML_LANG } from '@/i18n/config';
 import { switchTarget } from '@/i18n/useLanguage';
 
+/** 触发按钮上的短标签 */
+const SHORT: Record<string, string> = {
+  zh: '中',
+  'zh-hant': '繁',
+  en: 'EN',
+};
+
 /**
- * 中 / EN 切换按钮。
+ * 中 / 繁 / EN 语言切换菜单。
  *
  * 用 <a href> 整页跳转，不用 navigate：Router 的 basename 在初始化时就固定了，
  * 站内跳转不会重建 Router，链接会继续指向旧语言前缀（详见 src/i18n/useLanguage.ts）。
@@ -18,23 +25,73 @@ import { switchTarget } from '@/i18n/useLanguage';
 const LanguageSwitcher: React.FC = () => {
   const { lang, t } = useI18n();
   const { pathname } = useLocation();
-  const target = lang === 'zh' ? 'en' : 'zh';
-  const href = switchTarget(withLang(pathname, lang), target);
-  // 按钮上写「目标语言」而不是当前语言：用户点它是为了切换，不是确认自己在哪
-  const label = target === 'en' ? 'EN' : '中';
-  const aria = t('lang.switchTo', { name: LANG_LABEL[target] });
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const currentPath = withLang(pathname, lang);
+  const aria = t('lang.switchTo', { name: LANG_LABEL[lang === 'zh' ? 'en' : 'zh'] });
 
   return (
-    <a
-      href={href}
-      hrefLang={target === 'en' ? 'en' : 'zh-CN'}
-      aria-label={aria}
-      title={aria}
-      className="inline-flex items-center gap-1.5 rounded-full h-9 px-2.5 text-sm font-medium text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
-    >
-      <Languages className="w-4 h-4" />
-      <span className="hidden sm:inline">{label}</span>
-    </a>
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={aria}
+        title={t('lang.label')}
+        className="inline-flex items-center gap-1 rounded-full h-9 px-2.5 text-sm font-medium text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
+      >
+        <Languages className="w-4 h-4" />
+        <span className="hidden sm:inline">{SHORT[lang]}</span>
+        <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full mt-2 w-40 rounded-lg border bg-background shadow-lg p-1.5 animate-dropdown-in"
+        >
+          {LANGS.map((l) => {
+            const isCurrent = l === lang;
+            const href = switchTarget(currentPath, l);
+            return (
+              <a
+                key={l}
+                role="menuitem"
+                href={href}
+                hrefLang={HTML_LANG[l]}
+                lang={HTML_LANG[l]}
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-between rounded-md px-3 py-2 text-sm transition-colors ${
+                  isCurrent
+                    ? 'text-primary bg-primary/10 font-medium'
+                    : 'hover:bg-muted hover:text-primary'
+                }`}
+              >
+                <span>{LANG_LABEL[l]}</span>
+                {isCurrent && <Check className="w-3.5 h-3.5" />}
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 };
 

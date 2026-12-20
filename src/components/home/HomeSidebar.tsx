@@ -7,7 +7,8 @@ import { trackSearch } from '@/lib/analytics';
 import { recordSearch } from '@/services/learningService';
 import HotBadge from '@/components/common/HotBadge';
 import InlineSlot from '@/components/common/InlineSlot';
-import { useT } from '@/i18n/LocaleContext';
+import { useI18n } from '@/i18n/LocaleContext';
+import { hant } from '@/lib/hant';
 
 export interface SidebarSubject {
   name: string;
@@ -52,7 +53,7 @@ const HomeSidebar: React.FC<{
   updates: SidebarUpdate[];
 }> = ({ items, active, updates }) => {
   const navigate = useNavigate();
-  const t = useT();
+  const { t, lang } = useI18n();
   const [q, setQ] = useState('');
 
   const go = (id: string) => {
@@ -100,7 +101,7 @@ const HomeSidebar: React.FC<{
       <InlineSlot slot="home-sidebar" className="mb-6" />
 
       {/* 本页目录（scrollspy，分组） */}
-      <nav className="mb-6" aria-label="首页目录">
+      <nav className="mb-6" aria-label={lang === 'zh-hant' ? hant('首页目录') : '首页目录'}>
         {groups.map((g, gi) => (
           <div key={g.name} className={gi > 0 ? 'mt-4 pt-4 border-t border-border/40' : ''}>
             {groups.length > 1 && (

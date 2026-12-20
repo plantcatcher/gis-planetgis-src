@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from './button';
+import { useI18n } from '@/i18n/LocaleContext';
+import { hant } from '@/lib/hant';
 
 export function ThemeToggle() {
+  const { lang } = useI18n();
   // 首次渲染必须与 SSG 预渲染结果一致（一律浅色），否则会造成 hydration mismatch，
   // 导致 React 丢弃整棵预渲染 DOM 重建。真实主题在挂载后于 useEffect 中读取。
   // 首屏闪烁由 index.html 里的内联脚本提前给 <html> 打 dark class 来消除。
@@ -31,7 +34,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={() => setIsDark(!isDark)}
       className="rounded-full"
-      aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
+      aria-label={lang === 'zh-hant' ? (isDark ? hant('切换到浅色模式') : hant('切换到深色模式')) : isDark ? '切换到浅色模式' : '切换到深色模式'}
     >
       {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
     </Button>

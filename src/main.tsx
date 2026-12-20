@@ -10,6 +10,8 @@ import App from "./App.tsx";
 import { AppWrapper } from "./components/common/PageMeta.tsx";
 import { preloadRoute } from "./lib/content";
 import { preloadPage } from "./routes";
+import { langFromPath } from "./i18n/config";
+import { ensureHant } from "./lib/hant";
 
 // 记录初始进入路径，供不蒜子 SPA 浏览量统计判断是否需要补计
 // （直接以某详情页 URL 进入时，全局脚本已自动统计过，hook 应跳过首屏那一次，避免重复 +1）。
@@ -35,6 +37,10 @@ const tree = (
 // 的 HTML 不一致，会造成 hydration mismatch。预载只加载「当前这一篇」，其余按需再取。
 async function bootstrap() {
   try {
+    // 繁中站的转换字典（独立异步 chunk）必须先就绪，否则首帧渲染出简体，与预渲染 HTML 不一致
+    if (langFromPath(window.location.pathname) === 'zh-hant') {
+      await ensureHant();
+    }
     // 当前页的正文与页面组件（均为懒加载 chunk）并行预载
     await Promise.all([
       preloadRoute(window.location.pathname),

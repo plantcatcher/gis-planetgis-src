@@ -67,6 +67,7 @@ import {
 } from '@/services/learningService';
 import type { ContentItem } from '@/lib/content';
 import { DonutChart, BarChart, Sparkline, ChartLegend, type DonutDatum } from '@/components/learning/LearningCharts';
+import { hant } from '@/lib/hant';
 
 type T = (key: DictKey, vars?: Record<string, string | number>) => string;
 
@@ -107,10 +108,11 @@ const GAME_NAME_KEYS: Record<string, DictKey> = {
 };
 
 /** 游戏显示名：已登记的游戏按当前语言取词典（记录里存的是中文标题），否则用记录标题 */
-function gameName(gameId: string | undefined, fallback: string | undefined, t: T): string {
+function gameName(gameId: string | undefined, fallback: string | undefined, t: T, lang?: string): string {
   const key = GAME_NAME_KEYS[gameId || ''];
   if (key) return t(key);
-  return fallback || t('my.game.default');
+  const raw = fallback || t('my.game.default');
+  return lang === 'zh-hant' ? hant(raw) : raw;
 }
 
 function gameIcon(gameId?: string): React.ReactNode {
@@ -149,7 +151,7 @@ const SEARCH_CTX_KEYS: Record<string, DictKey> = {
 };
 
 /** 足迹副标题：service 只给结构化字段，这里按语言拼 */
-function activitySubtitle(e: ActivityFeedEntry, t: T): string {
+function activitySubtitle(e: ActivityFeedEntry, t: T, lang?: string): string {
   switch (e.kind) {
     case 'read':
       return e.completed
@@ -160,9 +162,9 @@ function activitySubtitle(e: ActivityFeedEntry, t: T): string {
     case 'game':
       return e.score != null && e.total
         ? t('my.sub.score', { s: e.score, t: e.total })
-        : e.note || t('my.sub.played');
+        : (e.note ? (lang === 'zh-hant' ? hant(e.note) : e.note) : t('my.sub.played'));
     case 'download':
-      return [e.format, e.category].filter(Boolean).join(' · ');
+      return [e.format, e.category ? (lang === 'zh-hant' ? hant(e.category) : e.category) : null].filter(Boolean).join(' · ');
     case 'search':
       return [
         t(SEARCH_CTX_KEYS[e.context || ''] || 'my.search.global'),
@@ -177,7 +179,7 @@ function activitySubtitle(e: ActivityFeedEntry, t: T): string {
 
 function useDateFmt() {
   const { lang } = useI18n();
-  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+  const locale = lang === 'en' ? 'en-US' : lang === 'zh-hant' ? 'zh-TW' : 'zh-CN';
   return (iso: string) => new Date(iso).toLocaleDateString(locale, { month: 'numeric', day: 'numeric' });
 }
 
@@ -186,7 +188,7 @@ const ROW_CLS =
   'flex items-center gap-3 p-2.5 rounded-xl bg-muted/40 hover:bg-muted border border-transparent hover:border-primary/30 transition-all';
 
 function ContentRow({ entry }: { entry: DashboardEntry }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const path = keyToPath(entry.key);
   const pct = Math.round((entry.progress?.progress ?? 0) * 100);
   const completed = entry.progress?.completed ?? false;
@@ -197,7 +199,7 @@ function ContentRow({ entry }: { entry: DashboardEntry }) {
         {typeIcon(entry.key)}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium truncate">{entry.item.title}</div>
+        <div className="text-sm font-medium truncate">{lang === 'zh-hant' ? hant(entry.item.title) : entry.item.title}</div>
         <div className="mt-0.5 flex items-center gap-2">
           {completed ? (
             <span className="text-xs font-medium text-emerald-600 inline-flex items-center gap-1">
@@ -230,11 +232,16 @@ function ContentRow({ entry }: { entry: DashboardEntry }) {
 }
 
 function ActivityRow({ entry }: { entry: ActivityFeedEntry }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const fmt = useDateFmt();
   const Icon = KIND_ICONS[entry.kind];
-  const title = entry.kind === 'game' ? gameName(entry.gameId, entry.title, t) : entry.title;
-  const sub = activitySubtitle(entry, t);
+  const title =
+    entry.kind === 'game'
+      ? gameName(entry.gameId, entry.title, t, lang)
+      : lang === 'zh-hant'
+        ? hant(entry.title)
+        : entry.title;
+  const sub = activitySubtitle(entry, t, lang);
   const inner = (
     <div className={`${ROW_CLS} pr-9`}>
       <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
@@ -354,14 +361,14 @@ function LoadingSkeleton() {
 }
 
 function ContinueCard({ entry }: { entry: DashboardEntry }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const path = keyToPath(entry.key);
   const pct = Math.round((entry.progress?.progress ?? 0) * 100);
   const inner = (
     <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
         <div className="text-[10px] font-semibold tracking-widest text-primary/80 uppercase mb-0.5">{t('my.continue')}</div>
-        <div className="text-sm font-bold leading-snug truncate">{entry.item.title}</div>
+        <div className="text-sm font-bold leading-snug truncate">{lang === 'zh-hant' ? hant(entry.item.title) : entry.item.title}</div>
         <div className="mt-1.5 flex items-center gap-2">
           <Progress value={pct} className="flex-1 max-w-[150px] h-1" />
           <span className="text-xs text-muted-foreground tabular-nums">{pct}%</span>
@@ -383,13 +390,15 @@ function ContinueCard({ entry }: { entry: DashboardEntry }) {
 }
 
 function RecommendationCard({ item }: { item: ContentItem }) {
+  const { lang } = useI18n();
+  const loc = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   return (
     <Link
       to={`/learn/${item.slug}`}
       className="group block h-full rounded-2xl border border-border/50 bg-muted/30 hover:bg-muted/60 hover:border-primary/30 p-4 transition-all"
     >
-      <div className="text-sm font-medium leading-snug line-clamp-2">{item.title}</div>
-      {item.category && <div className="text-xs text-primary/70 mt-1.5">{item.category}</div>}
+      <div className="text-sm font-medium leading-snug line-clamp-2">{loc(item.title)}</div>
+      {item.category && <div className="text-xs text-primary/70 mt-1.5">{loc(item.category)}</div>}
     </Link>
   );
 }
@@ -398,7 +407,7 @@ function RecommendationCard({ item }: { item: ContentItem }) {
 function GameCard({ st }: { st: PlayStat }) {
   const { t, lang } = useI18n();
   const fmt = useDateFmt();
-  const name = gameName(st.key, st.title, t);
+  const name = gameName(st.key, st.title, t, lang);
   return (
     <Link to={st.path || '/games'} aria-label={t('my.playGame', { title: name })} className="group block h-full">
       <div className="h-full flex flex-col gap-3 p-4 rounded-xl bg-background/60 border border-border/50 transition-all group-hover:border-secondary/40 group-hover:bg-background/80">
@@ -443,7 +452,7 @@ function GameCard({ st }: { st: PlayStat }) {
             <Sparkline values={st.recentPcts} ariaLabel={t('my.trendAria', { n: st.recentPcts.length })} />
           </div>
         ) : (
-          <div className="text-sm text-secondary font-medium truncate">{st.lastNote || t('my.completed')}</div>
+          <div className="text-sm text-secondary font-medium truncate">{st.lastNote ? (lang === 'zh-hant' ? hant(st.lastNote) : st.lastNote) : t('my.completed')}</div>
         )}
       </div>
     </Link>
@@ -451,8 +460,8 @@ function GameCard({ st }: { st: PlayStat }) {
 }
 
 function InsightRow({ ins }: { ins: InsightItem }) {
-  const { t } = useI18n();
-  const vars = ins.gameId ? { ...ins.vars, title: gameName(ins.gameId, String(ins.vars?.title ?? ''), t) } : ins.vars;
+  const { t, lang } = useI18n();
+  const vars = ins.gameId ? { ...ins.vars, title: gameName(ins.gameId, String(ins.vars?.title ?? ''), t, lang) } : ins.vars;
   const dot = ins.tone === 'positive' ? 'bg-emerald-500' : ins.tone === 'warn' ? 'bg-amber-500' : 'bg-primary';
   return (
     <li className="flex items-start gap-2.5">
@@ -614,20 +623,21 @@ const MyLearning: React.FC = () => {
   const downloadDist = useMemo<DonutDatum[]>(() => {
     const counts: Record<string, number> = {};
     for (const d of downloads) {
-      const c = d.category || t('my.uncategorized');
+      const rawC = d.category || t('my.uncategorized');
+      const c = lang === 'zh-hant' && d.category ? hant(rawC) : rawC;
       counts[c] = (counts[c] || 0) + 1;
     }
     return Object.entries(counts)
       .map(([k, v]) => ({ label: k, value: v, color: stableColor(k) }))
       .sort((a, b) => b.value - a.value);
-  }, [downloads, t]);
+  }, [downloads, t, lang]);
 
   // 成就分享文案
   const shareText = useMemo(() => {
     const bits: string[] = [];
     if (summary.streak > 0) bits.push(t('my.share.streak', { n: summary.streak }));
     if (games.length > 0) bits.push(t('my.share.games', { n: games.length }));
-    return bits.length > 0 ? t('my.share.full', { bits: bits.join(lang === 'zh' ? '、' : ', ') }) : t('my.share.empty');
+    return bits.length > 0 ? t('my.share.full', { bits: bits.join(lang === 'en' ? ', ' : '、') }) : t('my.share.empty');
   }, [summary.streak, games.length, t, lang]);
 
   const nextMilestone = milestones.find((m) => m.isNext);

@@ -7,8 +7,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
-import { useJsonLd, AUTHOR, SITE } from '@/lib/seo';
-import { getTools, getMaps, getWorks, getLearns, getResources, englishPool, type ContentItem } from '@/lib/content';
+import { hant } from '@/lib/hant';
+import { useJsonLd, SITE, localizeAuthor, localizeCanonical } from '@/lib/seo';
+import { getTools, getMaps, getWorks, getLearns, getResources, englishPool, hantPool, type ContentItem } from '@/lib/content';
 
 // 社交渠道的稳定 id：平台名与描述走词典（中英切换），id 用于二维码弹窗判定。
 type SocialId = 'wechat' | 'official' | 'weibo' | 'bilibili' | 'xiaohongshu' | 'youtube' | 'blog' | 'email';
@@ -19,14 +20,14 @@ const About = () => {
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    url: `${SITE}/about`,
-    mainEntity: { ...AUTHOR, email: 'mailto:planetcatcherr@gmail.com', worksFor: { '@type': 'Organization', name: '星球小捕手', url: SITE } },
+    url: localizeCanonical(`${SITE}/about`, lang),
+    mainEntity: { ...localizeAuthor(lang), email: 'mailto:planetcatcherr@gmail.com', worksFor: { '@type': 'Organization', name: lang === 'zh-hant' ? '星球小捕手' : '星球小捕手', url: SITE } },
   });
   const [wechatOpen, setWechatOpen] = useState(false);
   const [officialOpen, setOfficialOpen] = useState(false);
   // 工具数量从 content/tools/*.md 实时统计，避免手工维护的数字过时。
   // 英文站只统计有英文正文的条目，与首页 / 各列表页的数字口径一致。
-  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : list);
+  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : lang === 'zh-hant' ? hantPool(list) : list);
   const toolCount = pick(getTools()).length;
   const learnCount = pick(getLearns()).length;
   const mapCount = pick(getMaps()).length;
@@ -153,7 +154,7 @@ const About = () => {
                   {t('about.author.p1')}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t('about.author.p2')} <a href="mailto:planetcatcherr@gmail.com" className="text-primary hover:underline">planetcatcherr@gmail.com</a>{lang === 'zh' ? '。' : '.'}
+                  {t('about.author.p2')} <a href="mailto:planetcatcherr@gmail.com" className="text-primary hover:underline">planetcatcherr@gmail.com</a>{lang === 'en' ? '.' : '。'}
                 </p>
               </div>
             </div>
@@ -225,7 +226,7 @@ const About = () => {
                     src="/images/wechat-qr.png"
                     loading="lazy"
                     decoding="async"
-                    alt="微信二维码：星球小捕手"
+                    alt={lang === 'zh-hant' ? hant('微信二维码：星球小捕手') : '微信二维码：星球小捕手'}
                     className="w-60 h-60 rounded-lg border border-border object-cover"
                   />
                 </div>
@@ -245,7 +246,7 @@ const About = () => {
                     src="/images/wechat-official-qr.jpg"
                     loading="lazy"
                     decoding="async"
-                    alt="公众号二维码：那山那海那座城"
+                    alt={lang === 'zh-hant' ? hant('公众号二维码：那山那海那座城') : '公众号二维码：那山那海那座城'}
                     className="w-60 h-60 rounded-lg border border-border object-cover"
                   />
                 </div>

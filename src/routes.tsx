@@ -287,7 +287,16 @@ const routes: RouteConfig[] = [
  * 英文站整体挂在 /en 下（见 App.tsx 的 basename），匹配前先剥掉前缀。
  */
 export async function preloadPage(pathname: string): Promise<string | undefined> {
-  const bare = pathname === '/en' ? '/' : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
+  const bare =
+    pathname === '/en'
+      ? '/'
+      : pathname.startsWith('/en/')
+        ? pathname.slice(3)
+        : pathname === '/zh-hant'
+          ? '/'
+          : pathname.startsWith('/zh-hant/')
+            ? pathname.slice('/zh-hant'.length)
+            : pathname;
   const matched = matchRoutes(routes.map((r) => ({ path: r.path })), bare);
   const hit = matched?.[matched.length - 1]?.route;
   if (!hit) return;

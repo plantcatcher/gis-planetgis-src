@@ -73,7 +73,7 @@ for (const file of files) {
 
   // 游戏 iframe 壳页（prerender 产物 dist/<game>.html，对应对外路由 /<game>）：
   // 画面由 iframe 承载、壳页正文自然很短，与上面同理豁免，避免误报导致构建失败。
-  if (/^(geoquiz|geoshape|geotype|chinapuzzle|geodaily)\.html$/.test(rel)) continue;
+  if (/^(?:zh-hant\/)?(geoquiz|geoshape|geotype|chinapuzzle|geodaily)\.html$/.test(rel)) continue;
 
   // 互动地图同理，但要区分两个文件：
   //   dist/maps/<slug>.html        详情页（有正文，必须参与校验）
@@ -101,7 +101,7 @@ for (const file of files) {
     }
     continue;
   }
-  if (/^maps\/(?!page\/)[^/]+\//.test(rel)) continue;
+  if (/^(?:zh-hant\/)?maps\/(?!page\/)[^/]+\//.test(rel)) continue;
 
   // noindex 页面（tag 聚合页等）不参与 canonical 校验：
   // noindex 与 canonical 并存是互相矛盾的信号，prerender 会主动移除它们的 canonical，

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ChevronRight, Home } from 'lucide-react';
-import { useJsonLd } from '@/lib/seo';
+import { useJsonLd, SITE } from '@/lib/seo';
 import { stripPageSegment } from '@/lib/pagination';
 import { useI18n } from '@/i18n/LocaleContext';
 import type { DictKey } from '@/i18n/LocaleContext';
+import { withLang } from '@/i18n/config';
 
 interface BreadcrumbItem {
   label: string;
@@ -40,6 +41,7 @@ const pageNameMap: Record<string, DictKey> = {
 //    于是「上次渲染 0 个 Hook、这次 1 个 Hook」→ React #310 抛错 → 整棵树卸载 → 页面全白。
 //    因此 useI18n() 必须写在最前面，无条件调用。
 const BreadcrumbSchema: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) => {
+  const { lang } = useI18n();
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -47,7 +49,7 @@ const BreadcrumbSchema: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) => {
       '@type': 'ListItem',
       position: i + 1,
       name: item.label,
-      ...(item.path ? { item: `https://planetgis.cn${item.path}` } : {}),
+      ...(item.path ? { item: `${SITE}${withLang(item.path, lang)}` } : {}),
     })),
   });
   return null;

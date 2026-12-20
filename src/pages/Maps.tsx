@@ -14,11 +14,13 @@ import {
   getWorkTopics,
   getWorkScopes,
   englishPool,
+  hantPool,
   canonical,
   type ContentItem,
 } from '@/lib/content';
 import { getVizMap, type VizMap } from '@/lib/vizmaps';
 import { useI18n } from '@/i18n/LocaleContext';
+import { hant, toSimp } from '@/lib/hant';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
 import type { DictKey } from '@/i18n/LocaleContext';
 
@@ -74,7 +76,7 @@ const MODES: {
 const Maps: React.FC = () => {
   const { lang, t } = useI18n();
   // 英文站只收有英文正文的地图，卡片文字直接是英文视图；中文站维持全量。
-  const pool = useMemo(() => (lang === 'en' ? englishPool(getMaps()) : getMaps()), [lang]);
+  const pool = useMemo(() => (lang === 'en' ? englishPool(getMaps()) : lang === 'zh-hant' ? hantPool(getMaps()) : getMaps()), [lang]);
   const maps = useMemo(
     () =>
       pool.map((w: ContentItem) => ({
@@ -105,20 +107,22 @@ const Maps: React.FC = () => {
   const hitScope = (w: ContentItem, s: string) => s === '全部' || canonical(w.scope) === s;
   // 关键词命中：标题 / 简介 / 分类 / 地域 / 主题 / 标签 / 数据源，任一包含即命中（不区分大小写）。
   const hitSearch = (w: ContentItem, m: VizMap | undefined, q: string) => {
-    const needle = q.trim().toLowerCase();
+    const needle = toSimp(q.trim().toLowerCase());
     if (!needle) return true;
-    const haystack = [
-      w.title,
-      w.summary,
-      w.category,
-      w.scope,
-      (w.topics || []).join(' '),
-      (w.tags || []).join(' '),
-      m?.source,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
+    const haystack = toSimp(
+      [
+        w.title,
+        w.summary,
+        w.category,
+        w.scope,
+        (w.topics || []).join(' '),
+        (w.tags || []).join(' '),
+        m?.source,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
+    );
     return haystack.includes(needle);
   };
   const filtered = maps.filter(
@@ -457,7 +461,7 @@ const Maps: React.FC = () => {
                           <HeatTag heat={w.heat} />
                           {m && (
                             <span className="ml-auto hidden max-w-[45%] truncate text-xs text-muted-foreground sm:inline">
-                              {totalFeatures.toLocaleString()} {unit} · {m.source}
+                              {totalFeatures.toLocaleString()} {unit} · {hant(m.source)}
                             </span>
                           )}
                         </div>
@@ -523,8 +527,8 @@ const Maps: React.FC = () => {
                                 </div>
                                 <div className="flex items-start gap-1.5">
                                   <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                                  <dd className="line-clamp-2 min-w-0" title={m.source}>
-                                    {m.source}
+                                  <dd className="line-clamp-2 min-w-0" title={hant(m.source)}>
+                                    {hant(m.source)}
                                   </dd>
                                 </div>
                               </>

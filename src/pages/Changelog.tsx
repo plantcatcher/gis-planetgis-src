@@ -1,13 +1,13 @@
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
-import { getChangelog } from '@/lib/content';
+import { getChangelog, rewriteInternalLinksForHant } from '@/lib/content';
 import { renderMarkdown } from '@/lib/markdown';
 import { useI18n } from '@/i18n/LocaleContext';
 import NotFound from './NotFound';
 
 export default function Changelog() {
   const { t, lang } = useI18n();
-  const changelog = getChangelog();
+  const changelog = getChangelog(lang);
 
   if (!changelog) return <NotFound />;
 
@@ -32,7 +32,7 @@ export default function Changelog() {
           但日志是长文本，一行铺满 1280px 会很难读 */}
       <div
         className="md-body max-w-3xl"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(changelog.body) }}
+        dangerouslySetInnerHTML={{ __html: renderMarkdown(changelog.body, lang === 'zh-hant' ? { preprocess: rewriteInternalLinksForHant, lang } : undefined) }}
       />
       {/* 英文站的日志正文仍是中文源文件，加一行说明管理预期 */}
       {lang === 'en' && (

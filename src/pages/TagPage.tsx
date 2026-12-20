@@ -7,6 +7,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
 import { useI18n } from '@/i18n/LocaleContext';
 import { getItemsByTag, localizedView, BASE_PATH, type ContentType } from '@/lib/content';
+import { hant } from '@/lib/hant';
 import { localizeLabel } from '@/i18n/labels';
 
 const basePath: Record<ContentType, string> = { ...BASE_PATH };
@@ -26,25 +27,27 @@ const TagPage: React.FC = () => {
   const { t, lang } = useI18n();
   const { tag } = useParams();
   const decoded = tag ? decodeURIComponent(tag) : '';
+  // 繁中站显示转繁；标签 URL 本身保持与简中站同形（getItemsByTag 内部归一匹配）
+  const displayTag = lang === 'zh-hant' ? hant(decoded) : decoded;
   const items = decoded ? getItemsByTag(decoded) : [];
 
   return (
     <>
       <PageMeta
-        title={`${decoded} - ${lang === 'zh' ? '星球小捕手' : 'Planet Catcher'}`}
-        description={t('tag.metaDesc', { tag: decoded })}
+        title={`${displayTag} - ${lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手'}`}
+        description={t('tag.metaDesc', { tag: displayTag })}
         canonical={`https://planetgis.cn/tag/${encodeURIComponent(decoded)}`}
       />
-      <Breadcrumb items={[{ label: t('nav.home'), path: '/' }, { label: t('tag.breadcrumb', { tag: decoded }) }]} />
+      <Breadcrumb items={[{ label: t('nav.home'), path: '/' }, { label: t('tag.breadcrumb', { tag: displayTag }) }]} />
       <div className="min-h-screen bg-background text-foreground">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
           <header className="mb-10">
             <div className="flex items-center gap-2 mb-3">
               <span className="px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary">{t('tag.badge')}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-3"># {decoded}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-3"># {displayTag}</h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              {t('tag.intro', { tag: decoded, n: items.length })}
+              {t('tag.intro', { tag: displayTag, n: items.length })}
             </p>
           </header>
 

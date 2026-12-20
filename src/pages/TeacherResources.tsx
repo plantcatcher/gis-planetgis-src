@@ -11,6 +11,8 @@ import {
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { hant } from '@/lib/hant';
 import { getTeacherCopy } from '@/i18n/teacherCopy';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
@@ -34,8 +36,8 @@ const TeacherResources: React.FC = () => {
     name: copy.schemaName,
     description: copy.schemaDesc,
     url: canonical,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : '星球小捕手', url: SITE },
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
+    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手', url: SITE },
     hasPart: copy.activities.map((a) => ({
       '@type': 'LearningResource',
       name: a.title,

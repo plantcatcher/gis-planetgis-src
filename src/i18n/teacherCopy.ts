@@ -2,6 +2,7 @@
 // 六份 5–20 分钟课堂活动、五天课程计划、可打印资源包、使用建议与 FAQ。
 
 import type { Lang } from './config';
+import { hantDeep } from '@/lib/hant';
 
 export interface TeacherMaterialLink {
   label: string;
@@ -637,5 +638,6 @@ const ZH: TeacherCopy = {
   backHub: '儿童地理启蒙',
 };
 
-export const TEACHER_COPY: Record<Lang, TeacherCopy> = { zh: ZH, en: EN };
-export const getTeacherCopy = (lang: Lang): TeacherCopy => TEACHER_COPY[lang] || TEACHER_COPY.en;
+export const TEACHER_COPY: Record<Lang, TeacherCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const getTeacherCopy = (lang: Lang): TeacherCopy =>
+  lang === 'zh-hant' ? hantDeep(ZH) : TEACHER_COPY[lang] || TEACHER_COPY.en;

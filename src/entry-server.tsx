@@ -12,6 +12,7 @@ import { LocaleProvider } from './i18n/LocaleContext';
 import { langFromPath, OG_LOCALE } from './i18n/config';
 import { zh as dictZh } from './i18n/dict.zh';
 import { en as dictEn } from './i18n/dict.en';
+import { hant } from './lib/hant';
 
 // 正文按篇懒加载（见 lib/content.ts）：预渲染脚本需在 renderToString 之前先预载
 // 当前路由的正文，否则渲染出的是空正文（check-seo 会以「正文过短」拦下）。
@@ -36,8 +37,13 @@ export function render(url: string): { html: string; head: string; lang: string 
   // 英文站整体挂在 /en basename 下，StaticRouter 剥掉 basename 后
   // 组件内 useLocation().pathname 与 CSR 端一致（都是 /learn 而非 /en/learn）。
   const lang = langFromPath(url);
-  const basename = lang === 'en' ? '/en' : '';
-  const brand = lang === 'en' ? dictEn['brand.name'] : dictZh['brand.name'];
+  const basename = lang === 'zh' ? '' : lang === 'zh-hant' ? '/zh-hant' : '/en';
+  const brand =
+    lang === 'en'
+      ? dictEn['brand.name']
+      : lang === 'zh-hant'
+        ? hant(dictZh['brand.name'])
+        : dictZh['brand.name'];
 
   // 渲染树必须与客户端 App.tsx 完全一致（同为 LocaleProvider + TooltipProvider + AppShell），
   // 否则 hydrateRoot 会判定 mismatch 而丢弃这里产出的静态 DOM。

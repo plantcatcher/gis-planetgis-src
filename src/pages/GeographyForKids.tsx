@@ -15,6 +15,8 @@ import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { hant, hantDeep } from '@/lib/hant';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { GUIDE_SLUGS, MAP_SLUGS, QUIZ_MODES, type QuizMode } from '@/lib/kidsQuiz';
@@ -57,8 +59,8 @@ const GeographyForKids: React.FC = () => {
     name: hub.schemaName,
     description: hub.schemaDesc,
     url: canonical,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : '星球小捕手', url: SITE },
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
+    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手', url: SITE },
     hasPart: [
       ...QUIZ_MODES.map((m) => ({
         '@type': 'Quiz',
@@ -115,7 +117,7 @@ const GeographyForKids: React.FC = () => {
         keywords={
           lang === 'en'
             ? ['geography for kids', 'geography games for kids', 'kids geography quiz', 'geography worksheets', 'map quiz for kids']
-            : ['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']
+            : lang === 'zh-hant' ? hantDeep(['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']) : ['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']
         }
       />
 

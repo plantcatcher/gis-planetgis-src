@@ -139,6 +139,8 @@ export const zh = {
   'lang.bannerText': '本站已提供完整英文版。',
   'lang.bannerAction': '切换到英文',
   'lang.bannerDismiss': '不再提示',
+  'lang.hantBannerText': '本站已提供繁体中文版。',
+  'lang.hantBannerAction': '切换到繁体中文',
 
   // ===== 首页 · 头图 =====
   'home.profile.kicker': '地理知识志 · PLANETGIS REVIEW',

@@ -107,7 +107,10 @@ function detailsBody(text: string): string {
  * 目前唯一的用途是英文站重写站内链接（见 content.ts 的 rewriteInternalLinksForEn），
  * 用注入而不是反向 import 避免 markdown <-> content 循环引用。
  */
-export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) => string }): string {
+export function renderMarkdown(
+  md: string,
+  opts?: { preprocess?: (md: string) => string; lang?: string },
+): string {
   if (opts?.preprocess) md = opts.preprocess(md);
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const html: string[] = [];
@@ -139,7 +142,7 @@ export function renderMarkdown(md: string, opts?: { preprocess?: (md: string) =>
         i++;
       }
       i++; // 跳过收尾 :::
-      html.push(renderChart(type, buf.join('\n')));
+      html.push(renderChart(type, buf.join('\n'), opts?.lang));
       continue;
     }
 
@@ -368,7 +371,7 @@ export function extractFaq(md: string, maxLen = 320): FaqEntry[] {
     const h = line.match(/^(#{1,3})\s+(.*)$/);
     if (h) {
       const lvl = h[1].length;
-      if (lvl <= 2 && /(FAQ|常见问题|问答)/i.test(h[2])) {
+      if (lvl <= 2 && /(FAQ|常见问题|常見問題|问答|問答)/i.test(h[2])) {
         inFaqSection = true;
         continue;
       }
@@ -380,7 +383,7 @@ export function extractFaq(md: string, maxLen = 320): FaqEntry[] {
     if (!inFaqSection) continue;
 
     // 匹配 <summary>Q: 问题</summary>
-    const sm = line.match(/<summary>\s*(?:Q|问)\s*[:：]\s*(.*?)\s*<\/summary>/i);
+    const sm = line.match(/<summary>\s*(?:Q|问|問)\s*[:：]\s*(.*?)\s*<\/summary>/i);
     if (!sm) continue;
 
     const question = sm[1].replace(/\s+/g, ' ').trim();
@@ -433,7 +436,7 @@ export function extractFaq(md: string, maxLen = 320): FaqEntry[] {
  */
 export function extractSteps(
   md: string,
-  sectionRe: RegExp = /(使用教程|操作步骤|使用步骤|使用说明|使用方法|如何操作)/,
+  sectionRe: RegExp = /(使用教程|使用教學|操作步骤|操作步驟|使用步骤|使用步驟|使用说明|使用說明|使用方法|如何操作)/,
 ): string[] {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out: string[] = [];

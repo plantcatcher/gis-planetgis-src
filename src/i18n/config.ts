@@ -7,56 +7,85 @@
 // 爬虫执行 JS 时看到整页 DOM 被替换，正是要避免的情况。
 // localStorage / navigator.language 只用于「引导用户去哪个版本的 URL」，不参与首帧渲染。
 
-export type Lang = 'zh' | 'en';
+export type Lang = 'zh' | 'zh-hant' | 'en';
 
-export const LANGS: Lang[] = ['zh', 'en'];
+export const LANGS: Lang[] = ['zh', 'zh-hant', 'en'];
 
 export const DEFAULT_LANG: Lang = 'zh';
 
 /** 语言切换器上的显示名（各自用本语言书写，不翻译） */
 export const LANG_LABEL: Record<Lang, string> = {
   zh: '中文',
+  'zh-hant': '繁體中文',
   en: 'English',
 };
 
 /** <html lang> 属性值 */
 export const HTML_LANG: Record<Lang, string> = {
   zh: 'zh-CN',
+  'zh-hant': 'zh-Hant',
   en: 'en',
 };
 
 /** hreflang / OG 用的区域码 */
 export const OG_LOCALE: Record<Lang, string> = {
   zh: 'zh_CN',
+  'zh-hant': 'zh_TW',
   en: 'en_US',
 };
 
 /** 英文版 URL 前缀。中文版不加前缀（保持既有 URL 不变，不影响已收录页面）。 */
 export const EN_PREFIX = '/en';
 
-/** 从路径推断语言。/en 与 /en/** 为英文，其余为中文。 */
+/** 繁体中文（台湾正体）URL 前缀。简体中文仍为无前缀默认语言。 */
+export const HANT_PREFIX = '/zh-hant';
+
+/** 各语言 URL 前缀（简中无前缀） */
+export const LANG_PREFIX: Record<Lang, string> = {
+  zh: '',
+  'zh-hant': HANT_PREFIX,
+  en: EN_PREFIX,
+};
+
+/** 从路径推断语言。/zh-hant 与 /zh-hant/** 为繁体，/en 与 /en/** 为英文，其余简中。 */
 export function langFromPath(pathname: string): Lang {
   const p = pathname || '/';
-  return p === EN_PREFIX || p.startsWith(EN_PREFIX + '/') ? 'en' : 'zh';
+  if (p === HANT_PREFIX || p.startsWith(`${HANT_PREFIX}/`)) return 'zh-hant';
+  if (p === EN_PREFIX || p.startsWith(`${EN_PREFIX}/`)) return 'en';
+  return 'zh';
 }
 
 /** 去掉语言前缀，返回与语言无关的路径。/en/learn/xxx -> /learn/xxx；/en -> / */
 export function stripLang(pathname: string): string {
   const p = pathname || '/';
-  if (langFromPath(p) !== 'en') return p;
-  const rest = p.slice(EN_PREFIX.length); // '/learn/xxx' 或 ''
+  const lang = langFromPath(p);
+  if (lang === 'zh') return p;
+  const prefix = LANG_PREFIX[lang];
+  const rest = p.slice(prefix.length); // '/learn/xxx' 或 ''
   return rest === '' ? '/' : rest;
 }
 
-/** 给路径加上语言前缀。'/' 在英文下是 '/en'，其余是 '/en' + path */
+/** 给路径加上语言前缀。'/' 在非默认语言下是该语言前缀本身，其余是前缀 + path */
 export function withLang(pathname: string, lang: Lang): string {
   const base = stripLang(pathname);
-  if (lang === 'en') return base === '/' ? EN_PREFIX : EN_PREFIX + base;
-  return base;
+  const prefix = LANG_PREFIX[lang];
+  if (!prefix) return base;
+  return base === '/' ? prefix : prefix + base;
 }
 
 /** 是否为英文路径（含 /en 本身） */
 export const isEnPath = (pathname: string): boolean => langFromPath(pathname) === 'en';
+
+/**
+ * 繁中版是否有该路径的页面。
+ *
+ * 繁中站是简中站的全量镜像：每条简中路由都预渲染一份 /zh-hant 版本
+ * （与 scripts/site-routes.mjs 的 collectRoutes 同源），因此恒为 true。
+ * 保留该函数是为了与 hasEnglishVersion 对称，便于将来按需收紧。
+ */
+export function hasZhHantVersion(_pathname: string): boolean {
+  return true;
+}
 
 // 英文内容键清单（src/data/content-index.en.keys.json）：由 gen-content-index.mjs 扫描
 // content/en/<folder>/<slug>.md 生成，是英文索引（content-index.en.json）的轻量投影。

@@ -4,6 +4,8 @@ import { ArrowRight, Check, Landmark, Lightbulb, MapPin, RotateCcw, Trophy, X } 
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { hant } from '@/lib/hant';
 import { getUsStatesCopy } from '@/i18n/usStatesCopy';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
@@ -51,13 +53,14 @@ const UsStatesQuiz: React.FC = () => {
     name: copy.schemaName,
     description: copy.schemaDesc,
     url: canonical,
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : '8 岁以上',
+    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
     numberOfQuestions: round.length,
     about: {
       '@type': 'Thing',
-      name: lang === 'en' ? 'States and capitals of the United States' : '美国 50 州及其首府',
+      name: lang === 'en' ? 'States and capitals of the United States' : lang === 'zh-hant' ? hant('美国 50 州及其首府') : '美国 50 州及其首府',
     },
     hasPart: schemaRound.map((item, i) => ({
       '@type': 'Question',

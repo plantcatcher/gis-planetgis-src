@@ -27,7 +27,22 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   var qs = new URLSearchParams(window.location.search);
-  if (qs.get('lang') !== 'en') return;
+  var langParam = qs.get('lang');
+  // 繁中：按需加载共享转换运行时（OpenCC s2twp），本文件其余英文逻辑不执行。
+  if (langParam === 'zh-hant') {
+    window.__mapZhHantOn = true;
+    if (document.readyState === 'loading') {
+      document.write('<script src="/shared/hant-map.js"><\/script>');
+    } else {
+      var hs = document.createElement('script');
+      hs.src = '/shared/hant-map.js';
+      document.head.appendChild(hs);
+    }
+    return;
+  }
+  if (langParam !== 'en') return;
+  // geoquiz 自带完整的 data-i18n 中英系统；通用英文层不介入，繁中仍走上面的 hant 分支。
+  if (/\/games\/geoquiz\//.test(window.location.pathname)) return;
   // 供共享应用脚本（regions-app.js 等）做数字格式 / 图例文案的英文分支
   window.__mapI18nOn = true;
 

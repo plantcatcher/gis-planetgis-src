@@ -3,17 +3,19 @@ import type { Lang } from './config';
 import { DEFAULT_LANG } from './config';
 import { zh } from './dict.zh';
 import { en } from './dict.en';
+import { hant } from '@/lib/hant';
 
 // ===== 词典 =====
 // zh 是 key 的唯一来源（Dict 类型由它推导）。en 声明成 Record<keyof typeof zh, string>：
 // 任何漏翻的 key 会直接在 tsc 阶段报错，不会等到线上才显示中文或空白。
+// 繁中（zh-hant）不单独维护词典：取简中词条，在 t() 里用 OpenCC s2twp 转繁体。
 // Dict 定义在 dict.zh.ts 而非本文件：dict.en.ts 要用它做类型约束，
 // 若定义在这里会与 dict.en.ts 形成运行时循环引用。
 export type { Dict } from './dict.zh';
 import type { Dict } from './dict.zh';
 export type DictKey = keyof Dict;
 
-const DICTS: Record<Lang, Dict> = {
+const DICTS: Partial<Record<Lang, Dict>> = {
   zh,
   en: en as Dict,
 };
@@ -54,7 +56,13 @@ export const LocaleProvider: React.FC<{ lang: Lang; children: React.ReactNode }>
     () => ({
       lang,
       t: (key, vars) => {
-        const raw = DICTS[lang]?.[key] ?? DICTS.zh[key] ?? key;
+        if (lang === 'zh-hant') {
+          // 先转换模板再插值：插值参数通常已是显示文本（可能已转换过），
+          // 若把拼好的整串再转换会触发 OpenCC 二次转换（如 長征 → 長徵）。
+          const raw = zh[key] ?? key;
+          return interpolate(hant(raw as string), vars);
+        }
+        const raw = DICTS[lang]?.[key] ?? zh[key] ?? key;
         return interpolate(raw as string, vars);
       },
     }),

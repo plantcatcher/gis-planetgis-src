@@ -25,21 +25,25 @@ export interface FullTextHit {
 const cache = new Map<string, Promise<FullTextCorpus>>();
 
 /** 按语言懒加载语料（并发调用复用同一 Promise；模块级缓存，整场会话只拉一次）。 */
-export function loadFullText(lang: 'zh' | 'en'): Promise<FullTextCorpus> {
-  const hit = cache.get(lang);
+import type { Lang } from '@/i18n/config';
+
+export function loadFullText(lang: Lang): Promise<FullTextCorpus> {
+  // 繁中站复用简中语料（查询词会先经 toSimp 折回简体再扫描），不单独生成 1MB 语料
+  const key = lang === 'en' ? 'en' : 'zh';
+  const hit = cache.get(key);
   if (hit) return hit;
   const p = (
-    lang === 'en'
+    key === 'en'
       ? import('../data/search-text.en.json')
       : import('../data/search-text.zh.json')
   )
     .then((m) => m.default as unknown as FullTextCorpus)
     .catch(() => {
       // 语料缺失（如旧构建产物）时安静降级为元数据搜索，不阻塞结果页
-      cache.delete(lang);
+      cache.delete(key);
       return { docs: [], texts: [] };
     });
-  cache.set(lang, p);
+  cache.set(key, p);
   return p;
 }
 

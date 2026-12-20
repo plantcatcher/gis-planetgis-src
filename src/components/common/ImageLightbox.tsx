@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useI18n } from '@/i18n/LocaleContext';
+import { hant } from '@/lib/hant';
 
 // ── 详情页图片点击放大（灯箱，支持左右切换） ────────────────────────────────
 // 设计：零依赖、SSG 安全（关闭态渲染 null）、事件委托（正文由
@@ -71,6 +73,8 @@ export const ImageLightbox: React.FC<{
   onClose: () => void;
   onNav: (dir: 1 | -1) => void;
 }> = ({ state, onClose, onNav }) => {
+  const { lang } = useI18n();
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   useEffect(() => {
     if (!state) return;
     const onKey = (e: KeyboardEvent) => {
@@ -102,7 +106,7 @@ export const ImageLightbox: React.FC<{
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="图片预览"
+      aria-label={z('图片预览')}
     >
       <img
         key={current.src}
@@ -115,7 +119,7 @@ export const ImageLightbox: React.FC<{
       <button
         type="button"
         onClick={onClose}
-        aria-label="关闭预览"
+        aria-label={z('关闭预览')}
         className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
       >
         <X className="w-5 h-5" />
@@ -124,7 +128,7 @@ export const ImageLightbox: React.FC<{
         <>
           <button
             type="button"
-            aria-label="上一张"
+            aria-label={z('上一张')}
             className={`${navBtn} left-3 md:left-6`}
             onClick={(e) => {
               e.stopPropagation();
@@ -135,7 +139,7 @@ export const ImageLightbox: React.FC<{
           </button>
           <button
             type="button"
-            aria-label="下一张"
+            aria-label={z('下一张')}
             className={`${navBtn} right-3 md:right-6`}
             onClick={(e) => {
               e.stopPropagation();

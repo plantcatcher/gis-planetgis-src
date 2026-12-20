@@ -5,11 +5,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { hant } from '@/lib/hant';
 
 type SocialId = 'wechat' | 'official' | 'weibo' | 'bilibili' | 'xiaohongshu' | 'youtube' | 'blog' | 'email';
 
 const Contact = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [wechatOpen, setWechatOpen] = useState(false);
   const [officialOpen, setOfficialOpen] = useState(false);
   const socialLinks: { id: SocialId; handle: string; icon: typeof Globe; url: string }[] = [
@@ -132,7 +133,7 @@ const Contact = () => {
                   src="/images/wechat-qr.png"
                   loading="lazy"
                   decoding="async"
-                  alt="微信二维码：星球小捕手"
+                  alt={lang === 'zh-hant' ? hant('微信二维码：星球小捕手') : '微信二维码：星球小捕手'}
                   className="w-60 h-60 rounded-lg border border-border object-cover"
                 />
               </div>
@@ -152,7 +153,7 @@ const Contact = () => {
                   src="/images/wechat-official-qr.jpg"
                   loading="lazy"
                   decoding="async"
-                  alt="公众号二维码：那山那海那座城"
+                  alt={lang === 'zh-hant' ? hant('公众号二维码：那山那海那座城') : '公众号二维码：那山那海那座城'}
                   className="w-60 h-60 rounded-lg border border-border object-cover"
                 />
               </div>

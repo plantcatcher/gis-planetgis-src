@@ -2,6 +2,7 @@
 // 题目数据见 src/data/geographyQuizBank.ts；这里只放页面 UI、FAQ 与静态说明。
 
 import type { Lang } from './config';
+import { hantDeep } from '@/lib/hant';
 import type { BankCategory, BankLevel } from '@/data/geographyQuizBank';
 
 export interface QuizBankCopy {
@@ -312,5 +313,6 @@ const ZH: QuizBankCopy = {
   ],
 };
 
-export const QUIZ_BANK_COPY: Record<Lang, QuizBankCopy> = { zh: ZH, en: EN };
-export const getQuizBankCopy = (lang: Lang): QuizBankCopy => QUIZ_BANK_COPY[lang] || QUIZ_BANK_COPY.en;
+export const QUIZ_BANK_COPY: Record<Lang, QuizBankCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const getQuizBankCopy = (lang: Lang): QuizBankCopy =>
+  lang === 'zh-hant' ? hantDeep(ZH) : QUIZ_BANK_COPY[lang] || QUIZ_BANK_COPY.en;

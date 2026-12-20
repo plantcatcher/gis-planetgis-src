@@ -3,6 +3,7 @@
 // 类型上用 Record<Lang, KidsCopy>，漏翻任何一条都会在 tsc 阶段报错。
 
 import type { Lang } from './config';
+import { hantDeep } from '@/lib/hant';
 import type { QuizMode } from '@/lib/kidsQuiz';
 
 export interface QuizModeCopy {
@@ -772,6 +773,7 @@ const ZH: KidsCopy = {
   },
 };
 
-export const KIDS_COPY: Record<Lang, KidsCopy> = { zh: ZH, en: EN };
+export const KIDS_COPY: Record<Lang, KidsCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
 
-export const getKidsCopy = (lang: Lang): KidsCopy => KIDS_COPY[lang] || EN;
+export const getKidsCopy = (lang: Lang): KidsCopy =>
+  lang === 'zh-hant' ? hantDeep(ZH) : KIDS_COPY[lang] || EN;

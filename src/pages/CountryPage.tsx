@@ -12,6 +12,9 @@ import {
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { biData, dataKey } from '@/i18n/bilingual';
+import { hant } from '@/lib/hant';
 import { getCountriesHubCopy, getCountryPageCopy, factValue } from '@/i18n/countryCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { flagUrl } from '@/lib/kidsQuiz';
@@ -31,6 +34,9 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
   const { lang, t } = useI18n();
   const p = getCountryPageCopy(lang);
   const hub = getCountriesHubCopy(lang);
+  const lc = useMemo(() => biData(country, lang), [country, lang]);
+  const lk = dataKey(lang);
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   const [picked, setPicked] = useState<Record<string, number>>({});
 
   const canonical = localizeCanonical(`${SITE}/countries/${country.slug}`, lang);
@@ -44,41 +50,41 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Country',
-    name: country.name[lang],
-    alternateName: country.official[lang],
+    name: lc.name[lk],
+    alternateName: lc.official[lk],
     url: canonical,
-    description: country.metaDesc[lang],
-    capital: { '@type': 'City', name: country.capital[lang] },
-    containedInPlace: { '@type': 'Continent', name: country.continent[lang] },
+    description: lc.metaDesc[lk],
+    capital: { '@type': 'City', name: lc.capital[lk] },
+    containedInPlace: { '@type': 'Continent', name: lc.continent[lk] },
   });
 
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Quiz',
-    name: p.quizTitle(country.name[lang]),
+    name: p.quizTitle(lc.name[lk]),
     description: p.quizIntro,
     url: `${canonical}#quiz`,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : '8 岁以上',
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
+    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
-    about: { '@type': 'Thing', name: country.name[lang] },
-    hasPart: country.quiz.map((q, i) => ({
+    about: { '@type': 'Thing', name: lc.name[lk] },
+    hasPart: lc.quiz.map((q, i) => ({
       '@type': 'Question',
       position: i + 1,
-      name: q.q[lang],
-      suggestedAnswer: q.options.map((o) => ({ '@type': 'Answer', text: o[lang] })),
-      acceptedAnswer: { '@type': 'Answer', text: q.options[q.answer][lang] },
+      name: q.q[lk],
+      suggestedAnswer: q.options.map((o) => ({ '@type': 'Answer', text: o[lk] })),
+      acceptedAnswer: { '@type': 'Answer', text: q.options[q.answer][lk] },
     })),
   });
 
   useJsonLd({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: country.faqs.map((f) => ({
+    mainEntity: lc.faqs.map((f) => ({
       '@type': 'Question',
-      name: f.q[lang],
-      acceptedAnswer: { '@type': 'Answer', text: f.a[lang] },
+      name: f.q[lk],
+      acceptedAnswer: { '@type': 'Answer', text: f.a[lk] },
     })),
   });
 
@@ -94,7 +100,13 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
           `${country.name.en} population`,
           `${country.name.en} map`,
         ]
-      : [`${country.name.zh}事实`, `${country.name.zh}首都`, `${country.name.zh}人口`, `${country.name.zh}地图`, `${country.name.zh}简介`];
+      : [
+          `${lc.name[lk]}${z('事实')}`,
+          `${lc.name[lk]}${z('首都')}`,
+          `${lc.name[lk]}${z('人口')}`,
+          `${lc.name[lk]}${z('地图')}`,
+          `${lc.name[lk]}${z('简介')}`,
+        ];
 
   const pick = (qid: string, optionIndex: number) => {
     setPicked((prev) => (prev[qid] !== undefined ? prev : { ...prev, [qid]: optionIndex }));
@@ -106,10 +118,10 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
         items={[
           { label: t('nav.breadcrumbHome'), path: '/' },
           { label: hub.crumb, path: '/countries' },
-          { label: country.name[lang] },
+          { label: lc.name[lk] },
         ]}
       />
-      <PageMeta title={country.metaTitle[lang]} description={country.metaDesc[lang]} keywords={keywords} />
+      <PageMeta title={lc.metaTitle[lk]} description={lc.metaDesc[lk]} keywords={keywords} />
 
       <div className="min-h-screen bg-background text-foreground">
         <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 md:py-10">
@@ -118,25 +130,25 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
             <div className="flex flex-col gap-6 md:flex-row md:items-center">
               <img
                 src={flagUrl(country.code)}
-                alt={p.flagAlt(country.name[lang])}
+                alt={p.flagAlt(lc.name[lk])}
                 width={192}
                 height={128}
                 className="h-24 w-36 shrink-0 rounded-xl border border-border bg-white object-contain shadow-sm"
               />
               <div className="min-w-0">
-                <p className="kicker">{country.official[lang]}</p>
+                <p className="kicker">{lc.official[lk]}</p>
                 <h1 className="mt-2 text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-                  {country.name[lang]}
+                  {lc.name[lk]}
                 </h1>
                 <p className="mt-3 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-                  {country.tagline[lang]}
+                  {lc.tagline[lk]}
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-muted-foreground">
-                  <li>{p.factLabels.continent}: {country.continent[lang]}</li>
+                  <li>{p.factLabels.continent}: {lc.continent[lk]}</li>
                   <li>·</li>
-                  <li>{p.factLabels.capital}: {country.capital[lang]}</li>
+                  <li>{p.factLabels.capital}: {lc.capital[lk]}</li>
                   <li>·</li>
-                  <li>{p.factLabels.population}: {country.population[lang]}</li>
+                  <li>{p.factLabels.population}: {lc.population[lk]}</li>
                 </ul>
               </div>
             </div>
@@ -161,10 +173,10 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
 
           {/* ── 简介 + 冷知识 ─────────────────────────────────────── */}
           <section className="mt-10">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{p.aboutTitle(country.name[lang])}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{p.aboutTitle(lc.name[lk])}</h2>
             <div className="mt-3 max-w-3xl space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
-              {country.intro.map((para) => (
-                <p key={para.en}>{para[lang]}</p>
+              {lc.intro.map((para) => (
+                <p key={para.en}>{para[lk]}</p>
               ))}
             </div>
           </section>
@@ -175,10 +187,10 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
               {p.didYouKnowTitle}
             </h2>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {country.didYouKnow.map((d) => (
+              {lc.didYouKnow.map((d) => (
                 <div key={d.title.en} className="rounded-2xl border border-border bg-card p-5">
-                  <h3 className="text-base font-bold leading-snug">{d.title[lang]}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d.text[lang]}</p>
+                  <h3 className="text-base font-bold leading-snug">{d.title[lk]}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d.text[lk]}</p>
                 </div>
               ))}
             </div>
@@ -198,8 +210,8 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
             <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{p.mapIntro}</p>
             <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card">
               <iframe
-                src={`/maps/${country.mapSlug}/index.html${lang === 'en' ? '?lang=en' : ''}`}
-                title={p.mapIframeTitle(country.name[lang])}
+                src={`/maps/${country.mapSlug}/index.html${lang === 'en' ? '?lang=en' : lang === 'zh-hant' ? '?lang=zh-hant' : ''}`}
+                title={p.mapIframeTitle(lc.name[lk])}
                 loading="lazy"
                 className="h-[420px] w-full md:h-[520px]"
               />
@@ -222,18 +234,18 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
 
           {/* ── 自测题 ────────────────────────────────────────────── */}
           <section id="quiz" className="mt-12 scroll-mt-24">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{p.quizTitle(country.name[lang])}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{p.quizTitle(lc.name[lk])}</h2>
             <p className="mt-2 max-w-3xl text-sm md:text-base text-muted-foreground leading-relaxed">{p.quizIntro}</p>
 
             <div className="mt-5 space-y-4">
-              {country.quiz.map((q, qi) => {
+              {lc.quiz.map((q, qi) => {
                 const chosen = picked[q.id];
                 const answered = chosen !== undefined;
                 return (
                   <div key={q.id} className="rounded-2xl border border-border bg-card p-5 md:p-6">
                     <h3 className="text-base md:text-lg font-semibold leading-snug">
                       <span className="mr-2 font-mono text-sm text-muted-foreground">{qi + 1}.</span>
-                      {q.q[lang]}
+                      {q.q[lk]}
                     </h3>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       {q.options.map((opt, oi) => {
@@ -254,7 +266,7 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
                             disabled={answered}
                             className={`flex min-h-[3rem] items-center justify-between gap-2 rounded-xl border-2 px-4 py-2.5 text-left text-sm font-medium transition-colors ${cls}`}
                           >
-                            <span>{opt[lang]}</span>
+                            <span>{opt[lk]}</span>
                             {answered && isCorrect && (
                               <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                             )}
@@ -279,7 +291,7 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
                           <p className="text-sm font-semibold">
                             {chosen === q.answer ? p.quizCorrect : p.quizIncorrect}
                           </p>
-                          <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{q.why[lang]}</p>
+                          <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{q.why[lk]}</p>
                         </div>
                       </div>
                     )}
@@ -311,19 +323,19 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
           <section className="mt-12">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{p.faqTitle}</h2>
             <div className="mt-4 space-y-3">
-              {country.faqs.map((f, i) => (
+              {lc.faqs.map((f, i) => (
                 <details
                   key={f.q.en}
                   open={i === 0}
                   className="group rounded-2xl border border-border bg-card px-5 py-4"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm md:text-base font-semibold">
-                    <span>{f.q[lang]}</span>
+                    <span>{f.q[lk]}</span>
                     <span className="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{f.a[lang]}</p>
+                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{f.a[lk]}</p>
                 </details>
               ))}
             </div>

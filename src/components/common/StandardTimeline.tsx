@@ -1,5 +1,6 @@
 import React from 'react';
 import { useI18n, type DictKey } from '@/i18n/LocaleContext';
+import { hantDeep } from '@/lib/hant';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, History } from 'lucide-react';
 
@@ -160,8 +161,9 @@ const STATUS_KEY: Record<TimelineStatus, DictKey> = {
 
 const StandardTimeline: React.FC<{ timeline: string; current: string }> = ({ timeline, current }) => {
   const { t: tr, lang } = useI18n();
-  const t = TIMELINES[timeline];
-  if (!t) return null;
+  const rawT = TIMELINES[timeline];
+  if (!rawT) return null;
+  const t = lang === 'zh-hant' ? hantDeep(rawT) : rawT;
   const en = lang === 'en';
 
   return (

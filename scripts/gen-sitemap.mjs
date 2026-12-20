@@ -123,12 +123,15 @@ try {
   const thinDetailPaths = getThinDetailPaths();
   // hreflang 注解与页面 head 共用同一套白名单（hasEnglishVersion），
   // 不复制逻辑：英文详情页不存在时绝不声明 en，与 check-seo 的死链校验同源。
-  const { hasEnglishVersion, withLang } = await vite.ssrLoadModule('/src/i18n/config.ts');
+  const { hasEnglishVersion, hasZhHantVersion, withLang } = await vite.ssrLoadModule('/src/i18n/config.ts');
   const alternatesXml = (bare) => {
     const zhHref = esc(SITE + bare);
     const lines = [
       `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhHref}" />`,
     ];
+    if (hasZhHantVersion(bare)) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="zh-Hant" href="${esc(SITE + withLang(bare, 'zh-hant'))}" />`);
+    }
     if (hasEnglishVersion(bare)) {
       lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${esc(SITE + withLang(bare, 'en'))}" />`);
     }
@@ -139,10 +142,11 @@ try {
   let thinSkipped = 0;
 
   for (const u of routes) {
-    // 英文站 URL 一律带 /en 前缀；下面的排除规则与优先级都按「去掉前缀的中文路径」判断，
-    // 这样中英两套 URL 共享同一套规则，不会出现「中文排除了、英文漏网」。
-    const bare = u === '/en' ? '/' : u.startsWith('/en/') ? u.slice(3) : u;
-    const isEn = bare !== u;
+    // 英文站 URL 带 /en 前缀、繁体中文带 /zh-hant 前缀；下面的排除规则与优先级
+    // 都按「去掉前缀的简中路径」判断，这样三套语言 URL 共享同一套规则。
+    const isEn = u === '/en' || u.startsWith('/en/');
+    const isHant = u === '/zh-hant' || u.startsWith('/zh-hant/');
+    const bare = isEn ? (u === '/en' ? '/' : u.slice(3)) : isHant ? (u === '/zh-hant' ? '/' : u.slice(8)) : u;
 
     // /my 是用户私有学习中心（数据存于本地 LocalStorage），全员返回的是空壳，
     // 不应被搜索引擎收录，故排除出 sitemap（但仍参与预渲染，保证直链可访问）。
@@ -193,7 +197,7 @@ try {
     // 英文版内容尚在补全（详情页还没英文正文），整体压低一档权重，
     // 让搜索引擎先抓中文站，英文站慢慢放量。
     const basePriority = isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);
-    const priority = basePriority * (isEn ? 0.8 : 1);
+    const priority = basePriority * (isEn ? 0.8 : isHant ? 0.9 : 1);
     const lastmod = lastmodMap[bare] || today;
     const changefreq = isDetail ? 'monthly' : 'weekly';
     entries.push(

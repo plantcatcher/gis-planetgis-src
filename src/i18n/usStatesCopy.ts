@@ -1,6 +1,7 @@
 // /quiz/us-states 美国 50 州测验页的双语文案。数据与出题逻辑见 src/lib/usStatesQuiz.ts。
 
 import type { Lang } from './config';
+import { hantDeep } from '@/lib/hant';
 
 export interface UsStatesCopy {
   metaTitle: string;
@@ -285,5 +286,6 @@ const ZH: UsStatesCopy = {
   backHub: '儿童地理启蒙',
 };
 
-export const US_STATES_COPY: Record<Lang, UsStatesCopy> = { zh: ZH, en: EN };
-export const getUsStatesCopy = (lang: Lang): UsStatesCopy => US_STATES_COPY[lang] || US_STATES_COPY.en;
+export const US_STATES_COPY: Record<Lang, UsStatesCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const getUsStatesCopy = (lang: Lang): UsStatesCopy =>
+  lang === 'zh-hant' ? hantDeep(ZH) : US_STATES_COPY[lang] || US_STATES_COPY.en;

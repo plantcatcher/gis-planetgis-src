@@ -4,6 +4,8 @@ import { ArrowRight, Check, Compass, FileText, Lightbulb, RotateCcw, Trophy, X }
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { hant } from '@/lib/hant';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { getQuizBankCopy } from '@/i18n/quizBankCopy';
 import { getUsStatesCopy } from '@/i18n/usStatesCopy';
@@ -67,24 +69,30 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
     name: mc.h1,
     description: mc.metaDesc,
     url: canonical,
-    educationalLevel: lang === 'en' ? 'Ages 6 and up' : '6 岁以上',
+    educationalLevel: lang === 'en' ? 'Ages 6 and up' : lang === 'zh-hant' ? hant('6 岁以上') : '6 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
     about: {
       '@type': 'Thing',
       name:
         mode === 'flags'
           ? lang === 'en'
             ? 'Flags of the world'
-            : '世界国旗'
+            : lang === 'zh-hant'
+              ? hant('世界国旗')
+              : '世界国旗'
           : mode === 'capitals'
             ? lang === 'en'
               ? 'World capitals'
-              : '世界首都'
+              : lang === 'zh-hant'
+                ? hant('世界首都')
+                : '世界首都'
             : lang === 'en'
               ? 'Continents of the world'
-              : '世界大洲',
+              : lang === 'zh-hant'
+                ? hant('世界大洲')
+                : '世界大洲',
     },
     hasPart: schemaRound.map((item, i) => ({
       '@type': 'Question',
@@ -516,7 +524,7 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
             {guides.length > 0 && (
               <div className="mt-6">
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                  {lang === 'en' ? 'Guides to read next' : '延伸阅读'}
+                  {lang === 'en' ? 'Guides to read next' : lang === 'zh-hant' ? hant('延伸阅读') : '延伸阅读'}
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {guides.map((g) => (

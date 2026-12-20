@@ -960,7 +960,7 @@ function bindEvents() {
     els.settingRandom.checked = savedSettings.randomOrder;
     els.settingRepeat.checked = savedSettings.allowRepeat;
     els.settingSound.checked = !savedSettings.muted;
-    els.settingLang.value = I18n.currentLang;
+    els.settingLang.value = I18n.currentLang === 'zh-hant' ? 'zh' : I18n.currentLang;
     updateSettingsHint();
     els.settingsModal.classList.remove('hidden');
   });
@@ -1137,8 +1137,8 @@ function init() {
 
   // i18n 初始化
   I18n.currentLang = I18n.detectLang();
-  document.documentElement.lang = I18n.currentLang === 'zh' ? 'zh-CN' : 'en';
-  els.settingLang.value = I18n.currentLang;
+  document.documentElement.lang = I18n.currentLang === 'zh' ? 'zh-CN' : I18n.currentLang === 'zh-hant' ? 'zh-Hant' : 'en';
+  els.settingLang.value = I18n.currentLang === 'zh-hant' ? 'zh' : I18n.currentLang;
   I18n.applyAll();
 
   renderHomeStats();

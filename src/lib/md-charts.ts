@@ -1,3 +1,5 @@
+import { hant } from './hant';
+
 /**
  * Markdown 内联图表块：`:::chart <type>` … `:::`
  *
@@ -68,7 +70,7 @@ const txt = (x: number, y: number, s: string, size = 13, color = MUTED, anchor =
   `<text x="${x}" y="${y}" font-size="${size}" style="fill:${color}" text-anchor="${anchor}">${esc(s)}</text>`;
 
 /** 横向排行条：items: 上海=1148; 北京=582 */
-function bar(cfg: Record<string, string>): string {
+function bar(cfg: Record<string, string>, z: (s: string) => string): string {
   const rows = items(cfg.items).sort((a, b) => b.value - a.value);
   if (!rows.length) return '';
   const max = Math.max(...rows.map((r) => r.value));
@@ -79,7 +81,7 @@ function bar(cfg: Record<string, string>): string {
   const x0 = 132;
   const w = 470;
   const out: string[] = [];
-  out.push(txt(x0, 18, cfg.xlabel || `规模（${unit}）`, 11));
+  out.push(txt(x0, 18, cfg.xlabel || `${z('规模')}（${unit}）`, 11));
   rows.forEach((r, i) => {
     const y = top + i * rowH;
     const bw = Math.max(2, (r.value / max) * w);
@@ -92,11 +94,11 @@ function bar(cfg: Record<string, string>): string {
     );
     out.push(txt(x0 + bw + 8, y + 16, r.raw, 12, FG));
   });
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '排行条形图');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('排行条形图'));
 }
 
 /** 结构堆叠条：items: 运行中=363; 在建=43 */
-function stack(cfg: Record<string, string>): string {
+function stack(cfg: Record<string, string>, z: (s: string) => string): string {
   const rows = items(cfg.items);
   if (!rows.length) return '';
   const total = rows.reduce((a, r) => a + r.value, 0) || 1;
@@ -129,11 +131,11 @@ function stack(cfg: Record<string, string>): string {
     out.push(txt(lx + 16, ly, `${r.label}  ${r.raw}`, 12, FG));
   });
   const h = 76 + perCol * 22 + 8;
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '结构堆叠图');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('结构堆叠图'));
 }
 
 /** 双指标对比：items: 美国=1223|10.2万（每侧独立归一化，看排序与结构反转） */
-function duo(cfg: Record<string, string>): string {
+function duo(cfg: Record<string, string>, z: (s: string) => string): string {
   const raw = (cfg.items || '')
     .split(/[;；]/)
     .map((s) => s.trim())
@@ -157,8 +159,8 @@ function duo(cfg: Record<string, string>): string {
   const xa = 356;
   const xb = 546;
   const out: string[] = [];
-  out.push(txt(xa, 16, cfg.labelA || '指标 A', 11, C[0], 'end'));
-  out.push(txt(xb, 16, cfg.labelB || '指标 B', 11, C[3], 'end'));
+  out.push(txt(xa, 16, cfg.labelA || z('指标 A'), 11, C[0], 'end'));
+  out.push(txt(xb, 16, cfg.labelB || z('指标 B'), 11, C[3], 'end'));
   raw.forEach((r, i) => {
     const y = top + i * rowH + 10;
     const ax = xa - (r.av / maxA) * 200;
@@ -170,11 +172,11 @@ function duo(cfg: Record<string, string>): string {
     out.push(txt(xa + 12, y + 4, r.a, 11.5, C[0]));
     out.push(txt(xb + 12, y + 4, r.b, 11.5, C[3]));
   });
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '双指标对比图');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('双指标对比图'));
 }
 
 /** 覆盖率进度条：items: 蜜雪=98.1; 瑞幸=90.5（自动按百分制） */
-function progress(cfg: Record<string, string>): string {
+function progress(cfg: Record<string, string>, z: (s: string) => string): string {
   const rows = items(cfg.items);
   if (!rows.length) return '';
   const rowH = 36;
@@ -191,11 +193,11 @@ function progress(cfg: Record<string, string>): string {
     out.push(`<rect x="${x0}" y="${y + 4}" width="${((pct / 100) * w).toFixed(1)}" height="18" rx="9" style="fill:${C[i % 3 === 0 ? 2 : i % 3 === 1 ? 0 : 1]}" />`);
     out.push(txt(x0 + w + 10, y + 18, `${r.raw}%`, 12, FG));
   });
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '覆盖率对比图');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('覆盖率对比图'));
 }
 
 /** 折线：x: 2005,2010; series: 门店数=150,1900; 海外=0,20 */
-function line(cfg: Record<string, string>): string {
+function line(cfg: Record<string, string>, z: (s: string) => string): string {
   const xs = (cfg.x || '').split(',').map((s) => s.trim()).filter(Boolean);
   const series = (cfg.series || '')
     .split(/[;；]/)
@@ -257,11 +259,11 @@ function line(cfg: Record<string, string>): string {
     out.push(`<rect x="${lx}" y="${h - 18}" width="10" height="10" rx="2" style="fill:${C[si % C.length]}" />`);
     out.push(txt(lx + 15, h - 9, s.label, 11, FG));
   });
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '趋势折线图');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('趋势折线图'));
 }
 
 /** 事件时间线：events: 2004=上海首店; 2007=广州、苏州 */
-function timeline(cfg: Record<string, string>): string {
+function timeline(cfg: Record<string, string>, z: (s: string) => string): string {
   const evts = (cfg.events || '')
     .split(/[;；]/)
     .map((s) => s.trim())
@@ -287,19 +289,21 @@ function timeline(cfg: Record<string, string>): string {
     out.push(txt(x, up ? 24 : 104, e.year, 12, C[i % C.length], 'middle'));
     out.push(txt(x, up ? 38 : 118, label, 11, FG, 'middle'));
   });
-  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || '事件时间线');
+  return wrap(cfg.title || '', cfg.note || '', out.join('\n'), h, cfg.title || z('事件时间线'));
 }
 
 /** 渲染一个 :::chart 块（type + 参数行） */
-export function renderChart(type: string, block: string): string {
+export function renderChart(type: string, block: string, lang?: string): string {
   const cfg = kv(block);
+  const isHant = lang === 'zh-hant';
+  const z = (s: string) => (isHant ? hant(s) : s);
   switch (type.trim().toLowerCase()) {
-    case 'bar': return bar(cfg);
-    case 'line': return line(cfg);
-    case 'stack': return stack(cfg);
-    case 'duo': return duo(cfg);
-    case 'progress': return progress(cfg);
-    case 'timeline': return timeline(cfg);
+    case 'bar': return bar(cfg, z);
+    case 'line': return line(cfg, z);
+    case 'stack': return stack(cfg, z);
+    case 'duo': return duo(cfg, z);
+    case 'progress': return progress(cfg, z);
+    case 'timeline': return timeline(cfg, z);
     default: return '';
   }
 }

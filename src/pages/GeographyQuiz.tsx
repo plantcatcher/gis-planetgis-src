@@ -13,6 +13,9 @@ import {
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
+import { HTML_LANG } from '@/i18n/config';
+import { biData, dataKey } from '@/i18n/bilingual';
+import { hant, toSimp } from '@/lib/hant';
 import { getQuizBankCopy } from '@/i18n/quizBankCopy';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
@@ -55,23 +58,25 @@ const GeographyQuiz: React.FC = () => {
   const { lang, t } = useI18n();
   const copy = getQuizBankCopy(lang);
   const kids = getKidsCopy(lang);
+  const bank = useMemo(() => biData(BANK_QUESTIONS, lang), [lang]);
+  const lk = dataKey(lang);
 
   const [level, setLevel] = useState<BankLevel | 'all'>('all');
   const [cat, setCat] = useState<BankCategory | 'all'>('all');
   const [query, setQuery] = useState('');
   const [allOpen, setAllOpen] = useState(false);
 
-  const normalized = query.trim().toLowerCase();
+  const normalized = toSimp(query.trim().toLowerCase());
   const visible = useMemo(
     () =>
-      BANK_QUESTIONS.filter((q) => {
+      bank.filter((q) => {
         if (cat !== 'all' && q.cat !== cat) return false;
         if (level !== 'all' && q.level !== level) return false;
         if (!normalized) return true;
-        const hay = [q.q.en, q.q.zh, q.a.en, q.a.zh].join(' ').toLowerCase();
+        const hay = toSimp([q.q.en, q.q.zh, q.a.en, q.a.zh].join(' ').toLowerCase());
         return hay.includes(normalized);
       }),
-    [cat, level, normalized],
+    [bank, cat, level, normalized],
   );
 
   const groups = useMemo(
@@ -91,23 +96,23 @@ const GeographyQuiz: React.FC = () => {
     name: copy.schemaName,
     description: copy.schemaDesc,
     url: canonical,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : '8 岁以上',
+    inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
+    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     numberOfQuestions: BANK_QUESTIONS.length,
     about: {
       '@type': 'Thing',
-      name: lang === 'en' ? 'Geography' : '地理',
+      name: lang === 'en' ? 'Geography' : lang === 'zh-hant' ? hant('地理') : '地理',
     },
-    hasPart: BANK_QUESTIONS.map((q, i) => ({
+    hasPart: bank.map((q, i) => ({
       '@type': 'Question',
       position: i + 1,
       eduQuestionType: 'Flashcard',
-      name: lang === 'en' ? q.q.en : q.q.zh,
+      name: lang === 'en' ? q.q.en : q.q[lk],
       acceptedAnswer: {
         '@type': 'Answer',
-        text: lang === 'en' ? q.a.en : q.a.zh,
+        text: lang === 'en' ? q.a.en : q.a[lk],
       },
     })),
   });
@@ -350,7 +355,7 @@ const GeographyQuiz: React.FC = () => {
                             </span>
                           </div>
                           <h3 className="mt-2 text-base md:text-lg font-semibold leading-snug">
-                            {lang === 'en' ? q.q.en : q.q.zh}
+                            {lang === 'en' ? q.q.en : q.q[lk]}
                           </h3>
                           <details open={allOpen} className="group mt-3">
                             <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-primary hover:border-primary/40 transition-colors">
@@ -361,12 +366,12 @@ const GeographyQuiz: React.FC = () => {
                               <p>
                                 <span className="font-semibold text-foreground">{copy.answerLabel}: </span>
                                 <span className="font-medium">
-                                  {lang === 'en' ? q.a.en : q.a.zh}
+                                  {lang === 'en' ? q.a.en : q.a[lk]}
                                 </span>
                               </p>
                               <p className="mt-1.5 text-muted-foreground">
                                 <span className="font-semibold text-foreground">{copy.explanationLabel}: </span>
-                                {lang === 'en' ? q.why.en : q.why.zh}
+                                {lang === 'en' ? q.why.en : q.why[lk]}
                               </p>
                             </div>
                           </details>

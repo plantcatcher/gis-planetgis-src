@@ -6,6 +6,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
+import { hant } from '@/lib/hant';
 import {
   QUIZ_MODES,
   buildCapitalSheet,
@@ -62,7 +63,7 @@ const Sheet: React.FC<SheetProps> = ({ tag, title, instructions, nameDate, child
 
 /** 答案页内容（屏幕上的「显示答案」与打印末尾共用） */
 const AnswerKey: React.FC<{
-  lang: 'zh' | 'en';
+  lang: import('@/i18n/config').Lang;
   title: string;
   flagSheet: { flags: CountryRow[]; bank: { letter: string; country: CountryRow }[] };
   capitalSheet: CountryRow[];
@@ -76,7 +77,7 @@ const AnswerKey: React.FC<{
       <div className="mt-4 grid gap-5 md:grid-cols-2">
         <div>
           <h3 className="text-sm font-semibold">
-            1 · {lang === 'en' ? 'World Flags Matching' : '世界国旗配对'}
+            1 · {lang === 'en' ? 'World Flags Matching' : lang === 'zh-hant' ? hant('世界国旗配对') : '世界国旗配对'}
           </h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {flagSheet.flags.map((c, i) => (
@@ -87,7 +88,7 @@ const AnswerKey: React.FC<{
           </ol>
         </div>
         <div>
-          <h3 className="text-sm font-semibold">2 · {lang === 'en' ? 'World Capitals' : '世界首都'}</h3>
+          <h3 className="text-sm font-semibold">2 · {lang === 'en' ? 'World Capitals' : lang === 'zh-hant' ? hant('世界首都') : '世界首都'}</h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {capitalSheet.map((c, i) => (
               <li key={c.code}>
@@ -96,7 +97,7 @@ const AnswerKey: React.FC<{
             ))}
           </ol>
           <h3 className="mt-4 text-sm font-semibold">
-            3 · {lang === 'en' ? 'Which Continent?' : '这个国家在哪个大洲？'}
+            3 · {lang === 'en' ? 'Which Continent?' : lang === 'zh-hant' ? hant('这个国家在哪个大洲？') : '这个国家在哪个大洲？'}
           </h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {continentSheet.map((c, i) => (
@@ -108,7 +109,7 @@ const AnswerKey: React.FC<{
         </div>
         <div className="md:col-span-2">
           <h3 className="text-sm font-semibold">
-            4 · {lang === 'en' ? 'Continents and Oceans' : '大洲与大洋'}
+            4 · {lang === 'en' ? 'Continents and Oceans' : lang === 'zh-hant' ? hant('大洲与大洋') : '大洲与大洋'}
           </h3>
           <ol className="mt-2 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
             {oceansItems.map((it, i) => (
@@ -141,11 +142,11 @@ const Worksheets: React.FC = () => {
     name: ws.h1,
     description: ws.metaDesc,
     url: canonical,
-    learningResourceType: lang === 'en' ? 'Worksheet' : '练习册',
-    educationalLevel: lang === 'en' ? 'Ages 7 to 12' : '7–12 岁',
+    learningResourceType: lang === 'en' ? 'Worksheet' : lang === 'zh-hant' ? hant('练习册') : '练习册',
+    educationalLevel: lang === 'en' ? 'Ages 7 to 12' : lang === 'zh-hant' ? hant('7–12 岁') : '7–12 岁',
     isAccessibleForFree: true,
-    inLanguage: lang === 'en' ? 'en' : 'zh-CN',
-    teaches: lang === 'en' ? 'World flags, capital cities, continents and oceans' : '世界国旗、首都、大洲与大洋',
+    inLanguage: lang === 'en' ? 'en' : lang === 'zh-hant' ? 'zh-Hant' : 'zh-CN',
+    teaches: lang === 'en' ? 'World flags, capital cities, continents and oceans' : lang === 'zh-hant' ? hant('世界国旗、首都、大洲与大洋') : '世界国旗、首都、大洲与大洋',
   });
 
   useJsonLd({
@@ -158,7 +159,7 @@ const Worksheets: React.FC = () => {
     })),
   });
 
-  const breadcrumbLabel = lang === 'en' ? 'Geography Worksheets' : '地理练习册';
+  const breadcrumbLabel = lang === 'en' ? 'Geography Worksheets' : lang === 'zh-hant' ? hant('地理练习册') : '地理练习册';
 
   return (
     <>
@@ -219,7 +220,7 @@ const Worksheets: React.FC = () => {
                   <span className="w-5 shrink-0 text-right text-sm font-semibold">{i + 1}.</span>
                   <img
                     src={flagUrl(c.code)}
-                    alt={lang === 'en' ? `Flag ${i + 1}` : `第 ${i + 1} 面国旗`}
+                    alt={lang === 'en' ? `Flag ${i + 1}` : lang === 'zh-hant' ? hant(`第 ${i + 1} 面国旗`) : `第 ${i + 1} 面国旗`}
                     loading="lazy"
                     decoding="async"
                     className="ws-flag h-12 w-[4.5rem] shrink-0 rounded border border-border bg-white object-contain"

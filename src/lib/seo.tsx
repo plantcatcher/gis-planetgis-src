@@ -8,9 +8,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/LocaleContext';
-import { stripLang, withLang, hasEnglishVersion, HTML_LANG, OG_LOCALE } from '@/i18n/config';
+import { stripLang, withLang, hasEnglishVersion, hasZhHantVersion, HTML_LANG, OG_LOCALE, type Lang } from '@/i18n/config';
 import { zh as dictZh } from '@/i18n/dict.zh';
 import { en as dictEn } from '@/i18n/dict.en';
+import { hant } from '@/lib/hant';
 import { registerPageTitle } from '@/lib/page-title';
 
 export interface HeadData {
@@ -29,11 +30,12 @@ export interface HeadData {
 export const SITE_KEYWORDS =
   '地理科普, GIS, 海平面模拟, 地形分析, 城市路网, 星空观测, 气候变化, 可视化, 地理工具, PlanetGIS, 星球小捕手';
 
-/** 品牌名按语言取：中文「星球小捕手」/ 英文「Planet Catcher」 */
-const BRAND: Record<string, string> = {
-  zh: dictZh['brand.name'],
-  en: dictEn['brand.name'],
-};
+/** 品牌名按语言取：中文「星球小捕手」/ 繁体「星球小捕手」（转繁）/ 英文「Planet Catcher」 */
+function brandOf(lang: Lang): string {
+  if (lang === 'en') return dictEn['brand.name'];
+  if (lang === 'zh-hant') return hant(dictZh['brand.name']);
+  return dictZh['brand.name'];
+}
 
 export interface AlternateLink {
   hreflang: string;
@@ -62,6 +64,17 @@ export const AUTHOR = {
     'https://blog.planetgis.cn',
   ],
 } as const;
+/** 繁中站的结构化数据作者：静态 AUTHOR 的字段逐项转繁并把 url 指向繁中关于页。 */
+export function localizeAuthor(lang: Lang) {
+  if (lang !== 'zh-hant') return AUTHOR;
+  return {
+    ...AUTHOR,
+    alternateName: hant(AUTHOR.alternateName),
+    jobTitle: hant(AUTHOR.jobTitle),
+    url: `${SITE}${withLang('/about', 'zh-hant')}`,
+  };
+}
+
 const DEFAULT_OG = 'https://blogphoto.planetgis.cn/PicGo/2026-02-27-favicon-dec42c.png';
 /** 判断一个图片地址是否已是绝对 URL（http/https），用于决定是否补站点前缀 */
 const ABSOLUTE_URL = /^https?:\/\//i;
@@ -112,7 +125,7 @@ export function getSsrAlternates(): AlternateLink[] {
  *
  * ⚠️ 只重写 path，不动 query / hash：canonical 里带它们本身也不规范。
  */
-export function localizeCanonical(url: string, lang: 'zh' | 'en'): string {
+export function localizeCanonical(url: string, lang: Lang): string {
   const bare = url.replace(/^https?:\/\/[^/]+/i, '') || '/';
   return SITE + withLang(stripLang(bare), lang);
 }
@@ -132,6 +145,9 @@ export function localizeCanonical(url: string, lang: 'zh' | 'en'): string {
 export function buildAlternates(pathname: string): AlternateLink[] {
   const base = stripLang(pathname);
   const list: AlternateLink[] = [{ hreflang: 'zh-CN', href: buildCanonical(base) }];
+  if (hasZhHantVersion(base)) {
+    list.push({ hreflang: 'zh-Hant', href: buildCanonical(withLang(base, 'zh-hant')) });
+  }
   if (hasEnglishVersion(base)) {
     list.push({ hreflang: 'en', href: buildCanonical(withLang(base, 'en')) });
   }
@@ -173,7 +189,7 @@ export function clampDescription(desc: string, max = META_DESC_MAX): string {
  *  只截 <title>/og/twitter/meta，正文 H1、JSON-LD 仍显示完整标题。尽量断在单词/分隔符边界。
  *  中文标题本身很短，不传 lang='en' 时原样返回。 */
 const TITLE_MAX_EN = 70;
-export function clampTitle(title: string, lang: 'zh' | 'en' = 'zh'): string {
+export function clampTitle(title: string, lang: Lang = 'zh'): string {
   if (lang !== 'en' || title.length <= TITLE_MAX_EN) return title;
   const cut = title.slice(0, TITLE_MAX_EN - 1);
   const boundary = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('/'), cut.lastIndexOf('—'));
@@ -197,7 +213,14 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     ? localizeCanonical(canonical, lang)
     : buildCanonical(withLang(pathname, lang));
   const alternates = buildAlternates(pathname);
-  const brand = BRAND[lang] || BRAND.zh;
+  const brand = brandOf(lang);
+  // 繁中站：页面传入的关键词 / 缺省默认关键词一并转繁
+  const resolvedKeywords =
+    lang === 'zh-hant'
+      ? (keywords && keywords.length ? keywords : SITE_KEYWORDS.split(', ')).map((k) => hant(k))
+      : keywords && keywords.length
+        ? keywords
+        : SITE_KEYWORDS.split(', ');
   // og:image / twitter:image 必须是绝对 URL——社交平台与结构化数据都不接受相对路径。
   // content/works 允许直接引用站内自托管封面（如 /maps/<slug>/cover.jpg），这里统一补全；
   // 已是绝对地址（blogphoto 图床等）原样透传。
@@ -224,7 +247,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
     setMeta('og:image', ogImage, 'property');
     setMeta('og:type', type, 'property');
     // keywords 未提供时回退站点默认词表，避免站内跳转后残留上一页的关键词
-    setMeta('keywords', keywords && keywords.length ? keywords.join(', ') : SITE_KEYWORDS);
+    setMeta('keywords', resolvedKeywords.join(', '));
     if (type === 'article') {
       if (publishedTime) setMeta('article:published_time', publishedTime, 'property');
       if (modifiedTime) setMeta('article:modified_time', modifiedTime, 'property');
@@ -251,7 +274,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
       isPartOf: { '@type': 'WebSite', name: brand, url: SITE },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageTitle, description, canonicalUrl, ogImage, lang, brand, type, keywords?.join(','), publishedTime, modifiedTime]);
+  }, [pageTitle, description, canonicalUrl, ogImage, lang, brand, type, resolvedKeywords.join(','), publishedTime, modifiedTime]);
 
   // 服务端：收集到模块级单例
   if (typeof window === 'undefined') {
@@ -261,7 +284,7 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
       canonical: canonicalUrl,
       image: ogImage,
       type,
-      keywords: keywords && keywords.length ? keywords : SITE_KEYWORDS.split(', '),
+      keywords: resolvedKeywords,
       publishedTime: type === 'article' ? publishedTime : undefined,
       modifiedTime: type === 'article' ? modifiedTime : undefined,
     };

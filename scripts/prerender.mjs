@@ -8,6 +8,7 @@
 // 依赖仅来自项目已有的 vite / react-dom / react-router-dom，无需额外安装。
 
 import { createServer } from 'vite';
+import { createHant } from '../src/lib/hant-core.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { collectRoutes, GAME_SHELL_PATHS, getThinDetailPaths, routeToFile } from './site-routes.mjs';
@@ -133,7 +134,8 @@ function bodyPreloadTag(url) {
   // 英文详情页带 /en 前缀：剥掉前缀匹配路由，但正文 chunk 要查英文档案
   // （content/en/<folder>/<filename>.md，键空间带 en/ 前缀），两者与中文互不相同。
   const isEn = url.startsWith('/en/');
-  const bare = url === '/en' ? '/' : isEn ? url.slice(3) : url;
+  const isHant = url.startsWith('/zh-hant/');
+  const bare = url === '/en' ? '/' : isEn ? url.slice(3) : url === '/zh-hant' ? '/' : isHant ? url.slice(8) : url;
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return '';
   let slug = m[2];
@@ -152,6 +154,43 @@ function bodyPreloadTag(url) {
   return `<link rel="modulepreload" href="${file}" />`;
 }
 
+// 模板 index.html 里的静态 JSON-LD（Organization / WebSite）是简中常量，
+// 预渲染为 /zh-hant 页面时需逐条转繁并把 inLanguage 改为 zh-Hant。
+let templateHantConvert = null;
+function templateHant(s) {
+  if (!templateHantConvert) {
+    const dict = JSON.parse(readFileSync(join(ROOT, 'src/lib/hant-dict.json'), 'utf-8'));
+    templateHantConvert = createHant(dict);
+  }
+  return templateHantConvert(s);
+}
+
+function localizeTemplateJsonLd(html) {
+  const conv = (v, key) => {
+    if (typeof v === 'string') {
+      if (key === 'inLanguage' && v === 'zh-CN') return 'zh-Hant';
+      return templateHant(v);
+    }
+    if (Array.isArray(v)) return v.map((x) => conv(x));
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const [k, val] of Object.entries(v)) o[k] = conv(val, k);
+      return o;
+    }
+    return v;
+  };
+  return html.replace(
+    /(<script\s+type="application\/ld\+json">)([\s\S]*?)(<\/script>)/gi,
+    (m, open, body, close) => {
+      try {
+        return open + JSON.stringify(conv(JSON.parse(body))) + close;
+      } catch {
+        return m;
+      }
+    },
+  );
+}
+
 /** 用页面级 head 替换模板里的默认 SEO 标签，并把正文塞进 #root */
 function buildHtml(template, { html, head, lang }, { noindex = false, preload = '' } = {}) {
   let out = template;
@@ -165,6 +204,12 @@ function buildHtml(template, { html, head, lang }, { noindex = false, preload = 
       /(<meta\s+name="language"\s+content=")[^"]*(")/i,
       '$1en$2',
     );
+  } else if (lang === 'zh-hant') {
+    out = out.replace(/(<html\s+lang=")[^"]*(")/i, '$1zh-Hant$2');
+    out = out.replace(
+      /(<meta\s+name="language"\s+content=")[^"]*(")/i,
+      '$1zh-Hant$2',
+    );
   }
 
   // 移除模板默认 SEO 标签，避免与页面级 head（PageMeta 注入）重复。
@@ -173,6 +218,8 @@ function buildHtml(template, { html, head, lang }, { noindex = false, preload = 
   out = out.replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, '');
   out = out.replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, '');
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
+
+  if (lang === 'zh-hant') out = localizeTemplateJsonLd(out);
 
   let injected = head;
   if (preload) injected = injected ? `${injected}\n${preload}` : preload;
@@ -215,7 +262,8 @@ try {
       // tag 聚合页属薄内容：正文仅数百~两千字，且与所属文章高度重合，
       // 全站 858 条曾占 sitemap 的 71%，会吃掉抓取配额、拉低整站质量信号。
       // 站内导航照常链接这些页，只是对搜索引擎输出 noindex, follow 并移出 sitemap。
-      const isTagPage = url.startsWith('/tag/');
+      const bare = url === '/en' || url === '/zh-hant' ? '/' : url.startsWith('/en/') ? url.slice(3) : url.startsWith('/zh-hant/') ? url.slice(8) : url;
+      const isTagPage = bare.startsWith('/tag/');
 
       // 互动地图全屏壳页（/maps/<slug>/full）：页面正文只有一张 iframe 地图，
       // 预渲染出来是零文字的空壳，与 /maps/<slug> 介绍页又是同一内容的两个 URL。
@@ -224,13 +272,12 @@ try {
       //
       // ⚠️ 只匹配壳页这一层（多一级 /full）：/maps/<slug>/catalog 与 /maps/<slug>/libraries/*
       //    是地图自带的静态内容页（有实质正文的长尾落地页），必须保持可索引。
-      const isMapShell = /^\/maps\/[^/]+\/full\/?$/.test(url);
+      const isMapShell = /^\/maps\/[^/]+\/full\/?$/.test(bare);
 
       // 模板化重复页：正文不算短，但与同目录其它页面 8-gram 重合度过高，
       // 属「同一篇文章换地名」，收录后只会稀释整站质量信号。
       // ⚠️ 按「去掉 /en 前缀」的路径判断，与 gen-sitemap 同口径：
       //    否则 /en/downloads/<slug> 会漏判，出现「sitemap 剔除了、页面却仍可索引」的不一致。
-      const bare = url === '/en' ? '/' : url.startsWith('/en/') ? url.slice(3) : url;
       const isThin = thinDetailPaths.has(bare);
       // 游戏全屏壳页：与 /games/<slug> 介绍页重复且几乎无正文，见 site-routes.mjs。
       const isGameShell = GAME_SHELL_PATHS.has(bare);

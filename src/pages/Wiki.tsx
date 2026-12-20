@@ -4,6 +4,7 @@ import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { wikiCategories, wikiResources } from '@/data/wiki';
+import { hantDeep, toSimp } from '@/lib/hant';
 
 // 轻量化移植自 D:/MyWebs/wiki（GIS 资源导航聚合站）：只搬「数据 + 列表 UI」，
 // 不搬原站的 React 框架 / lucide 图标 / simple-icons CDN，复用主站现有组件与样式。
@@ -11,24 +12,31 @@ const Wiki: React.FC = () => {
   const { t, lang } = useI18n();
   const [activeCat, setActiveCat] = useState('全部');
   const [query, setQuery] = useState('');
+  const data = useMemo(
+    () =>
+      lang === 'zh-hant'
+        ? { cats: hantDeep(wikiCategories), res: hantDeep(wikiResources) }
+        : { cats: wikiCategories, res: wikiResources },
+    [lang],
+  );
 
   const catList = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const r of wikiResources) counts.set(r.categoryId, (counts.get(r.categoryId) || 0) + 1);
+    for (const r of data.res) counts.set(r.categoryId, (counts.get(r.categoryId) || 0) + 1);
     return [
-      { id: '全部', nameZh: t('facet.all'), count: wikiResources.length },
-      ...wikiCategories.map((c) => ({ id: c.id, nameZh: c.nameZh, count: counts.get(c.id) || 0 })),
+      { id: '全部', nameZh: t('facet.all'), count: data.res.length },
+      ...data.cats.map((c) => ({ id: c.id, nameZh: c.nameZh, count: counts.get(c.id) || 0 })),
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+  }, [data, lang]);
 
   const list = useMemo(() => {
     let base =
-      activeCat === '全部' ? wikiResources : wikiResources.filter((r) => r.categoryId === activeCat);
-    const q = query.trim().toLowerCase();
-    if (q) base = base.filter((r) => (r.nameZh + r.descriptionZh).toLowerCase().includes(q));
+      activeCat === '全部' ? data.res : data.res.filter((r) => r.categoryId === activeCat);
+    const q = toSimp(query.trim().toLowerCase());
+    if (q) base = base.filter((r) => toSimp((r.nameZh + r.descriptionZh).toLowerCase()).includes(q));
     return base;
-  }, [activeCat, query]);
+  }, [activeCat, query, data]);
 
   const activeName = catList.find((c) => c.id === activeCat)?.nameZh ?? '';
 
@@ -36,8 +44,8 @@ const Wiki: React.FC = () => {
     <>
       <PageMeta
         title={t('wiki.title')}
-        description={t('wiki.metaDesc', { n: wikiResources.length, c: wikiCategories.length })}
-        canonical="https://planetgis.cn/wiki"
+        description={t('wiki.metaDesc', { n: data.res.length, c: data.cats.length })}
+        canonical={`https://planetgis.cn/wiki`}
       />
       <Breadcrumb />
       <div className="min-h-screen bg-background text-foreground">
@@ -49,7 +57,7 @@ const Wiki: React.FC = () => {
             </div>
             <div className="mt-3 h-1 w-14 bg-primary rounded-full" />
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-2xl">
-              {t('wiki.intro', { n: wikiResources.length, c: wikiCategories.length })}
+              {t('wiki.intro', { n: data.res.length, c: data.cats.length })}
             </p>
           </header>
 
@@ -94,7 +102,7 @@ const Wiki: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {list.map((r) => {
-                const cat = wikiCategories.find((c) => c.id === r.categoryId);
+                const cat = data.cats.find((c) => c.id === r.categoryId);
                 return (
                   <a
                     key={r.id}

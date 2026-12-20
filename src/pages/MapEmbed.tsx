@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
-import { getItem } from '@/lib/content';
+import { getItem, localizedView } from '@/lib/content';
+import { hant } from '@/lib/hant';
 import { getVizMap } from '@/lib/vizmaps';
 import { recordMapView } from '@/services/learningService';
 import { useI18n } from '@/i18n/LocaleContext';
@@ -32,10 +33,12 @@ const MapEmbed: React.FC = () => {
   const entry = asset?.entry || (work?.link ? `${work.link}/index.html` : '');
   // 英文 locale：给独立地图应用追加 ?lang=en，触发共享运行时英译层
   // （public/shared/map-i18n.js）。中文站不加任何参数，零副作用。
+  const iframeLang = lang === 'en' ? 'en' : lang === 'zh-hant' ? 'zh-hant' : '';
   const iframeSrc =
-    lang === 'en' && entry
-      ? entry + (entry.includes('?') ? '&lang=en' : '?lang=en')
+    iframeLang && entry
+      ? entry + (entry.includes('?') ? `&lang=${iframeLang}` : `?lang=${iframeLang}`)
       : entry;
+  const view = work ? localizedView(work, lang).view : undefined;
 
   // 打开互动地图即记入「我的学习」：地图探索足迹（与主站同源，可直读本地学习数据）。
   // 纯客户端副作用，SSR/预渲染不执行；同 slug 在 Service 层去重只留最新一条。
@@ -51,8 +54,8 @@ const MapEmbed: React.FC = () => {
       {/* canonical 指向详情页（/maps/<slug>）：全屏壳页没有正文，不参与收录，
           权重全部集中到详情页。 */}
       <PageMeta
-        title={`${work.title} · 互动地图`}
-        description={work.summary || work.title}
+        title={`${view?.title || work.title} · ${lang === 'zh-hant' ? hant('互动地图') : '互动地图'}`}
+        description={view?.summary || view?.title || work.title}
         canonical={`https://planetgis.cn/maps/${work.slug}`}
       />
       {/*「作品介绍 / 全部地图」入口已移进地图自己的「图层与显示」面板底部
