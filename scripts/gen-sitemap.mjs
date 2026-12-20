@@ -68,6 +68,37 @@ function gitLastmod(url, fallback) {
   }
 }
 
+/**
+ * 静态路由（首页/列表页等）的 lastmod：取「站点源码 + 内容」最后一次实质提交的日期。
+ *
+ * 以前直接填构建当天：每天 01:17 的 GA4 heat.json 自动提交都会触发 CF Pages 重建，
+ * 于是 ~100 个静态页在 sitemap 里天天都是「今天刚更新」。这是失真信号，Google 明确表示
+ * 会因此降低对整站 lastmod 的信任（从而少来抓）。heat.json 只是热度排序数据，不算内容更新，
+ * 这里用 pathspec 排除掉——只有真正改动过内容/代码/静态资源的那天才更新日期。
+ */
+function gitSiteLastmod(fallback) {
+  try {
+    const d = execFileSync(
+      'git',
+      [
+        'log',
+        '-1',
+        '--format=%cs',
+        '--',
+        'content',
+        'src',
+        'public',
+        'index.html',
+        ':(exclude)src/data/heat.json',
+      ],
+      { encoding: 'utf-8' },
+    ).trim();
+    return d || fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
 function collectMapContentPages() {
   const mapsDir = join(DIST, 'maps');
   if (!existsSync(mapsDir)) return [];
@@ -112,6 +143,7 @@ const vite = await createServer({
 try {
   const routes = await collectRoutes(vite);
   const today = new Date().toISOString().slice(0, 10);
+  const siteLastmod = gitSiteLastmod(today);
   // 内容页用 frontmatter 里的真实 date；取不到（或静态路由）才回退到构建当天。
   // 全站统一填构建日期是失真信号，会让搜索引擎忽略 lastmod 字段。
   // collectRoutes 内已把 ssrLoadModule 换成慢通道容忍版（60s → 10min），此处沿用。
@@ -139,6 +171,10 @@ try {
     return lines.join('\n') + '\n';
   };
   const entries = [];
+  // 简中专属 sitemap（sitemap-zh.xml）：只含无语言前缀的 zh-CN URL，
+  // 供百度搜索资源平台提交 / Baiduspider 读取。百度不消耗配额去抓 /en、/zh-hant 的
+  // 翻译镜像，把抓取额度集中在真正要收录的简中页面上。
+  const zhEntries = [];
   let thinSkipped = 0;
 
   for (const u of routes) {
@@ -198,26 +234,42 @@ try {
     // 让搜索引擎先抓中文站，英文站慢慢放量。
     const basePriority = isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);
     const priority = basePriority * (isEn ? 0.8 : isHant ? 0.9 : 1);
-    const lastmod = lastmodMap[bare] || today;
+    // 详情页用内容自身的 date/updated；静态路由/分页页用「最近一次实质改动」的 git 日期，
+    // 不再用构建当天（见 gitSiteLastmod 注释）。
+    const lastmod = lastmodMap[bare] || siteLastmod;
     const changefreq = isDetail ? 'monthly' : 'weekly';
     entries.push(
       `  <url>\n    <loc>${esc(SITE + u)}</loc>\n${alternatesXml(bare)}    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
     );
+    // u === bare 即没有 /en、/zh-hant 前缀的简中 URL（中文站是默认语言，无前缀）
+    if (u === bare) {
+      zhEntries.push(
+        `  <url>\n    <loc>${esc(SITE + u)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
+      );
+    }
   }
 
   const mapPages = collectMapContentPages();
   for (const m of mapPages) {
+    const lastmod = gitLastmod(m.url, today);
     entries.push(
-      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${gitLastmod(m.url, today)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
+      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
+    );
+    // 地图内容页（省情/图书馆介绍等）只有简中版本，同样进百度专用 sitemap
+    zhEntries.push(
+      `  <url>\n    <loc>${esc(SITE + m.url)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${m.priority.toFixed(1)}</priority>\n  </url>`,
     );
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
-
   writeFileSync(join(DIST, 'sitemap.xml'), xml, 'utf-8');
+
+  const zhXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${zhEntries.join('\n')}\n</urlset>\n`;
+  writeFileSync(join(DIST, 'sitemap-zh.xml'), zhXml, 'utf-8');
   console.log(
     `[sitemap] 生成 ${entries.length} 条（含地图内容页 ${mapPages.length} 条；` +
-      `已剔除薄内容页 ${thinSkipped} 条）-> dist/sitemap.xml`,
+      `已剔除薄内容页 ${thinSkipped} 条）-> dist/sitemap.xml；` +
+      `简中专用 ${zhEntries.length} 条 -> dist/sitemap-zh.xml`,
   );
 } finally {
   await vite.close();

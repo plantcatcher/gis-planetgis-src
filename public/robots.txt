@@ -6,11 +6,37 @@
 #
 # 全站内容原创，欢迎所有搜索引擎与 AI 引擎抓取、索引、引用。
 
-# ── 传统搜索引擎 ──────────────────────────────────────────────
+# ── 传统搜索引擎（Google / Bing / 搜狗 / 360 等）────────────────
 User-agent: *
 Allow: /
-# tag 聚合页为 noindex 且数量庞大（近千条），无需抓取
+# tag 聚合页为 noindex 且数量庞大（简中 + 繁中各 2000+ 条），Disallow 避免爬虫
+# 把抓取配额浪费在「抓回来才发现是 noindex」的页面上——繁中 tag 页尤其此前漏拦。
 Disallow: /tag/
+Disallow: /zh-hant/tag/
+Disallow: /en/tag/
+# 全站搜索页与个人学习中心都是 noindex 的空壳页（见 prerender.mjs）
+Disallow: /search
+Disallow: /zh-hant/search
+Disallow: /en/search
+Disallow: /my
+Disallow: /zh-hant/my
+Disallow: /en/my
+
+# ── 百度（2026-12 起单独分组）─────────────────────────────────
+# 1) 百度不读 hreflang，也不适合把日配额分给 /en、/zh-hant 翻译镜像：
+#    镜像页面与简中正文 1:1 对应，百度会当重复内容处理，只会消耗抓取额度。
+#    这里对 Baiduspider 屏蔽两个语言前缀，抓取与索引全部集中到简中主站。
+# 2) Sitemap 指向只含简中 URL 的 sitemap-zh.xml（构建期由 gen-sitemap.mjs 生成），
+#    请在百度搜索资源平台「普通收录 → sitemap」提交同一个地址：
+#    https://planetgis.cn/sitemap-zh.xml
+User-agent: Baiduspider
+Allow: /
+Disallow: /tag/
+Disallow: /zh-hant/
+Disallow: /en/
+Disallow: /search
+Disallow: /my
+Sitemap: https://planetgis.cn/sitemap-zh.xml
 
 # ── AI 搜索引擎（GEO：让 AI 能检索到本站内容）────────────────
 User-agent: OAI-SearchBot
@@ -72,4 +98,5 @@ Allow: /
 User-agent: PetalBot
 Allow: /
 
+# Google / Bing 等：完整多语言 sitemap（含 hreflang 注解，覆盖 zh-CN / zh-Hant / en）
 Sitemap: https://planetgis.cn/sitemap.xml

@@ -254,6 +254,55 @@ if (existsSync(sitemapPath)) {
     if (canon !== loc) errors.push(`sitemap: ${loc} 的 canonical 为 ${canon || '（缺失）'}，应自引用`);
   }
   console.log(`[check-seo] sitemap 条目 ${locs.length} 条`);
+
+  // 5b) 百度专用简中 sitemap（sitemap-zh.xml）：只能含无语言前缀的简中 URL，
+  //     且每条同样必须可索引、canonical 自引用，与 sitemap.xml 保持同一口径。
+  const sitemapZhPath = join(DIST, 'sitemap-zh.xml');
+  if (!existsSync(sitemapZhPath)) {
+    errors.push('sitemap-zh: 缺少 sitemap-zh.xml（百度专用简中 sitemap，由 gen-sitemap.mjs 生成）');
+  } else {
+    const zhXml = readFileSync(sitemapZhPath, 'utf-8');
+    const zhLocs = [...zhXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const loc of zhLocs) {
+      if (!loc.startsWith(SITE)) {
+        errors.push(`sitemap-zh: ${loc} 不是 ${SITE} 开头`);
+        continue;
+      }
+      const p = decodeURIComponent(loc.slice(SITE.length)) || '/';
+      if (p === '/en' || p.startsWith('/en/') || p === '/zh-hant' || p.startsWith('/zh-hant/')) {
+        errors.push(`sitemap-zh: ${loc} 不是简中 URL（百度专用 sitemap 只能含无语言前缀的地址）`);
+        continue;
+      }
+      if (/[:*?"<>|]/.test(p)) continue;
+      const file = fileByPath.get(p);
+      if (!file) {
+        errors.push(`sitemap-zh: ${loc} 在 dist 中没有对应静态文件`);
+        continue;
+      }
+      const html = readFileSync(file, 'utf-8');
+      if (/<meta\s+name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
+        errors.push(`sitemap-zh: ${loc} 是 noindex 页面`);
+        continue;
+      }
+      const canon = (html.match(/rel="canonical"[^>]*href="([^"]*)"/) || [])[1];
+      if (canon !== loc) errors.push(`sitemap-zh: ${loc} 的 canonical 为 ${canon || '（缺失）'}，应自引用`);
+    }
+    console.log(`[check-seo] sitemap-zh 条目 ${zhLocs.length} 条`);
+  }
+}
+
+// 5c) robots.txt 必须保留百度分组与简中 sitemap 指引（百度的抓取/索引主力配置）
+const robotsPath = join(DIST, 'robots.txt');
+if (!existsSync(robotsPath)) {
+  errors.push('robots.txt: 不存在');
+} else {
+  const robots = readFileSync(robotsPath, 'utf-8');
+  if (!/^User-agent:\s*Baiduspider\s*$/m.test(robots)) {
+    errors.push('robots.txt: 缺少 Baiduspider 独立分组（百度屏蔽 /zh-hant、/en 镜像与指向 sitemap-zh.xml）');
+  }
+  if (!/Sitemap:\s*https:\/\/planetgis\.cn\/sitemap-zh\.xml/.test(robots)) {
+    errors.push('robots.txt: 缺少 Sitemap: https://planetgis.cn/sitemap-zh.xml');
+  }
 }
 
 console.log(`[check-seo] 扫描 HTML ${files.length} 个（其中 noindex 页面 ${noindexCount} 个，已移出 sitemap）`);

@@ -284,7 +284,10 @@ try {
       // 全站搜索页：裸 /search 只有输入框与热门导览，结果全靠 ?q= query（不参与
       // 文件映射），对所有搜索引擎都是同一个空壳——noindex, follow 并移出 sitemap。
       const isSearchPage = bare === '/search';
-      const noindex = isTagPage || isMapShell || isThin || isGameShell || isSearchPage;
+      // 个人学习中心 /my：数据全部存在浏览器 localStorage，爬虫看到的是空壳仪表盘，
+      // 与 /search 同理 noindex, follow（gen-sitemap 也已将其排除出 sitemap）。
+      const isMyPage = bare === '/my';
+      const noindex = isTagPage || isMapShell || isThin || isGameShell || isSearchPage || isMyPage;
       if (noindex) noindexCount++;
 
       const out = buildHtml(template, rendered, {

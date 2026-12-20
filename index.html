@@ -26,6 +26,11 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="zh-CN" />
     <meta name="baidu-site-verification" content="codeva-Ir1xza0LU1" />
+    <!-- 百度移动/转码相关指令：响应式站点声明 PC+移动同一套内容；no-transform / no-siteapp
+         禁止百度转码改写页面（转码版会与 canonical 不一致、影响收录归属）。 -->
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
     <!-- 头条搜索（字节）站长平台站点验证。平台：https://zhanzhang.toutiao.com/ -->
     <meta name="bytedance-verification-code" content="SBBwb/Td2Bs6aU4FKOWB" />
 
@@ -131,6 +136,23 @@
 
     <!-- 不蒜子访客统计（轻量页面访问量展示，免注册，仅供参考） -->
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+    <!-- 百度自动推送（搜索资源平台「普通收录 → 自动推送」）：页面被真实访客打开时
+         顺带把当前 URL 报给百度，补足主动推送每日 10 条配额之外的自然发现渠道。
+         只对百度生效，Google 不受影响。 -->
+    <script>
+      (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName('script')[0];
+        if (s && s.parentNode) s.parentNode.insertBefore(bp, s);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

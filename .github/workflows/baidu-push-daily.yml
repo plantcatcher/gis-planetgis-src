@@ -1,0 +1,40 @@
+# 每日定时把「尚未推送给百度」的简中 URL 提交到百度搜索资源平台（普通收录 → API 提交）。
+#
+# 为什么单独开 workflow：
+#   - 百度主动推送日配额实测仅 10 条/天，需要每天稳定推一小批、按优先级轮转；
+#   - Cloudflare Pages 每次构建都是全新容器，scripts/_cache 里的推送历史存不住，
+#     构建期推送还会因为同一天多次 push 反复消耗同一批配额（已在 baidu-push.mjs 里跳过 CI 构建期推送）；
+#   - 本 workflow 用 baidu-push-daily.mjs 从线上 sitemap.xml 拉最新 URL，优先推高优先级简中页面，
+#     无持久化历史时按 UTC 天数轮转（每天 10 条、互不重叠），无需提交状态文件。
+#
+# 需要配置的仓库 Secret（Settings → Secrets and variables → Actions → New repository secret）：
+#   BAIDU_PUSH_TOKEN  百度搜索资源平台 → 普通收录 → API 提交 → 主动推送 token
+#   （未配置时脚本会打印提示并正常退出，不会让 workflow 失败）
+
+name: Baidu daily push
+
+on:
+  schedule:
+    # 每天 UTC 16:25（北京时间次日 00:25），避开整点高峰
+    - cron: '25 16 * * *'
+  workflow_dispatch: {} # 允许在 Actions 页面手动触发
+
+permissions:
+  contents: read
+
+jobs:
+  baidu-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Push priority zh-CN URLs to Baidu (daily quota)
+        env:
+          BAIDU_SITE: https://planetgis.cn
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: node scripts/baidu-push-daily.mjs --max=10

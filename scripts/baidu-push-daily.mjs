@@ -98,16 +98,26 @@ try {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = await res.text();
-  candidates = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
-  // 英文站（/en/**）不推百度：百度主要索引中文内容，日配额只有 10 条，
-  // 推英文会挤掉中文页面的名额。英文站交给 Google / Bing 自然发现。
+  // 解析 <url> 块并带上 <priority>：日配额只有 10 条，高优先级页面（首页/列表/详情）
+  // 必须排在地图内容页之前。sort 稳定，同优先级保持 sitemap 原顺序。
+  const parsed = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g), (m) => {
+    const block = m[1];
+    const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+    const priority = Number((block.match(/<priority>([\d.]+)<\/priority>/) || [])[1] || 0);
+    return loc ? { loc, priority } : null;
+  }).filter(Boolean);
+  parsed.sort((a, b) => b.priority - a.priority);
+  candidates = parsed.map((x) => x.loc);
+  // 英文站（/en/**）与繁体镜像站（/zh-hant/**）不推百度：日配额只有 10 条，
+  // 推翻译镜像会挤掉简中页面的名额，且繁体与简中 1:1 重复，百度只会当重复内容处理。
+  // 两个语言版本交给 Google / Bing 自然发现（见 public/robots.txt 的 Baiduspider 分组）。
   const before = candidates.length;
   candidates = candidates.filter((u) => {
     const p = String(u).replace(/^https?:\/\/[^/]+/i, '');
-    return p !== '/en' && !p.startsWith('/en/');
+    return p !== '/en' && !p.startsWith('/en/') && p !== '/zh-hant' && !p.startsWith('/zh-hant/');
   });
   if (before !== candidates.length) {
-    console.log(`[baidu-daily] 已剔除英文站 URL ${before - candidates.length} 条（不占百度日配额）。`);
+    console.log(`[baidu-daily] 已剔除英文站 / 繁体镜像 URL ${before - candidates.length} 条（不占百度日配额）。`);
   }
 } catch (e) {
   console.error(`[baidu-daily] 拉取 ${SITEMAP_URL} 失败: ${e.message}，本次不推送（避免拉到残缺 sitemap 误清历史）。`);
@@ -120,7 +130,23 @@ if (!candidates.length) {
 
 /* ---------- 2. 过滤已推 ---------- */
 const history = loadHistory();
-const pending = candidates.filter((u) => !history.has(u));
+let pending;
+const rotated = history.size === 0;
+if (rotated) {
+  // 无持久化历史（GitHub Actions / CF Pages 构建容器每次都是全新的，scripts/_cache 存不住）：
+  // 以 UTC 天数为游标按日期轮转，每天推不同的一段，避免天天重复推 sitemap 开头几条、
+  // 存量永远消化不完。stride = MAX，相邻两天互不重叠。
+  const stride = MAX;
+  const day = Math.floor(Date.now() / 86400000);
+  const start = (day * stride) % candidates.length;
+  const take = Math.min(stride, candidates.length);
+  pending = Array.from({ length: take }, (_, i) => candidates[(start + i) % candidates.length]);
+  console.log(
+    `[baidu-daily] 无本地推送历史，按日期轮转：sitemap 共 ${candidates.length} 条，本次从第 ${start + 1} 条起取 ${take} 条。`,
+  );
+} else {
+  pending = candidates.filter((u) => !history.has(u));
+}
 const done = candidates.length - pending.length;
 
 if (!pending.length) {
@@ -128,7 +154,9 @@ if (!pending.length) {
   process.exit(0);
 }
 
-console.log(`[baidu-daily] 线上 sitemap ${candidates.length} 条，已推 ${done} 条，待推 ${pending.length} 条。`);
+if (history.size > 0) {
+  console.log(`[baidu-daily] 线上 sitemap ${candidates.length} 条，已推 ${done} 条，待推 ${pending.length} 条。`);
+}
 
 if (DRY) {
   for (const u of pending.slice(0, MAX)) console.log(`   · ${u.replace(SITE, '') || '/'}`);
@@ -193,9 +221,11 @@ writeFileSync(
   'utf-8'
 );
 
-console.log(`[baidu-daily] 本次成功推 ${accepted.length} 条；今日剩余配额: ${remain ?? '未知'}；累计已推 ${history.size} 条；待推还剩 ${pending.length - accepted.length} 条${pruned ? `（清理失效条目 ${pruned} 条）` : ''}。`);
+console.log(`[baidu-daily] 本次成功推 ${accepted.length} 条；今日剩余配额: ${remain ?? '未知'}；累计已推 ${history.size} 条${rotated ? `（本次按日期轮转，候选共 ${candidates.length} 条）` : `；待推还剩 ${pending.length - accepted.length} 条`}${pruned ? `（清理失效条目 ${pruned} 条）` : ''}。`);
 appendLog({ date: today(), attempted: batch.length, pushed: accepted.length, remain, total: history.size, left: candidates.length - history.size });
-console.log(`[baidu-daily] 预计还需 ${Math.ceil((candidates.length - history.size) / MAX)} 天推完全部存量（按每天 ${MAX} 条）。`);
+if (!rotated) {
+  console.log(`[baidu-daily] 预计还需 ${Math.ceil((candidates.length - history.size) / MAX)} 天推完全部存量（按每天 ${MAX} 条）。`);
+}
 
 function today() {
   // ⚠️ 必须用北京时间：本任务每天 00:25 跑，UTC 时间仍是「前一天 16:25」，

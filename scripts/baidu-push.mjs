@@ -49,6 +49,11 @@ const isEnUrl = (u) => {
   const p = String(u).replace(/^https?:\/\/[^/]+/i, '');
   return p === '/en' || p.startsWith('/en/');
 };
+/** URL 是否属于繁体镜像站（https://planetgis.cn/zh-hant 或 /zh-hant/**） */
+const isHantUrl = (u) => {
+  const p = String(u).replace(/^https?:\/\/[^/]+/i, '');
+  return p === '/zh-hant' || p.startsWith('/zh-hant/');
+};
 const TOKEN = process.env.BAIDU_PUSH_TOKEN;
 
 const argv = process.argv.slice(2);
@@ -107,19 +112,29 @@ if (explicit.length) {
     console.error('[baidu-push] 未找到 dist/sitemap.xml，请先运行 gen-sitemap。');
     process.exit(0);
   }
-  candidates = Array.from(
-    readFileSync(sitemapPath, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g),
-  ).map((m) => m[1]);
+  // 解析 sitemap 时带出 <priority>：百度日配额只有个位数，优先把首页/列表页/详情页
+  // 这些高优先级 URL 推上去，其次才是地图内容页；同优先级保持 sitemap 原顺序。
+  const xmlText = readFileSync(sitemapPath, 'utf-8');
+  const parsed = Array.from(xmlText.matchAll(/<url>([\s\S]*?)<\/url>/g), (m) => {
+    const block = m[1];
+    const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+    const priority = Number((block.match(/<priority>([\d.]+)<\/priority>/) || [])[1] || 0);
+    return loc ? { loc, priority } : null;
+  }).filter(Boolean);
+  parsed.sort((a, b) => b.priority - a.priority);
+  candidates = parsed.map((x) => x.loc);
   completeSitemap = true;
 }
 
-// 英文站（/en/**）不推百度：百度主要索引中文内容，英文页面收录价值低，
-// 而本站日配额实测只有 10 条，推英文会挤掉中文页面的名额。
-// 英文 URL 的收录交给 Google / Bing（走 hreflang + sitemap 自然发现）。
-const enCount = candidates.filter((u) => isEnUrl(u)).length;
-if (enCount) {
-  candidates = candidates.filter((u) => !isEnUrl(u));
-  console.log(`[baidu-push] 已剔除英文站 URL ${enCount} 条（不占百度日配额）。`);
+// 英文站（/en/**）与繁体镜像站（/zh-hant/**）都不推百度：
+//   1. 百度主要索引简中内容，英文页面收录价值低；
+//   2. /zh-hant 是简中正文的 1:1 转换镜像（hreflang 只有 Google 认真读），
+//      推送它等于把有限配额花在重复内容上，还会挤掉真正该收录的简中页面。
+// 这两个语言版本的收录交给 Google / Bing（走 hreflang + sitemap 自然发现）。
+const skipCount = candidates.filter((u) => isEnUrl(u) || isHantUrl(u)).length;
+if (skipCount) {
+  candidates = candidates.filter((u) => !isEnUrl(u) && !isHantUrl(u));
+  console.log(`[baidu-push] 已剔除英文站 / 繁体镜像 URL ${skipCount} 条（不占百度日配额）。`);
 }
 
 if (candidates.length === 0) {
@@ -134,6 +149,17 @@ const history = loadHistory();
 //    因此在无持久化环境里改用**按日期轮转**：以 UTC 天数为游标，每天取不同的一段，
 //    确定性、无需任何存储；357 条 ÷ 8 条/天 ≈ 45 天轮完一圈。
 const CI = process.env.CI === 'true' || process.env.CF_PAGES === '1';
+
+// CI 构建环境（Cloudflare Pages / GitHub Actions 构建任务）里默认不再做主动推送：
+// 每次 push 都会触发一次构建，同一天多次构建会把同一批 URL 反复推给百度（白白消耗配额）；
+// 主动推送统一交给 .github/workflows/baidu-push-daily.yml 每天 00:25 跑一次的每日任务。
+// 需要临时在 CI 里强制推送时，设置环境变量 BAIDU_PUSH_IN_CI=1（或显式传 URL / --all）。
+if (CI && !DRY && !explicit.length && !ALL && process.env.BAIDU_PUSH_IN_CI !== '1') {
+  console.log(
+    '[baidu-push] CI 构建环境：跳过构建期推送（改由每日定时任务 baidu-push-daily.mjs 负责，避免同日多次构建重复消耗配额）。',
+  );
+  process.exit(0);
+}
 
 let pending;
 if (explicit.length || ALL) {
