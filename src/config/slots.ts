@@ -91,9 +91,8 @@ const BANNER_468X60_1 = `<script>
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/adfb310361a6f9e8fecfc0685be0be50"></script>`;
 
-// SocialBar_1（32602733）：吸底条，直接注入主页面（不进 iframe）。
-// 已停用：对移动端浏览打扰太大，且压在线客服上。保留空 code 作开关。
-const SOCIAL_BAR_1 = '';
+// SocialBar_1（32602733）：左下角浮动吸底条，直接注入主页面（不进 iframe）。
+const SOCIAL_BAR_1 = `<script data-cfasync="false" src="https://bauval.org/14/2faadb9a864d07166ad67a209f50fe37"></script>`;
 
 // Smartlink_1（32602734）：伪装成站内卡片的"赞助商内容"链接，点进新页签跳广告落地页。
 // 放在知识库 / 资料下载列表页的第 7 个位置，明确标注广告。

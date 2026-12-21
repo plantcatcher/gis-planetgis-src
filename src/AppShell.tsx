@@ -50,8 +50,7 @@ const AppShell: React.FC = () => {
       {!isFullscreen && <Footer />}
       {/* TawkChat 只注入第三方脚本、返回 null，不参与 SSG/hydration 的 DOM 对比。 */}
       <TawkChat hidden={isFullscreen} />
-      {/* Social Bar 吸底条：当前在 slots.ts 里停用（code 为空），此处 isSlotEnabled
-          恒为 false、不注入脚本；逻辑保留以便将来复开。全屏地图/游戏页不放。 */}
+      {/* Social Bar 浮动吸底条：全屏页（地图/游戏）不放，和 Tawk 一样规避遮挡画面。 */}
       {!isFullscreen && <InlineSlot slot="social-bar" />}
       {!isFullscreen && <LangBanner />}
     </div>
