@@ -95,6 +95,7 @@
 /en/maps/china-telephone-codes/full  /maps/china-telephone-codes/full  301
 /en/maps/china-university-codes/full  /maps/china-university-codes/full  301
 /en/maps/chl-regions/full  /maps/chl-regions/full  301
+/en/maps/claude-supported-countries/full  /maps/claude-supported-countries/full  301
 /en/maps/cn-7eleven/full  /maps/cn-7eleven/full  301
 /en/maps/cn-adcode/full  /maps/cn-adcode/full  301
 /en/maps/cn-ancient-capitals/full  /maps/cn-ancient-capitals/full  301
@@ -432,6 +433,7 @@
 /en/maps/china-telephone-codes  /maps/china-telephone-codes  301
 /en/maps/china-university-codes  /maps/china-university-codes  301
 /en/maps/chl-regions  /maps/chl-regions  301
+/en/maps/claude-supported-countries  /maps/claude-supported-countries  301
 /en/maps/cn-7eleven  /maps/cn-7eleven  301
 /en/maps/cn-adcode  /maps/cn-adcode  301
 /en/maps/cn-ancient-capitals  /maps/cn-ancient-capitals  301
@@ -819,6 +821,7 @@
 /en/geotype  /geotype  301
 /en/chinapuzzle  /chinapuzzle  301
 /en/geodaily  /geodaily  301
+/en/japanpuzzle  /japanpuzzle  301
 /en/wiki  /wiki  301
 /en/changelog  /changelog  301
 /favicon.ico  /favicon.png  301
@@ -841,6 +844,7 @@
 /en/maps/china-telephone-codes/*  /maps/china-telephone-codes/:splat  301
 /en/maps/china-university-codes/*  /maps/china-university-codes/:splat  301
 /en/maps/chl-regions/*  /maps/chl-regions/:splat  301
+/en/maps/claude-supported-countries/*  /maps/claude-supported-countries/:splat  301
 /en/maps/cn-7eleven/*  /maps/cn-7eleven/:splat  301
 /en/maps/cn-adcode/*  /maps/cn-adcode/:splat  301
 /en/maps/cn-ancient-capitals/*  /maps/cn-ancient-capitals/:splat  301

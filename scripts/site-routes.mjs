@@ -113,6 +113,7 @@ const EN_EXCLUDE = new Set([
   '/geotype',
   '/chinapuzzle',
   '/geodaily',
+  '/japanpuzzle',
   '/wiki',
 ]);
 
@@ -157,7 +158,7 @@ export function enRoutes(routes) {
 // 对搜索引擎 noindex, follow，权重集中到 /games/<slug>；用户分享的游玩链接照常可用。
 //
 // ⚠️ 与 src/AppShell.tsx 的 GAME_PATHS 是同一组路由（那边决定全屏布局）。
-export const GAME_SHELL_PATHS = new Set(['/geoquiz', '/geoshape', '/geotype', '/chinapuzzle', '/geodaily']);
+export const GAME_SHELL_PATHS = new Set(['/geoquiz', '/geoshape', '/geotype', '/chinapuzzle', '/geodaily', '/japanpuzzle']);
 
 // ===== 薄内容页面（noindex + 移出 sitemap）=====
 //

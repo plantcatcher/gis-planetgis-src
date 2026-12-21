@@ -6,7 +6,7 @@ import ShareButton from '@/components/common/ShareButton';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hant, hantDeep } from '@/lib/hant';
 
-type GameKey = 'geoquiz' | 'geoshape' | 'geotype' | 'chinapuzzle' | 'geodaily';
+type GameKey = 'geoquiz' | 'geoshape' | 'geotype' | 'chinapuzzle' | 'geodaily' | 'japanpuzzle';
 
 const META: Record<GameKey, { title: string; description: string }> = {
   geoquiz: {
@@ -32,6 +32,11 @@ const META: Record<GameKey, { title: string; description: string }> = {
     description:
       '每天一道空间定位题：在地图上丢一个针标记出目标地的真实位置，按距离算分、按连击攒连胜，在线免费玩。',
   },
+  japanpuzzle: {
+    title: '日本拼图 · 拼出 47 都道府县',
+    description:
+      '拖动 47 个都道府县拼出日本地图，练习模式学名称，挑战模式计时比速度。',
+  },
 };
 
 // 给搜索引擎 / 读屏器看的扩展说明：游戏壳页主体是一个整屏 iframe，
@@ -47,6 +52,8 @@ const GAME_INTRO: Record<GameKey, string> = {
     '「中国地图拼图挑战」是一款帮助记忆中国省级行政区划的拼图游戏。玩家需要在限时内把 34 个省级行政区（省、自治区、直辖市、特别行政区）拖动到正确位置，拼出完整的中国版图。游戏在趣味挑战中强化对中国政区位置、轮廓与相邻关系的认知，适合学生、地理爱好者与备考人群反复练习，免费在线游玩。',
   geodaily:
     '「每日地理挑战」是一款每日更新的空间定位游戏。系统每天给出一座城市或地点，玩家需在地图上拖动一个标记针到你认为它真实所在的位置；系统按标记点与真实坐标的距离自动算分，离得越近分越高，连续答对还能累加连击。题目由日期决定，全网同一天完全相同，方便好友之间比拼与分享成绩。游戏旨在训练你对经纬网格与地表位置的空间直觉，适合地理爱好者每天花一分钟练手，免费在线游玩。',
+  japanpuzzle:
+    '「日本拼图」是一款以日本都道府县边界为素材的地理拼图游戏。47 个都道府县被打散放在托盘里，玩家需要把它们逐一拖回日本地图中的正确位置，靠近目标轮廓时自动吸附。练习模式显示名称、不限时；挑战模式隐藏名称、计时并统计失误。完成拼图后还能查看每个都道府县的所在地方、县厅所在地和地理小知识，适合地理爱好者与学生练习日本行政区划，免费在线游玩。',
 };
 
 /**

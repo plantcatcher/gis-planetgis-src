@@ -176,6 +176,12 @@ const routes: RouteConfig[] = [
     visible: false,
   },
   {
+    name: '日本拼图',
+    path: '/japanpuzzle',
+    element: <GameEmbed game="japanpuzzle" />,
+    visible: false,
+  },
+  {
     name: '地理小游戏',
     path: '/games',
     element: <Games />,

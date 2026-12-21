@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3ea" />
+  <title>日本拼图 · 星球小捕手</title>
+  <meta name="description" content="拖动 47 个都道府县拼出日本地图，练习模式学名称，挑战模式计时比速度。" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/games-sync.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/audio.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- ===== 首页 ===== -->
+    <section id="home" class="screen home-screen is-active" aria-labelledby="home-title">
+      <div class="home-decor" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="wave wave-a"></div>
+        <div class="wave wave-b"></div>
+        <div id="sakura-layer" class="sakura-layer" aria-hidden="true"></div>
+        <svg id="cover-map" class="cover-map" viewBox="0 0 438 516" aria-hidden="true"></svg>
+        <div class="cover-stamp" aria-hidden="true"><span>日本</span><small>47</small></div>
+      </div>
+      <header class="home-header">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot"></span>
+          <span class="brand-text">P</span>
+        </div>
+        <span class="brand-name">星球小捕手</span>
+        <button id="btn-settings-home" class="settings-btn" aria-label="设置" title="设置">⚙</button>
+      </header>
+      <main class="home-content">
+        <p class="eyebrow" data-i18n="eyebrow">GEO PUZZLE · JAPAN</p>
+        <h1 id="home-title" data-i18n="title">日本拼图</h1>
+        <p class="home-subtitle" data-i18n="subtitle">47 都道府县，一块一块拼出来</p>
+        <p class="home-lead" data-i18n="lead">拆散的日本列岛躺在托盘里。把每块拖回它该在的地方，从北海道一路拼到冲绳。</p>
+        <div class="home-actions">
+          <button id="btn-start" class="btn btn-primary btn-large" data-i18n="start">开始拼图</button>
+          <button id="btn-how" class="btn btn-ghost btn-large" data-i18n="howTo">怎么玩</button>
+        </div>
+        <div class="mode-cards">
+          <button id="mode-practice" class="mode-card" data-mode="practice">
+            <span class="mode-index">01</span>
+            <span class="mode-name" data-i18n="practice">练习模式</span>
+            <span class="mode-desc" data-i18n="practiceDesc">显示名称 · 不限时 · 放错不扣分</span>
+            <span class="mode-best"><span data-i18n="best">最佳纪录</span>：<b id="best-practice">—</b></span>
+          </button>
+          <button id="mode-challenge" class="mode-card" data-mode="challenge">
+            <span class="mode-index">02</span>
+            <span class="mode-name" data-i18n="challenge">挑战模式</span>
+            <span class="mode-desc" data-i18n="challengeDesc">隐藏名称 · 计时 · 记录失误次数</span>
+            <span class="mode-best"><span data-i18n="best">最佳纪录</span>：<b id="best-challenge">—</b></span>
+          </button>
+        </div>
+        <div class="home-secondary">
+          <button id="btn-how-inline" class="how-link"><span aria-hidden="true">?</span> <span data-i18n="howTo">怎么玩</span></button>
+        </div>
+      </main>
+      <footer class="home-footer">
+        <span id="credit-line">边界数据：@svg-maps/japan（CC BY 4.0）</span>
+      </footer>
+      <div id="how-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close="how-modal"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="how-title">
+          <button class="modal-close" data-close="how-modal" aria-label="关闭">×</button>
+          <h2 id="how-title" data-i18n="howTo">怎么玩</h2>
+          <p data-i18n="howToBody">拖拽碎片到地图轮廓内，靠近正确位置会自动吸附。滚轮或按钮可缩放地图，按住地图空白处拖动可平移，双击也可放大。放错会扣一次失误，挑战模式会计时。</p>
+          <button id="how-start" class="btn btn-primary" data-i18n="start">开始拼图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 游戏界面 ===== -->
+    <section id="game" class="screen game-screen" aria-label="日本拼图游戏">
+      <header class="game-header">
+        <button id="btn-back" class="icon-btn" aria-label="返回首页">←</button>
+        <div class="game-title-wrap">
+          <span class="game-title" data-i18n="title">日本拼图</span>
+          <span id="mode-label" class="mode-label"></span>
+        </div>
+        <div class="header-stats">
+          <span class="stat"><b id="stat-correct">0</b>/47 <span data-i18n="correct">已归位</span></span>
+          <span class="stat"><span data-i18n="mistakes">失误</span> <b id="stat-mistakes">0</b></span>
+          <span class="stat"><span data-i18n="time">用时</span> <b id="stat-time">00:00</b></span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-hint" class="icon-btn" title="提示" aria-label="提示">✦</button>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <div id="board-panel" class="board-panel">
+          <div id="board-wrap" class="board-wrap">
+            <svg id="board-svg" viewBox="0 0 438 516" preserveAspectRatio="xMidYMid meet" aria-label="日本地图拼图板">
+              <defs>
+                <pattern id="board-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#d9d2c4" stroke-width="0.4" opacity="0.55" />
+                </pattern>
+                <filter id="piece-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="1.8" stdDeviation="2.2" flood-color="#3b3126" flood-opacity="0.28" />
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="438" height="516" fill="url(#board-grid)" />
+              <g id="board-ghost"></g>
+              <g id="board-placed"></g>
+              <g id="board-labels"></g>
+              <g id="board-target"></g>
+              <g id="board-drag"></g>
+            </svg>
+            <div class="map-controls" aria-label="地图控制">
+              <button id="btn-zoom-in" class="map-control" title="放大" aria-label="放大">＋</button>
+              <button id="btn-zoom-out" class="map-control" title="缩小" aria-label="缩小">－</button>
+              <button id="btn-zoom-reset" class="map-control" title="复位" aria-label="复位">⌖</button>
+              <button id="btn-pause" class="map-control" title="暂停" aria-label="暂停">Ⅱ</button>
+              <button id="btn-map-settings" class="map-control" title="设置" aria-label="设置">⚙</button>
+            </div>
+            <div id="tip-bar" class="tip-bar" aria-live="polite"></div>
+          </div>
+          <div class="board-legend">
+            <span class="legend-item"><i class="legend-swatch ghost"></i><span>目标轮廓</span></span>
+            <span class="legend-item"><i class="legend-swatch placed"></i><span>已归位</span></span>
+            <span class="legend-item"><i class="legend-swatch hint"></i><span>当前提示</span></span>
+          </div>
+        </div>
+
+        <div class="tray-panel">
+          <div class="tray-header">
+            <span data-i18n="tray">碎片托盘</span>
+            <span id="tray-count" class="tray-count">47</span>
+          </div>
+          <div id="tray-scroll" class="tray-scroll">
+            <svg id="tray-svg" viewBox="0 0 438 516" preserveAspectRatio="xMidYMid meet" aria-label="待放置碎片"></svg>
+          </div>
+          <div class="tray-footer">
+            <span id="tray-empty-hint" class="tray-empty" data-i18n="trayEmpty">托盘已空 · 只剩最后一步</span>
+            <button id="btn-finish" class="btn btn-subtle" hidden>结束并查看成绩</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 设置面板 ===== -->
+    <div id="settings-overlay" class="modal" hidden>
+      <div class="modal-backdrop" data-close="settings-overlay"></div>
+      <div class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <button class="modal-close" data-close="settings-overlay" aria-label="关闭">×</button>
+        <h2 id="settings-title" data-i18n="settings">设置</h2>
+        <p data-i18n="settingsBody">在这里分别开关背景音乐与音效，设置会保存在本机浏览器。</p>
+        <div class="settings-row">
+          <div><b data-i18n="bgm">背景音乐</b><small data-i18n="bgmDesc">都节音阶循环 · 可随时开关</small></div>
+          <button id="toggle-bgm" class="toggle" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="settings-row">
+          <div><b data-i18n="sfx">音效</b><small data-i18n="sfxDesc">吸附、错误、提示与通关反馈音</small></div>
+          <button id="toggle-sfx" class="toggle" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="settings-row">
+          <div><b data-i18n="cards">练习知识卡</b><small data-i18n="cardsDesc">练习模式拼对后自动弹出都道府县知识卡；关闭后仍可点击地图上的碎片查看</small></div>
+          <button id="toggle-cards" class="toggle" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-settings-close" class="btn btn-primary" data-i18n="confirm">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 暂停面板 ===== -->
+    <div id="pause-overlay" class="modal" hidden>
+      <div class="modal-backdrop" data-close="pause-overlay"></div>
+      <div class="modal-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <h2 id="pause-title" data-i18n="pause">暂停</h2>
+        <p id="pause-stats"></p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" data-i18n="resume">继续</button>
+          <button id="btn-restart" class="btn btn-ghost" data-i18n="restart">重开</button>
+          <button id="btn-giveup" class="btn btn-danger" data-i18n="giveUp">结束本局</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 知识卡 ===== -->
+    <div id="card-overlay" class="modal" hidden>
+      <div class="modal-backdrop" data-close="card-overlay"></div>
+      <div class="modal-card info-card" role="dialog" aria-modal="true" aria-labelledby="card-name">
+        <div class="card-top">
+          <span id="card-index" class="card-index">01 / 47</span>
+          <button class="modal-close" data-close="card-overlay" aria-label="关闭">×</button>
+        </div>
+        <div class="card-heading">
+          <div class="card-seal" aria-hidden="true">県</div>
+          <div>
+            <h2 id="card-name">北海道</h2>
+            <p id="card-romaji">Hokkaido</p>
+          </div>
+        </div>
+        <dl class="card-facts">
+          <div><dt data-i18n="cardRegion">所在地方</dt><dd id="card-region"></dd></div>
+          <div><dt data-i18n="cardCapital">首府 / 县厅</dt><dd id="card-capital"></dd></div>
+        </dl>
+        <p id="card-fact" class="card-fact"></p>
+        <label class="card-hide-row">
+          <input type="checkbox" id="card-hide-check" />
+          <span data-i18n="cardHide">之后不再自动显示知识卡（可在设置中重新开启）</span>
+        </label>
+        <div class="modal-actions">
+          <button id="btn-card-close" class="btn btn-ghost" data-i18n="cardClose">关闭</button>
+          <button id="btn-card-next" class="btn btn-primary" data-i18n="cardNext">下一块</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 结算 ===== -->
+    <div id="win-overlay" class="modal" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-card win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="win-mark" aria-hidden="true">🗾</div>
+        <h2 id="win-title" data-i18n="winTitle">列岛拼合完成！</h2>
+        <p id="win-subtitle" class="win-subtitle" data-i18n="winSubtitle">你已经把 47 块都道府县送回了正确位置。</p>
+        <div class="win-stats">
+          <div><span data-i18n="time">用时</span><b id="win-time">00:00</b></div>
+          <div><span data-i18n="correct">已归位</span><b id="win-correct">47/47</b></div>
+          <div><span data-i18n="mistakes">失误</span><b id="win-mistakes">0</b></div>
+          <div><span data-i18n="score">正确率</span><b id="win-score">100%</b></div>
+        </div>
+        <p id="win-best" class="win-best"></p>
+        <div class="modal-actions">
+          <button id="btn-win-home" class="btn btn-ghost" data-i18n="backHome">返回首页</button>
+          <button id="btn-win-again" class="btn btn-primary" data-i18n="playAgain">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./js/game.js"></script>
+</body>
+</html>

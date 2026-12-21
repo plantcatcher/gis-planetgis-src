@@ -74,6 +74,7 @@ const enDetail = [
   ['/en/geotype', '/geotype'],
   ['/en/chinapuzzle', '/chinapuzzle'],
   ['/en/geodaily', '/geodaily'],
+  ['/en/japanpuzzle', '/japanpuzzle'],
   ['/en/wiki', '/wiki'],
   // 更新日志只有中文正文，英文站不预渲染该页；旧链接（或直接手打 /en/changelog）回中文页。
   ['/en/changelog', '/changelog'],
