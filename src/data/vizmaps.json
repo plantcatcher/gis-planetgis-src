@@ -2819,6 +2819,41 @@
     ]
   },
   {
+    "slug": "claude-supported-countries",
+    "entry": "/maps/claude-supported-countries/index.html",
+    "bbox": [
+      -180.0,
+      -60.0,
+      180.0,
+      84.0
+    ],
+    "crs": "WGS84 / EPSG:4326（全球图不转 GCJ-02；国界底本台湾已并入中国；警示点由国界代表点或手工指定，WGS84 与 Esri 底图对齐）",
+    "basemap": "深色无底图（默认，叠 Natural Earth 国界四色分类填色）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；全球尺度不用高德瓦片（境外空白）",
+    "source": "Anthropic 官方《Supported Regions Policy》，2026-11-12 生效，https://www.anthropic.com/supported-countries。名单覆盖约 185 个国家和地区，名单外一律不支持，无单独黑名单；同一名单适用于 Claude.ai、Claude Code、Cowork、API 与开发者平台、云平台与授权经销商渠道。三条判定标准：人在不支持地区、实体注册地或总部在不支持地区、实体被不支持地区直接或间接控股。中国大陆、中国香港、中国澳门不在名单，中国台湾单列支持，本站按一个中国原则合并着色为不支持并在详情卡注明；乌克兰附条件（排除克里米亚、顿涅茨克、赫尔松、卢甘斯克、扎波罗热 5 州）；科索沃未列入。构建脚本 _g/build_claude_support.py。",
+    "updated": "2026-12-22",
+    "viewport": "全球取景：renderWorldCopies=true，桌面 minZoom=1.5 / 初始 center=[-20,20] zoom=1.5；移动端初始 center=[150,25] zoom=0.15。国界面注入 claudeStatus 四色 match 填色，大面国家压低饱和度；警示环与标注只画 unsupported/partial，用独立点图层 markers.geojson（避免 polygon 逐顶点画圈），DOM 标注按 k=-1..1 循环 project 并做碰撞避让，关键国家优先占位。",
+    "data": [
+      {
+        "file": "maps/claude-supported-countries/data/countries.geojson",
+        "features": 176,
+        "unit": "个国界要素",
+        "desc": "国界底本（复用统一底图，台湾并入中国，跨反子午线已切割），注入 claudeStatus / claudeNameZh / claudeNote / claudeRisk / claudeLng / claudeLat；四色分类填色"
+      },
+      {
+        "file": "maps/claude-supported-countries/data/countries.json",
+        "features": 176,
+        "unit": "个国家 / 地区",
+        "desc": "目录与统计：meta（生效日、官方名单数 185、场景数 176、四档计数）、legend 文案、176 个国家的中英文名 / 状态 / 官方口径 / 封号风险 / 高风险标记 / 代表点坐标"
+      },
+      {
+        "file": "maps/claude-supported-countries/data/markers.geojson",
+        "features": 13,
+        "unit": "个警示点",
+        "desc": "12 个官方不支持国家 + 乌克兰附条件支持，各一个 WGS84 代表点，属性含中文名 / 状态 / 口径 / 风险文案；独立点图层驱动柔光 + 环 + 亮核三层警示节点"
+      }
+    ]
+  },
+  {
     "slug": "world-ai-compute",
     "entry": "/maps/world-ai-compute/index.html",
     "bbox": [
