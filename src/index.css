@@ -563,3 +563,12 @@ aside::-webkit-scrollbar-track {
     transition: none;
   }
 }
+
+/* Adsterra Social Bar：脚本按后台投放配置把 iframe（class=container-…）挂在 <html> 下，
+   并以内联样式定位。这里用 !important 强制固定到左下角（原默认落在右上角）。 */
+html > iframe[class^="container-"] {
+  top: auto !important;
+  right: auto !important;
+  bottom: 10px !important;
+  left: 10px !important;
+}
