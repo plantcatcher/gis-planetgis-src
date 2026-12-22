@@ -133,6 +133,7 @@
 /en/maps/cn-telecom-county/full  /maps/cn-telecom-county/full  301
 /en/maps/cn-terrain-steps/full  /maps/cn-terrain-steps/full  301
 /en/maps/cn-tesla/full  /maps/cn-tesla/full  301
+/en/maps/cn-traffic-deaths/full  /maps/cn-traffic-deaths/full  301
 /en/maps/cn-universities/full  /maps/cn-universities/full  301
 /en/maps/cn-yangtze/full  /maps/cn-yangtze/full  301
 /en/maps/cod-regions/full  /maps/cod-regions/full  301
@@ -466,6 +467,7 @@
 /en/maps/cn-telecom-city  /maps/cn-telecom-city  301
 /en/maps/cn-telecom-county  /maps/cn-telecom-county  301
 /en/maps/cn-tesla  /maps/cn-tesla  301
+/en/maps/cn-traffic-deaths  /maps/cn-traffic-deaths  301
 /en/maps/cn-universities  /maps/cn-universities  301
 /en/maps/cn-yangtze  /maps/cn-yangtze  301
 /en/maps/cod-regions  /maps/cod-regions  301
@@ -885,6 +887,7 @@
 /en/maps/cn-telecom-county/*  /maps/cn-telecom-county/:splat  301
 /en/maps/cn-terrain-steps/*  /maps/cn-terrain-steps/:splat  301
 /en/maps/cn-tesla/*  /maps/cn-tesla/:splat  301
+/en/maps/cn-traffic-deaths/*  /maps/cn-traffic-deaths/:splat  301
 /en/maps/cn-universities/*  /maps/cn-universities/:splat  301
 /en/maps/cn-yangtze/*  /maps/cn-yangtze/:splat  301
 /en/maps/cod-regions/*  /maps/cod-regions/:splat  301

@@ -458,6 +458,34 @@
       ]
     },
     {
+      "slug": "cn-traffic-deaths",
+      "entry": "/maps/cn-traffic-deaths/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "WGS84 / EPSG:4326（省界与底图对齐；天地图为 CGCS2000 Web 墨卡托，视觉无偏移）",
+      "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w（tk 与全站共用）/ 深色无底图",
+      "source": "国家统计局《中国统计年鉴2025》表24-6「各地区交通事故情况(2024年)」分省死亡人数与事故起数，全国合计 59280 人 / 260072 起；每十万人死亡率用国家统计局 2024 年末常住人口计算。港澳台无同口径数据，保留边界但不着色。省界为全站共用的中国省级面（含台湾、港澳与南海诸岛）。公安部口径（约 6.8 万人）与统计年鉴口径不同，本图统一用统计年鉴口径。",
+      "updated": "2026-12-23",
+      "data": [
+        {
+          "file": "maps/cn-traffic-deaths/data/provinces.geojson",
+          "features": 35,
+          "unit": "个省级单元",
+          "desc": "34 个省级行政区（含台湾、香港、澳门）+ 九段线；属性注入 deaths/accidents/pop/rate 四字段，港澳台为 null"
+        },
+        {
+          "file": "maps/cn-traffic-deaths/data/meta.json",
+          "features": 31,
+          "unit": "个省级行政区",
+          "desc": "2024 年 31 省死亡人数、事故起数、常住人口、每十万人死亡率、双口径排名、占全国比重、事故致死率，以及 2010—2024 全国死亡人数序列"
+        }
+      ]
+    },
+    {
       "slug": "cn-rivers",
       "entry": "/maps/cn-rivers/index.html",
       "bbox": [

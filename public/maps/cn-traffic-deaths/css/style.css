@@ -1,0 +1,173 @@
+/* 中国各省人口分布 · 自定义样式（其余走 _shared/thematic/thematic.css） */
+:root { --accent: #e8a13c; }
+
+/* ── 地图标注 ───────────────────────────────────────────── */
+.glabel {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  white-space: nowrap; pointer-events: none;
+  font: 600 12px/1.2 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: #eef4ff; letter-spacing: .2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 9px rgba(0, 0, 0, .75);
+}
+.glabel small { margin-left: 4px; font-weight: 600; font-size: 10.5px; color: #b9cbe2; }
+.glabel.is-sel { color: #fff; font-weight: 800; font-size: 13px; }
+
+/* ── 图例（介绍卡内） ───────────────────────────────────── */
+.legend-block { margin-bottom: 18px; }
+#legend {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 4px;
+  width: 100%;
+  padding: 0; background: none; border: 0; border-radius: 0; backdrop-filter: none;
+}
+#legend .lg-cap, #legend .lg-note, #legend .lg-na { grid-column: 1 / -1; }
+#legend .lg-cap {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px;
+  color: var(--accent); margin-bottom: 8px;
+}
+#legend .lg-note { margin-top: 5px; font-size: 10.5px; line-height: 1.6; color: var(--dim); }
+#legend .lg-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+#legend .lg-row i { width: 17px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+#legend .lg-row.lg-na { margin-top: 5px; color: var(--dim); }
+
+/* ── 设置：齿轮按钮 + 面板 ──────────────────────────────── */
+.panel-gear {
+  position: absolute; left: calc(var(--intro-w) + 32px); bottom: var(--dock-b); z-index: 12;
+  width: 40px; height: 40px; border-radius: 11px; cursor: pointer;
+  background: var(--panel-solid); border: 1px solid var(--line);
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+  transition: color .15s, border-color .15s, transform .15s;
+}
+.panel-gear:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.panel-gear:active { transform: translateY(0); }
+.panel-gear svg { width: 20px; height: 20px; }
+.panel-gear[hidden] { display: none; }
+
+.panel {
+  position: absolute; left: calc(var(--intro-w) + 32px); bottom: var(--dock-b); width: 258px; z-index: 12;
+  background: var(--panel-solid); border: 1px solid var(--line); border-radius: 13px;
+  padding: 10px 12px 12px; box-shadow: var(--shadow); backdrop-filter: blur(12px);
+  max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.panel.closed { display: none; }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--dim); text-transform: uppercase;
+}
+.panel .panel-close {
+  font: inherit; font-size: 11px; line-height: 1; cursor: pointer;
+  color: var(--muted); background: rgba(255,255,255,.06); border: 1px solid var(--line);
+  border-radius: 6px; width: 24px; height: 24px;
+}
+.panel-close:hover { color: #fff; border-color: var(--accent); }
+.panel .panel-body { display: flex; flex-direction: column; gap: 2px; padding: 0; overflow-y: auto; }
+/* 共享运行时会预置 collapsed 类：这里的选择器与它同权，补一条显式规则免得被覆盖 */
+.panel .panel-body.collapsed { display: none; }
+.panel .row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; color: #cdd9e8; cursor: pointer; }
+.panel .row input { accent-color: var(--accent); margin: 0; }
+.panel .divider { height: 1px; background: var(--line); margin: 7px 0; }
+.panel .bm-title { font-size: 10px; letter-spacing: .1em; color: var(--dim); margin-bottom: 6px; }
+.panel .bm-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.panel .bm-opt { position: relative; }
+.panel .bm-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.panel .bm-opt span {
+  display: block; text-align: center; padding: 6px 0; border-radius: 7px;
+  border: 1px solid var(--line); font-size: 11px; color: var(--muted); cursor: pointer;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.panel .bm-opt input:checked + span {
+  background: var(--accent-soft); color: var(--accent-light); border-color: var(--accent); font-weight: 600;
+}
+.panel-note {
+  margin: 0; font-size: 10.5px; line-height: 1.62; color: var(--dim);
+  border-top: 1px solid var(--line); padding-top: 8px;
+}
+.panel-note b { color: #9fb4cd; font-weight: 600; }
+
+/* ── 底部口径切换 ───────────────────────────────────────── */
+.tl-mode {
+  display: flex; gap: 3px; padding: 3px; border-radius: 9px;
+  background: rgba(148, 178, 214, 0.1); border: 1px solid var(--line);
+}
+.tl-mode-btn {
+  font: 600 12px/1 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--muted); background: none; border: none; border-radius: 6px;
+  padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: background .16s, color .16s;
+}
+.tl-mode-btn:hover { color: #fff; }
+.tl-mode-btn.active { background: var(--accent); color: #1c1408; }
+.timeline .tl-total { font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ── 底部时间轴（模板残留，本图不用） ────────────────────── */
+.timeline {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 7;
+  display: flex; align-items: center; gap: 12px;
+  width: min(620px, calc(100% - 560px));
+  padding: 9px 14px; border-radius: 12px;
+  background: var(--panel-solid); border: 1px solid var(--line);
+  box-shadow: var(--shadow); backdrop-filter: blur(14px);
+}
+.tl-play {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent); border: none; color: #1c1408;
+  font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: transform .16s ease, background .16s;
+}
+.tl-play:hover { transform: scale(1.06); }
+.tl-play.playing { background: #f87171; color: #2a0d0d; }
+.tl-slider-wrap { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tl-year { font-size: 14px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.tl-total { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-slider {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 999px;
+  background: rgba(148, 178, 214, 0.22); outline: none; cursor: pointer;
+}
+.tl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--accent); cursor: pointer;
+}
+.tl-slider::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--accent); cursor: pointer;
+}
+.tl-scale {
+  display: flex; justify-content: space-between;
+  font-size: 9px; color: var(--dim); font-variant-numeric: tabular-nums;
+}
+
+/* 桌面宽屏：时间轴右移，避开左下设置按钮（按钮右缘约在 653px） */
+@media (min-width: 1201px) {
+  .timeline {
+    left: auto; right: 252px; transform: none;
+    width: min(520px, calc(100% - 940px));
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  /* 中屏居中会把时间轴压到介绍卡底下：改成贴着介绍卡右缘排布 */
+  .timeline {
+    left: calc(var(--intro-w) + 32px); right: 16px; transform: none;
+    width: auto; max-width: 520px;
+  }
+  /* 时间轴仍在底部：齿轮与面板整体上移让开 */
+  .panel, .panel-gear { bottom: 96px; }
+}
+@media (max-width: 900px) {
+  .panel-gear { left: 10px; top: 10px; bottom: auto; }
+  .panel {
+    left: 10px; right: 10px; top: 10px; bottom: auto; width: auto;
+    max-height: 70vh; max-height: 70dvh;
+  }
+  /* 详情卡也是顶部卡片：两者抢同一块地方，详情一出来就收起设置（齿轮随之让位） */
+  body.has-detail .panel, body.has-detail .panel-gear { display: none; }
+  .timeline {
+    left: 12px; right: 12px; width: auto; transform: none;
+    bottom: 54px; padding: 8px 12px;
+    transition: opacity .18s;
+  }
+  /* 介绍栏展开成底部抽屉时会盖住时间轴，直接淡出 */
+  .intro:not(.is-collapsed) ~ .timeline { opacity: 0; pointer-events: none; }
+  .glabel { font-size: 10.5px; }
+  .detail { max-height: 60vh; max-height: 60dvh; overflow-y: auto; }
+  .tl-scale span:nth-child(even) { display: none; }
+}

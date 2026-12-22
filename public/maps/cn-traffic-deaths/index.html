@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全国车祸死亡分布图 · 2024 分省数据 · 互动地图</title>
+  <meta name="description" content="用国家统计年鉴 2024 年 31 省数据重绘中国交通事故死亡版图：广东 6491 人最多，青海每十万人 7.79 人风险最高。切换「死亡人数」与「死亡率」两个口径，看负担总量与风险强度的不同分布。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/cn-traffic-deaths" />
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <!-- ── 左：介绍栏 ─────────────────────────────────────────── -->
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/cn-traffic-deaths" target="_top"><i>‹</i> 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>◉</i> 全网总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>车祸死亡分布</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> TRAFFIC DEATHS BY PROVINCE · CHINA 2024</small>
+      <h1><span>全国车祸死亡</span><b>分布图</b></h1>
+      <p class="lead">2024 年，中国有 <b>59280 人</b>死于交通事故——平均每天 162 人。但「哪里最多」有两个答案：看绝对人数，广东 6491 人居首；看每十万人死亡率，青海 7.79 人最高。切换下面的口径，你会看到两张完全不同的中国地图。</p>
+
+      <div class="facts">
+        <span><small>数据年份</small><b><span class="v"><em id="fYear">2024</em></span></b></span>
+        <span><small>死亡总人数</small><b><span class="v"><em id="fTotal">—</em></span><i>人</i></b></span>
+        <span><small>省级单元</small><b><span class="v"><em id="fProv">31</em></span><i>个</i></b></span>
+      </div>
+
+      <section class="block legend-block">
+        <header><small>图例</small></header>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="block">
+        <header><small>怎么读这张图</small></header>
+        <p class="note">颜色是<b>2024 年交通事故死亡人数</b>，按 800 / 1500 / 2500 / 4000 / 6000 人分六档。切到「死亡率」口径，颜色改为<b>每十万人死亡人数</b>，按 2.5 / 3.5 / 4.5 / 5.5 / 7.0 分档——这个口径剔除了人口规模差异，更接近「开车有多危险」。</p>
+        <p class="note">点任意省，右侧卡片给出它的<b>死亡人数、全国排名、占全国比重、每十万人死亡率、事故起数与事故致死率</b>。港澳台没有同一口径的分省数据，保留边界但不着色。</p>
+      </section>
+
+      <section class="block">
+        <header><small>三条看得见的线索</small></header>
+        <p class="note"><b>总量看人口大省</b>：广东 6491 人、湖北 4395 人、江苏 3588 人位列前三。人口多、车流大，绝对死亡人数自然高。</p>
+        <p class="note"><b>风险看西部与山区</b>：青海每十万人 7.79 人、湖北 7.53 人、西藏 7.27 人、山西 7.16 人。地广人稀或山路复杂的省份，单位人口的死亡风险反而更高。</p>
+        <p class="note"><b>十年下降但未到头</b>：全国死亡人数从 2010 年 65225 人降到 2024 年 59280 人，减少约 9%。同期机动车保有量翻了数倍，万车死亡率下降更明显。</p>
+      </section>
+
+      <section class="block">
+        <header><small>口径说明</small></header>
+        <p class="note">本图统一采用<b>国家统计局《中国统计年鉴 2025》</b>口径，2024 年全国 59280 人。公安部交管局公布的 2024 年约 6.8 万人属另一套统计口径，两者不可直接混用。每十万人死亡率 = 死亡人数 ÷ 年末常住人口 × 10。</p>
+      </section>
+
+      <section class="block src">
+        <p><b>数据来源</b>：国家统计局《中国统计年鉴 2025》表 24-6「各地区交通事故情况（2024 年）」，死亡人数与事故起数均直接摘自原表，未作外推。常住人口为国家统计局 2024 年末分省数据。省界来自全站共用的中国省级面（含台湾、港澳与南海诸岛），底图为天地图。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/learn">地理学习</a>
+        <a href="/downloads">资料下载</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── 右上：详情卡 ────────────────────────────────────── -->
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtRole">PROVINCE · 2024</small>
+      <div class="dt-actions">
+        <button type="button" id="dtClose" title="关闭">✕</button>
+      </div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+    <div class="dt-metrics">
+      <span><small id="dtLb1">死亡人数</small><b><em id="dtV1">—</em><i id="dtU1"></i></b></span>
+      <span><small id="dtLb2">每十万人死亡</small><b><em id="dtV2">—</em><i id="dtU2"></i></b></span>
+      <span><small id="dtLb3">全国排名</small><b><em id="dtV3">—</em><i id="dtU3"></i></b></span>
+    </div>
+    <section class="dt-desc">
+      <small id="dtDescLb">事故规模</small>
+      <p id="dtDesc">—</p>
+    </section>
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <!-- ── 左下：设置（齿轮 → 图层面板） ─────────────────────── -->
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head" id="panelHead">
+      <span>设置</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>省名 / 数值标注</span></label>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt active"><input type="radio" name="basemap" value="img" checked /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" /><span>深色</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">默认<b>卫星影像</b>：能直接看到人口大省、平原与山区的差别。切到<b>深色</b>，色阶最清楚。</p>
+    </div>
+  </div>
+
+  <!-- ── 底部：口径切换 ───────────────────────────────────────── -->
+  <div class="timeline" id="timeline">
+    <div class="tl-mode" role="group" aria-label="切换统计口径">
+      <button class="tl-mode-btn active" type="button" data-mode="death" aria-pressed="true">死亡人数</button>
+      <button class="tl-mode-btn" type="button" data-mode="rate" aria-pressed="false">每十万人死亡率</button>
+    </div>
+    <div class="tl-total" id="tlTotal">全国合计 59280 人 · 2024 年</div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
