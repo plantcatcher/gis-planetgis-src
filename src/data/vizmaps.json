@@ -4561,6 +4561,29 @@
         "desc": "30° 间隔经纬网参考线，低对比度叠加，可在图层面板开关"
       }
     ]
+  },
+  {
+    "slug": "korea-postal-codes",
+    "entry": "/maps/korea-postal-codes/index.html",
+    "bbox": [124.0, 32.8, 132.2, 38.8],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——17 个道市级单位多边形复用站内 kor-regions 的 GADM 4.1 边界；邮编来自 GeoNames KR（2026-12 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames KR（download.geonames.org/export/zip/KR.zip，CC BY 4.0，2026 年 12 月快照）：35583 条记录 / 34249 个不同 5 位邮编（우편번호）/ 17 个道市级单位 / 1540 个地名（市·郡·区与邑·面混合口径）/ 59 个两位号段 / 452 个三位号段。前两位与 17 个道市一一对应，无跨道共享。着色为六大圈域（首都圈/忠清圈/湖南圈/岭南圈/江原圈/济州），不代表邮编号段。代表邮编取最靠近该地名/道市邮编重心的 5 位码。地名汉字对照取自 libhangul 汉字表（地名条目）并转简体，个别新设区名按通行译法补齐。构建脚本 scripts/build_korea_postal_map.py；与速查页 /learn/korea-postal-codes 双向互链。",
+    "updated": "2026-12-23",
+    "data": [
+      {
+        "file": "maps/korea-postal-codes/data/areas.geojson",
+        "features": 17,
+        "unit": "道市级单位多边形",
+        "desc": "17 个道市（GADM 4.1 WGS84 边界），属性含 code、中文名/韩文名/汉字名/英文名/罗马字、类型、所属圈域、行政中心、邮编数(n)、地名数、三位号段数、代表邮编(center)、两位号段分布(seg2)、三位号段分布(seg3)、邮编串(zips)"
+      },
+      {
+        "file": "maps/korea-postal-codes/data/districts.json",
+        "features": 1540,
+        "unit": "地名索引",
+        "desc": "1540 条地名（市·郡·区与邑·面），属性含所属道市代码(p)、韩文名(n)、中文名(zh)、英文转写(en)、邮编数(z)、三位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)；供即时搜索与详情卡分组"
+      }
+    ]
   }
 ]
 }
