@@ -197,14 +197,14 @@ const Home = () => {
   // 英文首页里直接列中文条目标题会造成整段中文残留。
   const sections: SectionConfig[] = [
     { key: 'profile' },
-    // 儿童地理 / 教师资源：站点级入口，紧跟首屏导语露出
-    { key: 'kids' },
     { key: 'learn' },
     { key: 'works' },
     { key: 'maps' },
     { key: 'games' },
     { key: 'downloads' },
     { key: 'tools' },
+    // 儿童地理 / 教师资源：站点级入口，放在「地理小工具」之后
+    { key: 'kids' },
     { key: 'subdomains' },
     { key: 'social' },
     { key: 'about' },
@@ -260,7 +260,6 @@ const Home = () => {
   // group 用于在侧栏里分组，避免 11 项平铺成一条长龙。
   const navItems = [
     { id: 'profile', label: t('home.sidebar.overview'), group: t('home.sidebar.groupContent') },
-    { id: 'kids', label: t('nav.kidsGroup'), group: t('home.sidebar.groupContent') },
     // 学科方向作为「地理知识库」的二级项出现，不再单列一段（顶部导航已有 /learn）
     { id: 'learn', label: t('nav.learn'), meta: String(learns.length), group: t('home.sidebar.groupContent'), subjects },
     { id: 'works', label: t('nav.works'), meta: String(worksShown.length), group: t('home.sidebar.groupContent') },
@@ -268,6 +267,7 @@ const Home = () => {
     { id: 'games', label: t('nav.games'), meta: String(games.length), group: t('home.sidebar.groupContent') },
     { id: 'downloads', label: t('nav.downloads'), meta: String(resources.length), hot: true, group: t('home.sidebar.groupContent') },
     { id: 'tools', label: t('nav.tools'), meta: String(tools.length), group: t('home.sidebar.groupContent') },
+    { id: 'kids', label: t('nav.kidsGroup'), group: t('home.sidebar.groupContent') },
     { id: 'subdomains', label: t('nav.subdomains'), meta: String(subdomains.length), group: t('home.sidebar.groupAbout') },
     { id: 'social', label: t('home.social.title'), group: t('home.sidebar.groupAbout') },
     { id: 'about', label: t('home.about.title'), group: t('home.sidebar.groupAbout') },
