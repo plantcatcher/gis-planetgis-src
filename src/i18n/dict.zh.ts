@@ -663,6 +663,10 @@ export const zh = {
   'res.btn.download': '下载资料',
   'res.btn.downloadStd': '下载标准全文',
   'res.btn.viewOriginal': '在线观看原文',
+  // 左侧资料信息卡下方「下滑到下载/阅读区」提示标识：按访问方式切换文案
+  'res.jump.gate': '下滑查看获取方式',
+  'res.jump.download': '下滑查看下载方式',
+  'res.jump.view': '下滑查看在线阅读',
   'res.official': '官方入口：',
   'res.title': '{title} - 资料下载 - 星球小捕手',
   'res.breadcrumb': '资料下载',

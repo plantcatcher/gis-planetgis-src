@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink } from 'lucide-react';
+import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink, ChevronDown } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import PageMeta from '@/components/common/PageMeta';
 import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, localizedView, rewriteInternalLinksForEn, rewriteInternalLinksForHant, canonical, englishPool, getResources, type ContentItem } from '@/lib/content';
@@ -325,6 +325,9 @@ const ResourceDetail: React.FC = () => {
   const [code, setCode] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState(false);
+  // 左栏快捷按钮与右栏下载区里的主按钮同义：下载区一进入视口就收起快捷按钮，
+  // 避免页面上出现两个「下载资料」按钮；滚回正文阅读时再恢复显示。
+  const [accessInView, setAccessInView] = useState(false);
   const { lightbox, onImageClick, closeLightbox, navLightbox } = useImageLightbox();
   // 正文懒加载：首屏 hydration 前由 main.tsx 预载，站内跳转时异步补载。
   const { body, loading } = useContentBody('resource', slug);
@@ -353,6 +356,16 @@ const ResourceDetail: React.FC = () => {
     setUnlocked(unlockedNow);
     setCode('');
     setError(false);
+  }, [slug]);
+
+  // 监听右栏下载区（#resource-access）是否在视口内：在视口内 → 左栏快捷按钮收起。
+  // 必须在下方 `if (!item)` 提前返回之前调用，保证 Hooks 数量稳定。
+  useEffect(() => {
+    const el = document.getElementById('resource-access');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setAccessInView(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, [slug]);
 
   if (!item) return <NotFound />;
@@ -508,6 +521,37 @@ const ResourceDetail: React.FC = () => {
               </dl>
             </div>
 
+            {/* 下滑提示：轻量标识（非主按钮），点按或向下滑动都能直达右栏下载/阅读区；
+                下载区已在视口内时整个收起，避免与真实主按钮重复施压。 */}
+            <div
+              aria-hidden={accessInView}
+              className={`overflow-hidden transition-all duration-300 ${
+                accessInView
+                  ? 'opacity-0 invisible pointer-events-none max-h-16 mb-5 md:max-h-0 md:mb-0'
+                  : 'opacity-100 visible max-h-16 mb-5'
+              }`}
+            >
+              <button
+                type="button"
+                tabIndex={accessInView ? -1 : undefined}
+                onClick={() => document.getElementById('resource-access')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="group w-full flex justify-center py-1 cursor-pointer"
+              >
+                {/* 主色浅底胶囊 + 外圈柔光：醒目但非实心，和真实主按钮区分开 */}
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-semibold shadow-sm ring-4 ring-primary/5 transition-colors group-hover:bg-primary/15 group-hover:border-primary/50">
+                  {isResourceViewOnly(item)
+                    ? t('res.jump.view')
+                    : gated && !unlocked
+                      ? t('res.jump.gate')
+                      : t('res.jump.download')}
+                  <ChevronDown
+                    className="w-4 h-4 animate-bounce motion-reduce:animate-none"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            </div>
+
             {/* 标签 */}
             {(item.tags && item.tags.length > 0) && (
               <div className="flex flex-wrap gap-2">
@@ -586,7 +630,7 @@ const ResourceDetail: React.FC = () => {
             {item.timeline && <StandardTimeline timeline={item.timeline} current={item.slug} />}
 
             {/* ── 下载区：地图类直接下载，文件类走公众号验证码门禁 ── */}
-            <section className="mt-10 p-6 rounded-2xl bg-primary/5 border border-primary/15">
+            <section id="resource-access" className="mt-10 p-6 rounded-2xl bg-primary/5 border border-primary/15 scroll-mt-24">
               {gated ? (
                 !unlocked ? (
                   <div>
