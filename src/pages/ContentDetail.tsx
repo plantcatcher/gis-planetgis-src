@@ -127,7 +127,8 @@ const SeriesCtaCard: React.FC<{ cfg: SeriesFooterConfig; item: ContentItem }> = 
   );
 };
 
-// 互动地图 / 地理小游戏详情页底部组合：相关推荐（列表式）+ 打开入口卡 + 上一个/下一个。
+// 互动地图 / 地理小游戏详情页底部组合：相关推荐（列表式）+ 上一个/下一个。
+// 「打开入口」卡统一放在正文中段（介绍之后、功能特点之前，见下方 splitAt），不再沉到文末。
 // 相关推荐链接到同类型内容的介绍页（前缀取自 BASE_PATH），入口卡主按钮跳内容本体（frontmatter link）。
 const SeriesFooterBlock: React.FC<{
   cfg: SeriesFooterConfig;
@@ -175,8 +176,6 @@ const SeriesFooterBlock: React.FC<{
           </ul>
         </section>
       )}
-
-      <SeriesCtaCard cfg={cfg} item={item} />
 
       {(prev || next) && (
         <nav className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -600,7 +599,7 @@ export default function ContentDetail({ type }: Props) {
             onClick={onImageClick}
             dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyBefore, mdOpts) }}
           />
-          {!launch && <SeriesCtaCard cfg={boardCfg} item={item} />}
+          <SeriesCtaCard cfg={boardCfg} item={item} />
           {bodyAfter && (
             <div
               className="md-body"
