@@ -7,7 +7,7 @@
 //   速查页的行级数据交给页内 tableSearch，不进全局召回；
 // - 语料按语言分文件（构建期已剔除表格、导航型章节并按类型截断正文头部；
 //   zh 约 3.0MB 原始 / gzip 约 870KB，en 约 0.9MB / gzip 约 229KB），
-//   动态 import 成异步 chunk，只在用户真正输入关键词时加载一次并缓存；
+//   语料独立为带 hash 的 JSON，Worker 与主线程降级路径共用同一份；
 // - 多词查询：整串（去空白）优先按短语计分，逐词再各计一次，
 //   英文里「sea」命中「research」这类子串噪声因此排在真正的短语命中之后。
 
@@ -32,12 +32,16 @@ export function loadFullText(lang: Lang): Promise<FullTextCorpus> {
   const key = lang === 'en' ? 'en' : 'zh';
   const hit = cache.get(key);
   if (hit) return hit;
-  const p = (
-    key === 'en'
-      ? import('../data/search-text.en.json')
-      : import('../data/search-text.zh.json')
-  )
-    .then((m) => m.default as unknown as FullTextCorpus)
+  const url = key === 'en'
+    ? new URL('../data/search-text.en.json', import.meta.url)
+    : new URL('../data/search-text.zh.json', import.meta.url);
+  const p = fetch(url)
+    .then(async (response): Promise<FullTextCorpus> => {
+      if (!response.ok) throw new Error(`Search corpus: ${response.status}`);
+      const corpus = await response.json();
+      if (!Array.isArray(corpus?.docs) || !Array.isArray(corpus?.texts)) throw new Error('Invalid search corpus');
+      return corpus;
+    })
     .catch(() => {
       // 语料缺失（如旧构建产物）时安静降级为元数据搜索，不阻塞结果页
       cache.delete(key);

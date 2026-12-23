@@ -143,7 +143,7 @@ const Navbar = () => {
         hidden ? '-translate-y-full duration-300' : 'translate-y-0 duration-[400ms]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-1 sm:gap-4">
         <Link to="/" className="flex shrink-0 items-center gap-2" aria-label={t('nav.home')}>
           <img
             src="https://blogphoto.planetgis.cn/PicGo/2026-02-27-favicon-dec42c.png"
@@ -152,13 +152,13 @@ const Navbar = () => {
             height={32}
             className="w-8 h-8 rounded-full transition-transform duration-500 hover:rotate-[360deg]"
           />
-          <span className="font-serif font-bold text-xl tracking-tight whitespace-nowrap">
+          <span className="font-serif font-bold text-lg sm:text-xl tracking-tight whitespace-nowrap">
             {t('brand.name')}
           </span>
         </Link>
 
         {/* Desktop nav：中文 lg 起展开、英文 xl 起展开，更窄的宽度走移动端菜单，避免标签折行 */}
-        <div className={`${desktopNavCls} items-center lg:gap-4 xl:gap-6`}>
+        <div className={`${desktopNavCls} items-center lg:gap-2 xl:gap-3 2xl:gap-4`}>
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -254,7 +254,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-3">
           {/* 全站搜索入口：桌面与移动端共用。此前只有首页侧栏有搜索框，
               进入其他页面（尤其移动端）就完全无法搜索。 */}
           <Button
@@ -268,8 +268,10 @@ const Navbar = () => {
               <Search className="w-5 h-5" />
             </Link>
           </Button>
-          <LanguageSwitcher />
-          <ThemeToggle />
+          <div className="hidden sm:contents">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
           <Button
             asChild
             variant="ghost"
@@ -287,7 +289,8 @@ const Navbar = () => {
             </Link>
           </Button>
           <button
-            className={menuBtnCls}
+            className={`${menuBtnCls} inline-flex size-11 items-center justify-center rounded-full hover:bg-muted`}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           >
@@ -300,6 +303,10 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div className={`${menuBtnCls} bg-background border-b animate-menu-in max-h-[calc(100vh-4rem)] overflow-y-auto`}>
           <div className="px-4 py-4 flex flex-col gap-5">
+            <div className="flex items-center justify-end gap-3 border-b pb-2 sm:hidden">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
             <div className="flex flex-col gap-3">
               <Link
                 to="/"

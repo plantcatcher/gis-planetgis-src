@@ -113,45 +113,25 @@
     <!-- send_page_view: false —— 本站是 SPA + SSG，页面切换不走真实导航。
          首次与后续路由跳转的 page_view 统一由 src/lib/analytics.ts 的
          AnalyticsTracker 发送，避免与 GA4「增强型衡量」重复计数。 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDBDPNLN25"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-SDBDPNLN25', { send_page_view: false });
-    </script>
-
-    <!-- 百度统计 —— hm.js 加载时自动记录首屏 PV；SPA 后续路由跳转的 PV
-         由 src/lib/analytics.ts 的 trackPageView 推 _trackPageview 补发。 -->
-    <script>
-      var _hmt = _hmt || [];
-      (function() {
-        var hm = document.createElement("script");
-        hm.src = "https://hm.baidu.com/hm.js?5f205c32c21ba1214653529ac7c7ee51";
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(hm, s);
-      })();
-    </script>
-
-    <!-- 不蒜子访客统计（轻量页面访问量展示，免注册，仅供参考） -->
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-    <!-- 百度自动推送（搜索资源平台「普通收录 → 自动推送」）：页面被真实访客打开时
-         顺带把当前 URL 报给百度，补足主动推送每日 10 条配额之外的自然发现渠道。
-         只对百度生效，Google 不受影响。 -->
-    <script>
-      (function () {
-        var bp = document.createElement('script');
-        var curProtocol = window.location.protocol.split(':')[0];
-        if (curProtocol === 'https') {
-          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-        } else {
-          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-        }
-        var s = document.getElementsByTagName('script')[0];
-        if (s && s.parentNode) s.parentNode.insertBefore(bp, s);
-      })();
+      // 本地开发和预览域名不计入正式站流量，也不向百度提交测试 URL。
+      if (['planetgis.cn', 'www.planetgis.cn'].includes(location.hostname)) {
+        const loadScript = (src) => {
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = src;
+          document.head.appendChild(script);
+        };
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-SDBDPNLN25', { send_page_view: false });
+        loadScript('https://www.googletagmanager.com/gtag/js?id=G-SDBDPNLN25');
+        window._hmt = window._hmt || [];
+        loadScript('https://hm.baidu.com/hm.js?5f205c32c21ba1214653529ac7c7ee51');
+        loadScript('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');
+        loadScript('https://zz.bdstatic.com/linksubmit/push.js');
+      }
     </script>
   </head>
   <body>

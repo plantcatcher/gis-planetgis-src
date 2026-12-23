@@ -153,6 +153,10 @@ export const en: Record<keyof Dict, string> = {
 
   // ===== 首页 · 头图 =====
   'home.profile.kicker': 'GEOGRAPHY REVIEW · PLANETGIS',
+  'home.recent': 'Recently viewed',
+  'search.trending': 'Popular over the last 30 days',
+  'detail.explore': 'Explore related content',
+  'home.postal': 'Postal codes in seven countries',
   'home.profile.title': 'A geography knowledge base you can explore on your own',
   'home.profile.lead':
     'Physical, human, regional and GIS geography — the topics textbooks rush past, explained properly. Look up an entry, play with a map, download a dataset.',

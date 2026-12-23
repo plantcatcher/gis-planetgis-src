@@ -8,7 +8,7 @@ import AccessBadge from '@/components/common/AccessBadge';
 import { Input } from '@/components/ui/input';
 import { getAllItems, searchAll, TYPE_BASE, type SearchHit } from '@/lib/knowledge';
 import { englishPool, localizedView, type ContentType, type ContentItem } from '@/lib/content';
-import { loadFullText, scanFullText, type FullTextCorpus, type FullTextHit } from '@/lib/fulltext';
+import type { FullTextHit } from '@/lib/fulltext';
 import { toSimp } from '@/lib/hant';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
 import { useI18n, type DictKey } from '@/i18n/LocaleContext';
@@ -57,10 +57,10 @@ const ResultCard: React.FC<{ item: ContentItem; view: 'grid' | 'list'; typeLabel
   const catLabel = v.category ? localizeLabel(v.category, lang) : '';
   const showCat = catLabel && catLabel !== typeLabel;
   const meta = (
-    <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
       <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-0.5 font-medium text-primary">{typeLabel}</span>
       {showCat && <span className="truncate">{catLabel}</span>}
-      {v.date && <span className="shrink-0 tabular-nums">{v.date}</span>}
+      {v.date && <span className="hidden sm:inline shrink-0 tabular-nums">{v.date}</span>}
       {(v.heat || 0) > 0 && (
         <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 text-orange-500">
           <Flame className="w-3 h-3" />
@@ -252,35 +252,51 @@ const Search: React.FC = () => {
   const qSearch = lang === 'zh-hant' ? toSimp(q) : q;
   const metaHits = useMemo(() => (qSearch ? searchAll(qSearch, pool) : []), [qSearch, pool]);
 
-  // 全文语料：输入关键词后按需加载一次（异步 chunk，约 1MB gzip），与关键词解耦——
-  // 语料只按语言缓存一份，之后的每次输入都是纯内存扫描。
-  const [corpus, setCorpus] = useState<FullTextCorpus | null>(null);
+  // 标题等元数据同步显示。语料留在 Worker 内，只传回命中键和分数。
+  const worker = useRef<Worker | null>(null);
+  const request = useRef(0);
+  const [result, setResult] = useState<{ lang: typeof lang; query: string; hits: FullTextHit[] }>();
+  const ft = result?.lang === lang && result.query === qSearch ? result.hits : undefined;
+  useEffect(() => () => {
+    worker.current?.terminate();
+    worker.current = null;
+  }, []);
   useEffect(() => {
-    if (!q || corpus) return;
-    let alive = true;
-    loadFullText(lang).then((c) => {
-      if (alive) setCorpus(c);
-    });
-    return () => {
-      alive = false;
+    if (!qSearch) return;
+    const id = ++request.current;
+    let active = true;
+    const finish = (hits: FullTextHit[]) => {
+      if (active) setResult({ lang, query: qSearch, hits });
     };
-  }, [q, lang, corpus]);
-  // 语言切换后语料作废重载
-  const prevLang = useRef(lang);
-  useEffect(() => {
-    if (prevLang.current !== lang) {
-      prevLang.current = lang;
-      setCorpus(null);
+    const fallback = async () => {
+      worker.current?.terminate();
+      worker.current = null;
+      try {
+        const { loadFullText, scanFullText } = await import('@/lib/fulltext');
+        const corpus = await loadFullText(lang);
+        if (active) finish(scanFullText(corpus, qSearch));
+      } catch {
+        finish([]);
+      }
+    };
+    try {
+      const w = worker.current ??= new Worker(new URL('../lib/fulltext.worker.ts', import.meta.url), { type: 'module' });
+      w.onmessage = ({ data }) => {
+        if (data.id === id) finish(data.hits);
+      };
+      w.onerror = fallback;
+      w.postMessage({ id, lang, query: qSearch });
+    } catch {
+      void fallback();
     }
-  }, [lang]);
+    return () => { active = false; };
+  }, [lang, qSearch]);
 
   // 合并：元数据命中（标题/摘要/标签/导语，权重高）+ 全文命中（正文，权重低）。
   // 同一篇两边都命中时分数相加——它既是标题相关又有正文支撑，理应更靠前。
   const hits = useMemo((): SearchHit[] => {
     if (!q) return [];
-    if (!corpus) return metaHits;
-    const ft: FullTextHit[] = scanFullText(corpus, qSearch);
-    if (!ft.length) return metaHits;
+    if (!ft?.length) return metaHits;
     const byKey = new Map<string, ContentItem>();
     for (const item of pool) byKey.set(`${item.type}:${item.slug}`, item);
     const merged = new Map<string, SearchHit>();
@@ -298,7 +314,7 @@ const Search: React.FC = () => {
     return Array.from(merged.values()).sort(
       (a, b) => b.score - a.score || (b.item.date || '').localeCompare(a.item.date || ''),
     );
-  }, [q, qSearch, metaHits, corpus, pool]);
+  }, [q, metaHits, ft, pool]);
 
   // 按板块分组（组内保持 searchAll 的相关度排序）
   const byType = useMemo(() => {
@@ -324,20 +340,21 @@ const Search: React.FC = () => {
 
   // 搜索词变化后若当前板块已无命中，退回「全部」
   useEffect(() => {
-    if (activeType !== FACET_ALL && !byType.has(activeType as ContentType)) setActiveType(FACET_ALL);
-  }, [byType, activeType]);
+    if (ft && activeType !== FACET_ALL && !byType.has(activeType as ContentType)) setActiveType(FACET_ALL);
+  }, [byType, activeType, ft]);
 
   // 空关键词的落地内容：全站热度最高的条目，让裸 /search 不是空壳。
   // 按封面比例拆成两组：资料下载是竖版书封（3:4），其余是横版截图（16:9）。
   // 混在一个网格里时列宽相同、卡片高矮参差，视觉上很杂乱（2026-12 板牙反馈），
   // 所以各用各的列数：横版 4 列，竖版 6 列（与搜索结果里资料板块的密集网格同口径）。
+  const [hotType, setHotType] = useState<ContentType | null>(null);
   const hotGroups = useMemo(() => {
-    const sorted = [...pool].sort((a, b) => (b.heat || 0) - (a.heat || 0));
+    const sorted = pool.filter((i) => !hotType || i.type === hotType).sort((a, b) => (b.heat || 0) - (a.heat || 0));
     return {
       landscape: sorted.filter((i) => i.type !== 'resource').slice(0, 8),
       portrait: sorted.filter((i) => i.type === 'resource').slice(0, 6),
     };
-  }, [pool]);
+  }, [pool, hotType]);
 
   const pickType = (ty: string) => setActiveType(ty);
 
@@ -392,7 +409,15 @@ const Search: React.FC = () => {
             <section>
               <div className="flex items-center gap-2 mb-5">
                 <Flame className="w-4 h-4 text-orange-500" />
-                <h2 className="text-lg font-semibold">{t('search.hot')}</h2>
+                <h2 className="text-lg font-semibold">{t('search.trending')}</h2>
+              </div>
+              <div className="mb-5 flex flex-wrap gap-2">
+                {[null, ...TYPE_ORDER.filter((ty) => pool.some((item) => item.type === ty))].map((ty) => (
+                  <button key={ty ?? 'all'} type="button" aria-pressed={hotType === ty} onClick={() => setHotType(ty)}
+                    className="rounded-full border px-3 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+                    {ty ? t(TYPE_LABEL_KEY[ty]) : t('common.all')}
+                  </button>
+                ))}
               </div>
               {hotGroups.landscape.length > 0 && (
                 <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -414,7 +439,7 @@ const Search: React.FC = () => {
             </section>
           ) : hits.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="text-muted-foreground">{t('search.empty', { q })}</p>
+              <p role="status" className="text-muted-foreground">{ft ? t('search.empty', { q }) : t('common.loading')}</p>
             </div>
           ) : (
             <>

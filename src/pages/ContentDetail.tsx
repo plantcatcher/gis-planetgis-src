@@ -26,7 +26,7 @@ import SeeAlso from '@/components/knowledge/SeeAlso';
 import TableSearch from '@/components/knowledge/TableSearch';
 import LazyTables from '@/components/knowledge/LazyTables';
 import TocNav from '@/components/knowledge/TocNav';
-import { buildInfobox, getSeeAlso, getReadingTime, getWordCount, getRelatedInBoard } from '@/lib/knowledge';
+import { getAllItems, crossBoardItems, buildInfobox, getSeeAlso, getReadingTime, getWordCount, getRelatedInBoard } from '@/lib/knowledge';
 
 interface Props {
   type: ContentType;
@@ -90,6 +90,14 @@ function buildSeriesCfg(t: LocaleValue['t'], board: BoardType): SeriesFooterConf
 
 // 打开入口卡：标题 + 口号 + 主按钮（跳作品本体 link）/ 副按钮（跳系列汇总页）。
 // 详情页开头与底部复用同一份，确保「打开/全部」入口在首屏和文末都出现。
+function LaunchLink({ href, className, children }: React.PropsWithChildren<{ href: string; className: string }>) {
+  return href.startsWith('/') ? (
+    <Link to={href} className={className}>{children}</Link>
+  ) : (
+    <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
+  );
+}
+
 const SeriesCtaCard: React.FC<{ cfg: SeriesFooterConfig; item: ContentItem }> = ({
   cfg,
   item,
@@ -107,15 +115,7 @@ const SeriesCtaCard: React.FC<{ cfg: SeriesFooterConfig; item: ContentItem }> = 
         <p className="text-xs text-muted-foreground mt-1">{cfg.ctaDesc}</p>
       </div>
       <div className="flex items-center gap-2.5 shrink-0">
-        {item.link.startsWith('/') ? (
-          <Link to={item.link} className={primaryButtonClass}>
-            {cfg.primaryLabel}
-          </Link>
-        ) : (
-          <a href={item.link} target="_blank" rel="noreferrer" className={primaryButtonClass}>
-            {cfg.primaryLabel}
-          </a>
-        )}
+        <LaunchLink href={item.link} className={primaryButtonClass}>{cfg.primaryLabel}</LaunchLink>
         <Link
           to={cfg.allPath}
           className="inline-flex items-center px-4 py-2 rounded-lg border border-border bg-background font-medium text-sm hover:bg-muted transition-colors"
@@ -376,6 +376,11 @@ export default function ContentDetail({ type }: Props) {
     ? `${lang === 'en' ? 'en' : 'zh'}/${rawItem.slug}`
     : '';
 
+  const explore = useMemo(() => {
+    if (!rawItem) return [];
+    const pool = getAllItems().filter((other) => lang !== 'en' || hasEnglishContent(other.type, other.slug));
+    return crossBoardItems(rawItem, pool).map((other) => localizedView(other, lang).view);
+  }, [rawItem, lang]);
   if (!item) return <NotFound />;
 
   const label = t(`detail.type.${type}` as const);
@@ -393,6 +398,7 @@ export default function ContentDetail({ type }: Props) {
   // 板块 footer 适用范围：互动地图 / 地理小游戏 / 模拟实验 / 地理小工具。
   // 哪些 type 有 footer 由 BOARD_TYPES 决定，同板块数据与上一个/下一个按各自 order 排序。
   const boardKey = BOARD_TYPES.has(type) ? (type as BoardType) : null;
+  const launch = boardKey && boardKey !== 'work' ? item.link : undefined;
   const boardCfg = boardKey ? buildSeriesCfg(t, boardKey) : null;
   // 板块内条目同样按当前语言取展示视图（英文站有英文版就用英文标题/摘要）
   const boardSiblings = boardKey
@@ -495,6 +501,11 @@ export default function ContentDetail({ type }: Props) {
           <PageViewCount className="inline-flex items-center gap-1" label={t('detail.views')} />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
+          {launch && boardCfg && (
+            <LaunchLink href={launch} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              {boardCfg.primaryLabel} <ArrowRight className="size-4" aria-hidden="true" />
+            </LaunchLink>
+          )}
           <FavoriteButton contentKey={contentKey} variant="detail" />
           <ShareButton
             title={item.title}
@@ -526,7 +537,12 @@ export default function ContentDetail({ type }: Props) {
         </p>
       )}
 
-      {item.cover && type !== 'learn' && (
+      {item.cover && launch && boardCfg ? (
+        <LaunchLink href={launch} className="block mb-8 rounded-2xl hover:opacity-90">
+          <img src={item.cover} decoding="async" alt={`${boardCfg.primaryLabel} · ${item.title}`}
+            {...{ fetchpriority: 'high' }} className="w-full rounded-2xl object-cover max-h-[520px]" />
+        </LaunchLink>
+      ) : item.cover && type !== 'learn' && (
         <img
           src={item.cover}
           decoding="async"
@@ -584,7 +600,7 @@ export default function ContentDetail({ type }: Props) {
             onClick={onImageClick}
             dangerouslySetInnerHTML={{ __html: renderMarkdown(bodyBefore, mdOpts) }}
           />
-          <SeriesCtaCard cfg={boardCfg} item={item} />
+          {!launch && <SeriesCtaCard cfg={boardCfg} item={item} />}
           {bodyAfter && (
             <div
               className="md-body"
@@ -633,6 +649,19 @@ export default function ContentDetail({ type }: Props) {
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
+      )}
+
+      {explore.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-2 text-lg font-semibold">{t('detail.explore')}</h2>
+          {explore.map((other) => (
+            <Link key={other.type} to={`/${BASE_PATH[other.type]}/${other.slug}`}
+              className="flex items-baseline gap-3 border-t py-3 text-sm hover:text-primary">
+              <span className="shrink-0 text-xs text-primary">{t(`detail.type.${other.type}`)}</span>
+              {other.title}
+            </Link>
+          ))}
+        </section>
       )}
 
       {/* 文末赞赏引导：仅文章/学习长文页，读者读完正文情绪最高点转化最佳 */}

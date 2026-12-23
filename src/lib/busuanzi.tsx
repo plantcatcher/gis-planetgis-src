@@ -21,11 +21,12 @@ declare global {
   }
 }
 
-const BSUANZI_URL = '//busuanzi.ibruce.info/busuanzi?jsonpCallback=BusuanziCallback';
+const BSUANZI_URL = 'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=BusuanziCallback';
 
 // 触发一次统计请求：以当前页面 URL 为 referrer（+1 浏览量），并刷新页面浏览量显示。
 // 若脚本尚未加载完成，最多重试若干次（覆盖「首屏脚本还没好就发生 SPA 跳转」的情况）。
 export function refreshPageView(retry = 0): void {
+  if (!document.querySelector('script[src*="busuanzi.ibruce.info/"]')) return;
   const caller = window.bszCaller;
   if (!caller || typeof caller.fetch !== 'function') {
     if (retry < 10) window.setTimeout(() => refreshPageView(retry + 1), 300);

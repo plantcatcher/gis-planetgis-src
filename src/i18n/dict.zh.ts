@@ -146,6 +146,10 @@ export const zh = {
 
   // ===== 首页 · 头图 =====
   'home.profile.kicker': '地理知识志 · PLANETGIS REVIEW',
+  'home.recent': '最近浏览',
+  'search.trending': '近 30 天热门',
+  'detail.explore': '继续探索',
+  'home.postal': '七国邮编查询指南',
   'home.profile.title': '一个自助探索的地理知识库',
   'home.profile.lead':
     '自然、人文、区域、GIS 四大方向，把讲不透的地理知识讲透、讲活——词条随手可查，地图随时可玩，资料即下即用。',

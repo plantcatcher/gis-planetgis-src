@@ -95,6 +95,22 @@ export const getSeeAlso = (item: ContentItem, limit = 5, pool?: ContentItem[]): 
     .map((x) => x.i);
 };
 
+/** 同名地图与速查页优先，其次只接受标题中出现的共享标签，避免泛标签凑数。 */
+export function crossBoardItems(item: ContentItem, pool: ContentItem[]): ContentItem[] {
+  const tags = new Set((item.tags || []).filter((tag) => tag.length >= 2 && item.title.includes(tag)));
+  const matches = pool.filter((candidate) => candidate.type !== item.type).map((candidate) => {
+    const shared = (candidate.tags || []).filter((tag) => tags.has(tag) && candidate.title.includes(tag));
+    const score = candidate.slug === item.slug ? Infinity : shared.reduce((n, tag) => n + tag.length, 0);
+    return { candidate, score };
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
+  const picks = new Map<ContentType, ContentItem>();
+  for (const { candidate } of matches) {
+    if (!picks.has(candidate.type)) picks.set(candidate.type, candidate);
+    if (picks.size === 3) break;
+  }
+  return [...picks.values()];
+}
+
 /** 标题中文 2-gram：只看连续汉字，用于"词面相关"的弱信号（如 长江/水系、中国/高校） */
 const titleGrams = (title: string): Set<string> => {
   const out = new Set<string>();

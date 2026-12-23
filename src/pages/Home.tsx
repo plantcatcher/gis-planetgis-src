@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen } from 'lucide-react';
+import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen, Search, Gamepad2, Wrench } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
 import { englishPool,
   hantPool,
   type ContentItem,
+  BASE_PATH,
+  localizedView,
+  hasEnglishContent,
   getWorks,
   getMaps,
   getGames,
@@ -18,6 +21,8 @@ import { englishPool,
   isResourceGated,
   isResourceViewOnly,
 } from '@/lib/content';
+import { useLearningData } from '@/hooks/useLearning';
+import { resolveItem } from '@/services/learningService';
 import HomeSidebar, { useScrollSpy } from '@/components/home/HomeSidebar';
 import subdomainsZh from '@/data/subdomains.json';
 import subdomainsEn from '@/data/subdomains.en.json';
@@ -32,6 +37,33 @@ import { HTML_LANG } from '@/i18n/config';
 import { getGeoFacts } from '@/i18n/geoFacts';
 import { KIDS_NAV } from '@/data/kidsNav';
 import { localizeLabel } from '@/i18n/labels';
+
+function RecentLinks() {
+  const { t, lang } = useI18n();
+  const { learning, maps } = useLearningData();
+  const recent = [...learning.recentlyViewed, ...maps.records.map(({ slug, viewedAt }) => ({ contentId: `map:${slug}`, viewedAt }))]
+    .sort((a, b) => b.viewedAt.localeCompare(a.viewedAt));
+  const links = new Map<string, ContentItem>();
+  for (const { contentId } of recent) {
+    const item = resolveItem(contentId);
+    if (!item || (lang === 'en' && !hasEnglishContent(item.type, item.slug))) continue;
+    links.set(contentId, localizedView(item, lang).view);
+    if (links.size === 3) break;
+  }
+  if (!links.size) return null;
+  return (
+    <div className="mt-5 text-sm">
+      <Link to="/my" className="inline-flex items-center gap-1 font-semibold text-primary">
+        {t('home.recent')} <ArrowRight className="size-4" />
+      </Link>
+      {[...links].map(([key, item]) => (
+        <Link key={key} to={`/${BASE_PATH[item.type]}/${item.slug}`} className="block truncate py-2 hover:text-primary">
+          {item.title}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 const iconMap: Record<string, any> = {
   Github,
@@ -323,7 +355,7 @@ const Home = () => {
           <SectionWrapper id="profile">
             <div className="max-w-3xl">
               <p className="kicker mb-3">{t('home.profile.kicker')}</p>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-snug">
+              <h1 className="text-[clamp(1.375rem,7vw,1.875rem)] md:text-4xl font-bold tracking-tight leading-snug text-balance">
                 {t('home.profile.title')}
               </h1>
               <p className="mt-5 text-sm md:text-base text-muted-foreground leading-relaxed">
@@ -335,6 +367,24 @@ const Home = () => {
                 <span>{t('home.profile.byline2', { year: new Date().getFullYear() })}</span>
               </div>
             </div>
+
+            <div className="mt-5 lg:hidden">
+              <Link to="/search" className="flex min-h-11 items-center gap-2 rounded-full border bg-background px-4 text-sm text-muted-foreground">
+                <Search className="size-4 shrink-0" aria-hidden="true" /> {t('search.placeholder')}
+              </Link>
+              <div className="mt-3 grid grid-cols-2 gap-x-3 sm:grid-cols-3">
+                {([
+                  ['maps', Globe], ['learn', BookOpen], ['downloads', Download],
+                  ['tools', Wrench], ['games', Gamepad2], ['works', Box],
+                ] as const).map(([id, Icon]) => (
+                  <Link key={id} to={`/${id}`} className="flex min-h-11 items-center gap-2 border-b border-border/60 text-sm font-medium hover:text-primary">
+                    <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" /> {t(`nav.${id}`)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <RecentLinks />
 
             {/* 啊哈时刻单一引导：与「地理冷知识」卡同宽（占满内容列，不局限 max-w-3xl） */}
             <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 to-secondary/10 p-4 sm:flex-row sm:items-center">
@@ -423,6 +473,11 @@ const Home = () => {
             }
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
+            {lang !== 'en' && (
+              <Link to="/learn/postal-guide" className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+                {t('home.postal')} <ArrowRight className="size-4" />
+              </Link>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {mapsTop.map((m, index) => {
                 return (
@@ -636,7 +691,7 @@ const Home = () => {
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {tools.map((tool, index) => {
+              {[...tools].sort((a, b) => (b.heat || 0) - (a.heat || 0)).map((tool, index) => {
                 return (
                 <motion.a
                   key={tool.slug}

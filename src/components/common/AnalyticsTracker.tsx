@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackPageView, useIframeAnalyticsBridge, captureRef } from '@/lib/analytics';
 
@@ -13,6 +13,7 @@ import { trackPageView, useIframeAnalyticsBridge, captureRef } from '@/lib/analy
  */
 const AnalyticsTracker = () => {
   const { pathname } = useLocation();
+  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
     // 标题不读 document.title —— 两个原因：
@@ -20,6 +21,8 @@ const AnalyticsTracker = () => {
     //    此刻 document.title 还是上一页的。
     // 2. Tawk.to 客服挂件有 1 秒定时器会改写 document.title（「N 条新消息」）。
     // 标题由 PageMeta 在渲染期登记（lib/page-title.ts），trackPageView 按 pathname 取。
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
     trackPageView(pathname);
   }, [pathname]);
 
