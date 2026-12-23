@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我国各省熬夜分布图 · 31 省睡眠版图 · 互动地图</title>
+  <meta name="description" content="用中国疾控中心 2026 全国睡眠地图五级色阶、亚马逊 23 点后入睡占比与社科院省域睡眠指数，重绘 31 省熬夜版图：东北与东南沿海睡眠偏短，西北西南偏长。切换三套口径，点任意省看完整数据。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/cn-stay-up-late" />
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <!-- ── 左：介绍栏 ─────────────────────────────────────────── -->
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/cn-stay-up-late" target="_top"><i>‹</i> 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>◉</i> 全网总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>熬夜分布</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> STAY-UP-LATE BY PROVINCE · CHINA</small>
+      <h1><span>我国各省</span><b>熬夜分布图</b></h1>
+      <p class="lead">中国人的夜晚，从东北到华南并不一样长。<b>广东平均 23:55 入睡</b>，全国最晚；<b>山东 22:58 就睡了</b>，全国最早。把三套公开数据叠在同一张省级地图上——颜色越红，睡得越短、越接近「熬夜」。</p>
+
+      <div class="facts">
+        <span><small>省级单元</small><b><span class="v"><em id="fProv">31</em></span><i>个</i></b></span>
+        <span><small>睡眠时长</small><b><span class="v"><em id="fLv">5</em></span><i>档</i></b></span>
+        <span><small>最晚入睡</small><b><span class="v"><em id="fLate">23:55</em></span><i>广东</i></b></span>
+      </div>
+
+      <section class="block legend-block">
+        <header><small>图例</small></header>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="block">
+        <header><small>怎么读这张图</small></header>
+        <p class="note">默认口径是<b>夜间睡眠时长分档</b>：红色代表该省平均夜间睡眠时长最短（最容易熬夜），蓝色代表最长。它来自中国疾控中心 2026 年发布的全国睡眠地图五级色阶，官方只公布等级，未公布各省精确小时数，因此本图<b>不推断具体时长</b>。</p>
+        <p class="note">底部可切到<b>「23 点后入睡占比」</b>（2017 年亚马逊调查，10 省有值）与<b>「省域睡眠指数（反向）」</b>（2022 年社科院调查，30 省有值）。点任意省，右侧卡片给出三套口径的完整数值。港澳台无同口径数据，保留边界不着色。</p>
+      </section>
+
+      <section class="block">
+        <header><small>三条看得见的线索</small></header>
+        <p class="note"><b>东北与东南沿海睡得短</b>：辽宁、吉林、内蒙古处于最短档；上海、浙江、福建、江西、海南、山西、黑龙江处于偏短档。高纬度冬季天黑早，但要应对统一北京时间；南方入夜晚、夜生活长，入睡窗口被推后。</p>
+        <p class="note"><b>西北与西南睡得长</b>：新疆、西藏、青海、甘肃、宁夏、云南、陕西、重庆处于最长档。<em class="era-note">注意时区错觉：新疆按北京时间 23—24 点入睡、9—10 点起床，换算当地太阳时相当于东部 21—22 点睡、7—8 点起，睡得晚但不算短。</em></p>
+        <p class="note"><b>真正「熬夜率」只有部分省份有数</b>：2017 年亚马逊调查中，四川 78.95%、广东 77.31%、上海 74.81%、北京 73.87%、湖北 72.73% 的受访者 23 点后才入睡。公开资料没有 31 省逐个的熬夜率全表，所以这里分开呈现，不混算。</p>
+      </section>
+
+      <section class="block">
+        <header><small>口径说明</small></header>
+        <p class="note">三套数据来自不同机构、不同年份、不同抽样方式：<b>睡眠时长分档</b>为中疾控 2026 年五级相对分档；<b>23 点后入睡占比</b>为 2017 年线上问卷；<b>睡眠指数</b>为 2022 年 30 省问卷综合评分（分数越高睡眠越好，本图反向着色，分数越低越红）。三者<b>不能直接横比或相加</b>。</p>
+      </section>
+
+      <section class="block src">
+        <p><b>数据来源</b>：中国天气网 × 中国疾控中心慢病中心《全国平均夜间睡眠时长分布地图》（2026 年 3 月，五级色阶还原）；亚马逊中国第三次「全国睡眠状况调查」（2017）；中国社科院社会学研究所等《中国睡眠研究报告 2023》（2022 年数据，30 省，不含西藏）；中国医师协会睡眠医学专业委员会《2021 都市打工人睡眠报告》（极值）。省界来自全站共用的中国省级面，底图为天地图。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/learn">地理学习</a>
+        <a href="/downloads">资料下载</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── 右上：详情卡 ────────────────────────────────────── -->
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtRole">PROVINCE · 2026</small>
+      <div class="dt-actions">
+        <button type="button" id="dtClose" title="关闭">✕</button>
+      </div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+    <div class="dt-metrics">
+      <span><small id="dtLb1">夜间睡眠时长</small><b><em id="dtV1">—</em><i id="dtU1"></i></b></span>
+      <span><small id="dtLb2">23 点后入睡占比</small><b><em id="dtV2">—</em><i id="dtU2"></i></b></span>
+      <span><small id="dtLb3">省域睡眠指数</small><b><em id="dtV3">—</em><i id="dtU3"></i></b></span>
+    </div>
+    <section class="dt-desc">
+      <small id="dtDescLb">口径与排名</small>
+      <p id="dtDesc">—</p>
+    </section>
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <!-- ── 左下：设置（齿轮 → 图层面板） ─────────────────────── -->
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head" id="panelHead">
+      <span>设置</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>省名 / 数值标注</span></label>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt active"><input type="radio" name="basemap" value="img" checked /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" /><span>深色</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">默认<b>卫星影像</b>；切到<b>深色</b>，红→蓝的熬夜色阶最清楚。</p>
+    </div>
+  </div>
+
+  <!-- ── 底部：口径切换 ───────────────────────────────────────── -->
+  <div class="timeline" id="timeline">
+    <div class="tl-mode" role="group" aria-label="切换统计口径">
+      <button class="tl-mode-btn active" type="button" data-mode="sleep" aria-pressed="true">睡眠时长分档</button>
+      <button class="tl-mode-btn" type="button" data-mode="amazon" aria-pressed="false">23 点后入睡</button>
+      <button class="tl-mode-btn" type="button" data-mode="index" aria-pressed="false">睡眠指数反向</button>
+    </div>
+    <div class="tl-total" id="tlTotal">31 省 · 红短蓝长</div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
