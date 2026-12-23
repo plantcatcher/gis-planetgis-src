@@ -39,16 +39,13 @@
     }
     if (!panel || panel.querySelector('[data-pg-slot]')) return;
 
-    // 面板刚挂载时 clientWidth 可能为 0（display 未生效），此时不缩放、按原宽放。
-    var avail = panel.clientWidth;
-    var scale = avail > 8 ? Math.min(1, (avail - 16) / BANNER_W) : 1;
-
     var wrap = document.createElement('div');
     wrap.setAttribute('data-pg-slot', SLOT_ID);
-    wrap.style.cssText = 'margin-top:10px;text-align:center;overflow:hidden;height:' + Math.round(BANNER_H * scale) + 'px;';
+    wrap.style.cssText = 'margin-top:10px;overflow:hidden;height:0;';
+    panel.appendChild(wrap);
 
     var inner = document.createElement('div');
-    inner.style.cssText = 'width:' + BANNER_W + 'px;height:' + BANNER_H + 'px;margin:0 auto;transform:scale(' + scale + ');transform-origin:top center;';
+    inner.style.cssText = 'width:' + BANNER_W + 'px;height:' + BANNER_H + 'px;margin:0 auto;transform-origin:top left;';
 
     var iframe = document.createElement('iframe');
     iframe.src = AD_PAGE + '?slot=' + SLOT_ID + '&id=map-panel';
@@ -56,9 +53,28 @@
     iframe.setAttribute('scrolling', 'no');
     iframe.style.cssText = 'width:' + BANNER_W + 'px;height:' + BANNER_H + 'px;border:0;display:block;';
 
-    inner.appendChild(iframe);
-    wrap.appendChild(inner);
-    panel.appendChild(wrap);
+    // 用实际可用宽度（不含面板内边距）；折叠时不请求，展开和调宽时不重复加载。
+    function fit() {
+      if (!wrap.clientWidth) return;
+      var scale = Math.min(1, wrap.clientWidth / BANNER_W);
+      wrap.style.height = Math.ceil(BANNER_H * scale) + 'px';
+      inner.style.transform = 'scale(' + scale + ')';
+      if (!inner.parentNode) {
+        inner.appendChild(iframe);
+        wrap.appendChild(inner);
+      }
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(fit).observe(wrap);
+    } else {
+      // 旧浏览器也要等到折叠面板展开后才能测宽。
+      var changes = new MutationObserver(fit);
+      for (var el = panel; el; el = el.parentElement) {
+        changes.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    }
   }
 
   if (document.readyState === 'loading') {

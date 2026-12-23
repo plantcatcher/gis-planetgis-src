@@ -472,7 +472,9 @@ const LearnGrid = () => {
         </div>
 
         {/* 广告：搜索框与学科筛选之间，160×300 竖幅（仅 lg 及以上有侧栏） */}
-        <InlineSlot slot="learn-sidebar" className="mb-6" />
+        <div className="hidden lg:block">
+          <InlineSlot slot="learn-sidebar" className="mb-6" />
+        </div>
 
         <div>
           <SectionLabel className="mb-3 !text-[11px]">{t('facet.subject')}</SectionLabel>

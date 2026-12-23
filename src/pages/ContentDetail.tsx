@@ -569,9 +569,12 @@ export default function ContentDetail({ type }: Props) {
         </aside>
       ) : null}
 
-      {/* 移动端广告位：要点速览之后、正文之前；md:hidden 保证只在小屏出现，
-          桌面端有侧栏横幅不再重复 */}
-      {showAds && <InlineSlot slot="mobile-detail" className="mb-8 md:hidden" />}
+      {/* 断点放在占位框外，避免桌面端先加载再隐藏。窄屏借用正文边距，留足 300px。 */}
+      {showAds && (
+        <div className="md:hidden max-[358px]:-mx-3">
+          <InlineSlot slot="mobile-detail" className="mb-8 max-[358px]:[&>div]:px-1" />
+        </div>
+      )}
 
       {item.tableSearch && (
         <TableSearch

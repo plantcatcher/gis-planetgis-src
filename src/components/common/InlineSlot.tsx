@@ -94,8 +94,15 @@ const SlotFrame: React.FC<InlineSlotProps> = ({ slot, className = '', variant = 
     const el = slotRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
+      // 降级时仍遵守外层响应式断点，不在 display:none 的侧栏里发请求。
+      const loadIfShown = () => {
+        if (!el.getClientRects().length) return;
+        setVisible(true);
+        window.removeEventListener('resize', loadIfShown);
+      };
+      window.addEventListener('resize', loadIfShown);
+      loadIfShown();
+      return () => window.removeEventListener('resize', loadIfShown);
     }
     const io = new IntersectionObserver(
       (entries) => {
