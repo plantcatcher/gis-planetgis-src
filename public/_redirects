@@ -94,6 +94,7 @@
 /en/maps/china-railway-stations/full  /maps/china-railway-stations/full  301
 /en/maps/china-telephone-codes/full  /maps/china-telephone-codes/full  301
 /en/maps/china-university-codes/full  /maps/china-university-codes/full  301
+/en/maps/china-visa-free/full  /maps/china-visa-free/full  301
 /en/maps/chl-regions/full  /maps/chl-regions/full  301
 /en/maps/claude-supported-countries/full  /maps/claude-supported-countries/full  301
 /en/maps/cn-7eleven/full  /maps/cn-7eleven/full  301
@@ -128,6 +129,7 @@
 /en/maps/cn-sams/full  /maps/cn-sams/full  301
 /en/maps/cn-spring-migration/full  /maps/cn-spring-migration/full  301
 /en/maps/cn-starbucks/full  /maps/cn-starbucks/full  301
+/en/maps/cn-stay-up-late/full  /maps/cn-stay-up-late/full  301
 /en/maps/cn-telecom/full  /maps/cn-telecom/full  301
 /en/maps/cn-telecom-city/full  /maps/cn-telecom-city/full  301
 /en/maps/cn-telecom-county/full  /maps/cn-telecom-county/full  301
@@ -357,8 +359,10 @@
 /en/learn/china-province-population-shift  /learn/china-province-population-shift  301
 /en/learn/china-railway-station-codes  /learn/china-railway-station-codes  301
 /en/learn/china-statistical-area-codes  /learn/china-statistical-area-codes  301
+/en/learn/china-stay-up-late-geography  /learn/china-stay-up-late-geography  301
 /en/learn/china-traffic-deaths-geography  /learn/china-traffic-deaths-geography  301
 /en/learn/china-university-codes  /learn/china-university-codes  301
+/en/learn/china-visa-free-geography  /learn/china-visa-free-geography  301
 /en/learn/chinese-food-geography  /learn/chinese-food-geography  301
 /en/learn/city-telecom-share  /learn/city-telecom-share  301
 /en/learn/county-telecom-share  /learn/county-telecom-share  301
@@ -437,6 +441,7 @@
 /en/maps/china-railway-stations  /maps/china-railway-stations  301
 /en/maps/china-telephone-codes  /maps/china-telephone-codes  301
 /en/maps/china-university-codes  /maps/china-university-codes  301
+/en/maps/china-visa-free  /maps/china-visa-free  301
 /en/maps/chl-regions  /maps/chl-regions  301
 /en/maps/claude-supported-countries  /maps/claude-supported-countries  301
 /en/maps/cn-7eleven  /maps/cn-7eleven  301
@@ -465,6 +470,7 @@
 /en/maps/cn-sams  /maps/cn-sams  301
 /en/maps/cn-spring-migration  /maps/cn-spring-migration  301
 /en/maps/cn-starbucks  /maps/cn-starbucks  301
+/en/maps/cn-stay-up-late  /maps/cn-stay-up-late  301
 /en/maps/cn-telecom  /maps/cn-telecom  301
 /en/maps/cn-telecom-city  /maps/cn-telecom-city  301
 /en/maps/cn-telecom-county  /maps/cn-telecom-county  301
@@ -850,6 +856,7 @@
 /en/maps/china-railway-stations/*  /maps/china-railway-stations/:splat  301
 /en/maps/china-telephone-codes/*  /maps/china-telephone-codes/:splat  301
 /en/maps/china-university-codes/*  /maps/china-university-codes/:splat  301
+/en/maps/china-visa-free/*  /maps/china-visa-free/:splat  301
 /en/maps/chl-regions/*  /maps/chl-regions/:splat  301
 /en/maps/claude-supported-countries/*  /maps/claude-supported-countries/:splat  301
 /en/maps/cn-7eleven/*  /maps/cn-7eleven/:splat  301
@@ -884,6 +891,7 @@
 /en/maps/cn-sams/*  /maps/cn-sams/:splat  301
 /en/maps/cn-spring-migration/*  /maps/cn-spring-migration/:splat  301
 /en/maps/cn-starbucks/*  /maps/cn-starbucks/:splat  301
+/en/maps/cn-stay-up-late/*  /maps/cn-stay-up-late/:splat  301
 /en/maps/cn-telecom/*  /maps/cn-telecom/:splat  301
 /en/maps/cn-telecom-city/*  /maps/cn-telecom-city/:splat  301
 /en/maps/cn-telecom-county/*  /maps/cn-telecom-county/:splat  301

@@ -4640,6 +4640,35 @@
         "desc": "1540 条地名（市·郡·区与邑·面），属性含所属道市代码(p)、韩文名(n)、中文名(zh)、英文转写(en)、邮编数(z)、三位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)；供即时搜索与详情卡分组"
       }
     ]
+  },
+  {
+    "slug": "china-visa-free",
+    "entry": "/maps/china-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界六色填色可切换为来华政策四级填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "中国领事服务网《中外互免签证协定一览表》（更新至 2026-05-29）、国家移民管理局 2026 年第 9 号公告（海南免签扩至 81 国，2026-12-18 实施）与 2026-08-20 公告（240h 过境 57 国）、中国驻外使领馆 2026 年公告（49 国来华单方免签延至 2028-12-31；泰国 9/15、巴西 5/11、菲律宾 11/23 延长、俄罗斯 7/20 延长）、VisaRadar（2026-12-19）与 VisaScout（2026-12-02）交叉核验。构建脚本 scripts/build_china_visa_map.py，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。口径：出境按互免/单方免签/条件区域免签/落地签/电子签·ETA/需提前办签六类；来华按全国 30 天单方免签 50 国、240h 过境 57 国、海南 30 天 81 国、双边互免协定分级，详情卡列出全部适用政策徽标。",
+    "updated": "2026-12-24",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部双口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文搜索 + 政策/大洲双维筛选，点击飞到代表坐标并打开双向详情卡；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #m=out|in&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/china-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaOut/visaIn/visaColor/inColor/region/visaStay/visaNote/inNote/badges/treaty 等双向签证属性；驱动六色与四级着色、悬停提示、点击详情"
+      },
+      {
+        "file": "maps/china-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳等重点免签/落地签目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/china-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（统计、政策官方总数、来源与免责声明）、outCats(6)/inCats(6) 分类定义与 208 条逐国记录：双向分类、停留天数、办理要点、来华适用政策徽标、大洲、代表坐标与示意点标记"
+      }
+    ]
   }
 ]
 }
