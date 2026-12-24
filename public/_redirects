@@ -213,6 +213,7 @@
 /en/maps/ukr-regions/full  /maps/ukr-regions/full  301
 /en/maps/us-quakes/full  /maps/us-quakes/full  301
 /en/maps/us-rivers/full  /maps/us-rivers/full  301
+/en/maps/us-visa-free/full  /maps/us-visa-free/full  301
 /en/maps/us-zip-codes/full  /maps/us-zip-codes/full  301
 /en/maps/usa-regions/full  /maps/usa-regions/full  301
 /en/maps/uzb-regions/full  /maps/uzb-regions/full  301
@@ -428,6 +429,7 @@
 /en/learn/transsion-africa-mobile-share  /learn/transsion-africa-mobile-share  301
 /en/learn/uk-postcodes  /learn/uk-postcodes  301
 /en/learn/urban-heat-island-remote-sensing  /learn/urban-heat-island-remote-sensing  301
+/en/learn/us-visa-free-geography  /learn/us-visa-free-geography  301
 /en/learn/us-zip-codes  /learn/us-zip-codes  301
 /en/learn/why-highspeed-rail-goes-where-it-does  /learn/why-highspeed-rail-goes-where-it-does  301
 /en/learn/world-condom-distribution-trend  /learn/world-condom-distribution-trend  301
@@ -538,6 +540,7 @@
 /en/maps/uk-postcodes  /maps/uk-postcodes  301
 /en/maps/us-quakes  /maps/us-quakes  301
 /en/maps/us-rivers  /maps/us-rivers  301
+/en/maps/us-visa-free  /maps/us-visa-free  301
 /en/maps/us-zip-codes  /maps/us-zip-codes  301
 /en/maps/uzb-regions  /maps/uzb-regions  301
 /en/maps/world-711  /maps/world-711  301
@@ -984,6 +987,7 @@
 /en/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
 /en/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /en/maps/us-rivers/*  /maps/us-rivers/:splat  301
+/en/maps/us-visa-free/*  /maps/us-visa-free/:splat  301
 /en/maps/us-zip-codes/*  /maps/us-zip-codes/:splat  301
 /en/maps/usa-regions/*  /maps/usa-regions/:splat  301
 /en/maps/uzb-regions/*  /maps/uzb-regions/:splat  301
