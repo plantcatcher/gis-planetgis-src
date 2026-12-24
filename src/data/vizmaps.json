@@ -4698,6 +4698,35 @@
         "desc": "meta（三地统计、官方总数、来源与一个中国原则免责声明）、docCats(7)/diffCats(5) 分类定义与 208 条逐国记录：三地各自类别、停留天数、办理要点及差异等级"
       }
     ]
+  },
+  {
+    "slug": "japan-visa-free",
+    "entry": "/maps/japan-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界按日本普通护照签证要求六色填色（免签/免签加电子授权/落地签/电子签/需提前办签/不适用），或切到「停留天数」按五档最长短期停留天数分级填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "日本外务省查证/免除制度与各国驻日使领馆 2026 年入境公告、中国驻日本大使馆 2026-12-03《关于延长单方面免签政策的通知》（日本等 49 国单方面免签延至 2028-12-31），并用 VisaRadar（2026-12-19 逐国核验，198 个目的地中 159 个无需行前办签）、VisaAlmanac（2026-10-31 至 12-23 核对 162 个官方来源）、Wikipedia《Visa requirements for Japanese citizens》（2026 年普通护照旅游口径）交叉核验。构建脚本 scripts/build_japan_visa_map.py，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。208 个底图对象口径：免签 116、免签加电子授权 15、落地签 31、电子签 26、需提前办签 15、不适用 5；停留天数五档（≥180 天 8、90—179 天 111、30—89 天 54、1—29 天 6、无免签/不适用 29）。",
+    "updated": "2026-12-24",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部双口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文与办理要点搜索、政策/大洲双维筛选及名称/停留期排序，点击飞到代表坐标并打开详情卡；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #m=visa|days&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/japan-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaCat/stayDays/dayBand/stay/note 等日本护照签证属性；驱动签证要求与停留天数双口径填色、悬停提示与点击详情"
+      },
+      {
+        "file": "maps/japan-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳等重点目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/japan-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（分类统计、大洲统计、官方口径对照、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
+      }
+    ]
   }
 ]
 }

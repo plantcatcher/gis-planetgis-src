@@ -167,6 +167,7 @@
 /en/maps/japan-postal-codes/full  /maps/japan-postal-codes/full  301
 /en/maps/japan-quakes/full  /maps/japan-quakes/full  301
 /en/maps/japan-rivers/full  /maps/japan-rivers/full  301
+/en/maps/japan-visa-free/full  /maps/japan-visa-free/full  301
 /en/maps/jor-regions/full  /maps/jor-regions/full  301
 /en/maps/jp-regions/full  /maps/jp-regions/full  301
 /en/maps/kaz-regions/full  /maps/kaz-regions/full  301
@@ -500,6 +501,7 @@
 /en/maps/japan-postal-codes  /maps/japan-postal-codes  301
 /en/maps/japan-quakes  /maps/japan-quakes  301
 /en/maps/japan-rivers  /maps/japan-rivers  301
+/en/maps/japan-visa-free  /maps/japan-visa-free  301
 /en/maps/jor-regions  /maps/jor-regions  301
 /en/maps/kaz-regions  /maps/kaz-regions  301
 /en/maps/ken-regions  /maps/ken-regions  301
@@ -931,6 +933,7 @@
 /en/maps/japan-postal-codes/*  /maps/japan-postal-codes/:splat  301
 /en/maps/japan-quakes/*  /maps/japan-quakes/:splat  301
 /en/maps/japan-rivers/*  /maps/japan-rivers/:splat  301
+/en/maps/japan-visa-free/*  /maps/japan-visa-free/:splat  301
 /en/maps/jor-regions/*  /maps/jor-regions/:splat  301
 /en/maps/jp-regions/*  /maps/jp-regions/:splat  301
 /en/maps/kaz-regions/*  /maps/kaz-regions/:splat  301
