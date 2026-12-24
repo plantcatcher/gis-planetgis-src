@@ -1,6 +1,6 @@
 ---
 slug: hist-imagery
-title: Historical Satellite Imagery Viewer
+title: Historical Satellite Imagery Map · Compare Any Place Since 2014
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-hist-imagery-cover.jpg
 summary: 196 archived satellite releases from 2014 to today laid out along a single timeline — drag the slider and watch a tidal flat grow into a city, or grab the swipe handle to compare two years of the same ground side by side.
 link: /maps/hist-imagery/full

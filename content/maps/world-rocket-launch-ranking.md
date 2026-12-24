@@ -1,6 +1,6 @@
 ---
 slug: world-rocket-launch-ranking
-title: 2025 全球火箭发射国家排名图
+title: 2025 年各国火箭发射次数排名图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-30-vizmap-world-rocket-launch-ranking-cover.jpg
 summary: 2025 年全球 330 次轨道发射、3261 吨入轨载荷。切换次数与质量两个指标，看中美双中心与其余国家的量级差。
 link: /maps/world-rocket-launch-ranking/full

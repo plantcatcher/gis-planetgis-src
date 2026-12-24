@@ -1,6 +1,6 @@
 ---
 slug: cn-7eleven
-title: 全国 7-ELEVEn 便利店门店分布图
+title: 全国 7-Eleven 门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-06-vizmap-cn-7eleven-cover.jpg
 summary: 一张能点的全国 7-ELEVEn 地图——入华 34 年、截至 2025 年底 5,565 家门店、19 个省级行政区、63 座可确认城市，按城市聚合为气泡（大小/颜色=门店数），叠加省级密度面，配 1992–2026 时间轴回放逐城首店进驻节奏，左侧城市目录排行，悬停即出门店数与首店年份（CCFA 总量+公开逐城结构+省市级估算，非逐店核对），可切换卫星影像/矢量路网/无底图。
 link: /maps/cn-7eleven/full

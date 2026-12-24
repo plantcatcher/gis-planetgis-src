@@ -1,6 +1,6 @@
 ---
 slug: cn-telecom-city
-title: 三大运营商市级分布图：中国移动、电信、联通在 337 座城市的格局
+title: 中国三大运营商城市分布地图 · 337 城
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-22-vizmap-cn-telecom-city-cover.jpg
 summary: 一张能点的中国移动、中国电信、中国联通市级分布图，覆盖 337 个城市级单元。市级为省级估算表的二次推算：省份额 + 城市能级偏移 + 南北微调 + 确定性微扰。按主要挑战者着色——北方城市红（联通）、南方城市蓝（电信）、西部城市绿（移动独大）、充分竞争灰。搜城市看三家估算份额，与「城市级份额怎么估」知识库文章互链。
 link: /maps/cn-telecom-city/full

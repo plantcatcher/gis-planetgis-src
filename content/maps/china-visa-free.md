@@ -1,6 +1,6 @@
 ---
 slug: china-visa-free
-title: 中国护照免签与落地签互动地图：含来华免签双向口径
+title: 中国护照免签地图 · 出国免签、落地签与来华免签
 cover: /maps/china-visa-free/cover.svg
 summary: 一张能点的双向签证地图。默认按中国普通护照出境分为互免、单方免签、条件区域免签、落地签、电子签与需办签六色；一键切到外国人来华，查看 50 国 30 天单方免签、57 国 240 小时过境免签与 81 国海南免签，点任意国家看双向政策与生效期限。
 link: /maps/china-visa-free/full

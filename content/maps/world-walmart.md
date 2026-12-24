@@ -1,6 +1,6 @@
 ---
 slug: world-walmart
-title: 全球沃尔玛分布图
+title: 全球沃尔玛门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-07-vizmap-world-walmart-cover.jpg
 summary: 一张能点的沃尔玛全球版图——2026-07-31 共 11,000 个零售单元、19 个在营国家，按国家聚合成气泡（大小/颜色=零售单元数），叠加国家级密度面，时间轴回放 1962—2026 年进入与退出进程，左侧按单元数排行并可按大洲筛选，悬停即出单元数、全球占比与官方进入年月，可切换深色/卫星影像/地形晕渲三种底图。
 link: /maps/world-walmart/full

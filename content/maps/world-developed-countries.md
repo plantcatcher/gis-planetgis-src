@@ -1,6 +1,6 @@
 ---
 slug: world-developed-countries
-title: 全球发达经济体版图
+title: 全球发达经济体地图 · 三套官方口径对比
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-03-vizmap-world-developed-countries-cover.jpg
 summary: 发达国家有几个？答案取决于你问谁。IMF 说 43 个经济体，世界银行只分四档收入，联合国另有一份 43 国的最不发达名单。这张图把三套官方口径叠在同一张世界地图上，193 个经济体逐国标注人均 GNI，还能筛出 24 个"人均收入过了高收入线、却不算发达"的国家。
 link: /maps/world-developed-countries/full

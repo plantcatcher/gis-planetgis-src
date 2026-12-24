@@ -1,6 +1,6 @@
 ---
 slug: mars-viewer
-title: Mars Simulator · Real Martian Surface 3D Interactive Map
+title: 3D Mars Map · Real Surface and Exploration Sites
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-22-vizmap-mars-viewer-cover.jpg
 summary: A 3D Mars you can drag and spin: a self-hosted real Martian surface texture as the base, overlaid with 50 annotations in five categories — volcanoes, canyons and channels, plains and basins, polar ice caps, and the record of human exploration. From Olympus Mons to Valles Marineris, from Zhurong to Perseverance. Built-in seasonal and day-night time simulation: drag the solar longitude (Ls) and Martian time sliders and watch the terminator sweep across the entire planet.
 link: /maps/mars-viewer/full

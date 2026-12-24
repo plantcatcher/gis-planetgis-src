@@ -1,6 +1,6 @@
 ---
 slug: us-zip-codes
-title: 美国邮政编码互动地图 · 50 州 + 特区 · 按 ZIP 查城市
+title: 美国邮政编码地图 · 按 ZIP 查城市
 summary: 把美国 41977 个 5 位 ZIP Code 铺到 50 州与哥伦比亚特区上，按 Census 九大分区着色——新英格兰、中大西洋、东中北、西中北、南大西洋、东中南、西中南、山地、太平洋。输入 10001 或 New York 即可定位，点开一个州读出它的主要城市与 ZIP 号段。与「美国邮政编码速查页」双向互链。
 link: /maps/us-zip-codes/full
 order: 101

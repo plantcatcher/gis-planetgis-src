@@ -1,6 +1,6 @@
 ---
 slug: cn-telecom-county
-title: 三大运营商县级分布图：中国移动、电信、联通在 2852 个县的格局
+title: 中国三大运营商县域分布地图 · 2852 县
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-22-vizmap-cn-telecom-county-cover.jpg
 summary: 一张能点的中国移动、中国电信、中国联通县级分布图，覆盖 2852 个县级单元。县级为三次推算：省级估算 → 市级二次推算 → 县级按层级偏移（市辖区/县级市/县旗）+ 南北微调 + 确定性微扰。按主要挑战者着色——北方县红（联通）、南方县蓝（电信）、西部县绿（移动独大）。搜县看三家估算份额，与「县级份额怎么估」知识库文章互链。
 link: /maps/cn-telecom-county/full

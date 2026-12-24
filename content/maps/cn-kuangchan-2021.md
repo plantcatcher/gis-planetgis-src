@@ -1,6 +1,6 @@
 ---
 slug: cn-kuangchan-2021
-title: 全国矿产分布互动地图 ·中国资源版图（2021）
+title: 中国矿产分布地图（2021）· 22.8 万处矿产地
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-17-vizmap-cn-kuangchan-2021-cover.jpg
 summary: 把公开版《全国矿产地分布（2021版）》名录整体落点：22.8 万处矿产地，按 11 个矿种大类着色，圆点大小随矿床规模递增。可按大类 / 规模 / 利用现状 / 省市级联筛选，按名称搜索，散点与热力双视图，点选看矿种、规模、成因与坐标，并可下载完整 SHP 数据。
 link: /maps/cn-kuangchan-2021/full

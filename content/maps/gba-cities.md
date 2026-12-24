@@ -1,6 +1,6 @@
 ---
 slug: gba-cities
-title: 粤港澳大湾区城市图鉴
+title: 粤港澳大湾区城市地图 · 11 城数据一图看
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-05-vizmap-gba-cities-cover.jpg
 summary: 点一下地图上的任意一座城市，就知道它的面积、人口、GDP、人均 GDP 与规划定位。粤港澳大湾区 9 座内地城市 + 香港、澳门两个特别行政区，一城一张名片；GDP / 人口 / 人均 GDP / 面积 / 城市角色五种着色随时切换，数据统一取 2024 年，可直接横向比较。
 link: /maps/gba-cities/full

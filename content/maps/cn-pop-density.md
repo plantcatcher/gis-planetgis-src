@@ -1,6 +1,6 @@
 ---
 slug: cn-pop-density
-title: 中国人口密度点密度图 · 一条胡焕庸线
+title: 中国人口密度地图 · 胡焕庸线
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-20-vizmap-cn-pop-density-cover.jpg
 summary: 用 28828 粒点重绘中国人口密度：每粒点代表 5 万人，暖金落在胡焕庸线东南侧、冷蓝落在西北侧。一条黑河—腾冲线，把约 94% 的人口与约 43% 的国土划在两侧——九十年来城镇化狂飙，这条线的形状几乎纹丝不动。
 link: /maps/cn-pop-density/full

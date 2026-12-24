@@ -1,6 +1,6 @@
 ---
 slug: ca-postal-codes
-title: 加拿大邮政编码互动地图 · 13 省与地区 · 按 postal code 查城市
+title: 加拿大邮政编码地图 · 按邮编查城市
 summary: 把加拿大 899779 个 6 位 postal code 铺到 13 个省与地区上，按西部、中部、大西洋、北部四大分组着色。输入 M5V 2T6 或 Toronto 即可定位，点开一个省读出它的 FSA 与主要城市。与「加拿大邮政编码速查页」双向互链。
 link: /maps/ca-postal-codes/full
 order: 104

@@ -1,6 +1,6 @@
 ---
 slug: starlink
-title: 星链环绕地球 · 3D 实时星座互动地图
+title: 星链卫星 3D 地图 · 实时轨道与发射增长
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-24-vizmap-starlink-cover.jpg
 summary: 一张会呼吸的 3D 地球：数千颗星链（Starlink）卫星按真实壳层（53° / 70° / 97.6° 极轨）排成 Walker 星座网格，正在低地球轨道上运行。内置 2019→2026 发射累积时间轴，看人类史上最大卫星星座如何逐年长成，并解释为何需要这么多卫星、光污染与太空垃圾的争议。
 link: /maps/starlink/full

@@ -1,6 +1,6 @@
 ---
 slug: douban-top250
-title: 豆瓣电影 Top250 全球分布图
+title: 豆瓣电影 Top250 出品国地图 · 各国上榜数
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-23-vizmap-douban-top250-cover-v2.jpg
 summary: 一张能点的豆瓣电影 Top250 世界地图——250 部电影按第一制片国聚合成 19 个国家，国名+数量标注、填色灰=0到绿红渐变，点国家在右侧展开完整榜单海报墙（9.0+ 金边，评分年份在封面角标），默认卫星影像底图，拖时间轴回放 1931—2023 年上榜电影的国别版图，左侧排行并可搜片名。
 link: /maps/douban-top250/full

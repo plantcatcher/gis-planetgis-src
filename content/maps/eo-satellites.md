@@ -1,6 +1,6 @@
 ---
 slug: eo-satellites
-title: 遥感卫星在轨全景 · 3D 轨道互动地图
+title: 遥感卫星 3D 轨道地图 · 29 颗对地观测卫星
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-29-vizmap-eo-satellites-cover.jpg
 summary: 一颗会转的 3D 地球，29 颗对地观测卫星在上面按真实轨道根数运行。太阳同步轨道的一圈圈斜着扫过两极、地球静止轨道的钉在赤道上空一动不动、倾斜轨道的专盯降水与海面。点开任意一颗能看它飞多高、一次看多宽、多久回头再看一次，还能让它扫一整天，看这颗星一天究竟能覆盖多少地球。
 link: /maps/eo-satellites/full

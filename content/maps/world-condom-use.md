@@ -1,6 +1,6 @@
 ---
 slug: world-condom-use
-title: 全球避孕套分发量分布图
+title: 全球避孕套分发地图 · 每年每千人分发量
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-14-vizmap-world-condom-use-cover.jpg
 summary: 一张能点的全球避孕套分发版图——UNAIDS 口径「每年每千人分发和销售的只数」，2019—2024 逐年回放，每年 78—99 国有上报值。博茨瓦纳、南非、纳米比亚居前，高值多来自 HIV 防治的公共投放，不是性生活频率。统计的是离开仓库进入下游的数量，不是实际使用量。
 link: /maps/world-condom-use/full

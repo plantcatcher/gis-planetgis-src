@@ -1,6 +1,6 @@
 ---
 slug: world-qs-universities
-title: 全球 QS 大学版图
+title: QS 世界大学排名地图 · 2027 各国上榜数量
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-qs-universities-cover.jpg
 summary: 一张能切换排名口径的高等教育版图——2027 QS 世界大学排名 1504 所大学、105 个高等教育体系。按国家看上榜数量，切换前100、前200、前300、前500，观察美国、中国、英国、德国的版图如何此消彼长。
 link: /maps/world-qs-universities/full

@@ -1,6 +1,6 @@
 ---
 slug: house-price
-title: 全国房价涨跌地图 · 二十年周期
+title: 中国房价涨跌地图 · 近二十年周期
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-house-price-cover.jpg
 summary: 国家统计局 70 城住宅价格指数，2006 年 1 月到 2026 年 8 月共 248 个月，摊成一条可以拖动的时间轴：省级看大势，市级看 70 个监测城市；新房与二手、同比与环比四套口径随时切换。红涨绿跌，把滑块从 2006 拖到 2026，一轮完整的房地产周期怎么起、怎么落，一眼看完。
 link: /maps/house-price/full

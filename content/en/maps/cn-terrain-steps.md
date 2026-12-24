@@ -1,6 +1,6 @@
 ---
 slug: cn-terrain-steps
-title: China's Three Topographic Steps · High West, Low East
+title: China's Three Topographic Steps Map
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-cn-terrain-steps-cover.jpg
 summary: The Qinghai-Tibet Plateau, the plateaus and basins, the eastern plains — China's terrain cut into three giant stairs by elevation on a single map. Click any step for its elevation range, approximate area and representative landforms; the default basemap is dimmed satellite imagery, so how the step boundaries align with real mountain ranges is visible at a glance.
 link: /maps/cn-terrain-steps/full

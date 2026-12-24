@@ -1,6 +1,6 @@
 ---
 slug: world-ports
-title: World Ports Distribution Map
+title: Global Ports Distribution Map
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-world-ports-cover.jpg
 summary: 1,081 major ports of the world spread on a single map — the size and color of each dot encodes the port's importance tier (top-tier hub down to small port, six grades). Filter by tier, search by name, browse the per-country port-count ranking. Data from the Natural Earth public dataset.
 link: /maps/world-ports/full

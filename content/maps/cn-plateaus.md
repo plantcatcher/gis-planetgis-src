@@ -1,6 +1,6 @@
 ---
 slug: cn-plateaus
-title: 我国主要高原分布图
+title: 中国主要高原分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-23-vizmap-cn-plateaus-cover.jpg
 summary: 一张能点的中国高原盘点图——青藏、内蒙古、黄土、云贵四大高原加上鄂尔多斯、帕米尔（中国境内）共 6 个高原：青藏、黄土用权威矢量边界，其余用公开高程数据按"海拔带 + 局部起伏度"逐像素算出真实高原面；点击弹出位置、构成、海拔、地表与盘点亮点，卫星影像 / 矢量路网 / 无底图一键切换。
 link: /maps/cn-plateaus/full

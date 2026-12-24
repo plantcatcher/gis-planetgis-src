@@ -1,6 +1,6 @@
 ---
 slug: claude-supported-countries
-title: Claude 可用性地图：支持与不支持国家分布
+title: Claude 支持国家地图 · 哪些国家能用
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-22-vizmap-claude-supported-countries-cover.jpg
 summary: 一张能点的 Claude 可用性地图。按 Anthropic 官方《Supported Regions Policy》（2026-11-12 生效）把全球国家分成支持、不支持、附条件、未单列四类，标出高风险国家，逐国给出政策口径与封号风险说明，可搜索、筛选、切底图。
 link: /maps/claude-supported-countries/full

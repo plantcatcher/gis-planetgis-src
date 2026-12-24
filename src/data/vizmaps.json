@@ -4727,6 +4727,35 @@
         "desc": "meta（分类统计、大洲统计、官方口径对照、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
       }
     ]
+  },
+  {
+    "slug": "korea-visa-free",
+    "entry": "/maps/korea-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界按韩国普通护照签证要求六色填色（免签/免签加电子授权/落地签/电子签/需提前办签/不适用），或切到「停留天数」按五档最长短期停留天数分级填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "韩国出入境管理部与驻外使领馆 2026 年入境公告、Wikipedia《Visa requirements for South Korean citizens》（普通护照旅游口径，含韩国政府旅行禁令与区域禁行）、中国驻韩国大使馆 2026-12-02《关于延长单方面免签政策的通知》（韩国等 49 国延至 2028-12-31）、泰国《皇家公报》2026-08-31（9 月 15 日起取消 60 天单方面免签，韩国回退双边协定 90 天），并用 Henley Passport Index 2026（韩国第 2 位，188 个目的地）、VisaFreeMap、VisaRadar、SchengenTracker、WhatsVisa 交叉核验。构建脚本 scripts/build_korea_visa_map.py，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。208 个底图对象口径：免签 116、免签加电子授权 14、落地签 30、电子签 29、需提前办签 14、不适用 5；停留天数五档（≥180 天 7、90—179 天 117、30—89 天 55、1—29 天 5、无免签/不适用 24）；韩国政府旅行禁令对象 12 个。",
+    "updated": "2026-12-24",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部双口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文与办理要点搜索、政策/大洲双维筛选及名称/停留期排序，点击飞到代表坐标并打开详情卡；详情卡除停留期与办理要点外，另标出韩国政府禁行、区域禁行、电子入境卡与口径分歧标签；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #m=visa|days&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/korea-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaCat/stayDays/dayBand/stay/note 等韩国护照签证属性；驱动签证要求与停留天数双口径填色、悬停提示与点击详情"
+      },
+      {
+        "file": "maps/korea-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳等重点目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/korea-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（分类统计、大洲统计、官方口径对照、韩国政府旅行禁令清单、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
+      }
+    ]
   }
 ]
 }

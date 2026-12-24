@@ -1,6 +1,6 @@
 ---
 slug: de-postal-codes
-title: 德国邮政编码互动地图 · 16 联邦州 · 按 PLZ 查城市
+title: 德国邮政编码地图 · 按 PLZ 查城市
 summary: 把德国 8320 个州内 PLZ 铺到 16 个联邦州上，按北部、西部、南部、东部四大分组着色。输入 10115 或 München 即可定位，点开一个州读出它的两位邮政区与主要城市。与「德国邮政编码速查页」双向互链。
 link: /maps/de-postal-codes/full
 order: 103

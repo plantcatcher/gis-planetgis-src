@@ -1,6 +1,6 @@
 ---
 slug: cn-dem-sandbox
-title: 中国三维 DEM 沙盘 · 真实高程 3D 互动地图
+title: 中国 3D 地形沙盘 · 真实高程地图
 cover: https://planetgis.cn/maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg
 summary: 把中国真实高程堆成一块悬浮在星空中的三维沙盘。经典晕渲 / 分层设色 / 棕调地形 / 灰度高程 / 卫星影像五套主题一键切换、中键平移、调垂直夸张；点任意位置读出经纬度与海拔。
 link: /maps/cn-dem-sandbox/full

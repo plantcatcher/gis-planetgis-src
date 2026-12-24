@@ -1,6 +1,6 @@
 ---
 slug: world-hdi-catchup
-title: 全球极高人类发展追平分布图
+title: 全球人类发展指数地图 · 1990—2025 谁进入极高组
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-hdi-catchup-cover.jpg
 summary: 联合国开发计划署 2026 年人类发展报告显示，中国 2025 年 HDI 达到 0.813，首次迈入极高人类发展水平。这张图回放 1990—2025 年全球 194 国的人类发展指数四档分布，看谁跨过 0.800 门槛，以及中国如何从低组走到极高组。
 link: /maps/world-hdi-catchup/full

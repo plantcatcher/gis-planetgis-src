@@ -1,6 +1,6 @@
 ---
 slug: cn-greenland-shp-2024
-title: 中国绿地分布互动地图
+title: 中国绿地分布地图（2024）
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-16-vizmap-cn-greenland-shp-2024-cover.jpg
 summary: 把 OpenStreetMap 提取的中国绿地与休闲用地铺在地图上：18.8 万个公园、球场、景区、主题公园等面要素，按类型着色，点一下看名称。可切换高德卫星 / 矢量底图，也能直接下载完整 SHP 数据。
 link: /maps/cn-greenland-shp-2024/full

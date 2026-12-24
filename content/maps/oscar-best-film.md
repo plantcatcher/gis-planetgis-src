@@ -1,5 +1,5 @@
 ---
-title: 奥斯卡最佳外语片全球分布图
+title: 奥斯卡最佳国际影片地图 · 获奖与提名国家分布
 slug: oscar-best-film
 date: 2026-11-23
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-23-vizmap-oscar-best-film-cover.jpg

@@ -1,6 +1,6 @@
 ---
 slug: cn-universities
-title: 中国高校分布地图 · 2820 所与精英院校的地理格局
+title: 中国高校分布地图 · 2820 所大学与 985/211
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-cn-universities-cover.jpg
 summary: 教育部 2023 年全国 2820 所普通高校，被摊在地图上：省级区块按高校总数分档着色（红 ≥150 / 橙 100–149 / 绿 50–99 / 蓝 1–49），再叠加 985 / 211 / 军事院校的精确点位。点省份看总数与精英分布，点院校看层级与城市，一眼看清谁是中国的高等教育高地。
 link: /maps/cn-universities/full

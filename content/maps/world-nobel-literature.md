@@ -1,6 +1,6 @@
 ---
 slug: world-nobel-literature
-title: 诺贝尔文学奖国家分布图
+title: 诺贝尔文学奖获奖国家地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-28-vizmap-world-nobel-literature-cover.jpg
 summary: 一张能回放的诺贝尔文学奖版图——1901 至 2026 年、123 位得主、45 个国家。拖动时间轴看文学版图如何从欧洲扩散到全球，法国 16 人次居首，英国 13、美国 12 紧随其后。
 link: /maps/world-nobel-literature/full

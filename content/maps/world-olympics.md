@@ -1,6 +1,6 @@
 ---
 slug: world-olympics
-title: 奥运金牌百年迁移图
+title: 历届奥运会金牌榜地图（1896—2024）
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-25-vizmap-world-olympics-cover.jpg?v=2
 summary: 一张能回放的奥运金牌版图——1896 至 2024 共 30 届夏季奥运会、104 个代表队、5837 枚计入国家榜的金牌。拖动时间轴看每一届金牌榜首如何更替，从美国、苏联到中国；与「30 届奥运会奖牌全表」知识库文章双向互链。
 link: /maps/world-olympics/full

@@ -1,6 +1,6 @@
 ---
 slug: world-football
-title: 世界杯历届冠军与参赛版图
+title: 世界杯冠军地图 · 历届冠军与参赛国
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-23-vizmap-world-football-cover.jpg
 summary: 一张能点的世界杯版图——1930 至 2026 共 23 届、84 支球队、537 个参赛席位。按届回放冠军归属与参赛足迹，切换累计参赛、累计夺冠、本届参赛三种口径，查看每支球队的夺冠年份与历届成绩，支持搜索、大洲筛选与三种底图。
 link: /maps/world-football/full

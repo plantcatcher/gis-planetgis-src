@@ -175,6 +175,7 @@
 /en/maps/khm-regions/full  /maps/khm-regions/full  301
 /en/maps/kor-regions/full  /maps/kor-regions/full  301
 /en/maps/korea-postal-codes/full  /maps/korea-postal-codes/full  301
+/en/maps/korea-visa-free/full  /maps/korea-visa-free/full  301
 /en/maps/lao-regions/full  /maps/lao-regions/full  301
 /en/maps/mar-regions/full  /maps/mar-regions/full  301
 /en/maps/mars-viewer/full  /maps/mars-viewer/full  301
@@ -409,10 +410,13 @@
 /en/learn/fffb3ac9  /learn/fffb3ac9  301
 /en/learn/foehn-effect  /learn/foehn-effect  301
 /en/learn/g20-summits-geography  /learn/g20-summits-geography  301
+/en/learn/hk-macao-tw-visa-free-geography  /learn/hk-macao-tw-visa-free-geography  301
 /en/learn/huawei-honor-mobile-share  /learn/huawei-honor-mobile-share  301
 /en/learn/india-chinese-mobile-brands  /learn/india-chinese-mobile-brands  301
 /en/learn/japan-postal-codes  /learn/japan-postal-codes  301
+/en/learn/japan-visa-free-geography  /learn/japan-visa-free-geography  301
 /en/learn/korea-postal-codes  /learn/korea-postal-codes  301
+/en/learn/korea-visa-free-geography  /learn/korea-visa-free-geography  301
 /en/learn/llm-gis-coffee  /learn/llm-gis-coffee  301
 /en/learn/nobel-literature-laureates-list  /learn/nobel-literature-laureates-list  301
 /en/learn/olympic-medals-by-games  /learn/olympic-medals-by-games  301
@@ -507,6 +511,7 @@
 /en/maps/ken-regions  /maps/ken-regions  301
 /en/maps/khm-regions  /maps/khm-regions  301
 /en/maps/korea-postal-codes  /maps/korea-postal-codes  301
+/en/maps/korea-visa-free  /maps/korea-visa-free  301
 /en/maps/lao-regions  /maps/lao-regions  301
 /en/maps/mar-regions  /maps/mar-regions  301
 /en/maps/mex-regions  /maps/mex-regions  301
@@ -941,6 +946,7 @@
 /en/maps/khm-regions/*  /maps/khm-regions/:splat  301
 /en/maps/kor-regions/*  /maps/kor-regions/:splat  301
 /en/maps/korea-postal-codes/*  /maps/korea-postal-codes/:splat  301
+/en/maps/korea-visa-free/*  /maps/korea-visa-free/:splat  301
 /en/maps/lao-regions/*  /maps/lao-regions/:splat  301
 /en/maps/mar-regions/*  /maps/mar-regions/:splat  301
 /en/maps/mars-viewer/*  /maps/mars-viewer/:splat  301

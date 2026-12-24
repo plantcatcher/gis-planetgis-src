@@ -1,6 +1,6 @@
 ---
 slug: china-dialects
-title: 中国汉语方言分布地图 · 十大方言区
+title: 中国汉语方言地图 · 十大方言区
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-25-vizmap-china-dialects-cover-v2.jpg
 summary: 按《中国语言地图集》把 2800 多个县市按十大汉语方言区上色：官话、晋语、吴语、徽语、赣语、湘语、闽语、客家话、粤语、平话与土话。只画汉语方言，不含少数民族语言；汉族人口占比低的省用斜纹标出。点任意一个县，看它的大区、次方言区与方言片。含台湾、港澳与南海诸岛。
 link: /maps/china-dialects/full

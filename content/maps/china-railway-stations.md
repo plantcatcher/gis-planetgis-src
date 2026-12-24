@@ -1,6 +1,6 @@
 ---
 slug: china-railway-stations
-title: 全国铁路车站电报码互动地图 · 3423 站按城市查询
+title: 全国火车站电报码地图 · 按城市查 3423 个车站
 summary: 把 12306 全国 3423 座火车站画在地图上——按城市聚合成 431 个环形节点，半径按车站数的平方根缩放。点城市看全部车站与三字电报码，输入 VNP 或「北京南」即可直达。与「全国铁路车站电报码查询」速查页双向互链。
 link: /maps/china-railway-stations/full
 order: 101

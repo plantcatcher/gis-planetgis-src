@@ -1,6 +1,6 @@
 ---
 slug: world-developed-countries
-title: The World Map of Developed Economies
+title: Developed Economies Map · Comparing Three Official Definitions
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-03-vizmap-world-developed-countries-cover.jpg
 summary: How many developed countries are there? The answer depends on whom you ask. The IMF says 43 economies, the World Bank only sorts countries into four income brackets, and the UN keeps its own list of 43 least developed countries. This map layers all three official frameworks onto one world map, annotating per-capita GNI for each of 193 economies — and can isolate the 24 countries that "passed the high-income line yet don't count as developed."
 link: /maps/world-developed-countries/full

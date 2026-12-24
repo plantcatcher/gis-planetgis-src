@@ -1,6 +1,6 @@
 ---
 slug: cn-gdp-peers
-title: 中国各省 GDP 全球对标地图
+title: 中国各省 GDP 对标地图 · 相当于哪个国家
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-27-vizmap-cn-gdp-peers-cover.jpg
 summary: 把中国 34 个省级行政区塞进全球 186 个经济体的 GDP 排行榜：广东≈西班牙与巴西之间、江苏≈西班牙、山东≈印度尼西亚、四川≈波兰、重庆≈马来西亚、西藏≈冰岛。点任意省看它与哪 6 个国家体量相当，还能切到世界地图看这些国家在哪。数据取 2025 年各省统计公报与世界银行 WDI。
 link: /maps/cn-gdp-peers/full

@@ -1,6 +1,6 @@
 ---
 slug: uk-postcodes
-title: 英国邮政编码互动地图 · 121 邮政区 · 按 postcode 查外向码
+title: 英国邮政编码地图 · 按邮编查城市与区域
 summary: 把英国 1779666 个 postcode 铺到 121 个邮政区上，按伦敦、英格兰南/中/北、苏格兰、威尔士、北爱尔兰七大分组着色。输入 SW1A 1AA 或 Manchester 即可定位，点开一个邮政区读出它的全部外向码与代表邮编。与「英国邮政编码速查页」双向互链。
 link: /maps/uk-postcodes/full
 order: 102

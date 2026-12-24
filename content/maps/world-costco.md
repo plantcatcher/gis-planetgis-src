@@ -1,6 +1,6 @@
 ---
 slug: world-costco
-title: 全球 Costco 开市客分布图
+title: 全球 Costco 开市客门店分布图
 cover: /maps/world-costco/vizmap-world-costco-cover.jpg
 summary: 一张能点的 Costco 全球门店地图——2026-08-30 共 939 家仓储会员店、13 个市场，美国一地就占 647 家（68.9%）。按市场聚合气泡（大小/颜色=门店数），叠加国家级密度面，时间轴回放 1983—2026 全球化；一键切到「美国各州」视角，可按州查看 637 家门店并按四大区筛选，直接回答「加州有几家 Costco」这类问题。支持中英双语、深色/卫星/地形三种底图。
 link: /maps/world-costco/full

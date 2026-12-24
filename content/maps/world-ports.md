@@ -1,6 +1,6 @@
 ---
 slug: world-ports
-title: 世界港口分布地图
+title: 全球港口分布地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-world-ports-cover.jpg
 summary: 全球 1081 个主要港口被摊在同一张地图上：圆点的大小与颜色代表港口的重要性层级（顶级枢纽港 → 小型港口共六档），可按层级筛选、按名称搜索、看各国港口数量排行。数据来自 Natural Earth 公开数据集。
 link: /maps/world-ports/full

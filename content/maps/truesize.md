@@ -1,6 +1,6 @@
 ---
 slug: truesize
-title: 世界地图投影实验室 · 国家真实面积对比
+title: 世界地图投影对比 · 各国真实面积有多大
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-18-vizmap-truesize-cover.png
 summary: 2026 年 9 月，联合国大会通过《纠正地图》决议，推荐平等地球（Equal Earth）等积投影。本图用同一份国界数据，一键切换墨卡托、平等地球、高尔-彼得斯、温克尔三重、等距方位 5 种投影，实时对比格陵兰与非洲的视觉面积比；还可拖动任意国家，亲眼看见墨卡托让高纬度国家「虚胖」。投影由本站脚本本地计算，不依赖外部 API。
 link: /maps/truesize/full

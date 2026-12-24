@@ -1,6 +1,6 @@
 ---
 slug: moon-viewer
-title: 月球查看器 · 真实月面 3D 互动地图
+title: 3D 月球地图 · 月海、环形山与探月任务
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-20-vizmap-moon-viewer-cover.jpg
 summary: 一张可以拖拽旋转的 3D 月球：自托管真实月面纹理打底，叠加中文月海、环形山、山脉月谷与人类探测记录。从雨海到南极-艾特肯盆地，从阿波罗 11 号到嫦娥六号，点一下就能看经纬坐标、规模与任务故事。
 link: /maps/moon-viewer/full

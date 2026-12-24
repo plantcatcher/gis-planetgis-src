@@ -1,6 +1,6 @@
 ---
 slug: china-telephone-codes
-title: 全国电话区号互动地图 · 320 个区号 · 按城市查区号
+title: 中国电话区号地图 · 按城市查区号
 summary: 把 320 个固定电话长途区号画在地图上，按首位数字分成八组。点一下任意地级市就读出它的区号、共用城市与旧区号并网改拨；输入 0755 或 0634 都能定位。与「全国电话区号表」速查文章双向互链。
 link: /maps/china-telephone-codes/full
 order: 66

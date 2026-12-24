@@ -1,6 +1,6 @@
 ---
 slug: cn-rivers
-title: 我国主要河流分布图
+title: 中国主要河流分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-09-25-river_cover.jpg
 summary: 一张能点的中国水系图——1681 条河流按一级/二级/三级/四级/五级与人工运河分层着色，721 个湖泊水库水域面，悬停即出河名、干流归属、别名、河长与河段数，支持中文、拼音与别名搜索，任意切换卫星影像 / 矢量路网 / 无底图。
 link: /maps/cn-rivers/full

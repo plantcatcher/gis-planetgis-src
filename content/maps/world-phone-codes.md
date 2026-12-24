@@ -1,6 +1,6 @@
 ---
 slug: world-phone-codes
-title: 全球手机区号地图 · 176 个国家和地区 · 按 ITU 九大编号区分色
+title: 全球国际电话区号地图 · 按国家查区号
 summary: 把 176 个国家和地区的国际电话区号画在一张世界地图上。中国是 +86，美国是 +1，俄罗斯是 +7。国界按区号首位数字分成九个编号区着色，点国家看区号、共用国家与编号归属，输 86 或 China 都能定位。
 link: /maps/world-phone-codes/full
 order: 111

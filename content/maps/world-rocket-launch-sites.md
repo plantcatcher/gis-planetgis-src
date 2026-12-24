@@ -1,6 +1,6 @@
 ---
 slug: world-rocket-launch-sites
-title: 全球火箭发射基地分布图
+title: 全球火箭发射场分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-30-vizmap-world-rocket-launch-sites-cover.jpg
 summary: 一张能回放的全球发射场版图——46 座轨道发射场、21 个国家与地区、7,423 次发射。拖动时间轴看发射塔架如何从拜科努尔铺到赤道、海岸与海上平台。
 link: /maps/world-rocket-launch-sites/full

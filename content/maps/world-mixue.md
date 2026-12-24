@@ -1,6 +1,6 @@
 ---
 slug: world-mixue
-title: 全球蜜雪冰城分布图
+title: 全球蜜雪冰城门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-07-vizmap-world-mixue-cover.jpg
 summary: 一张能点的蜜雪冰城全球版图——逐市场合计 51,612 家门店、20 个在营市场，按市场聚合成气泡（大小/颜色=门店数），叠加国家级密度面，时间轴回放 1997—2026 年全球化进程，左侧按门店数排行并可按大洲筛选，悬停即出门店数、首店年份与逐条数据来源，可切换深色/卫星影像/地形晕渲三种底图。
 link: /maps/world-mixue/full

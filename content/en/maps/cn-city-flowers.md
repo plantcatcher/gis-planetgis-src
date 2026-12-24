@@ -1,6 +1,6 @@
 ---
 slug: cn-city-flowers
-title: China City Flowers and Provincial Flowers Map
+title: China Provincial and City Flowers Map
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-03-vizmap-cn-city-flowers-cover.jpg
 summary: The city flowers of 396 cities and the provincial flowers of 34 province-level divisions, drawn on a single map. Click a dot for its city flower, click a colored province for its provincial flower; search by city or by flower name to find out which cities share your pick.
 link: /maps/cn-city-flowers/full

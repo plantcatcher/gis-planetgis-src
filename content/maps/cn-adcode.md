@@ -1,6 +1,6 @@
 ---
 slug: cn-adcode
-title: 行政区划代码地图
+title: 中国行政区划代码地图 · 按城市查县级代码
 cover: /maps/cn-adcode/vizmap-cn-adcode-cover.jpg
 summary: 点一下中国地图上的任意地级市、直辖市的区或省直辖县级市，右侧就是它完整的县级代码表——民政部现行县以上行政区划代码（GB/T 2260）共 3214 条画在地图上。支持按代码或地名即时搜索，输入 440300 或「深圳」直接飞过去。
 link: /maps/cn-adcode/full

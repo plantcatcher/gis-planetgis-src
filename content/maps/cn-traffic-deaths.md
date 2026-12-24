@@ -1,6 +1,6 @@
 ---
 slug: cn-traffic-deaths
-title: 全国车祸死亡分布图
+title: 中国交通事故死亡地图 · 各省人数与死亡率
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-23-vizmap-cn-traffic-deaths-cover.jpg
 summary: 用国家统计年鉴 2024 年 31 省数据重绘中国交通事故死亡版图：广东 6491 人最多，青海每十万人 7.79 人风险最高。切换「死亡人数」与「每十万人死亡率」两个口径，看负担总量与风险强度的两张中国地图。点任意省看死亡人数、排名、死亡率、事故起数与致死率。
 link: /maps/cn-traffic-deaths/full

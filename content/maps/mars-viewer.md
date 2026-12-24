@@ -1,6 +1,6 @@
 ---
 slug: mars-viewer
-title: 火星模拟器 · 真实火面 3D 互动地图
+title: 3D 火星地图 · 真实地表与探测器足迹
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-22-vizmap-mars-viewer-cover.jpg
 summary: 一张可以拖拽旋转的 3D 火星：自托管真实火面纹理打底，叠加火山、峡谷河道、平原盆地、极区冰冠与人类探测记录五类共 50 条中文标注——从奥林匹斯火山到水手号峡谷，从祝融号到毅力号。内置季节与昼夜时间模拟：拨动太阳黄经与火星日时刻，看晨昏线扫过整颗星球。
 link: /maps/mars-viewer/full

@@ -1,6 +1,6 @@
 ---
 slug: cn-costco
-title: 全国开市客 Costco 门店分布图
+title: 全国 Costco 开市客门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-05-vizmap-cn-costco-cover.jpg
 summary: 一张能点的全国开市客 Costco 门店地图——截至 2026 年 9 月中国大陆 7 家在营门店、6 城、4 省，按拓店阶段（2019 拓荒 → 2024 加速）三色着色，配时间轴回放六年开店节奏，左侧城市目录随搜索过滤，悬停即出店名、地址与开业年份，可任意切换卫星影像 / 矢量路网 / 无底图。
 link: /maps/cn-costco/full

@@ -1,6 +1,6 @@
 ---
 slug: cn-spring-migration
-title: 中国春运人口迁徙 · 互动地图
+title: 中国春运人口迁徙地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-09-vizmap-cn-spring-migration-cover.jpg?v=2
 summary: 以 2026 年春节前返乡高峰的百度迁徙规模指数为底，揭示中国城市间人口流动的真实网络——点任一城市，看谁在吸人、谁在送人。红色城市是人口「抽水机」，蓝色城市是人口输出地，蓝→红双色航线就是春运里真实的回家路。
 link: /maps/cn-spring-migration/full

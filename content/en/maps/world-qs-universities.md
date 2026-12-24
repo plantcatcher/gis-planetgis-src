@@ -1,6 +1,6 @@
 ---
 slug: world-qs-universities
-title: Global QS Universities Map
+title: QS World University Rankings Map · 2027 Universities by Country
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-qs-universities-cover.jpg
 summary: A higher-education atlas with switchable ranking lenses — the QS World University Rankings 2027, 1,504 universities, 105 higher-education systems. Compare countries by listed universities and flip through the top 100, top 200, top 300 and top 500 tiers to watch the map of the United States, China, the United Kingdom and Germany rise and fall.
 link: /maps/world-qs-universities/full

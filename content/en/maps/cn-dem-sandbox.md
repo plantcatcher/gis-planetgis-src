@@ -1,6 +1,6 @@
 ---
 slug: cn-dem-sandbox
-title: China 3D DEM Sandbox · Real-Elevation Interactive 3D Map
+title: China 3D Terrain Sandbox · Real Elevation Map
 cover: /maps/cn-dem-sandbox/vizmap-cn-dem-sandbox-cover.jpg
 summary: China's real elevation stacked into a 3D sandbox floating in a starfield. Five themes — classic hillshade, hypsometric tinting, brown-relief, grayscale elevation, satellite imagery — switch in one click; middle-mouse panning, adjustable vertical exaggeration; click anywhere to read its longitude, latitude and altitude.
 link: /maps/cn-dem-sandbox/full

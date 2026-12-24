@@ -1,6 +1,6 @@
 ---
 slug: world-fortune500
-title: Global Fortune 500 Companies Atlas
+title: Fortune Global 500 Companies Map
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-fortune500-cover.jpg
 summary: A world atlas of big companies with switchable ranking lenses — the 2026 Fortune Global 500, 500 companies, 35 countries. Slice it by company count or by revenue, across four tiers — all 500, top 200, top 100, top 50 — and watch how the geography of the world's largest corporations shifts with each lens.
 link: /maps/world-fortune500/full

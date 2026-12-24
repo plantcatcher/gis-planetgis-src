@@ -1,6 +1,6 @@
 ---
 slug: cn-city-flowers
-title: 中国市花省花地图
+title: 中国省花市花分布地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-03-vizmap-cn-city-flowers-cover.jpg
 summary: 396 座城市的市花、34 个省级行政区的省花与区花，画在同一张地图上。点圆点看市花，点色块看省花；按城市或花名搜索，还能看哪些城市和你想的一样。
 link: /maps/cn-city-flowers/full

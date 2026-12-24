@@ -1,6 +1,6 @@
 ---
 slug: world-semiconductor
-title: 全球半导体 / 晶圆厂分布图
+title: 全球半导体晶圆厂分布地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-07-vizmap-world-semiconductor-cover.jpg?v=2
 summary: 一张能点的全球晶圆厂版图——49 座主要 300mm 晶圆厂、月产能约 382 万片（300mm 等效），按产能绘成环形节点（环径与亮度=月产能），叠加国家级密度面，时间轴回放 1969—2026 年投产进程，左侧按产能排行并可按大洲筛选，悬停即出产能、类型、制程与投产年份，可切换深色/卫星影像/地形晕渲三种底图。
 link: /maps/world-semiconductor/full

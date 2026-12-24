@@ -1,6 +1,6 @@
 ---
 slug: cn-plains
-title: 我国主要平原分布图
+title: 中国主要平原分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-23-vizmap-cn-plains-cover.jpg
 summary: 一张能点的中国平原盘点图——东北、华北、长江中下游三大平原加上成都、关中、河套、珠三角、河西走廊等 11 个区域平原，边界不是手画示意线，而是用公开高程数据按"海拔 + 地形起伏度"逐像素算出来的真实平地；点击弹出位置、构成、海拔、土壤与盘点亮点，卫星影像 / 矢量路网 / 无底图一键切换。
 link: /maps/cn-plains/full

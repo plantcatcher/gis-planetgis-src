@@ -1,6 +1,6 @@
 ---
 slug: cn-stay-up-late
-title: 我国各省熬夜分布图
+title: 中国各省熬夜地图 · 晚睡与睡眠时长分布
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-23-vizmap-cn-stay-up-late-cover.jpg
 summary: 用中国疾控中心 2026 全国睡眠地图五级色阶、亚马逊 23 点后入睡占比与社科院省域睡眠指数，重绘 31 省熬夜版图：东北与东南沿海睡眠偏短，西北西南偏长。切换三套口径，点任意省看完整数据。
 link: /maps/cn-stay-up-late/full

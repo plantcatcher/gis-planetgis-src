@@ -1,6 +1,6 @@
 ---
 slug: moon-viewer
-title: Moon Viewer · Real Lunar Surface 3D Interactive Map
+title: 3D Moon Map · Maria, Craters and Lunar Missions
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-20-vizmap-moon-viewer-cover.jpg
 summary: A 3D Moon you can drag and spin: a self-hosted real lunar texture as the base, overlaid with lunar maria, craters, mountain ranges and valleys, plus the record of human exploration. From Mare Imbrium to the South Pole–Aitken Basin, from Apollo 11 to Chang'e 6 — one click reveals coordinates, dimensions and mission stories.
 link: /maps/moon-viewer/full

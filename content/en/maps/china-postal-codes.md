@@ -1,6 +1,6 @@
 ---
 slug: china-postal-codes
-title: Interactive Map of China's Postal Codes · Nine Postal Regions · Look Up Postcodes by County
+title: China Postal Codes Map · Look Up Postcodes by County
 summary: All 2,857 county-level divisions of China colored by the first digit of their postal codes — 0 North China, 1 Northeast, 2 East China, 3 Southeast, 4 Central, 5 South China, 6 Southwest, 7 Northwest, 8 Qinghai-Tibet & Xinjiang. The colors cross provincial borders: postal regions are not administrative regions. Type a 6-digit postcode or a county name to locate it, click a county to read all of its postcodes. Cross-linked both ways with the China Postal Code lookup page.
 link: /maps/china-postal-codes/full
 order: 65

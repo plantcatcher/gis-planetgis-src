@@ -1,7 +1,7 @@
 ---
 
 slug: cn-food
-title: 烟火人间 · 中国味道地图
+title: 中国美食地图 · 34 省 172 道招牌菜
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-14-vizmap-cn-food-cover.jpg
 summary: 34 个省级行政区、172 道招牌菜，放进一张地图。按风味流派、主食结构、口味地图三个维度切换着色，点省份看招牌菜，搜菜名找产地，掷一签决定今天吃什么。南米北面的分界、麻辣版图的扩张，一张图看懂中国人的舌头。
 link: /maps/cn-food/full

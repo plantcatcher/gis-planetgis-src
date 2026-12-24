@@ -1,6 +1,6 @@
 ---
 slug: xuanzang-route
-title: 玄奘西行 · 真实的取经路
+title: 玄奘西行取经路线图 · 真实历史路线
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-29-vizmap-xuanzang-route-cover.jpg?v=3
 summary: 公元 629–645 年，玄奘私自西行五万里求法。西行去程经河西走廊、西域北道、天山凌山、中亚撒马尔罕，东归回程翻帕米尔南道、走西域南道——两条路线、39 处途经地一次画在地图上。点任意一地，看玄奘在此的经历，以及它与《西游记》的真实与虚构。
 link: /maps/xuanzang-route/full

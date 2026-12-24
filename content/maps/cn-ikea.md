@@ -1,6 +1,6 @@
 ---
 slug: cn-ikea
-title: 全国宜家分布图
+title: 全国宜家门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-03-vizmap-cn-ikea-cover.jpg?v=2
 summary: 一张能点的全国宜家（IKEA）地图——37 家在营门店、26 城、18 省，按开业阶段（1998 拓荒 → 2026 转型）四色着色，配时间轴回放二十八年"蓝盒子"扩张史，左侧城市目录随搜索过滤，悬停即出店名、业态、地址与开业时间，可切换卫星影像 / 矢量路网 / 无底图。
 link: /maps/cn-ikea/full

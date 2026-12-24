@@ -1,6 +1,6 @@
 ---
 slug: china-license-plate-codes
-title: 全国车牌代码互动地图 · 409 个发牌机关代号 · 按城市查车牌
+title: 全国车牌代码地图 · 按城市查车牌代码
 summary: 把 409 个车牌发牌机关代号画在地图上，按地理大区分成七组。点一下任意城市就读出它的车牌代号、一城多代号与省会 A 牌；输入 粤B 或 佛山 都能定位。与「全国车牌代码对照表」速查文章双向互链。
 link: /maps/china-license-plate-codes/full
 order: 67

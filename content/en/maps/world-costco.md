@@ -1,6 +1,6 @@
 ---
 slug: world-costco
-title: Costco Locations Map — 939 Warehouses Worldwide
+title: Global Costco Store Map
 cover: /maps/world-costco/vizmap-world-costco-cover.jpg
 summary: An interactive Costco locations map: 939 membership warehouses across 13 markets as of August 2026. The United States alone has 647 (68.9%). Switch to the US-by-state view to see all 637 Costco stores by state — California 136, Texas 49, Florida 35 — and filter by census region. Search "how many Costco stores" and explore the map in English.
 link: /maps/world-costco/full

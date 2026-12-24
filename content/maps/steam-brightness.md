@@ -1,6 +1,6 @@
 ---
 slug: steam-brightness
-title: Steam 全球流量亮度图 · 48,641 个亮点还原官方卫星视图
+title: Steam 全球下载活跃地图 · 一个亮点代表一次下载
 summary: 把 Steam 官方那张刷屏的全球流量图做成可交互地图。每个亮点代表过去 24 小时内至少一次 Steam 下载活动——南极科考站、朝鲜平壤、远洋船舶上的亮点都真实存在。叠加按国家的近 7 天下载字节榜：美国 611 PB、中国 495 PB、俄罗斯 210 PB。亮点是下载活动，不是在线人数，更不是玩家数。
 link: /maps/steam-brightness/full
 order: 123

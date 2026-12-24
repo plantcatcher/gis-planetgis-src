@@ -1,6 +1,6 @@
 ---
 slug: world-mcdonalds
-title: 麦当劳全球分布图
+title: 全球麦当劳门店分布图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-07-vizmap-world-mcdonalds-cover.jpg
 summary: 一张能点的麦当劳全球门店地图——2025 年末 45,356 家门店、94 个在营市场，按国家/市场聚合成气泡（大小/颜色=门店数），叠加国家级密度面，时间轴回放 1955—2025 年全球化进程，左侧按门店数排行并可按大洲筛选，悬停即出门店数、全球占比与首店年份，可切换深色/卫星影像/地形晕渲三种底图。
 link: /maps/world-mcdonalds/full

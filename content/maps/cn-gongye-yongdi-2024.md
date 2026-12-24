@@ -1,6 +1,6 @@
 ---
 slug: cn-gongye-yongdi-2024
-title: 中国工业用地分布互动地图
+title: 中国工业用地分布地图（2024）
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-16-vizmap-cn-gongye-yongdi-2024-cover.jpg
 summary: 把 OpenStreetMap 提取的 2024 全国工业用地铺在地图上：13.4 万个工业用地面要素，统一橙色着色，点一下看名称与面积。可切换高德卫星 / 矢量底图，也能直接下载完整 SHP 数据。
 link: /maps/cn-gongye-yongdi-2024/full

@@ -1,6 +1,6 @@
 ---
 slug: cn-apple
-title: 全国苹果官方授权店分布图
+title: 全国 Apple 门店与授权经销商地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-11-03-vizmap-cn-apple-cover.jpg
 summary: 一张能点的全国苹果零售网络地图——9535 家 Apple 官方收录门店，分三层：49 家 Apple Store 直营店、78 家优质经销商（APR）、9408 家授权经销商，覆盖 450 座城市。左侧城市目录随搜索过滤，悬停即出店名、层级、地址与电话，可切换卫星影像 / 矢量路网 / 无底图。
 link: /maps/cn-apple/full

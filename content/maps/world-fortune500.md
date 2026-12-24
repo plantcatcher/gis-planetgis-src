@@ -1,6 +1,6 @@
 ---
 slug: world-fortune500
-title: 全球500强企业版图
+title: 世界 500 强企业分布地图
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-fortune500-cover.jpg
 summary: 一张能切换统计口径的全球大公司版图——2026《财富》世界500强、500家企业、35个国家。按企业数量或营收规模，看全部500、前200、前100、前50四档口径下，全球大公司的分布如何此消彼长。
 link: /maps/world-fortune500/full

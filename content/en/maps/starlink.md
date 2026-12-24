@@ -1,6 +1,6 @@
 ---
 slug: starlink
-title: Starlink Around the Earth · 3D Real-Time Constellation Interactive Map
+title: Starlink 3D Map · Live Orbits and Launch Growth
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-24-vizmap-starlink-cover.jpg
 summary: A breathing 3D Earth: thousands of Starlink satellites arranged in a Walker constellation grid across their real shells (53° / 70° / 97.6° polar), running in low Earth orbit. A built-in 2019→2026 launch-accumulation timeline lets you watch the largest satellite constellation in human history grow year by year — and explains why so many satellites are needed, plus the light-pollution and space-debris controversies.
 link: /maps/starlink/full

@@ -1,6 +1,6 @@
 ---
 slug: world-hdi-catchup
-title: Global Very High Human Development Catch-Up Map
+title: Global Human Development Index Map · 1990–2025 Who Reached Very High
 cover: https://blogphoto.planetgis.cn/PicGo/2026-12-02-vizmap-world-hdi-catchup-cover.jpg
 summary: The UNDP's 2026 Human Development Report puts China's 2025 HDI at 0.813 — its first entry into very high human development. This map replays the four-tier HDI distribution of 194 countries from 1990 to 2025: who has crossed the 0.800 threshold, and how China climbed from the low group all the way to the very high group.
 link: /maps/world-hdi-catchup/full
