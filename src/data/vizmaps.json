@@ -4669,6 +4669,35 @@
         "desc": "meta（统计、政策官方总数、来源与免责声明）、outCats(6)/inCats(6) 分类定义与 208 条逐国记录：双向分类、停留天数、办理要点、来华适用政策徽标、大洲、代表坐标与示意点标记"
       }
     ]
+  },
+  {
+    "slug": "hk-macao-tw-visa-free",
+    "entry": "/maps/hk-macao-tw-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界按中国香港特区护照 / 中国澳门特区护照 / 中国台湾地区旅行证件六色填色，或切到「三地差异」四级高亮填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "香港特区政府入境事务处《给予香港特别行政区护照持有人免签证或落地签证入境旅游的国家和地区》（2026-12-09 更新，178 个国家和地区含海外属地）、澳门特区政府身份证明局《2026 澳门年鉴》附录九与 2026 年政府新闻局公告（截至 2026-09-30 为 146 个国家和地区）、台湾地区有关主管部门公开名录（boca.gov.tw）与公开签证资料交叉核验。构建脚本 scripts/build_hmt_visa_map.py + scripts/data/hmt_visa_raw.json，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。口径：三地按免签入境/免签加电子授权/落地签/电子签/需提前办签/特殊证件安排六类逐国对照；差异模式按三地一致/天数手续不同/类别不同/含特殊证件限制四级着色。",
+    "updated": "2026-12-24",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部四口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文搜索 + 政策/大洲双维筛选，点击飞到代表坐标并打开三列并排详情卡；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #d=hk|mo|tw|diff&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/hk-macao-tw-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaHk/visaMo/visaTw/visaDiff/hkStay/moStay/twStay/hkNote/moNote/twNote 等三地对照属性；驱动四口径填色、悬停提示与点击详情"
+      },
+      {
+        "file": "maps/hk-macao-tw-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳等重点目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/hk-macao-tw-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（三地统计、官方总数、来源与一个中国原则免责声明）、docCats(7)/diffCats(5) 分类定义与 208 条逐国记录：三地各自类别、停留天数、办理要点及差异等级"
+      }
+    ]
   }
 ]
 }

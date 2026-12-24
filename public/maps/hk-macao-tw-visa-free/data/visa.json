@@ -1,0 +1,5564 @@
+{
+  "meta": {
+    "updated": "2026-12-24",
+    "sceneCount": 176,
+    "markerCount": 32,
+    "totalCount": 208,
+    "docs": [
+      {
+        "key": "hk",
+        "label": "中国香港特区护照"
+      },
+      {
+        "key": "mo",
+        "label": "中国澳门特区护照"
+      },
+      {
+        "key": "tw",
+        "label": "中国台湾地区旅行证件"
+      }
+    ],
+    "counts": {
+      "hk": {
+        "voa": 18,
+        "na": 5,
+        "free": 127,
+        "eta": 6,
+        "required": 52
+      },
+      "mo": {
+        "voa": 22,
+        "na": 5,
+        "free": 98,
+        "required": 77,
+        "eta": 6
+      },
+      "tw": {
+        "voa": 29,
+        "na": 5,
+        "evisa": 49,
+        "eta": 9,
+        "required": 30,
+        "free": 80,
+        "special": 6
+      },
+      "diff": {
+        "days": 19,
+        "na": 5,
+        "diff": 114,
+        "same": 64,
+        "special": 6
+      }
+    },
+    "official": {
+      "hk": "178 个国家和地区（含海外属地，2026-12-09 入境事务处名录）",
+      "mo": "146 个国家和地区（含海外属地，2026-09-30 澳门特区政府口径）",
+      "tw": "134 个国家和地区（含免签与落地签，2026 年公开名录口径）"
+    },
+    "sources": [
+      "香港特区政府入境事务处《给予香港特别行政区护照持有人免签证或落地签证入境旅游的国家和地区》（2026-12-09 更新，178 个国家和地区，含海外属地）",
+      "澳门特区政府身份证明局《2026 澳门年鉴》附录九《澳门特别行政区护照及旅行证的签证待遇》，并叠加 2026 年政府新闻局阿塞拜疆、肯尼亚、印尼等公告",
+      "台湾地区有关主管部门公开名单（boca.gov.tw《国人可以免签证、落地签证及电子签证前往之国家与地区》）与公开签证资料交叉核验",
+      "签证政策随时调整，本图仅作地理科普与出行初筛；出行前请务必以目的地移民机关、使领馆及三地出入境主管部门最新公告为准"
+    ],
+    "disclaimer": "按一个中国原则，中国台湾并入中国面；中国香港、中国澳门、中国台湾均为中国不同地区，本图统一按三地签发的旅行证件对照其境外入境待遇，不涉及主权表述。签证与入境政策随时调整，出行前请以目的地移民机关及官方最新公告为准。"
+  },
+  "docCats": [
+    {
+      "key": "free",
+      "label": "免签入境",
+      "short": "免签",
+      "color": "#10b981",
+      "desc": "持该证件可短期免签入境，无需行前电子授权；停留期以口岸核准为准。"
+    },
+    {
+      "key": "eta",
+      "label": "免签 + 电子授权",
+      "short": "免签·ETA",
+      "color": "#38bdf8",
+      "desc": "免签待遇但须行前取得电子旅行授权，如英国 ETA、加拿大 eTA、新西兰 NZeTA、美国 ESTA。"
+    },
+    {
+      "key": "voa",
+      "label": "落地签",
+      "short": "落地签",
+      "color": "#f59e0b",
+      "desc": "抵达指定口岸现场办理，需备照片、现金/电子支付与返程机票，部分需提前预审。"
+    },
+    {
+      "key": "evisa",
+      "label": "电子签",
+      "short": "电子签",
+      "color": "#fb7185",
+      "desc": "须行前在线申请电子签证，仍属签证，不能与「持照即入」的免签混为一谈。"
+    },
+    {
+      "key": "required",
+      "label": "需提前办签",
+      "short": "需办签",
+      "color": "#64748b",
+      "desc": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+    },
+    {
+      "key": "special",
+      "label": "特殊证件安排",
+      "short": "特殊口径",
+      "color": "#a78bfa",
+      "desc": "目的地对特定旅行证件另有专门证件要求或按一个中国原则不予受理，详见备注。"
+    },
+    {
+      "key": "na",
+      "label": "不适用",
+      "short": "不适用",
+      "color": "#334155",
+      "desc": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+    }
+  ],
+  "diffCats": [
+    {
+      "key": "same",
+      "label": "三地一致",
+      "short": "一致",
+      "color": "#475569",
+      "desc": "三地旅行证件在该目的地的待遇类别与停留期基本一致。"
+    },
+    {
+      "key": "days",
+      "label": "天数 / 手续不同",
+      "short": "天数不同",
+      "color": "#38bdf8",
+      "desc": "同属免签或落地签等同一大类，但停留天数或行前电子授权要求存在差异。"
+    },
+    {
+      "key": "diff",
+      "label": "待遇类别不同",
+      "short": "类别不同",
+      "color": "#f59e0b",
+      "desc": "三地中至少一地的签证类别不同，例如一地免签、另一地需提前办签。"
+    },
+    {
+      "key": "special",
+      "label": "含特殊证件限制",
+      "short": "特殊限制",
+      "color": "#fb7185",
+      "desc": "至少一地涉及另纸旅行证明、身份证明宣誓书或不予受理等特殊安排。"
+    },
+    {
+      "key": "na",
+      "label": "不适用",
+      "short": "不适用",
+      "color": "#334155",
+      "desc": "中国本籍、无常住居民属地或争议地区。"
+    }
+  ],
+  "countries": [
+    {
+      "name": "Timor-Leste",
+      "nameZh": "东帝汶",
+      "a2": "TL",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 125.906,
+      "lat": -8.745,
+      "hk": {
+        "cat": "voa",
+        "stay": "14 天",
+        "note": "抵达帝力国际机场或港口办理落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "须于帝力国际机场办理落地签，可延至 90 天。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "抵达帝力机场或港口可办落地签 ≤30 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "China",
+      "nameZh": "中国",
+      "a2": "CN",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 106.393,
+      "lat": 36.093,
+      "hk": {
+        "cat": "na",
+        "stay": "回乡证",
+        "note": "中国香港居民往来内地须持港澳居民来往内地通行证（回乡证），不属签证分类。"
+      },
+      "mo": {
+        "cat": "na",
+        "stay": "回乡证",
+        "note": "中国澳门居民往来内地须持港澳居民来往内地通行证（回乡证），不属签证分类。"
+      },
+      "tw": {
+        "cat": "na",
+        "stay": "—",
+        "note": "按一个中国原则，中国台湾居民往来大陆须持台湾居民来往大陆通行证（台胞证）等有效证件，不属签证分类。"
+      },
+      "diff": "na"
+    },
+    {
+      "name": "Uzbekistan",
+      "nameZh": "乌兹别克斯坦",
+      "a2": "UZ",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 65.289,
+      "lat": 41.153,
+      "hk": {
+        "cat": "free",
+        "stay": "10 天",
+        "note": "仅限航空进出且持 10 天内回程机票，免签 ≤10 天；陆路需电子签。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "10 天",
+        "note": "仅限航空进出并持 10 天内回程机票，免签 ≤10 天。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前申请电子签或预审制落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Yemen",
+      "nameZh": "也门",
+      "a2": "YE",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 46.472,
+      "lat": 15.512,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "特定条件可办电子签；离境首都须特别许可。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Armenia",
+      "nameZh": "亚美尼亚",
+      "a2": "AM",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 45.311,
+      "lat": 39.945,
+      "hk": {
+        "cat": "free",
+        "stay": "180 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "120 天",
+        "note": "旅游电子签 ≤120 天；埃里温机场可办 21 天本地货币签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Israel",
+      "nameZh": "以色列",
+      "a2": "IL",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 35.185,
+      "lat": 32.06,
+      "hk": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "自 2025-01-01 起须行前取得以色列电子旅行授权 ETA-IL。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "自 2025-01-01 起须预先取得以色列电子旅行许可 ETA-IL。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "90 天",
+        "note": "免签待遇须行前取得 ETA-IL 电子旅行授权。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Iraq",
+      "nameZh": "伊拉克",
+      "a2": "IQ",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 44.399,
+      "lat": 33.439,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Iran",
+      "nameZh": "伊朗",
+      "a2": "IR",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 53.345,
+      "lat": 33.303,
+      "hk": {
+        "cat": "free",
+        "stay": "21 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "21 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签或预审制落地签，限指定口岸。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "N. Cyprus",
+      "nameZh": "北塞浦路斯",
+      "a2": "CY",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 33.427,
+      "lat": 35.177,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Qatar",
+      "nameZh": "卡塔尔",
+      "a2": "QA",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 51.152,
+      "lat": 25.257,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "符合条件可办落地签（14 天单次 / 1 个月多次），亦可申电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可于哈马德国际机场办落地签或电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "India",
+      "nameZh": "印度",
+      "a2": "IN",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 83.588,
+      "lat": 23.966,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签 ≤30 天，限指定机场/港口入境。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Indonesia",
+      "nameZh": "印度尼西亚",
+      "a2": "ID",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 119.663,
+      "lat": -3.192,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "2026 年 7 月起恢复免签入境，单次 ≤30 天，须填报 All Indonesia 电子申报。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子落地签 eVOA ≤30 天，须填报 All Indonesia 电子申报。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Syria",
+      "nameZh": "叙利亚",
+      "a2": "SY",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 37.95,
+      "lat": 35.146,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Kyrgyzstan",
+      "nameZh": "吉尔吉斯斯坦",
+      "a2": "KG",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 73.977,
+      "lat": 41.364,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天，须经比什凯克玛纳斯国际机场进出并持回程机票。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "须经比什凯克玛纳斯国际机场并持回程机票，免签 ≤30 天。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签或凭邀请函办预审落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Kazakhstan",
+      "nameZh": "哈萨克斯坦",
+      "a2": "KZ",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 65.252,
+      "lat": 47.264,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "须行前办理预审制落地签或提前向使领馆申请签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Turkmenistan",
+      "nameZh": "土库曼斯坦",
+      "a2": "TM",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 58.457,
+      "lat": 39.33,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "电子签申请网站于 2026-10-01 上线；封闭城市需特别许可。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Turkey",
+      "nameZh": "土耳其",
+      "a2": "TR",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 34.736,
+      "lat": 38.997,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前在线申请电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Tajikistan",
+      "nameZh": "塔吉克斯坦",
+      "a2": "TJ",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 70.787,
+      "lat": 38.513,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "45 天",
+        "note": "可办落地签 ≤45 天；商务须邀请函。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Cyprus",
+      "nameZh": "塞浦路斯",
+      "a2": "CY",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 33.245,
+      "lat": 35.024,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Bangladesh",
+      "nameZh": "孟加拉国",
+      "a2": "BD",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 90.611,
+      "lat": 23.399,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "国际机场可办 30 天落地签，须备往返机票与住宿证明。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Nepal",
+      "nameZh": "尼泊尔",
+      "a2": "NP",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 84.558,
+      "lat": 28.209,
+      "hk": {
+        "cat": "voa",
+        "stay": "口岸核定",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "---",
+        "note": "抵达机场办理落地签（需近照 2 张），亦可申请电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或在线签证 ≤30 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Palestine",
+      "nameZh": "巴勒斯坦",
+      "a2": "PS",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 35.241,
+      "lat": 31.809,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Pakistan",
+      "nameZh": "巴基斯坦",
+      "a2": "PK",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 69.444,
+      "lat": 30.79,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Bahrain",
+      "nameZh": "巴林",
+      "a2": "BH",
+      "region": "亚洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 50.55,
+      "lat": 26.07,
+      "hk": {
+        "cat": "voa",
+        "stay": "14 天",
+        "note": "抵达巴林可办落地签 ≤14 天，亦可行前申请电子签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "2 星期",
+        "note": "落地签或电子签：单次 ≤2 星期，3 个月内多次 ≤1 个月，1 年多次电子签 ≤90 天。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "14 天",
+        "note": "有条件落地签或电子签。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Brunei",
+      "nameZh": "文莱",
+      "a2": "BN",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 114.999,
+      "lat": 4.744,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签 ≤14 天，护照有效期须 6 个月以上。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Sri Lanka",
+      "nameZh": "斯里兰卡",
+      "a2": "LK",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 80.864,
+      "lat": 7.631,
+      "hk": {
+        "cat": "eta",
+        "stay": "30 天",
+        "note": "须行前申请斯里兰卡 ETA，抵达科伦坡机场获 ≤30 天入境签证。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "30 天",
+        "note": "须行前申请斯里兰卡 ETA，申报时选中国国籍可免签 ≤30 天（2025-10-15 起）。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须提前办签，申请须提供斯里兰卡担保人信函。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Singapore",
+      "nameZh": "新加坡",
+      "a2": "SG",
+      "region": "亚洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 103.82,
+      "lat": 1.35,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天；无国民身份证号证件须另持有效再入境许可。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Japan",
+      "nameZh": "日本",
+      "a2": "JP",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 137.156,
+      "lat": 37.22,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天，须持载有国民身份证号的有效旅行证件，可用于 J-BIS 自动通关。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "North Korea",
+      "nameZh": "朝鲜",
+      "a2": "KP",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 127.623,
+      "lat": 40.085,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Cambodia",
+      "nameZh": "柬埔寨",
+      "a2": "KH",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 104.895,
+      "lat": 12.641,
+      "hk": {
+        "cat": "required",
+        "stay": "落地签 / 电子签",
+        "note": "2026-06-15 至 10-15 限时免签试点已到期，现须办电子签或落地签，行前请以官方公告为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "6/15—10/15 限时免签试点已到期，现可办落地签或电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Georgia",
+      "nameZh": "格鲁吉亚",
+      "a2": "GE",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 43.364,
+      "lat": 42.258,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "不予受理",
+        "note": "按一个中国原则不受理该地区旅行证件入境；仅受邀参加国际会议、赛事等特殊情况可个案申请。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Saudi Arabia",
+      "nameZh": "沙特阿拉伯",
+      "a2": "SA",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 43.594,
+      "lat": 24.04,
+      "hk": {
+        "cat": "voa",
+        "stay": "落地签核定",
+        "note": "限沙特 6 个指定管制站办理落地签（30 天单次 / 90 天多次），亦可行前办电子签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "落地签证，另可申请电子签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "符合持已用美/英/申根签证等条件者可在指定航空公司航班落地签；亦可申电子签。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Thailand",
+      "nameZh": "泰国",
+      "a2": "TH",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 100.661,
+      "lat": 13.181,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "入境前 3 天内须填报泰国数位入境卡 TDAC；香港特区护照 2026 年名录列 30 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "60 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "60 天",
+        "note": "免签 ≤60 天，须填报泰国数位入境卡 TDAC。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Kuwait",
+      "nameZh": "科威特",
+      "a2": "KW",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 47.743,
+      "lat": 29.337,
+      "hk": {
+        "cat": "voa",
+        "stay": "3 个月",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须提前办签；持美/英/申根有效签证者可申请简化电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Jordan",
+      "nameZh": "约旦",
+      "a2": "JO",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 36.651,
+      "lat": 31.133,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "---",
+        "note": "落地签证，另可申请电子签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "多数国际及陆路口岸可办落地签；亦可在指定条件申办电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Myanmar",
+      "nameZh": "缅甸",
+      "a2": "MM",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 97.153,
+      "lat": 20.0,
+      "hk": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "国际机场可办 30 天旅游落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "临时旅游落地签安排已于 2026-10-20 到期，现按落地签/电子签执行，行前请核实。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "28 天",
+        "note": "须行前办理电子签，旅游 ≤28 天，限指定口岸。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Laos",
+      "nameZh": "老挝",
+      "a2": "LA",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 103.693,
+      "lat": 18.284,
+      "hk": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "抵达老挝国际机场或国际边境口岸办理落地签，限旅游。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签需照片 2 张并缴费，亦可申电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子签 14—30 天，适用口岸有限制。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Philippines",
+      "nameZh": "菲律宾",
+      "a2": "PH",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 122.802,
+      "lat": 11.491,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "旅游免签 ≤14 天（现行安排至 2027-06-30），亦可在 30 天内申办电子签。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Mongolia",
+      "nameZh": "蒙古",
+      "a2": "MN",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 104.586,
+      "lat": 47.205,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Vietnam",
+      "nameZh": "越南",
+      "a2": "VN",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 105.939,
+      "lat": 16.705,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前办理电子签；直飞富国岛可免签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Azerbaijan",
+      "nameZh": "阿塞拜疆",
+      "a2": "AZ",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 47.011,
+      "lat": 40.147,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "2026-02-02 至 2027-02-02 限旅游免签 3 次、每次 ≤30 天，须以阿塞拜疆驻华使馆公告为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "2026-02-02 至 2027-02-02 免签入境，1 年内累计 ≤3 次、每次 ≤30 天。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Afghanistan",
+      "nameZh": "阿富汗",
+      "a2": "AF",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 67.768,
+      "lat": 34.828,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "电子签，须抵达喀布尔国际机场。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Oman",
+      "nameZh": "阿曼",
+      "a2": "OM",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 56.533,
+      "lat": 21.518,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签 ≤14 天，须持 6 个月以上有效护照、返程机票与酒店订单。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "持 6 个月以上有效护照、返程机票、酒店订单及保险，免签 ≤14 天。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签 ≤14 天；亦可申办 30 天电子签。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "United Arab Emirates",
+      "nameZh": "阿联酋",
+      "a2": "AE",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 54.243,
+      "lat": 24.195,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "一般须提前办签；符合条件可申请 96 小时过境电子签或机场过境签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "South Korea",
+      "nameZh": "韩国",
+      "a2": "KR",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 127.468,
+      "lat": 36.717,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "韩国 K-ETA 要求暂免至 2027-12-31（香港特区护照）。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "韩国 K-ETA 豁免延至 2026-12-31。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天；K-ETA 要求豁免延至 2026-12-31。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Maldives",
+      "nameZh": "马尔代夫",
+      "a2": "MV",
+      "region": "亚洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 73.22,
+      "lat": 3.2,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "免费落地签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Malaysia",
+      "nameZh": "马来西亚",
+      "a2": "MY",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 109.65,
+      "lat": 3.95,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "入境前 3 天内须填报马来西亚电子入境卡 MDAC。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天，须提前 3 天填报 MDAC 电子入境卡；沙巴、砂拉越另有入境要求。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Lebanon",
+      "nameZh": "黎巴嫩",
+      "a2": "LB",
+      "region": "亚洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 35.852,
+      "lat": 33.798,
+      "hk": {
+        "cat": "voa",
+        "stay": "3 个月",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "1 个月",
+        "note": "须于贝鲁特国际机场办理落地签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "须先向有关机构办理预审，抵达贝鲁特机场获 ≤30 天旅游落地签。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Bhutan",
+      "nameZh": "不丹",
+      "a2": "BT",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": 90.616,
+      "lat": 27.468,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前办理电子签，停留期以核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Antarctica",
+      "nameZh": "南极洲",
+      "a2": "AQ",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": -15.763,
+      "lat": -73.403,
+      "hk": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "mo": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "tw": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "diff": "na"
+    },
+    {
+      "name": "eSwatini",
+      "nameZh": "斯威士兰",
+      "a2": "SZ",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": 31.437,
+      "lat": -26.42,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Chile",
+      "nameZh": "智利",
+      "a2": "CL",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": -71.194,
+      "lat": -40.826,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Greenland",
+      "nameZh": "格陵兰",
+      "a2": "GL",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": -41.031,
+      "lat": 74.148,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Fr. S. Antarctic Lands",
+      "nameZh": "法属南部领地",
+      "a2": "TF",
+      "region": "其他",
+      "schematic": false,
+      "territory": false,
+      "lng": 69.461,
+      "lat": -49.118,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "澳门特区护照可免签进入法国海外省及海外属地，停留与申根区合并计算。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Northern Mariana Islands",
+      "nameZh": "北马里亚纳群岛",
+      "a2": "MP",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": true,
+      "lng": 145.75,
+      "lat": 15.18,
+      "hk": {
+        "cat": "free",
+        "stay": "45 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "45 天",
+        "note": "免签 ≤45 天；与美国本土签证要求不同。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Tuvalu",
+      "nameZh": "图瓦卢",
+      "a2": "TV",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 179.2,
+      "lat": -8.52,
+      "hk": {
+        "cat": "voa",
+        "stay": "1 个月",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Kiribati",
+      "nameZh": "基里巴斯",
+      "a2": "KI",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 173.0,
+      "lat": 1.87,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "不予受理",
+        "note": "按一个中国原则不向该地区旅行证件签发签证，实际入境存在障碍，行前务必核实。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Micronesia",
+      "nameZh": "密克罗尼西亚",
+      "a2": "FM",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 158.16,
+      "lat": 6.92,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Papua New Guinea",
+      "nameZh": "巴布亚新几内亚",
+      "a2": "PG",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 149.648,
+      "lat": -6.136,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "60 天",
+        "note": "指定机场可办落地签或电子签 ≤60 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Palau",
+      "nameZh": "帕劳",
+      "a2": "PW",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 134.58,
+      "lat": 7.52,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "抵达帕劳免费办理 30 天入境许可。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天，可申请延期。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Cook Islands",
+      "nameZh": "库克群岛",
+      "a2": "CK",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -159.78,
+      "lat": -21.21,
+      "hk": {
+        "cat": "voa",
+        "stay": "31 天",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "31 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "31 天",
+        "note": "免签 ≤31 天；法属海外属地停留与申根区合并计算。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Solomon Is.",
+      "nameZh": "所罗门群岛",
+      "a2": "SB",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 159.83,
+      "lat": -8.775,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "2025-04-24 起取消对中国台湾地区旅行证件的落地签，须提前办签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Fiji",
+      "nameZh": "斐济",
+      "a2": "FJ",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 97.166,
+      "lat": -16.981,
+      "hk": {
+        "cat": "free",
+        "stay": "6 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "4 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "120 天",
+        "note": "免签，官方名单列 120 天（约 4 个月），以口岸核准为准。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "New Caledonia",
+      "nameZh": "新喀里多尼亚",
+      "a2": "NC",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 165.512,
+      "lat": -21.178,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "New Zealand",
+      "nameZh": "新西兰",
+      "a2": "NZ",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 173.435,
+      "lat": -40.625,
+      "hk": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "须行前取得新西兰电子旅行许可 NZeTA。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "须行前取得新西兰电子旅行许可 NZeTA。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "须持含国民身份证号证件行前申请 NZeTA 并缴 IVL，停留 ≤3 个月。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Tonga",
+      "nameZh": "汤加",
+      "a2": "TO",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -175.2,
+      "lat": -21.18,
+      "hk": {
+        "cat": "voa",
+        "stay": "1 个月",
+        "note": "抵达汤加国际机场办理落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "31 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "French Polynesia",
+      "nameZh": "法属波利尼西亚",
+      "a2": "PF",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": true,
+      "lng": -149.57,
+      "lat": -17.55,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "澳门特区护照可免签进入法国海外省及海外属地，停留与申根区合并计算。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Australia",
+      "nameZh": "澳大利亚",
+      "a2": "AU",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 134.195,
+      "lat": -25.085,
+      "hk": {
+        "cat": "required",
+        "stay": "在线访客签",
+        "note": "须行前在线申请澳大利亚访客签证（600 类别），不适用于 eTA 免签计划。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "在线访客签",
+        "note": "须行前在线申请澳大利亚访客签证（600 类别），不适用于 eTA 免签计划。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "90 天",
+        "note": "须持含国民身份证号证件并用 AustralianETA App 行前申请电子旅行授权，每次 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Nauru",
+      "nameZh": "瑙鲁",
+      "a2": "NR",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 166.93,
+      "lat": -0.52,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Vanuatu",
+      "nameZh": "瓦努阿图",
+      "a2": "VU",
+      "region": "大洋洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 167.101,
+      "lat": -15.721,
+      "hk": {
+        "cat": "free",
+        "stay": "4 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Niue",
+      "nameZh": "纽埃",
+      "a2": "NU",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -169.87,
+      "lat": -19.05,
+      "hk": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Samoa",
+      "nameZh": "萨摩亚",
+      "a2": "WS",
+      "region": "大洋洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -172.1,
+      "lat": -13.76,
+      "hk": {
+        "cat": "free",
+        "stay": "60 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "60 天",
+        "note": "免签 ≤60 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Denmark",
+      "nameZh": "丹麦",
+      "a2": "DK",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 10.195,
+      "lat": 56.116,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Ukraine",
+      "nameZh": "乌克兰",
+      "a2": "UA",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 30.451,
+      "lat": 48.687,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "2025-02 恢复电子签；系统地区选项按一个中国原则填报。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Russia",
+      "nameZh": "俄罗斯",
+      "a2": "RU",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 77.209,
+      "lat": 61.322,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "俄罗斯免签 14 天；停留超 7 天须于入境 7 天内办理住宿登记。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "16 天",
+        "note": "统一电子签有效期 60 天、停留 ≤16 天；封闭城市需特别许可。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Bulgaria",
+      "nameZh": "保加利亚",
+      "a2": "BG",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 24.687,
+      "lat": 42.894,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Croatia",
+      "nameZh": "克罗地亚",
+      "a2": "HR",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 16.383,
+      "lat": 44.902,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Iceland",
+      "nameZh": "冰岛",
+      "a2": "IS",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -19.266,
+      "lat": 65.278,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Liechtenstein",
+      "nameZh": "列支敦士登",
+      "a2": "LI",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 9.52,
+      "lat": 47.17,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Hungary",
+      "nameZh": "匈牙利",
+      "a2": "HU",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 19.245,
+      "lat": 47.465,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Macedonia",
+      "nameZh": "北马其顿",
+      "a2": "MK",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 21.687,
+      "lat": 41.673,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Luxembourg",
+      "nameZh": "卢森堡",
+      "a2": "LU",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 5.982,
+      "lat": 49.812,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "San Marino",
+      "nameZh": "圣马力诺",
+      "a2": "SM",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 12.45,
+      "lat": 43.94,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "20 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Serbia",
+      "nameZh": "塞尔维亚",
+      "a2": "RS",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 20.94,
+      "lat": 43.83,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "另行证件",
+        "note": "须持另纸旅行证明（Travel Certificate）；符合条件可在线申办电子旅行授权 AVE。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Austria",
+      "nameZh": "奥地利",
+      "a2": "AT",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 13.484,
+      "lat": 47.645,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Andorra",
+      "nameZh": "安道尔",
+      "a2": "AD",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 1.52,
+      "lat": 42.51,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Greece",
+      "nameZh": "希腊",
+      "a2": "GR",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 23.54,
+      "lat": 38.873,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Germany",
+      "nameZh": "德国",
+      "a2": "DE",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 10.691,
+      "lat": 51.044,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Italy",
+      "nameZh": "意大利",
+      "a2": "IT",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 12.413,
+      "lat": 42.053,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Latvia",
+      "nameZh": "拉脱维亚",
+      "a2": "LV",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 24.94,
+      "lat": 56.858,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Norway",
+      "nameZh": "挪威",
+      "a2": "NO",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 18.597,
+      "lat": 71.736,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Czechia",
+      "nameZh": "捷克",
+      "a2": "CZ",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 15.848,
+      "lat": 49.779,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Moldova",
+      "nameZh": "摩尔多瓦",
+      "a2": "MD",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 28.47,
+      "lat": 47.047,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "不予受理",
+        "note": "按一个中国原则不受理该地区旅行证件入境或过境。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Monaco",
+      "nameZh": "摩纳哥",
+      "a2": "MC",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 7.42,
+      "lat": 43.73,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Slovakia",
+      "nameZh": "斯洛伐克",
+      "a2": "SK",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 19.352,
+      "lat": 48.764,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Slovenia",
+      "nameZh": "斯洛文尼亚",
+      "a2": "SI",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 14.996,
+      "lat": 46.107,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Vatican",
+      "nameZh": "梵蒂冈",
+      "a2": "VA",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 12.45,
+      "lat": 41.9,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Belgium",
+      "nameZh": "比利时",
+      "a2": "BE",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 4.582,
+      "lat": 50.632,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "France",
+      "nameZh": "法国",
+      "a2": "FR",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -10.712,
+      "lat": 35.395,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Poland",
+      "nameZh": "波兰",
+      "a2": "PL",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 19.476,
+      "lat": 51.745,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Bosnia and Herz.",
+      "nameZh": "波黑",
+      "a2": "BA",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 17.872,
+      "lat": 44.155,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Ireland",
+      "nameZh": "爱尔兰",
+      "a2": "IE",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -7.724,
+      "lat": 53.532,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Estonia",
+      "nameZh": "爱沙尼亚",
+      "a2": "EE",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 25.926,
+      "lat": 58.605,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Sweden",
+      "nameZh": "瑞典",
+      "a2": "SE",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 16.563,
+      "lat": 62.739,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Switzerland",
+      "nameZh": "瑞士",
+      "a2": "CH",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 8.307,
+      "lat": 46.797,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Belarus",
+      "nameZh": "白俄罗斯",
+      "a2": "BY",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 28.221,
+      "lat": 53.376,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "不经俄罗斯出发/转机可办预审制落地签，须提前提交证明。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Kosovo",
+      "nameZh": "科索沃",
+      "a2": "XK",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 20.957,
+      "lat": 42.546,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Lithuania",
+      "nameZh": "立陶宛",
+      "a2": "LT",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 24.016,
+      "lat": 55.201,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Romania",
+      "nameZh": "罗马尼亚",
+      "a2": "RO",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 25.189,
+      "lat": 45.857,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Finland",
+      "nameZh": "芬兰",
+      "a2": "FI",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 25.772,
+      "lat": 65.477,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "United Kingdom",
+      "nameZh": "英国",
+      "a2": "GB",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -3.613,
+      "lat": 53.971,
+      "hk": {
+        "cat": "eta",
+        "stay": "6 个月",
+        "note": "自 2025-01-08 起须行前取得英国电子旅行证 ETA。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "6 个月",
+        "note": "自 2025-01-08 起须行前取得英国电子旅行证 ETA。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "6 个月",
+        "note": "12 个月内可停留 ≤6 个月，自 2025-01-08 起须行前取得英国电子旅行证 ETA。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Netherlands",
+      "nameZh": "荷兰",
+      "a2": "NL",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 5.645,
+      "lat": 52.157,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Portugal",
+      "nameZh": "葡萄牙",
+      "a2": "PT",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -8.038,
+      "lat": 39.764,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Spain",
+      "nameZh": "西班牙",
+      "a2": "ES",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -4.451,
+      "lat": 40.175,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "依欧盟第 539/2001 号规章免签，仅适用于欧洲本土。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Albania",
+      "nameZh": "阿尔巴尼亚",
+      "a2": "AL",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 20.129,
+      "lat": 41.227,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Malta",
+      "nameZh": "马耳他",
+      "a2": "MT",
+      "region": "欧洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 14.38,
+      "lat": 35.94,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "申根区成员，任意 180 天内累计 ≤90 天。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Montenegro",
+      "nameZh": "黑山",
+      "a2": "ME",
+      "region": "欧洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 19.446,
+      "lat": 42.741,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，任意 6 个月内累计 ≤90 天；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Uruguay",
+      "nameZh": "乌拉圭",
+      "a2": "UY",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -56.138,
+      "lat": -32.698,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Belize",
+      "nameZh": "伯利兹",
+      "a2": "BZ",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -88.63,
+      "lat": 17.417,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天，部分名单列 90 天，以口岸核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Canada",
+      "nameZh": "加拿大",
+      "a2": "CA",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -90.903,
+      "lat": 65.224,
+      "hk": {
+        "cat": "eta",
+        "stay": "6 个月",
+        "note": "乘飞机入境或过境加拿大须行前申请 eTA；陆路/海路入境要求不同。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "访客签证",
+        "note": "澳门特区护照不适用 eTA，须行前申请加拿大访客签证（TRV）。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "6 个月",
+        "note": "免签 ≤6 个月，须持含国民身份证号证件；空运抵达须行前取得 eTA。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Guatemala",
+      "nameZh": "危地马拉",
+      "a2": "GT",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -90.27,
+      "lat": 15.531,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签，官方名单列 30 至 90 天，以口岸核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Ecuador",
+      "nameZh": "厄瓜多尔",
+      "a2": "EC",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -78.705,
+      "lat": -1.637,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Cuba",
+      "nameZh": "古巴",
+      "a2": "CU",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -79.733,
+      "lat": 21.723,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "可办电子签 ≤90 天并延长 90 天；系统地区选项按一个中国原则填报。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Colombia",
+      "nameZh": "哥伦比亚",
+      "a2": "CO",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -72.653,
+      "lat": 4.491,
+      "hk": {
+        "cat": "free",
+        "stay": "180 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前在线办签证；持有效申根或美国签证等条件可免签入境；圣安德烈斯岛另须购旅游卡。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Costa Rica",
+      "nameZh": "哥斯达黎加",
+      "a2": "CR",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -84.162,
+      "lat": 9.822,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天，可向移民机关申请延至 90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Saint Lucia",
+      "nameZh": "圣卢西亚",
+      "a2": "LC",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -60.98,
+      "lat": 13.91,
+      "hk": {
+        "cat": "free",
+        "stay": "28 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "---",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "42 天",
+        "note": "免签，官方名单列 42 天（部分来源列 6 周）。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "nameZh": "圣基茨和尼维斯",
+      "a2": "KN",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -62.78,
+      "lat": 17.36,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "1 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "须行前取得电子旅行授权 ETA。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Guyana",
+      "nameZh": "圭亚那",
+      "a2": "GY",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -58.899,
+      "lat": 4.482,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "落地签须备邀请函、照片与资金证明，亦可申电子签。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Mexico",
+      "nameZh": "墨西哥",
+      "a2": "MX",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -103.131,
+      "lat": 23.875,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "一般须办签；持加拿大、日本、美国、英国或申根有效签证/永居证明者可免签入境。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Dominica",
+      "nameZh": "多米尼克",
+      "a2": "DM",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -61.37,
+      "lat": 15.41,
+      "hk": {
+        "cat": "free",
+        "stay": "21 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "180 天",
+        "note": "免签 ≤180 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Dominican Rep.",
+      "nameZh": "多米尼加",
+      "a2": "DO",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -70.494,
+      "lat": 18.726,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Venezuela",
+      "nameZh": "委内瑞拉",
+      "a2": "VE",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -66.852,
+      "lat": 7.213,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "凭旅游卡可免签停留 ≤90 天。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "原则上须办签；实践中通常不向该地区旅行证件核发商务/旅游签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "nameZh": "安提瓜和巴布达",
+      "a2": "AG",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -61.8,
+      "lat": 17.06,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签 ≤30 天。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Nicaragua",
+      "nameZh": "尼加拉瓜",
+      "a2": "NI",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -84.978,
+      "lat": 13.079,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "电子签门户于 2026 年 3 月上线，须行前申请。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Bahamas",
+      "nameZh": "巴哈马",
+      "a2": "BS",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -77.945,
+      "lat": 25.836,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Barbados",
+      "nameZh": "巴巴多斯",
+      "a2": "BB",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -59.54,
+      "lat": 13.19,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Paraguay",
+      "nameZh": "巴拉圭",
+      "a2": "PY",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -57.57,
+      "lat": -23.302,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Panama",
+      "nameZh": "巴拿马",
+      "a2": "PA",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -80.317,
+      "lat": 8.496,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Brazil",
+      "nameZh": "巴西",
+      "a2": "BR",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -56.926,
+      "lat": -9.656,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Grenada",
+      "nameZh": "格林纳达",
+      "a2": "GD",
+      "region": "美洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -61.68,
+      "lat": 12.12,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Puerto Rico",
+      "nameZh": "波多黎各",
+      "a2": "PR",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -66.433,
+      "lat": 18.276,
+      "hk": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "mo": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "tw": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "diff": "na"
+    },
+    {
+      "name": "Honduras",
+      "nameZh": "洪都拉斯",
+      "a2": "HN",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -86.308,
+      "lat": 14.746,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签 ≤3 个月。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Haiti",
+      "nameZh": "海地",
+      "a2": "HT",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -72.702,
+      "lat": 18.839,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签 ≤3 个月。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Jamaica",
+      "nameZh": "牙买加",
+      "a2": "JM",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -77.348,
+      "lat": 18.188,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "另行证件",
+        "note": "不直接承认该地区旅行证件，须持牙买加签发的身份证明宣誓书，以游客身份可获落地签。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "nameZh": "特立尼达和多巴哥",
+      "a2": "TT",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -61.46,
+      "lat": 10.479,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Bolivia",
+      "nameZh": "玻利维亚",
+      "a2": "BO",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -64.13,
+      "lat": -16.337,
+      "hk": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "抵达玻利维亚可办 30 天旅游落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "行前网上填表打印签字，抵达机场或口岸办落地签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "行前在线填表后可在机场或口岸办落地签 ≤30 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Falkland Is.",
+      "nameZh": "福克兰群岛",
+      "a2": "FK",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -59.584,
+      "lat": -51.735,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "---",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Peru",
+      "nameZh": "秘鲁",
+      "a2": "PE",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -74.082,
+      "lat": -7.753,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签，官方名单列最多 90 天，另有 183 天版本，以口岸核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "United States of America",
+      "nameZh": "美国",
+      "a2": "US",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -121.389,
+      "lat": 45.016,
+      "hk": {
+        "cat": "required",
+        "stay": "B1/B2 签证",
+        "note": "不在美国免签计划（VWP）名单内，须行前申请 B1/B2 签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "B1/B2 签证",
+        "note": "不在美国免签计划（VWP）名单内，须行前申请 B1/B2 签证。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "90 天",
+        "note": "属美国免签计划（VWP），须持含国民身份证号的证件行前取得 ESTA 授权，停留 ≤90 天；否则须办 B1/B2 签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Suriname",
+      "nameZh": "苏里南",
+      "a2": "SR",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -55.87,
+      "lat": 3.698,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "El Salvador",
+      "nameZh": "萨尔瓦多",
+      "a2": "SV",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -88.92,
+      "lat": 13.854,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Argentina",
+      "nameZh": "阿根廷",
+      "a2": "AR",
+      "region": "美洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -65.283,
+      "lat": -38.581,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "special",
+        "stay": "另行证件",
+        "note": "须持旅行证明；符合特定条件（如持有效美国入境授权）者可在线申办 AVE。"
+      },
+      "diff": "special"
+    },
+    {
+      "name": "Central African Rep.",
+      "nameZh": "中非共和国",
+      "a2": "CF",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 20.703,
+      "lat": 6.294,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前在线申请电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Uganda",
+      "nameZh": "乌干达",
+      "a2": "UG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 31.993,
+      "lat": 1.259,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Chad",
+      "nameZh": "乍得",
+      "a2": "TD",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 17.996,
+      "lat": 12.996,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Cape Verde",
+      "nameZh": "佛得角",
+      "a2": "CV",
+      "region": "非洲",
+      "schematic": true,
+      "territory": false,
+      "lng": -23.61,
+      "lat": 15.12,
+      "hk": {
+        "cat": "free",
+        "stay": "1 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "抵达可办落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Gambia",
+      "nameZh": "冈比亚",
+      "a2": "GM",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -15.287,
+      "lat": 13.502,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签，入境时由机场移民官核定停留期。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Guinea",
+      "nameZh": "几内亚",
+      "a2": "GN",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -10.985,
+      "lat": 10.419,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前办理电子签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Guinea-Bissau",
+      "nameZh": "几内亚比绍",
+      "a2": "GW",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -15.214,
+      "lat": 11.979,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "须于奥斯瓦尔多·维埃拉国际机场办理落地签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "抵达可办落地签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Congo",
+      "nameZh": "刚果（布）",
+      "a2": "CG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 14.927,
+      "lat": -0.92,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Dem. Rep. Congo",
+      "nameZh": "刚果（金）",
+      "a2": "CD",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 23.001,
+      "lat": -3.837,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "7 天",
+        "note": "须行前办理电子签，停留期以核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Libya",
+      "nameZh": "利比亚",
+      "a2": "LY",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 16.638,
+      "lat": 28.477,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Liberia",
+      "nameZh": "利比里亚",
+      "a2": "LR",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -9.143,
+      "lat": 6.754,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "2025-03-11 起可办电子落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Ghana",
+      "nameZh": "加纳",
+      "a2": "GH",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -0.97,
+      "lat": 8.291,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "官方电子签门户自 2026-05-25 上线，须行前在线申请。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Gabon",
+      "nameZh": "加蓬",
+      "a2": "GA",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 11.891,
+      "lat": -0.337,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前办理电子签，经利伯维尔机场入境。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "S. Sudan",
+      "nameZh": "南苏丹",
+      "a2": "SS",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 30.093,
+      "lat": 8.01,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前在线取得电子签并打印授权书。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "South Africa",
+      "nameZh": "南非",
+      "a2": "ZA",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 25.186,
+      "lat": -28.729,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "未满 18 岁须附英文出生证明及未同行父母同意函。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Botswana",
+      "nameZh": "博茨瓦纳",
+      "a2": "BW",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 24.471,
+      "lat": -22.477,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "须行前办理电子签；在线系统国家/地区选项按一个中国原则填报。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Rwanda",
+      "nameZh": "卢旺达",
+      "a2": "RW",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 29.888,
+      "lat": -1.976,
+      "hk": {
+        "cat": "free",
+        "stay": "1 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "可于基加利机场及陆路口岸办落地签，亦可申电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可于基加利机场及陆路口岸办落地签或电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Eritrea",
+      "nameZh": "厄立特里亚",
+      "a2": "ER",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 39.588,
+      "lat": 14.712,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Djibouti",
+      "nameZh": "吉布提",
+      "a2": "DJ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 42.522,
+      "lat": 11.801,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Cameroon",
+      "nameZh": "喀麦隆",
+      "a2": "CM",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 13.169,
+      "lat": 6.906,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Sao Tome and Principe",
+      "nameZh": "圣多美和普林西比",
+      "a2": "ST",
+      "region": "非洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 6.61,
+      "lat": 0.19,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Tanzania",
+      "nameZh": "坦桑尼亚",
+      "a2": "TZ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 34.343,
+      "lat": -6.515,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "可办落地签或电子签，停留期以口岸核准为准。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Egypt",
+      "nameZh": "埃及",
+      "a2": "EG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 31.638,
+      "lat": 28.104,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Ethiopia",
+      "nameZh": "埃塞俄比亚",
+      "a2": "ET",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 39.209,
+      "lat": 8.984,
+      "hk": {
+        "cat": "voa",
+        "stay": "3 个月",
+        "note": "可于亚的斯亚贝巴国际机场办理落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "澳门身份证明局提示该国签证政策可能调整，行前务必向官方核实。 落地签需照片 2 张并缴费，亦可申电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "须经亚的斯亚贝巴博莱机场办落地签或电子签，≤90 天。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Senegal",
+      "nameZh": "塞内加尔",
+      "a2": "SN",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -14.591,
+      "lat": 13.878,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Sierra Leone",
+      "nameZh": "塞拉利昂",
+      "a2": "SL",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -11.703,
+      "lat": 8.603,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Seychelles",
+      "nameZh": "塞舌尔",
+      "a2": "SC",
+      "region": "非洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 55.49,
+      "lat": -4.68,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "30 天",
+        "note": "须行前通过 Seychelles E-Border 申领电子旅行许可 ETA。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "3 个月",
+        "note": "须行前填报 Seychelles Electronic Border System 电子边境许可。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Togo",
+      "nameZh": "多哥",
+      "a2": "TG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 0.87,
+      "lat": 8.885,
+      "hk": {
+        "cat": "voa",
+        "stay": "1 个月",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "15 天",
+        "note": "须行前办理电子签 ≤15 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Angola",
+      "nameZh": "安哥拉",
+      "a2": "AO",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 16.794,
+      "lat": -10.231,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "2026 年 9 月澳门特区与安哥拉签署互免签证协定，生效日期以官方公告为准；生效前须提前办签。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前取得签证批准证书，方可办理落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Nigeria",
+      "nameZh": "尼日利亚",
+      "a2": "NG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 8.348,
+      "lat": 9.731,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Niger",
+      "nameZh": "尼日尔",
+      "a2": "NE",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 8.738,
+      "lat": 15.478,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Burkina Faso",
+      "nameZh": "布基纳法索",
+      "a2": "BF",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -1.916,
+      "lat": 12.111,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签 ≤30 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Burundi",
+      "nameZh": "布隆迪",
+      "a2": "BI",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 30.042,
+      "lat": -3.234,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "---",
+        "note": "持回程机票于布琼布拉机场办落地签，亦可申电子签。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Morocco",
+      "nameZh": "摩洛哥",
+      "a2": "MA",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -9.426,
+      "lat": 28.77,
+      "hk": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Mauritania",
+      "nameZh": "毛里塔尼亚",
+      "a2": "MR",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -12.425,
+      "lat": 18.831,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "可于努瓦克肖特机场办电子签/落地签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Mauritius",
+      "nameZh": "毛里求斯",
+      "a2": "MU",
+      "region": "非洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 57.55,
+      "lat": -20.35,
+      "hk": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "60 天",
+        "note": "免费落地签 ≤60 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Réunion",
+      "nameZh": "法属留尼汪",
+      "a2": "RE",
+      "region": "非洲",
+      "schematic": true,
+      "territory": true,
+      "lng": 55.53,
+      "lat": -21.11,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "免签入境（申根区及关联地区任意 180 天内累计 ≤90 天）；须持载有国民身份证号的有效旅行证件。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Zimbabwe",
+      "nameZh": "津巴布韦",
+      "a2": "ZW",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 29.659,
+      "lat": -18.87,
+      "hk": {
+        "cat": "free",
+        "stay": "6 个月",
+        "note": "旅游免签 ≤6 个月，商务 ≤1 个月。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Comoros",
+      "nameZh": "科摩罗",
+      "a2": "KM",
+      "region": "非洲",
+      "schematic": true,
+      "territory": false,
+      "lng": 43.33,
+      "lat": -11.7,
+      "hk": {
+        "cat": "voa",
+        "stay": "45 天",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "45 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "45 天",
+        "note": "抵达可办落地签 ≤45 天。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Côte d'Ivoire",
+      "nameZh": "科特迪瓦",
+      "a2": "CI",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -6.345,
+      "lat": 7.945,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "3 个月",
+        "note": "须行前办理电子签，经阿比让机场入境。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Tunisia",
+      "nameZh": "突尼斯",
+      "a2": "TN",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 9.842,
+      "lat": 34.017,
+      "hk": {
+        "cat": "free",
+        "stay": "3 个月",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "5 人及以上旅行团可豁免签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Somalia",
+      "nameZh": "索马里",
+      "a2": "SO",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 46.841,
+      "lat": 6.419,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Somaliland",
+      "nameZh": "索马里兰",
+      "a2": "SO",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 46.136,
+      "lat": 10.392,
+      "hk": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "mo": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "tw": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "diff": "na"
+    },
+    {
+      "name": "Namibia",
+      "nameZh": "纳米比亚",
+      "a2": "NA",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 17.929,
+      "lat": -21.561,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "30 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "90 天",
+        "note": "2023-09-22 起可在线申请假日电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Kenya",
+      "nameZh": "肯尼亚",
+      "a2": "KE",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 37.824,
+      "lat": 1.115,
+      "hk": {
+        "cat": "eta",
+        "stay": "eTA 核定",
+        "note": "须行前在线申领肯尼亚电子旅行证 eTA。"
+      },
+      "mo": {
+        "cat": "eta",
+        "stay": "90 天",
+        "note": "须行前通过 etakenya.go.ke 申领肯尼亚电子旅行许可 eTA。"
+      },
+      "tw": {
+        "cat": "eta",
+        "stay": "30 天",
+        "note": "须行前在线申领肯尼亚电子旅行证 eTA。"
+      },
+      "diff": "days"
+    },
+    {
+      "name": "Sudan",
+      "nameZh": "苏丹",
+      "a2": "SD",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 29.338,
+      "lat": 12.808,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Mozambique",
+      "nameZh": "莫桑比克",
+      "a2": "MZ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 34.865,
+      "lat": -17.913,
+      "hk": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "抵达莫桑比克可办 30 天旅游落地签。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "落地签证，另可申请电子签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "30 天",
+        "note": "可办落地签或电子签 ≤30 天。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Lesotho",
+      "nameZh": "莱索托",
+      "a2": "LS",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 28.37,
+      "lat": -29.585,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "W. Sahara",
+      "nameZh": "西撒哈拉",
+      "a2": "EH",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -12.027,
+      "lat": 24.778,
+      "hk": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "mo": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "tw": {
+        "cat": "na",
+        "stay": "—",
+        "note": "中国本籍、无常住居民属地或争议地区，不适用旅行证件签证分类。"
+      },
+      "diff": "na"
+    },
+    {
+      "name": "Benin",
+      "nameZh": "贝宁",
+      "a2": "BJ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 2.327,
+      "lat": 9.808,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签并持国际疫苗接种证明。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Zambia",
+      "nameZh": "赞比亚",
+      "a2": "ZM",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 27.978,
+      "lat": -12.835,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "一年内累计 ≤90 天，单次通常给 30 天可续延。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Eq. Guinea",
+      "nameZh": "赤道几内亚",
+      "a2": "GQ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 10.07,
+      "lat": 1.59,
+      "hk": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "evisa",
+        "stay": "30 天",
+        "note": "须行前办理电子签。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Algeria",
+      "nameZh": "阿尔及利亚",
+      "a2": "DZ",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 3.016,
+      "lat": 29.666,
+      "hk": {
+        "cat": "free",
+        "stay": "14 天",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Malawi",
+      "nameZh": "马拉维",
+      "a2": "MW",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 34.063,
+      "lat": -12.914,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "可办落地签或电子签 ≤90 天。"
+      },
+      "diff": "diff"
+    },
+    {
+      "name": "Madagascar",
+      "nameZh": "马达加斯加",
+      "a2": "MG",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": 46.989,
+      "lat": -17.971,
+      "hk": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "可于抵达时办理落地签，行前宜向使领馆确认所需材料。"
+      },
+      "mo": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "落地签证。"
+      },
+      "tw": {
+        "cat": "voa",
+        "stay": "90 天",
+        "note": "可办落地签或电子签。"
+      },
+      "diff": "same"
+    },
+    {
+      "name": "Mali",
+      "nameZh": "马里",
+      "a2": "ML",
+      "region": "非洲",
+      "schematic": false,
+      "territory": false,
+      "lng": -5.802,
+      "lat": 14.08,
+      "hk": {
+        "cat": "free",
+        "stay": "口岸核定",
+        "note": "免签入境，停留期以目的地出入境机关核准为准。"
+      },
+      "mo": {
+        "cat": "free",
+        "stay": "90 天",
+        "note": "与澳门特区签有互免签证安排。"
+      },
+      "tw": {
+        "cat": "required",
+        "stay": "行前办签",
+        "note": "须在出发前向目的地使领馆或签证中心申请相应类别签证。"
+      },
+      "diff": "diff"
+    }
+  ]
+}

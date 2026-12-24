@@ -156,6 +156,7 @@
 /en/maps/gha-regions/full  /maps/gha-regions/full  301
 /en/maps/grc-regions/full  /maps/grc-regions/full  301
 /en/maps/hist-imagery/full  /maps/hist-imagery/full  301
+/en/maps/hk-macao-tw-visa-free/full  /maps/hk-macao-tw-visa-free/full  301
 /en/maps/house-price/full  /maps/house-price/full  301
 /en/maps/idn-regions/full  /maps/idn-regions/full  301
 /en/maps/ind-regions/full  /maps/ind-regions/full  301
@@ -489,6 +490,7 @@
 /en/maps/gba-cities  /maps/gba-cities  301
 /en/maps/gha-regions  /maps/gha-regions  301
 /en/maps/grc-regions  /maps/grc-regions  301
+/en/maps/hk-macao-tw-visa-free  /maps/hk-macao-tw-visa-free  301
 /en/maps/house-price  /maps/house-price  301
 /en/maps/idn-regions  /maps/idn-regions  301
 /en/maps/irn-regions  /maps/irn-regions  301
@@ -918,6 +920,7 @@
 /en/maps/gha-regions/*  /maps/gha-regions/:splat  301
 /en/maps/grc-regions/*  /maps/grc-regions/:splat  301
 /en/maps/hist-imagery/*  /maps/hist-imagery/:splat  301
+/en/maps/hk-macao-tw-visa-free/*  /maps/hk-macao-tw-visa-free/:splat  301
 /en/maps/house-price/*  /maps/house-price/:splat  301
 /en/maps/idn-regions/*  /maps/idn-regions/:splat  301
 /en/maps/ind-regions/*  /maps/ind-regions/:splat  301
