@@ -1,0 +1,1034 @@
+{
+ "meta": {
+  "slug": "europe-overlap",
+  "title": "欧洲四重身份叠加图",
+  "asOf": "2026-12-25",
+  "orgCount": 38,
+  "keys": [
+   {
+    "id": "eu",
+    "name": "欧盟",
+    "nameEn": "EU",
+    "count": 27,
+    "color": "#3d9bb0"
+   },
+   {
+    "id": "euro",
+    "name": "欧元区",
+    "nameEn": "Euro area",
+    "count": 21,
+    "color": "#e8b45c"
+   },
+   {
+    "id": "schengen",
+    "name": "申根区",
+    "nameEn": "Schengen",
+    "count": 29,
+    "color": "#63c7d4"
+   },
+   {
+    "id": "nato",
+    "name": "北约",
+    "nameEn": "NATO",
+    "count": 32,
+    "color": "#9b8bd4"
+   }
+  ],
+  "sources": [
+   "欧盟官网 europa.eu（27 国）、欧洲央行 ecb.europa.eu（欧元区 21 国，含保加利亚 2026-01-01）",
+   "欧洲委员会申根区名单（29 国）、中国外交部北约资料（2026 年 10 月，32 国）",
+   "世界银行 WDI（人口最新估计值，取整到万）",
+   "本站统一全球国界底图 Natural Earth 110m（台湾并入中国）"
+  ]
+ },
+ "countries": [
+  {
+   "id": "BG",
+   "iso2": "BG",
+   "name": "保加利亚",
+   "nameEn": "Bulgaria",
+   "center": [
+    25.5,
+    42.7
+   ],
+   "zoom": 4.4,
+   "population": 643,
+   "areaKm2": 110879,
+   "capital": "索非亚",
+   "capitalEn": "Sofia",
+   "language": "保加利亚语",
+   "languageEn": "Bulgarian",
+   "years": {
+    "eu": 2007,
+    "euro": 2026,
+    "schengen": 2025,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "2026 年完成最后一次并轨：2004 入北约、2007 入欧盟、2025 全面入申根、2026-01-01 入欧元区，四票齐全。",
+   "noteEn": "Completed all four in 2026: NATO 2004, EU 2007, full Schengen 2025, euro on 1 January 2026."
+  },
+  {
+   "id": "HR",
+   "iso2": "HR",
+   "name": "克罗地亚",
+   "nameEn": "Croatia",
+   "center": [
+    15.3,
+    45.2
+   ],
+   "zoom": 4.6,
+   "population": 388,
+   "areaKm2": 56594,
+   "capital": "萨格勒布",
+   "capitalEn": "Zagreb",
+   "language": "克罗地亚语",
+   "languageEn": "Croatian",
+   "years": {
+    "eu": 2013,
+    "euro": 2023,
+    "schengen": 2023,
+    "nato": 2009
+   },
+   "count": 4,
+   "noteZh": "克罗地亚同时拥有 4 张票：欧盟 2013、欧元区 2023、申根区 2023、北约 2009。",
+   "noteEn": "Croatia holds 4 of the four: EU 2013, Euro area 2023, Schengen 2023, NATO 2009."
+  },
+  {
+   "id": "LU",
+   "iso2": "LU",
+   "name": "卢森堡",
+   "nameEn": "Luxembourg",
+   "center": [
+    6.1,
+    49.8
+   ],
+   "zoom": 6.4,
+   "population": 69,
+   "areaKm2": 2586,
+   "capital": "卢森堡",
+   "capitalEn": "Luxembourg",
+   "language": "卢森堡语、法语、德语",
+   "languageEn": "Luxembourgish, French, German",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "卢森堡同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1995、北约 1949。",
+   "noteEn": "Luxembourg holds 4 of the four: EU 1957, Euro area 1999, Schengen 1995, NATO 1949."
+  },
+  {
+   "id": "GR",
+   "iso2": "GR",
+   "name": "希腊",
+   "nameEn": "Greece",
+   "center": [
+    21.8,
+    39.2
+   ],
+   "zoom": 4.4,
+   "population": 1041,
+   "areaKm2": 131957,
+   "capital": "雅典",
+   "capitalEn": "Athens",
+   "language": "希腊语",
+   "languageEn": "Greek",
+   "years": {
+    "eu": 1981,
+    "euro": 2001,
+    "schengen": 2000,
+    "nato": 1952
+   },
+   "count": 4,
+   "noteZh": "希腊同时拥有 4 张票：欧盟 1981、欧元区 2001、申根区 2000、北约 1952。",
+   "noteEn": "Greece holds 4 of the four: EU 1981, Euro area 2001, Schengen 2000, NATO 1952."
+  },
+  {
+   "id": "DE",
+   "iso2": "DE",
+   "name": "德国",
+   "nameEn": "Germany",
+   "center": [
+    10.4,
+    51.0
+   ],
+   "zoom": 4.2,
+   "population": 8349,
+   "areaKm2": 357588,
+   "capital": "柏林",
+   "capitalEn": "Berlin",
+   "language": "德语",
+   "languageEn": "German",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1955
+   },
+   "count": 4,
+   "noteZh": "德国同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1995、北约 1955。",
+   "noteEn": "Germany holds 4 of the four: EU 1957, Euro area 1999, Schengen 1995, NATO 1955."
+  },
+  {
+   "id": "IT",
+   "iso2": "IT",
+   "name": "意大利",
+   "nameEn": "Italy",
+   "center": [
+    12.6,
+    42.9
+   ],
+   "zoom": 4.2,
+   "population": 5892,
+   "areaKm2": 302073,
+   "capital": "罗马",
+   "capitalEn": "Rome",
+   "language": "意大利语",
+   "languageEn": "Italian",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1997,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "意大利同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1997、北约 1949。",
+   "noteEn": "Italy holds 4 of the four: EU 1957, Euro area 1999, Schengen 1997, NATO 1949."
+  },
+  {
+   "id": "LV",
+   "iso2": "LV",
+   "name": "拉脱维亚",
+   "nameEn": "Latvia",
+   "center": [
+    24.6,
+    57.0
+   ],
+   "zoom": 4.8,
+   "population": 185,
+   "areaKm2": 64559,
+   "capital": "里加",
+   "capitalEn": "Riga",
+   "language": "拉脱维亚语",
+   "languageEn": "Latvian",
+   "years": {
+    "eu": 2004,
+    "euro": 2014,
+    "schengen": 2007,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "拉脱维亚同时拥有 4 张票：欧盟 2004、欧元区 2014、申根区 2007、北约 2004。",
+   "noteEn": "Latvia holds 4 of the four: EU 2004, Euro area 2014, Schengen 2007, NATO 2004."
+  },
+  {
+   "id": "SK",
+   "iso2": "SK",
+   "name": "斯洛伐克",
+   "nameEn": "Slovakia",
+   "center": [
+    19.5,
+    48.7
+   ],
+   "zoom": 4.8,
+   "population": 541,
+   "areaKm2": 49035,
+   "capital": "布拉迪斯拉发",
+   "capitalEn": "Bratislava",
+   "language": "斯洛伐克语",
+   "languageEn": "Slovak",
+   "years": {
+    "eu": 2004,
+    "euro": 2009,
+    "schengen": 2007,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "斯洛伐克同时拥有 4 张票：欧盟 2004、欧元区 2009、申根区 2007、北约 2004。",
+   "noteEn": "Slovakia holds 4 of the four: EU 2004, Euro area 2009, Schengen 2007, NATO 2004."
+  },
+  {
+   "id": "SI",
+   "iso2": "SI",
+   "name": "斯洛文尼亚",
+   "nameEn": "Slovenia",
+   "center": [
+    14.9,
+    46.1
+   ],
+   "zoom": 5.2,
+   "population": 213,
+   "areaKm2": 20273,
+   "capital": "卢布尔雅那",
+   "capitalEn": "Ljubljana",
+   "language": "斯洛文尼亚语",
+   "languageEn": "Slovenian",
+   "years": {
+    "eu": 2004,
+    "euro": 2007,
+    "schengen": 2007,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "斯洛文尼亚同时拥有 4 张票：欧盟 2004、欧元区 2007、申根区 2007、北约 2004。",
+   "noteEn": "Slovenia holds 4 of the four: EU 2004, Euro area 2007, Schengen 2007, NATO 2004."
+  },
+  {
+   "id": "BE",
+   "iso2": "BE",
+   "name": "比利时",
+   "nameEn": "Belgium",
+   "center": [
+    4.5,
+    50.7
+   ],
+   "zoom": 5.4,
+   "population": 1194,
+   "areaKm2": 30689,
+   "capital": "布鲁塞尔",
+   "capitalEn": "Brussels",
+   "language": "荷兰语、法语、德语",
+   "languageEn": "Dutch, French, German",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "比利时同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1995、北约 1949。",
+   "noteEn": "Belgium holds 4 of the four: EU 1957, Euro area 1999, Schengen 1995, NATO 1949."
+  },
+  {
+   "id": "FR",
+   "iso2": "FR",
+   "name": "法国",
+   "nameEn": "France",
+   "center": [
+    2.4,
+    46.7
+   ],
+   "zoom": 4.0,
+   "population": 6872,
+   "areaKm2": 551695,
+   "capital": "巴黎",
+   "capitalEn": "Paris",
+   "language": "法语",
+   "languageEn": "French",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "法国同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1995、北约 1949。",
+   "noteEn": "France holds 4 of the four: EU 1957, Euro area 1999, Schengen 1995, NATO 1949."
+  },
+  {
+   "id": "EE",
+   "iso2": "EE",
+   "name": "爱沙尼亚",
+   "nameEn": "Estonia",
+   "center": [
+    25.5,
+    59.0
+   ],
+   "zoom": 4.8,
+   "population": 137,
+   "areaKm2": 45228,
+   "capital": "塔林",
+   "capitalEn": "Tallinn",
+   "language": "爱沙尼亚语",
+   "languageEn": "Estonian",
+   "years": {
+    "eu": 2004,
+    "euro": 2011,
+    "schengen": 2007,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "爱沙尼亚同时拥有 4 张票：欧盟 2004、欧元区 2011、申根区 2007、北约 2004。",
+   "noteEn": "Estonia holds 4 of the four: EU 2004, Euro area 2011, Schengen 2007, NATO 2004."
+  },
+  {
+   "id": "LT",
+   "iso2": "LT",
+   "name": "立陶宛",
+   "nameEn": "Lithuania",
+   "center": [
+    23.9,
+    55.2
+   ],
+   "zoom": 4.8,
+   "population": 289,
+   "areaKm2": 65300,
+   "capital": "维尔纽斯",
+   "capitalEn": "Vilnius",
+   "language": "立陶宛语",
+   "languageEn": "Lithuanian",
+   "years": {
+    "eu": 2004,
+    "euro": 2015,
+    "schengen": 2007,
+    "nato": 2004
+   },
+   "count": 4,
+   "noteZh": "立陶宛同时拥有 4 张票：欧盟 2004、欧元区 2015、申根区 2007、北约 2004。",
+   "noteEn": "Lithuania holds 4 of the four: EU 2004, Euro area 2015, Schengen 2007, NATO 2004."
+  },
+  {
+   "id": "FI",
+   "iso2": "FI",
+   "name": "芬兰",
+   "nameEn": "Finland",
+   "center": [
+    25.8,
+    62.1
+   ],
+   "zoom": 3.8,
+   "population": 565,
+   "areaKm2": 338424,
+   "capital": "赫尔辛基",
+   "capitalEn": "Helsinki",
+   "language": "芬兰语、瑞典语",
+   "languageEn": "Finnish, Swedish",
+   "years": {
+    "eu": 1995,
+    "euro": 1999,
+    "schengen": 2001,
+    "nato": 2023
+   },
+   "count": 4,
+   "noteZh": "芬兰同时拥有 4 张票：欧盟 1995、欧元区 1999、申根区 2001、北约 2023。",
+   "noteEn": "Finland holds 4 of the four: EU 1995, Euro area 1999, Schengen 2001, NATO 2023."
+  },
+  {
+   "id": "NL",
+   "iso2": "NL",
+   "name": "荷兰",
+   "nameEn": "Netherlands",
+   "center": [
+    5.3,
+    52.2
+   ],
+   "zoom": 4.8,
+   "population": 1809,
+   "areaKm2": 41543,
+   "capital": "阿姆斯特丹",
+   "capitalEn": "Amsterdam",
+   "language": "荷兰语",
+   "languageEn": "Dutch",
+   "years": {
+    "eu": 1957,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "荷兰同时拥有 4 张票：欧盟 1957、欧元区 1999、申根区 1995、北约 1949。",
+   "noteEn": "Netherlands holds 4 of the four: EU 1957, Euro area 1999, Schengen 1995, NATO 1949."
+  },
+  {
+   "id": "PT",
+   "iso2": "PT",
+   "name": "葡萄牙",
+   "nameEn": "Portugal",
+   "center": [
+    -8.0,
+    39.6
+   ],
+   "zoom": 4.4,
+   "population": 1080,
+   "areaKm2": 92212,
+   "capital": "里斯本",
+   "capitalEn": "Lisbon",
+   "language": "葡萄牙语",
+   "languageEn": "Portuguese",
+   "years": {
+    "eu": 1986,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1949
+   },
+   "count": 4,
+   "noteZh": "葡萄牙同时拥有 4 张票：欧盟 1986、欧元区 1999、申根区 1995、北约 1949。",
+   "noteEn": "Portugal holds 4 of the four: EU 1986, Euro area 1999, Schengen 1995, NATO 1949."
+  },
+  {
+   "id": "ES",
+   "iso2": "ES",
+   "name": "西班牙",
+   "nameEn": "Spain",
+   "center": [
+    -3.6,
+    40.3
+   ],
+   "zoom": 4.0,
+   "population": 4936,
+   "areaKm2": 505983,
+   "capital": "马德里",
+   "capitalEn": "Madrid",
+   "language": "西班牙语",
+   "languageEn": "Spanish",
+   "years": {
+    "eu": 1986,
+    "euro": 1999,
+    "schengen": 1995,
+    "nato": 1982
+   },
+   "count": 4,
+   "noteZh": "西班牙同时拥有 4 张票：欧盟 1986、欧元区 1999、申根区 1995、北约 1982。",
+   "noteEn": "Spain holds 4 of the four: EU 1986, Euro area 1999, Schengen 1995, NATO 1982."
+  },
+  {
+   "id": "DK",
+   "iso2": "DK",
+   "name": "丹麦",
+   "nameEn": "Denmark",
+   "center": [
+    9.5,
+    56.1
+   ],
+   "zoom": 4.6,
+   "population": 601,
+   "areaKm2": 43094,
+   "capital": "哥本哈根",
+   "capitalEn": "Copenhagen",
+   "language": "丹麦语",
+   "languageEn": "Danish",
+   "years": {
+    "eu": 1973,
+    "euro": null,
+    "schengen": 2001,
+    "nato": 1949
+   },
+   "count": 3,
+   "noteZh": "欧盟、申根、北约都在，1992 年获得欧元法定豁免，保留丹麦克朗。",
+   "noteEn": "In the EU, Schengen and NATO, with a legal euro opt-out since 1992 keeping the krone."
+  },
+  {
+   "id": "HU",
+   "iso2": "HU",
+   "name": "匈牙利",
+   "nameEn": "Hungary",
+   "center": [
+    19.4,
+    47.2
+   ],
+   "zoom": 4.4,
+   "population": 951,
+   "areaKm2": 93030,
+   "capital": "布达佩斯",
+   "capitalEn": "Budapest",
+   "language": "匈牙利语",
+   "languageEn": "Hungarian",
+   "years": {
+    "eu": 2004,
+    "euro": null,
+    "schengen": 2007,
+    "nato": 1999
+   },
+   "count": 3,
+   "noteZh": "匈牙利同时拥有 3 张票：欧盟 2004、申根区 2007、北约 1999。",
+   "noteEn": "Hungary holds 3 of the four: EU 2004, Schengen 2007, NATO 1999."
+  },
+  {
+   "id": "AT",
+   "iso2": "AT",
+   "name": "奥地利",
+   "nameEn": "Austria",
+   "center": [
+    14.6,
+    47.5
+   ],
+   "zoom": 4.6,
+   "population": 921,
+   "areaKm2": 83879,
+   "capital": "维也纳",
+   "capitalEn": "Vienna",
+   "language": "德语",
+   "languageEn": "German",
+   "years": {
+    "eu": 1995,
+    "euro": 1999,
+    "schengen": 1997,
+    "nato": null
+   },
+   "count": 3,
+   "noteZh": "欧盟、欧元区、申根三张票齐全，但长期军事中立，2026 年仍不是北约成员。",
+   "noteEn": "Holds EU, euro and Schengen membership, but stays militarily non-aligned and outside NATO."
+  },
+  {
+   "id": "CZ",
+   "iso2": "CZ",
+   "name": "捷克",
+   "nameEn": "Czechia",
+   "center": [
+    15.5,
+    49.8
+   ],
+   "zoom": 4.6,
+   "population": 1089,
+   "areaKm2": 78865,
+   "capital": "布拉格",
+   "capitalEn": "Prague",
+   "language": "捷克语",
+   "languageEn": "Czech",
+   "years": {
+    "eu": 2004,
+    "euro": null,
+    "schengen": 2007,
+    "nato": 1999
+   },
+   "count": 3,
+   "noteZh": "捷克同时拥有 3 张票：欧盟 2004、申根区 2007、北约 1999。",
+   "noteEn": "Czechia holds 3 of the four: EU 2004, Schengen 2007, NATO 1999."
+  },
+  {
+   "id": "PL",
+   "iso2": "PL",
+   "name": "波兰",
+   "nameEn": "Poland",
+   "center": [
+    19.2,
+    52.1
+   ],
+   "zoom": 4.0,
+   "population": 3644,
+   "areaKm2": 312696,
+   "capital": "华沙",
+   "capitalEn": "Warsaw",
+   "language": "波兰语",
+   "languageEn": "Polish",
+   "years": {
+    "eu": 2004,
+    "euro": null,
+    "schengen": 2007,
+    "nato": 1999
+   },
+   "count": 3,
+   "noteZh": "欧盟、申根、北约都在，尚未采用欧元，保留兹罗提。",
+   "noteEn": "In the EU, Schengen and NATO, but still uses the złoty outside the euro area."
+  },
+  {
+   "id": "SE",
+   "iso2": "SE",
+   "name": "瑞典",
+   "nameEn": "Sweden",
+   "center": [
+    15.2,
+    62.2
+   ],
+   "zoom": 3.8,
+   "population": 1060,
+   "areaKm2": 450295,
+   "capital": "斯德哥尔摩",
+   "capitalEn": "Stockholm",
+   "language": "瑞典语",
+   "languageEn": "Swedish",
+   "years": {
+    "eu": 1995,
+    "euro": null,
+    "schengen": 2001,
+    "nato": 2024
+   },
+   "count": 3,
+   "noteZh": "欧盟、申根、北约都在，唯独 2003 年公投否决欧元，保留瑞典克朗。",
+   "noteEn": "In the EU, Schengen and NATO, but voted against the euro in 2003 and keeps the krona."
+  },
+  {
+   "id": "RO",
+   "iso2": "RO",
+   "name": "罗马尼亚",
+   "nameEn": "Romania",
+   "center": [
+    25.0,
+    45.9
+   ],
+   "zoom": 4.0,
+   "population": 1889,
+   "areaKm2": 238391,
+   "capital": "布加勒斯特",
+   "capitalEn": "Bucharest",
+   "language": "罗马尼亚语",
+   "languageEn": "Romanian",
+   "years": {
+    "eu": 2007,
+    "euro": null,
+    "schengen": 2025,
+    "nato": 2004
+   },
+   "count": 3,
+   "noteZh": "罗马尼亚同时拥有 3 张票：欧盟 2007、申根区 2025、北约 2004。",
+   "noteEn": "Romania holds 3 of the four: EU 2007, Schengen 2025, NATO 2004."
+  },
+  {
+   "id": "MT",
+   "iso2": "MT",
+   "name": "马耳他",
+   "nameEn": "Malta",
+   "center": [
+    14.47,
+    35.9
+   ],
+   "zoom": 7.0,
+   "population": 58,
+   "areaKm2": 316,
+   "capital": "瓦莱塔",
+   "capitalEn": "Valletta",
+   "language": "马耳他语、英语",
+   "languageEn": "Maltese, English",
+   "years": {
+    "eu": 2004,
+    "euro": 2008,
+    "schengen": 2007,
+    "nato": null
+   },
+   "count": 3,
+   "noteZh": "欧盟、欧元区、申根都在，但军事中立，不是北约成员。",
+   "noteEn": "In the EU, euro area and Schengen, but militarily non-aligned and outside NATO."
+  },
+  {
+   "id": "IS",
+   "iso2": "IS",
+   "name": "冰岛",
+   "nameEn": "Iceland",
+   "center": [
+    -19.0,
+    64.9
+   ],
+   "zoom": 4.4,
+   "population": 39,
+   "areaKm2": 103000,
+   "capital": "雷克雅未克",
+   "capitalEn": "Reykjavik",
+   "language": "冰岛语",
+   "languageEn": "Icelandic",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": 2001,
+    "nato": 1949
+   },
+   "count": 2,
+   "noteZh": "北约创始成员、2001 年加入申根，但不属于欧盟与欧元区。",
+   "noteEn": "A NATO founding member and in Schengen since 2001, outside the EU and euro area."
+  },
+  {
+   "id": "CY",
+   "iso2": "CY",
+   "name": "塞浦路斯",
+   "nameEn": "Cyprus",
+   "center": [
+    33.2,
+    35.1
+   ],
+   "zoom": 5.2,
+   "population": 137,
+   "areaKm2": 9251,
+   "capital": "尼科西亚",
+   "capitalEn": "Nicosia",
+   "language": "希腊语、土耳其语",
+   "languageEn": "Greek, Turkish",
+   "years": {
+    "eu": 2004,
+    "euro": 2008,
+    "schengen": null,
+    "nato": null
+   },
+   "count": 2,
+   "noteZh": "欧盟与欧元区成员，但尚未履行申根协定，也未加入北约，只中两张票。",
+   "noteEn": "In the EU and euro area but outside Schengen and NATO — two of four."
+  },
+  {
+   "id": "NO",
+   "iso2": "NO",
+   "name": "挪威",
+   "nameEn": "Norway",
+   "center": [
+    9.0,
+    61.5
+   ],
+   "zoom": 4.0,
+   "population": 560,
+   "areaKm2": 385207,
+   "capital": "奥斯陆",
+   "capitalEn": "Oslo",
+   "language": "挪威语",
+   "languageEn": "Norwegian",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": 2001,
+    "nato": 1949
+   },
+   "count": 2,
+   "noteZh": "北约创始成员、2001 年加入申根，两次公投否决入盟；不在欧盟与欧元区。",
+   "noteEn": "A NATO founding member and in Schengen since 2001; twice rejected EU membership."
+  },
+  {
+   "id": "IE",
+   "iso2": "IE",
+   "name": "爱尔兰",
+   "nameEn": "Ireland",
+   "center": [
+    -8.1,
+    53.3
+   ],
+   "zoom": 4.7,
+   "population": 548,
+   "areaKm2": 70273,
+   "capital": "都柏林",
+   "capitalEn": "Dublin",
+   "language": "爱尔兰语、英语",
+   "languageEn": "Irish, English",
+   "years": {
+    "eu": 1973,
+    "euro": 1999,
+    "schengen": null,
+    "nato": null
+   },
+   "count": 2,
+   "noteZh": "欧盟与欧元区成员，但不在申根区、不在北约；持申根签证不能入境爱尔兰。",
+   "noteEn": "In the EU and euro area, but outside Schengen and NATO; a Schengen visa does not cover Ireland."
+  },
+  {
+   "id": "LI",
+   "iso2": "LI",
+   "name": "列支敦士登",
+   "nameEn": "Liechtenstein",
+   "center": [
+    9.55,
+    47.17
+   ],
+   "zoom": 7.0,
+   "population": 4,
+   "areaKm2": 160,
+   "capital": "瓦杜兹",
+   "capitalEn": "Vaduz",
+   "language": "德语",
+   "languageEn": "German",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": 2011,
+    "nato": null
+   },
+   "count": 1,
+   "noteZh": "只加入申根（2011），不属于欧盟、欧元区、北约。",
+   "noteEn": "Only in Schengen (2011); outside the EU, euro area and NATO."
+  },
+  {
+   "id": "CA",
+   "iso2": "CA",
+   "name": "加拿大",
+   "nameEn": "Canada",
+   "center": [
+    -106.0,
+    56.0
+   ],
+   "zoom": 2.5,
+   "population": 4100,
+   "areaKm2": 9984670,
+   "capital": "渥太华",
+   "capitalEn": "Ottawa",
+   "language": "英语、法语",
+   "languageEn": "English, French",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 1949
+   },
+   "count": 1,
+   "noteZh": "加拿大同时拥有 1 张票：北约 1949。",
+   "noteEn": "Canada holds 1 of the four: NATO 1949."
+  },
+  {
+   "id": "MK",
+   "iso2": "MK",
+   "name": "北马其顿",
+   "nameEn": "North Macedonia",
+   "center": [
+    21.7,
+    41.6
+   ],
+   "zoom": 5.2,
+   "population": 183,
+   "areaKm2": 25713,
+   "capital": "斯科普里",
+   "capitalEn": "Skopje",
+   "language": "马其顿语",
+   "languageEn": "Macedonian",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 2020
+   },
+   "count": 1,
+   "noteZh": "北马其顿同时拥有 1 张票：北约 2020。",
+   "noteEn": "North Macedonia holds 1 of the four: NATO 2020."
+  },
+  {
+   "id": "TR",
+   "iso2": "TR",
+   "name": "土耳其",
+   "nameEn": "Türkiye",
+   "center": [
+    35.0,
+    39.0
+   ],
+   "zoom": 3.8,
+   "population": 8581,
+   "areaKm2": 783562,
+   "capital": "安卡拉",
+   "capitalEn": "Ankara",
+   "language": "土耳其语",
+   "languageEn": "Turkish",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 1952
+   },
+   "count": 1,
+   "noteZh": "1952 年加入北约，是欧盟候选国，但不在欧盟、欧元区或申根区。",
+   "noteEn": "Joined NATO in 1952; an EU candidate, but outside the EU, euro area and Schengen."
+  },
+  {
+   "id": "CH",
+   "iso2": "CH",
+   "name": "瑞士",
+   "nameEn": "Switzerland",
+   "center": [
+    8.2,
+    46.8
+   ],
+   "zoom": 5.0,
+   "population": 900,
+   "areaKm2": 41284,
+   "capital": "伯尔尼",
+   "capitalEn": "Bern",
+   "language": "德语、法语、意大利语、罗曼什语",
+   "languageEn": "German, French, Italian, Romansh",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": 2008,
+    "nato": null
+   },
+   "count": 1,
+   "noteZh": "非欧盟、非欧元区、非北约，却自 2008 年起加入申根，与邻国互相开放边境。",
+   "noteEn": "Outside the EU, euro area and NATO, yet in Schengen since 2008 with open borders to its neighbours."
+  },
+  {
+   "id": "US",
+   "iso2": "US",
+   "name": "美国",
+   "nameEn": "United States",
+   "center": [
+    -98.0,
+    39.0
+   ],
+   "zoom": 2.6,
+   "population": 34100,
+   "areaKm2": 9833517,
+   "capital": "华盛顿",
+   "capitalEn": "Washington, D.C.",
+   "language": "英语",
+   "languageEn": "English",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 1949
+   },
+   "count": 1,
+   "noteZh": "北约创始成员与第 5 条核心担保国，不属于欧盟、欧元区或申根区。",
+   "noteEn": "A NATO founding member and core Article 5 guarantor, outside the EU, euro area and Schengen."
+  },
+  {
+   "id": "GB",
+   "iso2": "GB",
+   "name": "英国",
+   "nameEn": "United Kingdom",
+   "center": [
+    -2.5,
+    54.0
+   ],
+   "zoom": 4.3,
+   "population": 6949,
+   "areaKm2": 242495,
+   "capital": "伦敦",
+   "capitalEn": "London",
+   "language": "英语",
+   "languageEn": "English",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 1949
+   },
+   "count": 1,
+   "noteZh": "1973 年加入欧盟、2020 年退出，同时也不在申根与欧元区；但自 1949 年起一直是北约创始成员。",
+   "noteEn": "Joined the EU in 1973 and left in 2020; outside Schengen and the euro, yet a NATO founder since 1949."
+  },
+  {
+   "id": "AL",
+   "iso2": "AL",
+   "name": "阿尔巴尼亚",
+   "nameEn": "Albania",
+   "center": [
+    20.0,
+    41.2
+   ],
+   "zoom": 5.0,
+   "population": 276,
+   "areaKm2": 28748,
+   "capital": "地拉那",
+   "capitalEn": "Tirana",
+   "language": "阿尔巴尼亚语",
+   "languageEn": "Albanian",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 2009
+   },
+   "count": 1,
+   "noteZh": "阿尔巴尼亚同时拥有 1 张票：北约 2009。",
+   "noteEn": "Albania holds 1 of the four: NATO 2009."
+  },
+  {
+   "id": "ME",
+   "iso2": "ME",
+   "name": "黑山",
+   "nameEn": "Montenegro",
+   "center": [
+    19.3,
+    42.7
+   ],
+   "zoom": 5.4,
+   "population": 62,
+   "areaKm2": 13812,
+   "capital": "波德戈里察",
+   "capitalEn": "Podgorica",
+   "language": "黑山语",
+   "languageEn": "Montenegrin",
+   "years": {
+    "eu": null,
+    "euro": null,
+    "schengen": null,
+    "nato": 2017
+   },
+   "count": 1,
+   "noteZh": "黑山同时拥有 1 张票：北约 2017。",
+   "noteEn": "Montenegro holds 1 of the four: NATO 2017."
+  }
+ ]
+}
