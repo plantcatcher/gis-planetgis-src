@@ -4785,6 +4785,64 @@
         "desc": "meta（分类统计、大洲统计、官方口径对照、对等拒入/签证暂停清单、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
       }
     ]
+  },
+  {
+    "slug": "au-visa-free",
+    "entry": "/maps/au-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界按澳大利亚普通护照签证要求六色填色（免签/免签加电子授权/落地签/电子签/需提前办签/不适用），或切到「停留天数」按五档最长短期停留天数分级填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "Wikipedia《Visa requirements for Australian citizens》（2026 年普通护照旅游口径，含未承认国家、属地、澳政府旅行建议与特殊限制）、allaboutvisas.com（核验至 2026-12-22，198 目的地中 110 免签/9 ETA/36 落地签/30 电子签/13 需办签）、world-visas.com（2026-06-14 Passport Index 开放数据，111 免签/42 落地签/7 ETA/23 电子签/15 需办签）、Henley Passport Index 2026（第 7 位，182 个目的地）与 Atlys Passport Index 2026（第 8 位、169 分）、澳大利亚内政部与 DFAT 公告交叉核验。构建脚本 scripts/build_au_visa_map.py，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。208 个底图对象口径：免签 115、免签加电子授权 10、落地签 33、电子签 34、需提前办签 12、不适用 4；停留天数五档（≥180 天含无限期 9、90—179 天 114、30—89 天 54、1—29 天 5、无免签/不适用 26）；新西兰依《跨塔斯曼旅行安排》抵达即获居民签证、可无限期生活工作学习，无需 NZeTA 与游客税。",
+    "updated": "2026-12-25",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部双口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文与办理要点搜索、政策/大洲双维筛选及名称/停留期排序，点击飞到代表坐标并打开详情卡；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #m=visa|days&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/au-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaCat/stayDays/dayBand/stay/note 等澳大利亚护照签证属性；驱动签证要求与停留天数双口径填色、悬停提示与点击详情"
+      },
+      {
+        "file": "maps/au-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳等重点目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/au-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（分类统计、大洲统计、官方口径对照、2025—2026 政策变动、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
+      }
+    ]
+  },
+  {
+    "slug": "ru-visa-free",
+    "entry": "/maps/ru-visa-free/index.html",
+    "bbox": [-180.0, -60.0, 180.0, 83.0],
+    "crs": "WGS84 / EPSG:4326（国界沿用站内统一 Natural Earth 110m 底图，台湾按一个中国原则并入中国；32 个微型国家/岛国以示意点呈现，不伪造边界）",
+    "basemap": "深色纯专题底图（不加载任何第三方瓦片）+ 可选 30° 经纬网；国界按俄罗斯普通护照签证要求六色填色（免签/免签加电子授权/落地签/电子签/需提前办签/不适用或拒入），或切到「停留天数」按五档最长短期停留天数分级填色，微型国家示意点与重点国家标注可独立开关",
+    "source": "Wikipedia《Visa requirements for Russian citizens》（2026 年普通护照旅游口径，含独联体与欧亚经济联盟流动安排、拒入限制、俄政府旅行建议与特殊限制）、allaboutvisas.com（核验至 2026-12-22，198 目的地中 78 免签/8 ETA/26 落地签/27 电子签/59 需办签）、world-visas.com（2026-06-14 Passport Index 开放数据，81 免签/31 落地签/7 ETA/18 电子签/61 需办签）、Henley Passport Index 2026（第 44 位，112 个目的地）与中国国家移民管理局公告交叉核验。构建脚本 scripts/build_ru_visa_map.py，生成 countries.geojson、markers.geojson、visa.json 与 cover.svg。208 个底图对象口径：免签 79、免签加电子授权 9、落地签 25、电子签 27、需提前办签 58、不适用或拒入 10；停留天数五档（≥180 天含无限期 6、90—179 天 71、30—89 天 58、1—29 天 5、无免签/不适用 68）；白俄罗斯依《联盟国家条约》可无限期居留并可用俄罗斯国内身份证，爱沙尼亚/拉脱维亚/立陶宛/芬兰/捷克 5 国单列为拒入限制。",
+    "updated": "2026-12-25",
+    "viewport": "全球取景 center=[28,22] zoom=1.35（移动端 [95,22] zoom=0.9）；顶部双口径切换实时替换国家填色表达式、统计、图例、筛选与标注；左侧目录支持中英文与办理要点搜索、政策/大洲双维筛选及名称/停留期排序，点击飞到代表坐标并打开详情卡；DOM 国名标注按世界副本 lng+k*360 投影并做碰撞网格避让；地址栏 #m=visa|days&c=<Country> 可分享当前口径与选中国家，Esc 关闭详情卡。",
+    "data": [
+      {
+        "file": "maps/ru-visa-free/data/countries.geojson",
+        "features": 176,
+        "desc": "站内统一 Natural Earth 110m 国界面（台湾并入中国），注入 visaCat/stayDays/dayBand/stay/note 等俄罗斯护照签证属性；驱动签证要求与停留天数双口径填色、悬停提示与点击详情"
+      },
+      {
+        "file": "maps/ru-visa-free/data/markers.geojson",
+        "features": 32,
+        "unit": "个微型国家与岛国示意点",
+        "desc": "110m 底图无面的新加坡、马尔代夫、塞舌尔、毛里求斯、巴林、巴巴多斯、帕劳、汤加等重点目的地，点与面共用同一套属性与填色表达式"
+      },
+      {
+        "file": "maps/ru-visa-free/data/visa.json",
+        "features": 208,
+        "unit": "个国家 / 地区详情",
+        "desc": "meta（分类统计、大洲统计、官方口径对照、2025—2026 政策变动、来源与一个中国原则免责声明）、cats(6)/dayBands(5) 分类定义与 208 条逐国记录：签证类别、停留天数、分级、中文停留期、办理要点与标签"
+      }
+    ]
   }
 ]
 }

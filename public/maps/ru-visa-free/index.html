@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>俄罗斯护照免签地图 · 免签、电子授权与落地签</title>
+  <meta name="description" content="一张能点的俄罗斯护照签证互动地图：按免签、免签加电子授权、落地签、电子签、需提前办签六色填色；一键切换停留天数分级，点任意国家看停留期、韩国 K-ETA/以色列 ETA/墨西哥 SAE 等行前手续、白俄罗斯无限期流动与欧洲拒入限制带。" />
+  <meta name="keywords" content="俄罗斯护照免签,俄罗斯护照去哪免签,俄罗斯签证要求,K-ETA,ETA-IL,墨西哥 SAE,欧亚经济联盟,独联体,落地签,电子签,停留天数,互动地图,世界地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/ru-visa-free" />
+</head>
+<body>
+  <div id="map"></div>
+  <div class="map-vignette" aria-hidden="true"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tooltip" role="status" aria-live="polite"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="tb-brand">
+      <span class="tb-kicker">PLANETGIS · 签证地理</span>
+      <h1>俄罗斯护照免签地图</h1>
+    </div>
+    <div class="mode-switch" id="mode-switch" role="group" aria-label="切换填色口径">
+      <button type="button" class="mode-btn active" data-mode="visa" aria-pressed="true">签证要求</button>
+      <button type="button" class="mode-btn" data-mode="days" aria-pressed="false">停留天数</button>
+    </div>
+  </header>
+
+  <button class="panel-open" id="panel-open" type="button" aria-label="展开国家目录" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    目录
+  </button>
+
+  <aside class="side-panel" id="side-panel" aria-label="俄罗斯护照签证国家目录与图例">
+    <button class="drawer-handle" id="drawer-handle" type="button" aria-label="收起或展开目录" aria-expanded="true"><i></i></button>
+    <div class="side-content">
+      <div class="side-intro">
+        <p class="side-sub" id="side-sub">俄罗斯普通护照 · 六色填色，点国家看停留期与办理要点</p>
+        <div class="side-stats" id="side-stats"></div>
+      </div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" class="search-input" id="search" placeholder="搜索国家 / 地区（中英文 / 要点）" autocomplete="off" />
+        <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索">×</button>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-label">按政策筛选</div>
+        <div class="chip-row" id="cat-filter"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-label">按大洲筛选</div>
+        <div class="chip-row" id="region-filter"></div>
+      </div>
+
+      <div class="legend" id="legend"></div>
+
+      <div class="list-head">
+        <span>国家 / 地区目录</span>
+        <span class="list-tools">
+          <button type="button" class="sort-btn active" id="sort-name" aria-pressed="true">名称</button>
+          <button type="button" class="sort-btn" id="sort-days" aria-pressed="false">停留期</button>
+          <b id="list-count"></b>
+        </span>
+      </div>
+      <div class="country-list" id="country-list"></div>
+    </div>
+    <div class="panel-foot">
+      <a href="/maps/ru-visa-free" target="_top">作品介绍</a>
+      <a href="/maps/china-visa-free" target="_top">中国护照签证图</a>
+      <a href="/maps" target="_top">全部地图</a>
+    </div>
+  </aside>
+
+  <div class="top-right">
+    <button class="top-btn" id="reset-view" type="button" aria-label="回到全球视角" title="回到全球视角">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="top-btn" id="opts-btn" type="button" aria-label="图层与显示设置" aria-expanded="false" title="图层与显示">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h5M13 17h7"/><circle cx="13" cy="7" r="2.2"/><circle cx="11" cy="17" r="2.2"/></svg>
+    </button>
+    <div class="opts-panel" id="opts-panel" role="dialog" aria-label="图层与显示设置">
+      <div class="opt-title">图层显示</div>
+      <label class="opt-row"><input type="checkbox" id="ly-fill" checked /><span>国家填色</span></label>
+      <label class="opt-row"><input type="checkbox" id="ly-line" checked /><span>国界轮廓</span></label>
+      <label class="opt-row"><input type="checkbox" id="ly-marker" checked /><span>微型国家示意点</span></label>
+      <label class="opt-row"><input type="checkbox" id="ly-label" checked /><span>重点国家标注</span></label>
+      <label class="opt-row"><input type="checkbox" id="ly-grid" /><span>30° 经纬网</span></label>
+      <div class="opt-note">底图为站内统一 Natural Earth 110m 国界，不加载任何第三方瓦片；台湾按一个中国原则并入中国面，微型国家与岛国以示意点呈现，不伪造边界。</div>
+    </div>
+  </div>
+
+  <aside class="detail-card" id="detail-card" role="dialog" aria-label="俄罗斯护照签证政策详情" aria-hidden="true"></aside>
+
+  <div class="data-note" id="data-note">
+    数据截至 2026-12-25 · 来源：Wikipedia 俄罗斯公民签证要求、allaboutvisas、world-visas、Henley Passport Index、中国国家移民管理局公告与俄外交部出行提示交叉核验 · 政策随时调整，出行前请以官方最新公告为准
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
