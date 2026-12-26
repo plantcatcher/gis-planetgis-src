@@ -5,7 +5,7 @@
 //    继续用 navigate 会让所有 <Link> 仍指向旧语言前缀。
 
 import type { Lang } from './config';
-import { hasEnglishVersion, hasZhHantVersion, stripLang, withLang } from './config';
+import { hasLocalizedVersion, hasZhHantVersion, stripLang, withLang } from './config';
 
 /**
  * 计算切到 target 语言后该去哪个地址。
@@ -23,16 +23,16 @@ export function switchTarget(currentPath: string, target: Lang): string {
   if (target === 'zh-hant' && !hasZhHantVersion(base)) {
     return withLang('/', target);
   }
-  if (target === 'en' && !hasEnglishVersion(base)) {
-    // 逐级向上退到「确有英文版」的最近一级：
+  if ((target === 'en' || target === 'ja' || target === 'ko') && !hasLocalizedVersion(base, target)) {
+    // 逐级向上退到「确有该语言版」的最近一级：
     //   /learn/xxx      -> /learn      （板块列表页）
     //   /maps/x/full    -> /maps
-    //   /tag/地理       -> /           （/en/tag 也不存在，不能再退到它）
+    //   /tag/地理       -> /           （/xx/tag 也不存在，不能再退到它）
     const segs = base.split('/').filter(Boolean);
     while (segs.length > 0) {
       segs.pop();
       const up = `/${segs.join('/')}`.replace(/\/+$/, '') || '/';
-      if (hasEnglishVersion(up)) return withLang(up, target);
+      if (hasLocalizedVersion(up, target)) return withLang(up, target);
     }
     return withLang('/', target);
   }

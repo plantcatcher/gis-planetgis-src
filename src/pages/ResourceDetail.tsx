@@ -3,14 +3,14 @@ import { useParams, Link } from 'react-router-dom';
 import { Download, Lock, CheckCircle2, Calendar, ArrowRight, Tag, QrCode, FileText, BookOpen, ExternalLink, ChevronDown } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import PageMeta from '@/components/common/PageMeta';
-import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, localizedView, rewriteInternalLinksForEn, rewriteInternalLinksForHant, canonical, englishPool, getResources, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, isResourceGated, isResourceViewOnly, isProvinceTag, localizeItem, localizedView, localizedPool, hasLocalizedContent, rewriteInternalLinks, canonical, getResources, type ContentItem } from '@/lib/content';
 import { recordDownload } from '@/services/learningService';
 import { trackResourceDownload, trackResourceUnlock } from '@/lib/analytics';
 import { renderMarkdown, extractFaq, type FaqEntry } from '@/lib/markdown';
 import { useJsonLd } from '@/lib/seo';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hant, toSimp } from '@/lib/hant';
-import { HTML_LANG } from '@/i18n/config';
+import { HTML_LANG, isContentLang } from '@/i18n/config';
 import { useImageLightbox, ImageLightbox } from '@/components/common/ImageLightbox';
 import { useContentBody } from '@/hooks/useContentBody';
 import { PageViewCount } from '@/lib/busuanzi';
@@ -177,8 +177,8 @@ const DownloadHint: React.FC<{
   const { t, lang } = useI18n();
   const what =
     mode === 'view'
-      ? [item.format, item.pages].filter(Boolean).join(lang === 'en' ? ', ' : '，')
-      : [item.format, item.size ? t('res.hint.about', { v: item.size }) : null].filter(Boolean).join(lang === 'en' ? ', ' : '，');
+      ? [item.format, item.pages].filter(Boolean).join(lang === 'en' || lang === 'ko' ? ', ' : '，')
+      : [item.format, item.size ? t('res.hint.about', { v: item.size }) : null].filter(Boolean).join(lang === 'en' || lang === 'ko' ? ', ' : '，');
   const how =
     mode === 'view'
       ? t('res.hint.view')
@@ -192,7 +192,7 @@ const DownloadHint: React.FC<{
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
       {how}
-      {lang === 'en' ? (what ? ` (${what}).` : '.') : what ? `：${what}。` : '。'}
+      {lang === 'en' || lang === 'ko' ? (what ? ` (${what}).` : '.') : what ? `：${what}。` : '。'}
     </p>
   );
 };
@@ -337,11 +337,9 @@ const ResourceDetail: React.FC = () => {
   const item = rawItem ? { ...localizeItem(rawItem, lang, body), body } : undefined;
   // 英文站渲染时重写站内链接（指向已有英文版的补 /en 前缀）。
   const mdOpts =
-    lang === 'en'
-      ? { preprocess: rewriteInternalLinksForEn }
-      : lang === 'zh-hant'
-        ? { preprocess: rewriteInternalLinksForHant, lang }
-        : undefined;
+    lang === 'zh'
+      ? undefined
+      : { preprocess: (md: string) => rewriteInternalLinks(md, lang), lang };
 
   // 进入页面（含切换资料）时：按当前 slug 的专属 key 同步解锁状态。
   // 必须显式归位：否则从已解锁的 A 切到未解锁的 B 时，unlocked 会残留为 true。
@@ -377,7 +375,7 @@ const ResourceDetail: React.FC = () => {
     'resource',
     item.slug,
     6,
-    lang === 'en' ? englishPool(getResources()) : undefined,
+    isContentLang(lang) ? localizedPool(lang, getResources()) : undefined,
   ).map((r) => localizedView(r, lang).view);
 
   const onSubmit = (e: React.FormEvent) => {
@@ -861,7 +859,7 @@ const ResourceDetail: React.FC = () => {
           {t('res.copyright')}
         </p>
         {/* 英文站提示：正文与资料信息为中文内容层 */}
-        {lang === 'en' && (
+        {isContentLang(lang) && !hasLocalizedContent(lang, 'resource', item.slug) && (
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground italic">
             {t('res.langNote')}
           </p>

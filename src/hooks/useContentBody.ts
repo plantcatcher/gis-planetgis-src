@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getItem, getEnBody, getHantBody, hasEnglishContent, loadBody, type ContentType } from '@/lib/content';
+import { getItem, getHantBody, getLocalizedBody, hasLocalizedContent, loadBody, type ContentType } from '@/lib/content';
 import { useI18n } from '@/i18n/LocaleContext';
 
 /**
@@ -31,9 +31,9 @@ export function useContentBody(
 
   useEffect(() => {
     if (!item) return;
-    if (lang === 'en') {
-      // 无英文版的篇目不发起加载（没有可加载的东西）
-      if (!hasEnglishContent(item.type, item.slug) || getEnBody(item.type, item.slug) !== undefined) return;
+    if (lang === 'en' || lang === 'ja' || lang === 'ko') {
+      // 无该语言版的篇目不发起加载（没有可加载的东西）
+      if (!hasLocalizedContent(lang, item.type, item.slug) || getLocalizedBody(lang, item.type, item.slug) !== undefined) return;
     } else if (lang === 'zh-hant') {
       if (getHantBody(item.type, item.slug) !== undefined) return;
     } else if (item.body) {
@@ -50,9 +50,9 @@ export function useContentBody(
   }, [item?.type, item?.slug, lang]);
 
   const body =
-    lang === 'en'
+    lang === 'en' || lang === 'ja' || lang === 'ko'
       ? item && slug
-        ? getEnBody(type, slug) ?? ''
+        ? getLocalizedBody(lang, type, slug) ?? ''
         : ''
       : lang === 'zh-hant'
         ? item && slug

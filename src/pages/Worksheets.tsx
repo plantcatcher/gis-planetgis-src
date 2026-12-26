@@ -77,7 +77,7 @@ const AnswerKey: React.FC<{
       <div className="mt-4 grid gap-5 md:grid-cols-2">
         <div>
           <h3 className="text-sm font-semibold">
-            1 · {lang === 'en' ? 'World Flags Matching' : lang === 'zh-hant' ? hant('世界国旗配对') : '世界国旗配对'}
+            1 · {lang === 'ja' ? '世界の国旗マッチング' : lang === 'ko' ? '세계 국기 짝 맞추기' : lang === 'en' ? 'World Flags Matching' : lang === 'zh-hant' ? hant('世界国旗配对') : '世界国旗配对'}
           </h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {flagSheet.flags.map((c, i) => (
@@ -88,7 +88,7 @@ const AnswerKey: React.FC<{
           </ol>
         </div>
         <div>
-          <h3 className="text-sm font-semibold">2 · {lang === 'en' ? 'World Capitals' : lang === 'zh-hant' ? hant('世界首都') : '世界首都'}</h3>
+          <h3 className="text-sm font-semibold">2 · {lang === 'ja' ? '世界の首都' : lang === 'ko' ? '세계의 수도' : lang === 'en' ? 'World Capitals' : lang === 'zh-hant' ? hant('世界首都') : '世界首都'}</h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {capitalSheet.map((c, i) => (
               <li key={c.code}>
@@ -97,7 +97,7 @@ const AnswerKey: React.FC<{
             ))}
           </ol>
           <h3 className="mt-4 text-sm font-semibold">
-            3 · {lang === 'en' ? 'Which Continent?' : lang === 'zh-hant' ? hant('这个国家在哪个大洲？') : '这个国家在哪个大洲？'}
+            3 · {lang === 'ja' ? 'どの大陸？' : lang === 'ko' ? '어느 대륙일까요?' : lang === 'en' ? 'Which Continent?' : lang === 'zh-hant' ? hant('这个国家在哪个大洲？') : '这个国家在哪个大洲？'}
           </h3>
           <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {continentSheet.map((c, i) => (
@@ -109,7 +109,7 @@ const AnswerKey: React.FC<{
         </div>
         <div className="md:col-span-2">
           <h3 className="text-sm font-semibold">
-            4 · {lang === 'en' ? 'Continents and Oceans' : lang === 'zh-hant' ? hant('大洲与大洋') : '大洲与大洋'}
+            4 · {lang === 'ja' ? '大陸と海洋' : lang === 'ko' ? '대륙과 대양' : lang === 'en' ? 'Continents and Oceans' : lang === 'zh-hant' ? hant('大洲与大洋') : '大洲与大洋'}
           </h3>
           <ol className="mt-2 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
             {oceansItems.map((it, i) => (
@@ -142,11 +142,11 @@ const Worksheets: React.FC = () => {
     name: ws.h1,
     description: ws.metaDesc,
     url: canonical,
-    learningResourceType: lang === 'en' ? 'Worksheet' : lang === 'zh-hant' ? hant('练习册') : '练习册',
-    educationalLevel: lang === 'en' ? 'Ages 7 to 12' : lang === 'zh-hant' ? hant('7–12 岁') : '7–12 岁',
+    learningResourceType: lang === 'ja' ? 'ワークシート' : lang === 'ko' ? '학습지' : lang === 'en' ? 'Worksheet' : lang === 'zh-hant' ? hant('练习册') : '练习册',
+    educationalLevel: lang === 'ja' ? '7〜12歳' : lang === 'ko' ? '7~12세' : lang === 'en' ? 'Ages 7 to 12' : lang === 'zh-hant' ? hant('7–12 岁') : '7–12 岁',
     isAccessibleForFree: true,
-    inLanguage: lang === 'en' ? 'en' : lang === 'zh-hant' ? 'zh-Hant' : 'zh-CN',
-    teaches: lang === 'en' ? 'World flags, capital cities, continents and oceans' : lang === 'zh-hant' ? hant('世界国旗、首都、大洲与大洋') : '世界国旗、首都、大洲与大洋',
+    inLanguage: lang === 'ja' ? 'ja' : lang === 'ko' ? 'ko' : lang === 'en' ? 'en' : lang === 'zh-hant' ? 'zh-Hant' : 'zh-CN',
+    teaches: lang === 'ja' ? '世界の国旗・首都・大陸・海洋' : lang === 'ko' ? '세계 국기, 수도, 대륙, 대양' : lang === 'en' ? 'World flags, capital cities, continents and oceans' : lang === 'zh-hant' ? hant('世界国旗、首都、大洲与大洋') : '世界国旗、首都、大洲与大洋',
   });
 
   useJsonLd({
@@ -159,7 +159,7 @@ const Worksheets: React.FC = () => {
     })),
   });
 
-  const breadcrumbLabel = lang === 'en' ? 'Geography Worksheets' : lang === 'zh-hant' ? hant('地理练习册') : '地理练习册';
+  const breadcrumbLabel = lang === 'ja' ? '地理ワークシート' : lang === 'ko' ? '지리 학습지' : lang === 'en' ? 'Geography Worksheets' : lang === 'zh-hant' ? hant('地理练习册') : '地理练习册';
 
   return (
     <>
@@ -179,7 +179,11 @@ const Worksheets: React.FC = () => {
         keywords={
           lang === 'en'
             ? ['geography worksheets', 'printable geography worksheets', 'flags worksheet', 'capitals worksheet', 'continents worksheet']
-            : ['地理练习册', '可打印练习', '国旗配对', '首都填空', '大洲归类']
+            : lang === 'ja'
+              ? ['地理ワークシート', '印刷できる地理問題', '国旗マッチング', '首都穴埋め', '大陸分類']
+              : lang === 'ko'
+                ? ['지리 학습지', '인쇄 가능한 지리 문제', '국기 짝 맞추기', '수도 채우기', '대륙 분류']
+                : ['地理练习册', '可打印练习', '国旗配对', '首都填空', '大洲归类']
         }
       />
 
@@ -220,7 +224,7 @@ const Worksheets: React.FC = () => {
                   <span className="w-5 shrink-0 text-right text-sm font-semibold">{i + 1}.</span>
                   <img
                     src={flagUrl(c.code)}
-                    alt={lang === 'en' ? `Flag ${i + 1}` : lang === 'zh-hant' ? hant(`第 ${i + 1} 面国旗`) : `第 ${i + 1} 面国旗`}
+                    alt={lang === 'ja' ? `国旗 ${i + 1}` : lang === 'ko' ? `국기 ${i + 1}` : lang === 'en' ? `Flag ${i + 1}` : lang === 'zh-hant' ? hant(`第 ${i + 1} 面国旗`) : `第 ${i + 1} 面国旗`}
                     loading="lazy"
                     decoding="async"
                     className="ws-flag h-12 w-[4.5rem] shrink-0 rounded border border-border bg-white object-contain"

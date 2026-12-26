@@ -164,7 +164,7 @@ const StandardTimeline: React.FC<{ timeline: string; current: string }> = ({ tim
   const rawT = TIMELINES[timeline];
   if (!rawT) return null;
   const t = lang === 'zh-hant' ? hantDeep(rawT) : rawT;
-  const en = lang === 'en';
+  const en = lang === 'en' || lang === 'ja' || lang === 'ko';
 
   return (
     <section className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 md:p-6">

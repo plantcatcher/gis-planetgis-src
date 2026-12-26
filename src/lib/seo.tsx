@@ -8,9 +8,11 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/LocaleContext';
-import { stripLang, withLang, hasEnglishVersion, hasZhHantVersion, HTML_LANG, OG_LOCALE, type Lang } from '@/i18n/config';
+import { stripLang, withLang, hasLocalizedVersion, CONTENT_LANGS, HREFLANG, HTML_LANG, OG_LOCALE, type Lang } from '@/i18n/config';
 import { zh as dictZh } from '@/i18n/dict.zh';
 import { en as dictEn } from '@/i18n/dict.en';
+import { ja as dictJa } from '@/i18n/dict.ja';
+import { ko as dictKo } from '@/i18n/dict.ko';
 import { hant } from '@/lib/hant';
 import { registerPageTitle } from '@/lib/page-title';
 
@@ -30,9 +32,17 @@ export interface HeadData {
 export const SITE_KEYWORDS =
   '地理科普, GIS, 海平面模拟, 地形分析, 城市路网, 星空观测, 气候变化, 可视化, 地理工具, PlanetGIS, 星球小捕手';
 
-/** 品牌名按语言取：中文「星球小捕手」/ 繁体「星球小捕手」（转繁）/ 英文「Planet Catcher」 */
+/** 日/韩站缺省关键词（页面未提供 keywords 时使用） */
+const SITE_KEYWORDS_JA =
+  '地理, GIS, インタラクティブマップ, 地理クイズ, 海面上昇シミュレーション, 地形解析, 地図, PlanetGIS, プラネットキャッチャー';
+const SITE_KEYWORDS_KO =
+  '지리, GIS, 인터랙티브 지도, 지리 퀴즈, 해수면 상승 시뮬레이션, 지형 분석, 지도, PlanetGIS, 플래닛 캐처';
+
+/** 品牌名按语言取：中文「星球小捕手」/ 繁体「星球小捕手」（转繁）/ 英文「Planet Catcher」/ 日韩各自译名 */
 function brandOf(lang: Lang): string {
   if (lang === 'en') return dictEn['brand.name'];
+  if (lang === 'ja') return dictJa['brand.name'];
+  if (lang === 'ko') return dictKo['brand.name'];
   if (lang === 'zh-hant') return hant(dictZh['brand.name']);
   return dictZh['brand.name'];
 }
@@ -66,13 +76,31 @@ export const AUTHOR = {
 } as const;
 /** 繁中站的结构化数据作者：静态 AUTHOR 的字段逐项转繁并把 url 指向繁中关于页。 */
 export function localizeAuthor(lang: Lang) {
-  if (lang !== 'zh-hant') return AUTHOR;
-  return {
-    ...AUTHOR,
-    alternateName: hant(AUTHOR.alternateName),
-    jobTitle: hant(AUTHOR.jobTitle),
-    url: `${SITE}${withLang('/about', 'zh-hant')}`,
-  };
+  if (lang === 'zh-hant') {
+    return {
+      ...AUTHOR,
+      alternateName: hant(AUTHOR.alternateName),
+      jobTitle: hant(AUTHOR.jobTitle),
+      url: `${SITE}${withLang('/about', 'zh-hant')}`,
+    };
+  }
+  if (lang === 'ja') {
+    return {
+      ...AUTHOR,
+      alternateName: dictJa['brand.name'],
+      jobTitle: '地理ライター・GIS開発者',
+      url: `${SITE}${withLang('/about', 'ja')}`,
+    };
+  }
+  if (lang === 'ko') {
+    return {
+      ...AUTHOR,
+      alternateName: dictKo['brand.name'],
+      jobTitle: '지리 콘텐츠 작가 · GIS 개발자',
+      url: `${SITE}${withLang('/about', 'ko')}`,
+    };
+  }
+  return AUTHOR;
 }
 
 const DEFAULT_OG = 'https://blogphoto.planetgis.cn/PicGo/2026-02-27-favicon-dec42c.png';
@@ -145,11 +173,13 @@ export function localizeCanonical(url: string, lang: Lang): string {
 export function buildAlternates(pathname: string): AlternateLink[] {
   const base = stripLang(pathname);
   const list: AlternateLink[] = [{ hreflang: 'zh-CN', href: buildCanonical(base) }];
-  if (hasZhHantVersion(base)) {
+  if (hasLocalizedVersion(base, 'zh-hant')) {
     list.push({ hreflang: 'zh-Hant', href: buildCanonical(withLang(base, 'zh-hant')) });
   }
-  if (hasEnglishVersion(base)) {
-    list.push({ hreflang: 'en', href: buildCanonical(withLang(base, 'en')) });
+  for (const lang of CONTENT_LANGS) {
+    if (hasLocalizedVersion(base, lang)) {
+      list.push({ hreflang: HREFLANG[lang], href: buildCanonical(withLang(base, lang)) });
+    }
   }
   list.push({ hreflang: 'x-default', href: buildCanonical(base) });
   return list;
@@ -220,7 +250,11 @@ export function PageMeta({ title, description: rawDescription, canonical, image,
       ? (keywords && keywords.length ? keywords : SITE_KEYWORDS.split(', ')).map((k) => hant(k))
       : keywords && keywords.length
         ? keywords
-        : SITE_KEYWORDS.split(', ');
+        : lang === 'ja'
+          ? SITE_KEYWORDS_JA.split(', ')
+          : lang === 'ko'
+            ? SITE_KEYWORDS_KO.split(', ')
+            : SITE_KEYWORDS.split(', ');
   // og:image / twitter:image 必须是绝对 URL——社交平台与结构化数据都不接受相对路径。
   // content/works 允许直接引用站内自托管封面（如 /maps/<slug>/cover.jpg），这里统一补全；
   // 已是绝对地址（blogphoto 图床等）原样透传。

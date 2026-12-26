@@ -38,8 +38,7 @@ import {
   DL_DOC_TYPES,
   DL_STD_LEVELS,
   DL_PLAN_LEVELS,
-  englishPool,
-  hantPool,
+  localizedPool,
   canonical,
   type ContentItem,
 } from '@/lib/content';
@@ -51,6 +50,8 @@ import SectionLabel from '@/components/knowledge/SectionLabel';
 import SponsoredCard from '@/components/common/SponsoredCard';
 import subdomainsZh from '@/data/subdomains.json';
 import subdomainsEn from '@/data/subdomains.en.json';
+import subdomainsJa from '@/data/subdomains.ja.json';
+import subdomainsKo from '@/data/subdomains.ko.json';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hantDeep } from '@/lib/hant';
 import { localizeLabel, facetLabel, FACET_ALL } from '@/i18n/labels';
@@ -124,7 +125,7 @@ const WorkGrid = () => {
   const [searchParams] = useSearchParams();
   // 英文站只收有英文正文的作品，且卡片文字直接是英文视图；
   // 中文站维持全量中文。分面聚合也按同一个池统计，计数才与筛选结果对得上。
-  const all = useMemo(() => (lang === 'en' ? englishPool(getWorks()) : lang === 'zh-hant' ? hantPool(getWorks()) : getWorks()), [lang]);
+  const all = useMemo(() => (localizedPool(lang, getWorks())), [lang]);
   const categories = useMemo(() => getWorkCategories(all), [all]);
   const [active, setActive] = useState(FACET_ALL);
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页一致；可切回最新。
@@ -258,7 +259,7 @@ const ToolGrid = () => {
   const { lang, t } = useI18n();
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页、其它列表页一致；可切回手动序。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
-  const pool = lang === 'en' ? englishPool(getTools()) : lang === 'zh-hant' ? hantPool(getTools()) : getTools();
+  const pool = localizedPool(lang, getTools());
   const sorted = [...pool].sort((a, b) =>
     sortMode === 'heat' ? (b.heat || 0) - (a.heat || 0) || a.order - b.order : a.order - b.order,
   );
@@ -317,7 +318,7 @@ const ToolGrid = () => {
 const SubdomainGrid = () => {
   // 子站标题与简介是数据而非界面文案，随语言整份换表（英文版见 subdomains.en.json）
   const { lang, t } = useI18n();
-  const subs = (lang === 'en' ? subdomainsEn : lang === 'zh-hant' ? hantDeep(subdomainsZh) : subdomainsZh) as {
+  const subs = (lang === 'ja' ? subdomainsJa : lang === 'ko' ? subdomainsKo : lang === 'en' ? subdomainsEn : lang === 'zh-hant' ? hantDeep(subdomainsZh) : subdomainsZh) as {
     title: string;
     description: string;
     link: string;
@@ -350,7 +351,7 @@ const SubdomainGrid = () => {
 const LearnGrid = () => {
   const { lang, t } = useI18n();
   const [searchParams] = useSearchParams();
-  const all = useMemo(() => (lang === 'en' ? englishPool(getLearns()) : lang === 'zh-hant' ? hantPool(getLearns()) : getLearns()), [lang]);
+  const all = useMemo(() => (localizedPool(lang, getLearns())), [lang]);
   const subjects = getLearnSubjects(all);
   const categories = getLearnCategories(all);
   // 标签：只统计本板块（科普文章）内的出现次数，数字与点击筛选结果一致
@@ -693,7 +694,7 @@ const FacChip: React.FC<{ label: string; count?: number; active: boolean; onClic
 const ResourceGrid = () => {
   const { lang, t } = useI18n();
   // 英文站只收有英文版的资料，卡片与各筛选轴都基于同一个池，计数才不会虚高。
-  const all = useMemo(() => (lang === 'en' ? englishPool(getResources()) : lang === 'zh-hant' ? hantPool(getResources()) : getResources()), [lang]);
+  const all = useMemo(() => (localizedPool(lang, getResources())), [lang]);
   const [searchParams] = useSearchParams();
   // 与知识库页一致：支持从 URL ?q= 进入（「我的学习」的搜索历史点回来能直接带出关键词）
   const [query, setQuery] = useState(searchParams.get('q') || '');

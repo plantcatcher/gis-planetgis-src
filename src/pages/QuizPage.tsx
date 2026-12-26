@@ -27,7 +27,7 @@ import {
   type Difficulty,
   type QuizMode,
 } from '@/lib/kidsQuiz';
-import { englishPool, getLearns, localizedView, type ContentItem } from '@/lib/content';
+import { localizedPool, getLearns, localizedView, type ContentItem } from '@/lib/content';
 
 /**
  * 儿童地理在线测验：/quiz/flags、/quiz/capitals、/quiz/continents 共用。
@@ -69,7 +69,7 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
     name: mc.h1,
     description: mc.metaDesc,
     url: canonical,
-    educationalLevel: lang === 'en' ? 'Ages 6 and up' : lang === 'zh-hant' ? hant('6 岁以上') : '6 岁以上',
+    educationalLevel: lang === 'ja' ? '6歳以上' : lang === 'ko' ? '6세 이상' : lang === 'en' ? 'Ages 6 and up' : lang === 'zh-hant' ? hant('6 岁以上') : '6 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
@@ -77,22 +77,34 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
       '@type': 'Thing',
       name:
         mode === 'flags'
-          ? lang === 'en'
-            ? 'Flags of the world'
-            : lang === 'zh-hant'
-              ? hant('世界国旗')
-              : '世界国旗'
+          ? lang === 'ja'
+            ? '世界の国旗'
+            : lang === 'ko'
+              ? '세계의 국기'
+              : lang === 'en'
+                ? 'Flags of the world'
+                : lang === 'zh-hant'
+                  ? hant('世界国旗')
+                  : '世界国旗'
           : mode === 'capitals'
-            ? lang === 'en'
-              ? 'World capitals'
-              : lang === 'zh-hant'
-                ? hant('世界首都')
-                : '世界首都'
-            : lang === 'en'
-              ? 'Continents of the world'
-              : lang === 'zh-hant'
-                ? hant('世界大洲')
-                : '世界大洲',
+            ? lang === 'ja'
+              ? '世界の首都'
+              : lang === 'ko'
+                ? '세계의 수도'
+                : lang === 'en'
+                  ? 'World capitals'
+                  : lang === 'zh-hant'
+                    ? hant('世界首都')
+                    : '世界首都'
+            : lang === 'ja'
+              ? '世界の大陸'
+              : lang === 'ko'
+                ? '세계의 대륙'
+                : lang === 'en'
+                  ? 'Continents of the world'
+                  : lang === 'zh-hant'
+                    ? hant('世界大洲')
+                    : '世界大洲',
     },
     hasPart: schemaRound.map((item, i) => ({
       '@type': 'Question',
@@ -114,7 +126,7 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
 
   // 相关入门文章（英文站只取有英文版的，保证链接不把英文读者带去中文页）
   const guides = useMemo<ContentItem[]>(() => {
-    const pool = lang === 'en' ? englishPool(getLearns()) : getLearns();
+    const pool = localizedPool(lang, getLearns());
     return GUIDE_SLUGS.map((slug) => pool.find((g) => g.slug === slug))
       .filter((g): g is ContentItem => Boolean(g))
       .map((g) => localizedView(g, lang).view);
@@ -166,7 +178,7 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
       examples: list
         .slice(0, 4)
         .map((x) => countryName(x, lang))
-        .join(lang === 'en' ? ', ' : '、'),
+        .join(lang === 'en' || lang === 'ko' ? ', ' : '、'),
     };
   });
 
@@ -524,7 +536,7 @@ const QuizPage: React.FC<Props> = ({ mode }) => {
             {guides.length > 0 && (
               <div className="mt-6">
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                  {lang === 'en' ? 'Guides to read next' : lang === 'zh-hant' ? hant('延伸阅读') : '延伸阅读'}
+                  {lang === 'ja' ? '次に読むガイド' : lang === 'ko' ? '이어서 읽을 가이드' : lang === 'en' ? 'Guides to read next' : lang === 'zh-hant' ? hant('延伸阅读') : '延伸阅读'}
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {guides.map((g) => (

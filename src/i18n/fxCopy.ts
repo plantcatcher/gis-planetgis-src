@@ -3,6 +3,8 @@
 
 import type { Lang } from './config';
 import { hant, hantDeep } from '@/lib/hant';
+import { KO_FX } from './ko/hubCopy';
+import { JA_FX } from './ja/hubCopy';
 
 export interface FxCopy {
   metaTitle: string;
@@ -474,6 +476,8 @@ const HANT_CACHE: { value: FxCopy | null } = { value: null };
 
 export function getFxCopy(lang: Lang): FxCopy {
   if (lang === 'en') return EN;
+  if (lang === 'ko') return KO_FX;
+  if (lang === 'ja') return JA_FX;
   if (lang === 'zh-hant') {
     if (!HANT_CACHE.value) {
       const base = hantDeep(ZH);

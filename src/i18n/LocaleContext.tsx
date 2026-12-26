@@ -3,6 +3,8 @@ import type { Lang } from './config';
 import { DEFAULT_LANG } from './config';
 import { zh } from './dict.zh';
 import { en } from './dict.en';
+import { ja } from './dict.ja';
+import { ko } from './dict.ko';
 import { hant } from '@/lib/hant';
 
 // ===== 词典 =====
@@ -18,6 +20,8 @@ export type DictKey = keyof Dict;
 const DICTS: Partial<Record<Lang, Dict>> = {
   zh,
   en: en as Dict,
+  ja: ja as Dict,
+  ko: ko as Dict,
 };
 
 /** 插值变量：t('a.b', { n: 3 }) 会把模板里的 {n} 替换成 3 */
@@ -62,7 +66,7 @@ export const LocaleProvider: React.FC<{ lang: Lang; children: React.ReactNode }>
           const raw = zh[key] ?? key;
           return interpolate(hant(raw as string), vars);
         }
-        const raw = DICTS[lang]?.[key] ?? zh[key] ?? key;
+        const raw = DICTS[lang]?.[key] ?? DICTS.en?.[key] ?? zh[key] ?? key;
         return interpolate(raw as string, vars);
       },
     }),

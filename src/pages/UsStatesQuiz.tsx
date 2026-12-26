@@ -53,14 +53,14 @@ const UsStatesQuiz: React.FC = () => {
     name: copy.schemaName,
     description: copy.schemaDesc,
     url: canonical,
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
+    educationalLevel: lang === 'ja' ? '8歳以上' : lang === 'ko' ? '8세 이상' : lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
     numberOfQuestions: round.length,
     about: {
       '@type': 'Thing',
-      name: lang === 'en' ? 'States and capitals of the United States' : lang === 'zh-hant' ? hant('美国 50 州及其首府') : '美国 50 州及其首府',
+      name: lang === 'ja' ? 'アメリカ50州と州都' : lang === 'ko' ? '미국 50개 주와 주도' : lang === 'en' ? 'States and capitals of the United States' : lang === 'zh-hant' ? hant('美国 50 州及其首府') : '美国 50 州及其首府',
     },
     hasPart: schemaRound.map((item, i) => ({
       '@type': 'Question',

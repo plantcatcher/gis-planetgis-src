@@ -5,7 +5,7 @@ import ScrollToTop from '@/components/common/ScrollToTop';
 import AnalyticsTracker from '@/components/common/AnalyticsTracker';
 import AppShell from './AppShell';
 import { LocaleProvider } from './i18n/LocaleContext';
-import { langFromPath } from './i18n/config';
+import { LANG_PREFIX, langFromPath } from './i18n/config';
 
 // ScrollToTop / IntersectObserver 均返回 null（纯副作用），不产出 DOM，
 // 因此放在 AppShell 外部不会破坏与预渲染 HTML 的 hydration 结构一致性。
@@ -22,7 +22,7 @@ const App: React.FC = () => {
   const lang = langFromPath(window.location.pathname);
 
   return (
-    <Router basename={lang === 'zh' ? '' : lang === 'zh-hant' ? '/zh-hant' : '/en'}>
+    <Router basename={LANG_PREFIX[lang]}>
       <ScrollToTop />
       <AnalyticsTracker />
       <IntersectObserver />

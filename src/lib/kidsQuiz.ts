@@ -48,12 +48,13 @@ const BY_CODE: Record<string, CountryRow> = Object.fromEntries(COUNTRIES.map((c)
 const CONTINENT_ZH: Record<string, string> = Object.fromEntries(CONTINENTS.map((c) => [c.en, c.zh]));
 
 export const countryByCode = (code: string): CountryRow | undefined => BY_CODE[code];
+const enLike = (lang: Lang) => lang === 'en' || lang === 'ja' || lang === 'ko';
 export const continentLabel = (en: string, lang: Lang): string =>
-  lang === 'en' ? en : lang === 'zh-hant' ? hant(CONTINENT_ZH[en] || en) : CONTINENT_ZH[en] || en;
+  enLike(lang) ? en : lang === 'zh-hant' ? hant(CONTINENT_ZH[en] || en) : CONTINENT_ZH[en] || en;
 export const countryName = (c: CountryRow, lang: Lang): string =>
-  lang === 'en' ? c.name : lang === 'zh-hant' ? hant(c.nameZh) : c.nameZh;
+  enLike(lang) ? c.name : lang === 'zh-hant' ? hant(c.nameZh) : c.nameZh;
 export const capitalName = (c: CountryRow, lang: Lang): string =>
-  lang === 'en' ? c.capital : lang === 'zh-hant' ? hant(c.capitalZh) : c.capitalZh;
+  enLike(lang) ? c.capital : lang === 'zh-hant' ? hant(c.capitalZh) : c.capitalZh;
 /** 这 10 面旗的 SVG 带复杂国徽（单文件 40KB–250KB），改用 flagcdn 的 320px PNG（1–5KB） */
 const PNG_FLAGS = new Set(['sv', 'ec', 'es', 'do', 'mx', 'cr', 'gt', 'fj', 'sa', 'py']);
 export const flagUrl = (code: string): string => `/flags/${code}.${PNG_FLAGS.has(code) ? 'png' : 'svg'}`;
@@ -135,10 +136,18 @@ export function buildRound(mode: QuizMode, difficulty: Difficulty, seed: number)
 export function promptText(q: QuizQuestion, mode: QuizMode, lang: Lang): string {
   const name = countryName(q.country, lang);
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
-  if (mode === 'flags') return lang === 'en' ? 'Which country does this flag belong to?' : z('这面国旗属于哪个国家？');
+  if (mode === 'flags') {
+    if (lang === 'ja') return 'この国旗はどこの国？';
+    if (lang === 'ko') return '이 국기는 어느 나라의 국기인가요?';
+    return lang === 'en' ? 'Which country does this flag belong to?' : z('这面国旗属于哪个国家？');
+  }
   if (mode === 'capitals') {
+    if (lang === 'ja') return `${name}の首都は？`;
+    if (lang === 'ko') return `${name}의 수도는 어디인가요?`;
     return lang === 'en' ? `What is the capital of ${name}?` : `${name}${z('的首都是哪里？')}`;
   }
+  if (lang === 'ja') return `${name}はどの大陸にある？`;
+  if (lang === 'ko') return `${name}은(는) 어느 대륙에 있나요?`;
   return lang === 'en' ? `Which continent is ${name} in?` : `${name}${z('位于哪个大洲？')}`;
 }
 
@@ -156,15 +165,21 @@ export function answerText(q: QuizQuestion, mode: QuizMode, lang: Lang): string 
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   const nz = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (mode === 'flags') {
+    if (lang === 'ja') return `${c.name} — 首都 ${c.capital}、${c.continent}。`;
+    if (lang === 'ko') return `${c.name} — 수도 ${c.capital}, ${c.continent}.`;
     return lang === 'en'
       ? `${c.name} — capital ${c.capital}, in ${c.continent}.`
       : `${nz(c.nameZh)}${z('，首都')}${nz(c.capitalZh)}${z('，位于')}${nz(c.continentZh)}${z('。')}`;
   }
   if (mode === 'capitals') {
+    if (lang === 'ja') return `${c.name}の首都は${c.capital}。`;
+    if (lang === 'ko') return `${c.name}의 수도는 ${c.capital}입니다.`;
     return lang === 'en'
       ? `The capital of ${c.name} is ${c.capital}.`
       : `${nz(c.nameZh)}${z('的首都是')}${nz(c.capitalZh)}${z('。')}`;
   }
+  if (lang === 'ja') return `${c.name}は${c.continent}にあります。`;
+  if (lang === 'ko') return `${c.name}은(는) ${c.continent}에 있습니다.`;
   return lang === 'en' ? `${c.name} is in ${c.continent}.` : `${nz(c.nameZh)}${z('位于')}${nz(c.continentZh)}${z('。')}`;
 }
 

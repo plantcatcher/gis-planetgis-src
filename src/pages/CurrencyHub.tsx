@@ -76,7 +76,7 @@ const CurrencyHub: React.FC = () => {
     description: copy.schemaDesc,
     url: canonical,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : '星球小捕手', url: SITE },
+    isPartOf: { '@type': 'WebSite', name: t('brand.name'), url: SITE },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: FX_CURRENCY_CODES.length,

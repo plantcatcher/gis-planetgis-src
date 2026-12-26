@@ -10,6 +10,8 @@ const SHORT: Record<string, string> = {
   zh: '中',
   'zh-hant': '繁',
   en: 'EN',
+  ja: '日',
+  ko: '한',
 };
 
 /**
@@ -45,7 +47,7 @@ const LanguageSwitcher: React.FC = () => {
   }, [open]);
 
   const currentPath = withLang(pathname, lang);
-  const aria = t('lang.switchTo', { name: LANG_LABEL[lang === 'zh' ? 'en' : 'zh'] });
+  const aria = t('lang.switchTo', { name: LANG_LABEL[lang === 'zh' ? 'ja' : 'zh'] });
 
   return (
     <div className="relative" ref={ref}>

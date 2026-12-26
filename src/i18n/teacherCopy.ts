@@ -3,6 +3,8 @@
 
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
+import { KO_TEACHER } from './ko/eduCopy';
+import { JA_TEACHER } from './ja/eduCopy';
 
 export interface TeacherMaterialLink {
   label: string;
@@ -638,6 +640,6 @@ const ZH: TeacherCopy = {
   backHub: '儿童地理启蒙',
 };
 
-export const TEACHER_COPY: Record<Lang, TeacherCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const TEACHER_COPY: Partial<Record<Lang, TeacherCopy>> = { zh: ZH, 'zh-hant': ZH, en: EN, ko: KO_TEACHER, ja: JA_TEACHER };
 export const getTeacherCopy = (lang: Lang): TeacherCopy =>
-  lang === 'zh-hant' ? hantDeep(ZH) : TEACHER_COPY[lang] || TEACHER_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH) : TEACHER_COPY[lang] ?? EN;

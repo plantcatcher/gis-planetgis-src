@@ -9,6 +9,7 @@
 
 import type { Lang } from './config';
 import { hant } from '@/lib/hant';
+import { EN_LABELS_JA, EN_LABELS_KO, EN_UNITS_JA, EN_UNITS_KO } from './labelTranslations';
 
 /** 地理知识库的四大学科方向（content/learn 的 subject 字段） */
 const SUBJECT: Record<string, string> = {
@@ -277,12 +278,24 @@ const UNIT: Record<string, string> = {
  * 作者常把统计口径塞在单位后面（`次地震（1900-01-01 至 2026-10-26，M≥6.0）`），
  * 所以整串查不到时再拿第一个分句查一次；分句规则与 knowledge.ts 的 firstClause 一致。
  */
+function unitEnglish(unit: string): string {
+  const head = unit.split(/[（(；;，]/)[0].trim();
+  return UNIT[unit] ?? UNIT[head] ?? 'items';
+}
+
 export function localizeUnit(unit: string | undefined, lang: Lang): string {
   if (!unit) return '';
   if (lang === 'zh-hant') return hant(unit);
+  if (lang === 'ja') {
+    const en = unitEnglish(unit);
+    return EN_UNITS_JA[en] ?? en;
+  }
+  if (lang === 'ko') {
+    const en = unitEnglish(unit);
+    return EN_UNITS_KO[en] ?? en;
+  }
   if (lang !== 'en') return unit;
-  const head = unit.split(/[（(；;，]/)[0].trim();
-  return UNIT[unit] ?? UNIT[head] ?? 'items';
+  return unitEnglish(unit);
 }
 
 /**
@@ -297,8 +310,8 @@ export const FACET_ALL = '全部';
 /** 筛选器标签的显示值：'全部' → All，其余走中文元数据映射表 */
 export function facetLabel(value: string, lang: Lang): string {
   if (lang === 'zh-hant') return value === FACET_ALL ? hant(value) : localizeLabel(value, lang);
-  if (lang !== 'en') return value;
-  if (value === FACET_ALL) return 'All';
+  if (lang !== 'en' && lang !== 'ja' && lang !== 'ko') return value;
+  if (value === FACET_ALL) return lang === 'ja' ? 'すべて' : lang === 'ko' ? '전체' : 'All';
   return localizeLabel(value, lang);
 }
 
@@ -306,13 +319,25 @@ export function facetLabel(value: string, lang: Lang): string {
  * 把中文元数据标签转成当前语言。英文站查不到就原样返回（仍是中文），
  * 简中站永远返回原值，繁中站转成繁体。
  */
-export function localizeLabel(value: string | undefined, lang: Lang): string {
-  if (!value) return '';
-  if (lang === 'zh-hant') return hant(value);
-  if (lang !== 'en') return value;
+function labelEnglish(value: string): string {
   for (const table of TABLES) {
     const hit = table[value];
     if (hit) return hit;
   }
   return value;
+}
+
+export function localizeLabel(value: string | undefined, lang: Lang): string {
+  if (!value) return '';
+  if (lang === 'zh-hant') return hant(value);
+  if (lang === 'ja') {
+    const en = labelEnglish(value);
+    return EN_LABELS_JA[en] ?? en;
+  }
+  if (lang === 'ko') {
+    const en = labelEnglish(value);
+    return EN_LABELS_KO[en] ?? en;
+  }
+  if (lang !== 'en') return value;
+  return labelEnglish(value);
 }

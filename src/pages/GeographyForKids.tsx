@@ -21,7 +21,7 @@ import { getKidsCopy } from '@/i18n/kidsCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { GUIDE_SLUGS, MAP_SLUGS, QUIZ_MODES, type QuizMode } from '@/lib/kidsQuiz';
 import {
-  englishPool,
+  localizedPool,
   getGames,
   getLearns,
   getMaps,
@@ -60,7 +60,7 @@ const GeographyForKids: React.FC = () => {
     description: hub.schemaDesc,
     url: canonical,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手', url: SITE },
+    isPartOf: { '@type': 'WebSite', name: t('brand.name'), url: SITE },
     hasPart: [
       ...QUIZ_MODES.map((m) => ({
         '@type': 'Quiz',
@@ -90,19 +90,19 @@ const GeographyForKids: React.FC = () => {
 
   // 三篇入门文章：按 GUIDE_SLUGS 固定顺序取；英文站只取有英文版的条目
   const guides = useMemo<ContentItem[]>(() => {
-    const pool = lang === 'en' ? englishPool(getLearns()) : getLearns();
+    const pool = localizedPool(lang, getLearns());
     return GUIDE_SLUGS.map((slug) => pool.find((g) => g.slug === slug))
       .filter((g): g is ContentItem => Boolean(g))
       .map((g) => localizedView(g, lang).view);
   }, [lang]);
 
   const games = useMemo<ContentItem[]>(() => {
-    const pool = lang === 'en' ? englishPool(getGames()) : getGames();
+    const pool = localizedPool(lang, getGames());
     return pool.map((g) => localizedView(g, lang).view);
   }, [lang]);
 
   const maps = useMemo<ContentItem[]>(() => {
-    const pool = lang === 'en' ? englishPool(getMaps()) : getMaps();
+    const pool = localizedPool(lang, getMaps());
     return MAP_SLUGS.map((slug) => pool.find((m) => m.slug === slug))
       .filter((m): m is ContentItem => Boolean(m))
       .map((m) => localizedView(m, lang).view);
@@ -117,7 +117,11 @@ const GeographyForKids: React.FC = () => {
         keywords={
           lang === 'en'
             ? ['geography for kids', 'geography games for kids', 'kids geography quiz', 'geography worksheets', 'map quiz for kids']
-            : lang === 'zh-hant' ? hantDeep(['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']) : ['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']
+            : lang === 'ja'
+              ? ['子どもの地理', '地理クイズ', '国旗クイズ', '地理ワークシート', '子ども向け地図ゲーム']
+              : lang === 'ko'
+                ? ['어린이 지리', '지리 퀴즈', '국기 퀴즈', '지리 학습지', '어린이 지도 게임']
+                : lang === 'zh-hant' ? hantDeep(['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']) : ['儿童地理', '地理启蒙', '国旗测验', '地理练习册', '儿童地图游戏']
         }
       />
 

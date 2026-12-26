@@ -57,7 +57,7 @@ const RELATED_ICONS = [Landmark, MapIcon, Wrench];
 const CurrencyMap: React.FC = () => {
   const { lang, t } = useI18n();
   const copy = getFxCopy(lang);
-  const isEn = lang === 'en';
+  const isEn = lang === 'en' || lang === 'ja' || lang === 'ko';
 
   const initialSource = isEn ? 'US' : 'CN';
   const initialDest = isEn ? 'CN' : 'US';

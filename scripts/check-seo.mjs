@@ -73,7 +73,7 @@ for (const file of files) {
 
   // 游戏 iframe 壳页（prerender 产物 dist/<game>.html，对应对外路由 /<game>）：
   // 画面由 iframe 承载、壳页正文自然很短，与上面同理豁免，避免误报导致构建失败。
-  if (/^(?:zh-hant\/)?(geoquiz|geoshape|geotype|chinapuzzle|geodaily|japanpuzzle)\.html$/.test(rel)) continue;
+  if (/^(?:(?:zh-hant|en|ja|ko)\/)?(geoquiz|geoshape|geotype|chinapuzzle|geodaily|japanpuzzle)\.html$/.test(rel)) continue;
 
   // 互动地图同理，但要区分两个文件：
   //   dist/maps/<slug>.html        详情页（有正文，必须参与校验）
@@ -101,7 +101,7 @@ for (const file of files) {
     }
     continue;
   }
-  if (/^(?:zh-hant\/)?maps\/(?!page\/)[^/]+\//.test(rel)) continue;
+  if (/^(?:(?:zh-hant|en|ja|ko)\/)?maps\/(?!page\/)[^/]+\//.test(rel)) continue;
 
   // noindex 页面（tag 聚合页等）不参与 canonical 校验：
   // noindex 与 canonical 并存是互相矛盾的信号，prerender 会主动移除它们的 canonical，
@@ -269,7 +269,7 @@ if (existsSync(sitemapPath)) {
         continue;
       }
       const p = decodeURIComponent(loc.slice(SITE.length)) || '/';
-      if (p === '/en' || p.startsWith('/en/') || p === '/zh-hant' || p.startsWith('/zh-hant/')) {
+      if (/^\/(?:en|zh-hant|ja|ko)(?:\/|$)/.test(p)) {
         errors.push(`sitemap-zh: ${loc} 不是简中 URL（百度专用 sitemap 只能含无语言前缀的地址）`);
         continue;
       }
@@ -298,7 +298,7 @@ if (!existsSync(robotsPath)) {
 } else {
   const robots = readFileSync(robotsPath, 'utf-8');
   if (!/^User-agent:\s*Baiduspider\s*$/m.test(robots)) {
-    errors.push('robots.txt: 缺少 Baiduspider 独立分组（百度屏蔽 /zh-hant、/en 镜像与指向 sitemap-zh.xml）');
+    errors.push('robots.txt: 缺少 Baiduspider 独立分组（百度屏蔽 /zh-hant、/en、/ja、/ko 镜像与指向 sitemap-zh.xml）');
   }
   if (!/Sitemap:\s*https:\/\/planetgis\.cn\/sitemap-zh\.xml/.test(robots)) {
     errors.push('robots.txt: 缺少 Sitemap: https://planetgis.cn/sitemap-zh.xml');

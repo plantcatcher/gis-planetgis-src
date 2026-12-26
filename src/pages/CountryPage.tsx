@@ -12,13 +12,13 @@ import {
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
-import { HTML_LANG } from '@/i18n/config';
+import { HTML_LANG, isContentLang } from '@/i18n/config';
 import { biData, dataKey } from '@/i18n/bilingual';
 import { hant } from '@/lib/hant';
 import { getCountriesHubCopy, getCountryPageCopy, factValue } from '@/i18n/countryCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { flagUrl } from '@/lib/kidsQuiz';
-import { getItem, localizedView } from '@/lib/content';
+import { getItem, localizedView, hasLocalizedContent } from '@/lib/content';
 import { getCountryFact, type CountryFact } from '@/data/countryFacts';
 import NotFound from './NotFound';
 
@@ -42,9 +42,12 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
   const canonical = localizeCanonical(`${SITE}/countries/${country.slug}`, lang);
 
   // 地图页内容（标题 / 摘要）取自已发布的地图详情页，保证与 /maps/<slug> 文案一致
+  // 该地图详情页若还没有当前语言译文，不在外语页展示中文标题/摘要与详情入口（iframe 仍可玩）
   const mapItem = useMemo(() => {
     const it = getItem('map', country.mapSlug);
-    return it ? localizedView(it, lang).view : null;
+    if (!it) return null;
+    if (isContentLang(lang) && !hasLocalizedContent(lang, 'map', it.slug)) return null;
+    return localizedView(it, lang).view;
   }, [country.mapSlug, lang]);
 
   useJsonLd({
@@ -65,7 +68,7 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
     description: p.quizIntro,
     url: `${canonical}#quiz`,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
+    educationalLevel: lang === 'ja' ? '8歳以上' : lang === 'ko' ? '8세 이상' : lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     about: { '@type': 'Thing', name: lc.name[lk] },
@@ -92,21 +95,37 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
   const correctCount = country.quiz.filter((q) => picked[q.id] === q.answer).length;
 
   const keywords =
-    lang === 'en'
+    lang === 'ja'
       ? [
-          `${country.name.en} facts`,
-          `${country.name.en} for kids`,
-          `capital of ${country.name.en}`,
-          `${country.name.en} population`,
-          `${country.name.en} map`,
+          `${country.name.en} 事実`,
+          `${country.name.en} 子ども`,
+          `${country.name.en} 首都`,
+          `${country.name.en} 人口`,
+          `${country.name.en} 地図`,
         ]
-      : [
-          `${lc.name[lk]}${z('事实')}`,
-          `${lc.name[lk]}${z('首都')}`,
-          `${lc.name[lk]}${z('人口')}`,
-          `${lc.name[lk]}${z('地图')}`,
-          `${lc.name[lk]}${z('简介')}`,
-        ];
+      : lang === 'ko'
+        ? [
+            `${country.name.en} 사실`,
+            `${country.name.en} 어린이`,
+            `${country.name.en} 수도`,
+            `${country.name.en} 인구`,
+            `${country.name.en} 지도`,
+          ]
+        : lang === 'en'
+          ? [
+              `${country.name.en} facts`,
+              `${country.name.en} for kids`,
+              `capital of ${country.name.en}`,
+              `${country.name.en} population`,
+              `${country.name.en} map`,
+            ]
+          : [
+              `${lc.name[lk]}${z('事实')}`,
+              `${lc.name[lk]}${z('首都')}`,
+              `${lc.name[lk]}${z('人口')}`,
+              `${lc.name[lk]}${z('地图')}`,
+              `${lc.name[lk]}${z('简介')}`,
+            ];
 
   const pick = (qid: string, optionIndex: number) => {
     setPicked((prev) => (prev[qid] !== undefined ? prev : { ...prev, [qid]: optionIndex }));
@@ -210,20 +229,22 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
             <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{p.mapIntro}</p>
             <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card">
               <iframe
-                src={`/maps/${country.mapSlug}/index.html${lang === 'en' ? '?lang=en' : lang === 'zh-hant' ? '?lang=zh-hant' : ''}`}
+                src={`/maps/${country.mapSlug}/index.html${lang === 'zh' ? '' : `?lang=${lang}`}`}
                 title={p.mapIframeTitle(lc.name[lk])}
                 loading="lazy"
                 className="h-[420px] w-full md:h-[520px]"
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <Link
-                to={`/maps/${country.mapSlug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-              >
-                {p.mapOpen}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {mapItem && (
+                <Link
+                  to={`/maps/${country.mapSlug}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                >
+                  {p.mapOpen}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
               {mapItem && (
                 <span className="text-xs text-muted-foreground">
                   {mapItem.title} · {SITE.replace(/^https?:\/\//, '')}
@@ -382,8 +403,9 @@ const CountryDetail: React.FC<{ country: CountryFact }> = ({ country }) => {
 };
 
 const CountryPage: React.FC = () => {
+  const { lang } = useI18n();
   const { slug } = useParams<{ slug: string }>();
-  const country = slug ? getCountryFact(slug) : undefined;
+  const country = slug ? getCountryFact(slug, lang) : undefined;
   if (!country) return <NotFound />;
   return <CountryDetail key={country.slug} country={country} />;
 };

@@ -179,7 +179,7 @@ function activitySubtitle(e: ActivityFeedEntry, t: T, lang?: string): string {
 
 function useDateFmt() {
   const { lang } = useI18n();
-  const locale = lang === 'en' ? 'en-US' : lang === 'zh-hant' ? 'zh-TW' : 'zh-CN';
+  const locale = lang === 'en' ? 'en-US' : lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : lang === 'zh-hant' ? 'zh-TW' : 'zh-CN';
   return (iso: string) => new Date(iso).toLocaleDateString(locale, { month: 'numeric', day: 'numeric' });
 }
 
@@ -637,7 +637,7 @@ const MyLearning: React.FC = () => {
     const bits: string[] = [];
     if (summary.streak > 0) bits.push(t('my.share.streak', { n: summary.streak }));
     if (games.length > 0) bits.push(t('my.share.games', { n: games.length }));
-    return bits.length > 0 ? t('my.share.full', { bits: bits.join(lang === 'en' ? ', ' : '、') }) : t('my.share.empty');
+    return bits.length > 0 ? t('my.share.full', { bits: bits.join(lang === 'en' || lang === 'ko' ? ', ' : '、') }) : t('my.share.empty');
   }, [summary.streak, games.length, t, lang]);
 
   const nextMilestone = milestones.find((m) => m.isNext);

@@ -7,7 +7,7 @@ import CoverImage from '@/components/common/CoverImage';
 import AccessBadge from '@/components/common/AccessBadge';
 import { Input } from '@/components/ui/input';
 import { getAllItems, searchAll, TYPE_BASE, type SearchHit } from '@/lib/knowledge';
-import { englishPool, localizedView, type ContentType, type ContentItem } from '@/lib/content';
+import { localizedPool, localizedView, type ContentType, type ContentItem } from '@/lib/content';
 import type { FullTextHit } from '@/lib/fulltext';
 import { toSimp } from '@/lib/hant';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
@@ -245,7 +245,7 @@ const Search: React.FC = () => {
   }, []);
 
   // 语料池：英文站只搜有英文版的条目（卡片文字同样是英文视图），中文站全量。
-  const pool = useMemo(() => (lang === 'en' ? englishPool(getAllItems()) : getAllItems()), [lang]);
+  const pool = useMemo(() => localizedPool(lang, getAllItems()), [lang]);
 
   const q = query.trim();
   // 繁中站复用简中元数据索引与全文语料：查询词先折回简体再检索

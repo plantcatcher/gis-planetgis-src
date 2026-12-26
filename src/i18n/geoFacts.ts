@@ -6,6 +6,8 @@
 
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
+import { KO_GEO_FACTS } from './ko/eduCopy';
+import { JA_GEO_FACTS } from './ja/eduCopy';
 
 export interface GeoFact {
   q: string;
@@ -58,7 +60,7 @@ const EN_FACTS: GeoFact[] = [
     { q: 'Cities run hotter than their surroundings', a: 'Concrete stores heat and vegetation is scarce — big cities can be 3–5 °C warmer than suburbs at night.' },
 ];
 
-export const GEO_FACTS: Record<Lang, GeoFact[]> = { zh: ZH_FACTS, 'zh-hant': ZH_FACTS, en: EN_FACTS };
+export const GEO_FACTS: Partial<Record<Lang, GeoFact[]>> = { zh: ZH_FACTS, 'zh-hant': ZH_FACTS, en: EN_FACTS, ko: KO_GEO_FACTS, ja: JA_GEO_FACTS };
 
 /** 按语言取冷知识（繁中站逐条转换，函数模板无参数，直接整数组转换）。 */
 export const getGeoFacts = (lang: Lang): GeoFact[] =>
@@ -66,8 +68,8 @@ export const getGeoFacts = (lang: Lang): GeoFact[] =>
 
 // DEV 期检查中英文条数一致，防止新增中文后遗漏英文。
 if (import.meta.env.DEV) {
-  const zhLen = GEO_FACTS.zh.length;
-  const enLen = GEO_FACTS.en.length;
+  const zhLen = GEO_FACTS.zh?.length ?? 0;
+  const enLen = GEO_FACTS.en?.length ?? 0;
   if (zhLen !== enLen) {
     console.warn(
       `[geoFacts] 中英文冷知识条数不一致：zh ${zhLen} 条，en ${enLen} 条。请同步补充。`,

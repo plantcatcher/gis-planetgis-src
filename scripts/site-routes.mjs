@@ -117,9 +117,14 @@ const EN_EXCLUDE = new Set([
   '/wiki',
 ]);
 
+/** 中文路由 -> 指定内容语言路由（加 /<lang> 前缀；'/' 特殊处理成 '/<lang>'） */
+export function toLangRoute(route, lang) {
+  return route === '/' ? `/${lang}` : `/${lang}${route}`;
+}
+
 /** 中文路由 -> 英文路由（加 /en 前缀；'/' 特殊处理成 '/en'） */
 export function toEnRoute(route) {
-  return route === '/' ? '/en' : `/en${route}`;
+  return toLangRoute(route, 'en');
 }
 
 /** 中文路由 -> 繁体中文路由（加 /zh-hant 前缀；'/' 特殊处理成 '/zh-hant'） */
@@ -145,9 +150,16 @@ export function getCurrencyRoutes() {
   }
 }
 
+/** 由中文路由清单生成指定内容语言版路由清单 */
+export function localizedRoutes(routes, lang) {
+  return routes
+    .filter((r) => !EN_EXCLUDE.has(r))
+    .map((r) => toLangRoute(r, lang));
+}
+
 /** 由中文路由清单生成英文版路由清单 */
 export function enRoutes(routes) {
-  return routes.filter((r) => !EN_EXCLUDE.has(r)).map(toEnRoute);
+  return localizedRoutes(routes, 'en');
 }
 
 // ===== 游戏全屏壳页（noindex + 移出 sitemap）=====
@@ -257,13 +269,13 @@ export async function collectRoutes(vite) {
     ensureContentIndex,
     getAllDetailPaths,
     getAllTagPaths,
-    getEnDetailPaths,
+    getLocalizedDetailPaths,
+    localizedPool,
     getLearns,
     getResources,
     getMaps,
     getGames,
     getWorks,
-    englishPool,
   } = await vite.ssrLoadModule('/src/lib/content.ts');
   // 内容索引已改为按需动态加载（不进主 bundle），构建脚本里先显式加载再调 getter。
   await ensureContentIndex(true);
@@ -285,25 +297,31 @@ export async function collectRoutes(vite) {
     ...getAllTagPaths(),
     ...getVizMapPaths(),
   ];
-  // 英文版 = 静态页 + 列表页（含分页）+ 有英文正文的详情页。
-  // 详情页按篇放开：getEnDetailPaths() 只列出 content/en/ 下真实存在的 md，
-  // 没有英文正文的篇目不预渲染 /en 版——那会产出「英文外壳 + 空正文」的废页面。
-  // 这份清单与 hreflang 白名单（hasEnglishVersion）同源于 content-index.en.json，
-  // 两边不可能漂移；check-seo 逐页校验 hreflang 目标可落地，双重兜底。
+  // 内容语言版（en / ja / ko）= 静态页 + 列表页（含分页）+ 有该语言正文的详情页。
+  // 详情页按篇放开：getLocalizedDetailPaths(lang) 只列出 content/<lang>/ 下真实存在的 md，
+  // 没有该语言正文的篇目不预渲染——那会产出「外语外壳 + 空正文」的废页面。
+  // 这份清单与 hreflang 白名单（hasLocalizedVersion）同源，两边不可能漂移；
+  // check-seo 逐页校验 hreflang 目标可落地，双重兜底。
   //
-  // ⚠️ 英文分页必须按**英文条目数**算，不能复用中文的 pagedRoutes：
-  //    英文列表页只展示有英文正文的条目（englishPool），中文 223 条下载对应
-  //    10 页，英文只有 200 多条里的一部分，按中文页数预渲染会产出大量
-  //    「第 7 页却是空列表」的死页面，也会让 sitemap 里出现空分页。
-  const enPagedRoutes = [
-    ...pageRoutes('/learn', englishPool(getLearns()).length, PAGE_SIZES.learn),
-    ...pageRoutes('/downloads', englishPool(getResources()).length, PAGE_SIZES.downloads),
-    ...pageRoutes('/maps', englishPool(getMaps()).length, PAGE_SIZES.maps),
-    ...pageRoutes('/games', englishPool(getGames()).length, PAGE_SIZES.games),
-    ...pageRoutes('/works', englishPool(getWorks()).length, PAGE_SIZES.works),
-  ];
-  const enStatic = [...staticRoutes, ...enPagedRoutes, ...currencyRoutes, ...getEnDetailPaths()];
-  const all = [...zhRoutes, ...hantRoutes(zhRoutes), ...enRoutes(enStatic)];
+  // 分页必须按各语言的条目数算，不能复用中文的 pagedRoutes：
+  // 列表页只展示有该语言正文的条目（localizedPool），按中文页数预渲染会产出大量空分页。
+  const all = [...zhRoutes, ...hantRoutes(zhRoutes)];
+  for (const lang of ['en', 'ja', 'ko']) {
+    const langPagedRoutes = [
+      ...pageRoutes('/learn', localizedPool(lang, getLearns()).length, PAGE_SIZES.learn),
+      ...pageRoutes('/downloads', localizedPool(lang, getResources()).length, PAGE_SIZES.downloads),
+      ...pageRoutes('/maps', localizedPool(lang, getMaps()).length, PAGE_SIZES.maps),
+      ...pageRoutes('/games', localizedPool(lang, getGames()).length, PAGE_SIZES.games),
+      ...pageRoutes('/works', localizedPool(lang, getWorks()).length, PAGE_SIZES.works),
+    ];
+    const langStatic = [
+      ...staticRoutes,
+      ...langPagedRoutes,
+      ...currencyRoutes,
+      ...getLocalizedDetailPaths(lang),
+    ];
+    all.push(...localizedRoutes(langStatic, lang));
+  }
   return [...new Set(all)];
 }
 

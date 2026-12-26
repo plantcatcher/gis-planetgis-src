@@ -34,7 +34,7 @@ const TagPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title={`${displayTag} - ${lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手'}`}
+        title={`${displayTag} - ${t('brand.name')}`}
         description={t('tag.metaDesc', { tag: displayTag })}
         canonical={`https://planetgis.cn/tag/${encodeURIComponent(decoded)}`}
       />

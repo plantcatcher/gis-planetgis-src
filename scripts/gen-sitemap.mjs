@@ -155,9 +155,9 @@ try {
   // 与 prerender 同源的薄内容清单：这些页已被标 noindex, follow，
   // sitemap 里绝不能再出现（否则是「请收录我」与「别收录我」的矛盾信号）。
   const thinDetailPaths = getThinDetailPaths();
-  // hreflang 注解与页面 head 共用同一套白名单（hasEnglishVersion），
-  // 不复制逻辑：英文详情页不存在时绝不声明 en，与 check-seo 的死链校验同源。
-  const { hasEnglishVersion, hasZhHantVersion, withLang } = await vite.ssrLoadModule('/src/i18n/config.ts');
+  // hreflang 注解与页面 head 共用同一套白名单（hasLocalizedVersion），
+  // 不复制逻辑：某语言详情页不存在时绝不声明该语言，与 check-seo 的死链校验同源。
+  const { hasLocalizedVersion, hasZhHantVersion, withLang, CONTENT_LANGS, HREFLANG } = await vite.ssrLoadModule('/src/i18n/config.ts');
   const alternatesXml = (bare) => {
     const zhHref = esc(SITE + bare);
     const lines = [
@@ -166,8 +166,10 @@ try {
     if (hasZhHantVersion(bare)) {
       lines.push(`    <xhtml:link rel="alternate" hreflang="zh-Hant" href="${esc(SITE + withLang(bare, 'zh-hant'))}" />`);
     }
-    if (hasEnglishVersion(bare)) {
-      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${esc(SITE + withLang(bare, 'en'))}" />`);
+    for (const lang of CONTENT_LANGS) {
+      if (hasLocalizedVersion(bare, lang)) {
+        lines.push(`    <xhtml:link rel="alternate" hreflang="${HREFLANG[lang]}" href="${esc(SITE + withLang(bare, lang))}" />`);
+      }
     }
     lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${zhHref}" />`);
     return lines.join('\n') + '\n';
@@ -184,7 +186,9 @@ try {
     // 都按「去掉前缀的简中路径」判断，这样三套语言 URL 共享同一套规则。
     const isEn = u === '/en' || u.startsWith('/en/');
     const isHant = u === '/zh-hant' || u.startsWith('/zh-hant/');
-    const bare = isEn ? (u === '/en' ? '/' : u.slice(3)) : isHant ? (u === '/zh-hant' ? '/' : u.slice(8)) : u;
+    const isJa = u === '/ja' || u.startsWith('/ja/');
+    const isKo = u === '/ko' || u.startsWith('/ko/');
+    const bare = isEn ? (u === '/en' ? '/' : u.slice(3)) : isJa ? (u === '/ja' ? '/' : u.slice(3)) : isKo ? (u === '/ko' ? '/' : u.slice(3)) : isHant ? (u === '/zh-hant' ? '/' : u.slice(8)) : u;
 
     // /my 是用户私有学习中心（数据存于本地 LocalStorage），全员返回的是空壳，
     // 不应被搜索引擎收录，故排除出 sitemap（但仍参与预渲染，保证直链可访问）。
@@ -237,7 +241,7 @@ try {
     // 英文版内容尚在补全（详情页还没英文正文），整体压低一档权重，
     // 让搜索引擎先抓中文站，英文站慢慢放量。
     const basePriority = isDetail ? 0.7 : (STATIC_PRIORITY[bare] ?? 0.6);
-    const priority = basePriority * (isEn ? 0.8 : isHant ? 0.9 : 1);
+    const priority = basePriority * (isEn || isJa || isKo ? 0.8 : isHant ? 0.9 : 1);
     // 详情页用内容自身的 date/updated；静态路由/分页页用「最近一次实质改动」的 git 日期，
     // 不再用构建当天（见 gitSiteLastmod 注释）。
     const lastmod = lastmodMap[bare] || siteLastmod;

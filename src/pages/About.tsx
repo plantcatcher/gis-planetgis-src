@@ -9,7 +9,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hant } from '@/lib/hant';
 import { useJsonLd, SITE, localizeAuthor, localizeCanonical } from '@/lib/seo';
-import { getTools, getMaps, getWorks, getLearns, getResources, englishPool, hantPool, type ContentItem } from '@/lib/content';
+import { getTools, getMaps, getWorks, getLearns, getResources, localizedPool, type ContentItem } from '@/lib/content';
 
 // 社交渠道的稳定 id：平台名与描述走词典（中英切换），id 用于二维码弹窗判定。
 type SocialId = 'wechat' | 'official' | 'weibo' | 'bilibili' | 'xiaohongshu' | 'youtube' | 'blog' | 'email';
@@ -21,13 +21,13 @@ const About = () => {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: localizeCanonical(`${SITE}/about`, lang),
-    mainEntity: { ...localizeAuthor(lang), email: 'mailto:planetcatcherr@gmail.com', worksFor: { '@type': 'Organization', name: lang === 'zh-hant' ? '星球小捕手' : '星球小捕手', url: SITE } },
+    mainEntity: { ...localizeAuthor(lang), email: 'mailto:planetcatcherr@gmail.com', worksFor: { '@type': 'Organization', name: t('brand.name'), url: SITE } },
   });
   const [wechatOpen, setWechatOpen] = useState(false);
   const [officialOpen, setOfficialOpen] = useState(false);
   // 工具数量从 content/tools/*.md 实时统计，避免手工维护的数字过时。
-  // 英文站只统计有英文正文的条目，与首页 / 各列表页的数字口径一致。
-  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : lang === 'zh-hant' ? hantPool(list) : list);
+  // 多语言站只统计有该语言正文的条目，与首页 / 各列表页的数字口径一致。
+  const pick = (list: ContentItem[]) => localizedPool(lang, list);
   const toolCount = pick(getTools()).length;
   const learnCount = pick(getLearns()).length;
   const mapCount = pick(getMaps()).length;
@@ -154,7 +154,7 @@ const About = () => {
                   {t('about.author.p1')}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t('about.author.p2')} <a href="mailto:planetcatcherr@gmail.com" className="text-primary hover:underline">planetcatcherr@gmail.com</a>{lang === 'en' ? '.' : '。'}
+                  {t('about.author.p2')} <a href="mailto:planetcatcherr@gmail.com" className="text-primary hover:underline">planetcatcherr@gmail.com</a>{lang === 'en' || lang === 'ko' ? '.' : '。'}
                 </p>
               </div>
             </div>

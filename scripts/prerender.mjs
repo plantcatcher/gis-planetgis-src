@@ -42,6 +42,12 @@ const vite = await createServer({
   cacheDir: '.vite-prerender',
 });
 
+// 模板 JSON-LD 本地化所需的词典（按需加载，避免在 prerender 里重复硬编码文案）
+const enDictMod = await vite.ssrLoadModule('/src/i18n/dict.en.ts');
+const jaDictMod = await vite.ssrLoadModule('/src/i18n/dict.ja.ts');
+const koDictMod = await vite.ssrLoadModule('/src/i18n/dict.ko.ts');
+const DICTS = { en: enDictMod.en, ja: jaDictMod.ja, ko: koDictMod.ko };
+
 // ===== 正文 chunk 预载（modulepreload）=====
 // 详情页正文不在主 bundle 里（见 src/lib/content.ts 的 loadBody）。默认链路是
 // 「下载 main bundle → 执行 → 才知道该下载哪个正文 chunk → 再下载」，串行两跳，
@@ -63,21 +69,36 @@ function readManifest() {
 }
 
 /** manifest -> 「content/<folder>/<filename>.md」到产物 chunk 的映射。
- *  英文正文（content/en/<folder>/<filename>.md）单独一段键空间，前缀 en/。 */
+ *  内容语言正文（content/en|ja|ko/<folder>/<filename>.md）单独键空间，前缀 <lang>/。 */
 function buildBodyChunkMap(manifest) {
   const map = new Map();
   for (const [key, entry] of Object.entries(manifest || {})) {
     if (!entry || !entry.file) continue;
     const file = `/${String(entry.file).replace(/^\/+/, '')}`;
-    const en = /(?:^|\/)content\/en\/([^/]+)\/([^/]+)\.md(?:\?raw)?$/.exec(key);
-    if (en) {
-      map.set(`en/${en[1]}/${en[2]}`, file);
+    const loc = /(?:^|\/)content\/(en|ja|ko)\/([^/]+)\/([^/]+)\.md(?:\?raw)?$/.exec(key);
+    if (loc) {
+      map.set(`${loc[1]}/${loc[2]}/${loc[3]}`, file);
       continue;
     }
     const m = /(?:^|\/)content\/([^/]+)\/([^/]+)\.md(?:\?raw)?$/.exec(key);
     if (m) map.set(`${m[1]}/${m[2]}`, file);
   }
   return map;
+}
+
+/** URL 的语言前缀（与 src/i18n/config.ts 的 LANG_PREFIX 同口径） */
+const LANG_PREFIXES = [
+  ['/zh-hant', 'zh-hant'],
+  ['/en', 'en'],
+  ['/ja', 'ja'],
+  ['/ko', 'ko'],
+];
+function langAndBare(url) {
+  for (const [prefix, lang] of LANG_PREFIXES) {
+    if (url === prefix) return { lang, bare: '/' };
+    if (url.startsWith(`${prefix}/`)) return { lang, bare: url.slice(prefix.length) };
+  }
+  return { lang: 'zh', bare: url };
 }
 
 /** content-index -> 「<folder>/<slug>」到「<folder>/<filename>」的映射（slug 与文件名可能不同） */
@@ -131,11 +152,9 @@ function modulePreloadTag(url, pageSrc) {
 
 /** 详情页正文 chunk 的 modulepreload */
 function bodyPreloadTag(url) {
-  // 英文详情页带 /en 前缀：剥掉前缀匹配路由，但正文 chunk 要查英文档案
-  // （content/en/<folder>/<filename>.md，键空间带 en/ 前缀），两者与中文互不相同。
-  const isEn = url.startsWith('/en/');
-  const isHant = url.startsWith('/zh-hant/');
-  const bare = url === '/en' ? '/' : isEn ? url.slice(3) : url === '/zh-hant' ? '/' : isHant ? url.slice(8) : url;
+  // 外语详情页带语言前缀：剥掉前缀匹配路由，但正文 chunk 要查对应语言档案
+  // （content/<lang>/<folder>/<filename>.md，键空间带 <lang>/ 前缀）。
+  const { lang, bare } = langAndBare(url);
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return '';
   let slug = m[2];
@@ -145,9 +164,9 @@ function bodyPreloadTag(url) {
     /* 非法编码按原样查 */
   }
   const fileKey = slugToFileMap.get(`${m[1]}/${slug}`);
-  // 英文版文件名与中文同 slug 对齐（content/en/<folder>/<filename>.md 同名存放），
-  // 因此复用中文的 slug->filename 映射，只是键空间加 en/ 前缀。
-  const lookupKey = fileKey && (isEn ? `en/${fileKey}` : fileKey);
+  // 译文文件名与中文同 slug 对齐（content/<lang>/<folder>/<filename>.md 同名存放），
+  // 因此复用中文的 slug->filename 映射，只是键空间加 <lang>/ 前缀。
+  const lookupKey = fileKey && (lang === 'en' || lang === 'ja' || lang === 'ko' ? `${lang}/${fileKey}` : fileKey);
   const file = lookupKey && bodyChunkMap.get(lookupKey);
   if (!file) return '';
   preloadCount++;
@@ -155,7 +174,7 @@ function bodyPreloadTag(url) {
 }
 
 // 模板 index.html 里的静态 JSON-LD（Organization / WebSite）是简中常量，
-// 预渲染为 /zh-hant 页面时需逐条转繁并把 inLanguage 改为 zh-Hant。
+// 预渲染为外语页时需把 inLanguage 与品牌名/描述换成对应语言。
 let templateHantConvert = null;
 function templateHant(s) {
   if (!templateHantConvert) {
@@ -165,11 +184,19 @@ function templateHant(s) {
   return templateHantConvert(s);
 }
 
-function localizeTemplateJsonLd(html) {
+const HTML_LANG_BY_CODE = { 'zh-hant': 'zh-Hant', en: 'en', ja: 'ja', ko: 'ko' };
+
+function localizeTemplateJsonLd(html, lang, dict) {
+  const brand = dict?.['brand.name'] || '星球小捕手';
+  const orgDesc = dict?.['brand.orgDesc'] || '';
   const conv = (v, key) => {
     if (typeof v === 'string') {
-      if (key === 'inLanguage' && v === 'zh-CN') return 'zh-Hant';
-      return templateHant(v);
+      if (key === 'inLanguage' && v === 'zh-CN') return HTML_LANG_BY_CODE[lang] || v;
+      if (lang === 'zh-hant') return templateHant(v);
+      if (v === '星球小捕手') return brand;
+      if (v.startsWith('专注于地球科学的独立创作者品牌')) return orgDesc || v;
+      if (v === '地理科普与可视化实验室') return dict?.['brand.metaTitle'] || v;
+      return v;
     }
     if (Array.isArray(v)) return v.map((x) => conv(x));
     if (v && typeof v === 'object') {
@@ -195,20 +222,15 @@ function localizeTemplateJsonLd(html) {
 function buildHtml(template, { html, head, lang }, { noindex = false, preload = '' } = {}) {
   let out = template;
 
-  // 英文页必须把 <html lang> 与 <meta name="language"> 一起改成 en：
+  // 非中文页必须把 <html lang> 与 <meta name="language"> 一起改成对应语言码：
   // 屏幕阅读器按 lang 选发音规则，浏览器也据此决定是否弹出「翻译此页」，
-  // 留着 zh-CN 会让英文正文被当成中文朗读。
-  if (lang === 'en') {
-    out = out.replace(/(<html\s+lang=")[^"]*(")/i, '$1en$2');
+  // 留着 zh-CN 会让外语正文被当成中文朗读。
+  const htmlLang = HTML_LANG_BY_CODE[lang];
+  if (htmlLang) {
+    out = out.replace(/(<html\s+lang=")[^"]*(")/i, `$1${htmlLang}$2`);
     out = out.replace(
       /(<meta\s+name="language"\s+content=")[^"]*(")/i,
-      '$1en$2',
-    );
-  } else if (lang === 'zh-hant') {
-    out = out.replace(/(<html\s+lang=")[^"]*(")/i, '$1zh-Hant$2');
-    out = out.replace(
-      /(<meta\s+name="language"\s+content=")[^"]*(")/i,
-      '$1zh-Hant$2',
+      `$1${htmlLang}$2`,
     );
   }
 
@@ -219,7 +241,7 @@ function buildHtml(template, { html, head, lang }, { noindex = false, preload = 
   out = out.replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, '');
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
 
-  if (lang === 'zh-hant') out = localizeTemplateJsonLd(out);
+  if (lang !== 'zh') out = localizeTemplateJsonLd(out, lang, DICTS[lang]);
 
   let injected = head;
   if (preload) injected = injected ? `${injected}\n${preload}` : preload;
@@ -262,7 +284,7 @@ try {
       // tag 聚合页属薄内容：正文仅数百~两千字，且与所属文章高度重合，
       // 全站 858 条曾占 sitemap 的 71%，会吃掉抓取配额、拉低整站质量信号。
       // 站内导航照常链接这些页，只是对搜索引擎输出 noindex, follow 并移出 sitemap。
-      const bare = url === '/en' || url === '/zh-hant' ? '/' : url.startsWith('/en/') ? url.slice(3) : url.startsWith('/zh-hant/') ? url.slice(8) : url;
+      const { bare } = langAndBare(url);
       const isTagPage = bare.startsWith('/tag/');
 
       // 互动地图全屏壳页（/maps/<slug>/full）：页面正文只有一张 iframe 地图，

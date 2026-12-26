@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Github, Youtube, MessageCircle, Instagram, Rss, ArrowRight, ExternalLink, Globe, Compass, Box, Share2, Calendar, Newspaper, Download, Lock, BookOpen, Search, Gamepad2, Wrench } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
-import { englishPool,
-  hantPool,
+import { localizedPool,
   type ContentItem,
   BASE_PATH,
   localizedView,
-  hasEnglishContent,
+  hasLocalizedContent,
   getWorks,
   getMaps,
   getGames,
@@ -26,6 +25,8 @@ import { resolveItem } from '@/services/learningService';
 import HomeSidebar, { useScrollSpy } from '@/components/home/HomeSidebar';
 import subdomainsZh from '@/data/subdomains.json';
 import subdomainsEn from '@/data/subdomains.en.json';
+import subdomainsJa from '@/data/subdomains.ja.json';
+import subdomainsKo from '@/data/subdomains.ko.json';
 import PageMeta from '@/components/common/PageMeta';
 import AccessBadge from '@/components/common/AccessBadge';
 import { useJsonLd } from '@/lib/seo';
@@ -33,7 +34,7 @@ import KnowledgeCard from '@/components/knowledge/KnowledgeCard';
 import SectionLabel from '@/components/knowledge/SectionLabel';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hantDeep } from '@/lib/hant';
-import { HTML_LANG } from '@/i18n/config';
+import { HTML_LANG, isContentLang } from '@/i18n/config';
 import { getGeoFacts } from '@/i18n/geoFacts';
 import { KIDS_NAV } from '@/data/kidsNav';
 import { localizeLabel } from '@/i18n/labels';
@@ -46,7 +47,7 @@ function RecentLinks() {
   const links = new Map<string, ContentItem>();
   for (const { contentId } of recent) {
     const item = resolveItem(contentId);
-    if (!item || (lang === 'en' && !hasEnglishContent(item.type, item.slug))) continue;
+    if (!item || (isContentLang(lang) && !hasLocalizedContent(lang, item.type, item.slug))) continue;
     links.set(contentId, localizedView(item, lang).view);
     if (links.size === 3) break;
   }
@@ -219,7 +220,7 @@ const GeoFactCard = ({ facts, kicker, nextLabel }: { facts: { q: string; a: stri
 const Home = () => {
   const { lang, t } = useI18n();
   const facts = getGeoFacts(lang);
-  const subdomains = (lang === 'en' ? subdomainsEn : lang === 'zh-hant' ? hantDeep(subdomainsZh) : subdomainsZh) as {
+  const subdomains = (lang === 'ja' ? subdomainsJa : lang === 'ko' ? subdomainsKo : lang === 'en' ? subdomainsEn : lang === 'zh-hant' ? hantDeep(subdomainsZh) : subdomainsZh) as {
     title: string;
     description: string;
     link: string;
@@ -240,17 +241,17 @@ const Home = () => {
     { key: 'subdomains' },
     { key: 'social' },
     { key: 'about' },
-    ...(lang === 'en' ? [] : ([{ key: 'updates' }] as SectionConfig[])),
+    ...(isContentLang(lang) ? [] : ([{ key: 'updates' }] as SectionConfig[])),
   ];
 
-  const updateLog = lang === 'en' ? [] : getChangelogTimeline(6, lang);
+  const updateLog = isContentLang(lang) ? [] : getChangelogTimeline(6, lang);
 
   // 规划项与 /changelog 同源（content/changelog.md 的「## 规划中」），改 md 即两处同步
   const plannedItems = getChangelogPlans(lang);
 
   // 英文站各板块只收有英文正文的条目，卡片与计数都基于同一个池；
   // 中文站保持全量（lang 为 zh 时 englishPool 不参与）。
-  const pick = (list: ContentItem[]) => (lang === 'en' ? englishPool(list) : lang === 'zh-hant' ? hantPool(list) : list);
+  const pick = (list: ContentItem[]) => localizedPool(lang, list);
   const works = pick(getWorks());
   // 文件夹即归属：content/maps → 互动地图、content/games → 地理小游戏，
   // content/works 剩下的就是模拟实验室等独立作品，三者不重复。
@@ -304,7 +305,7 @@ const Home = () => {
     { id: 'social', label: t('home.social.title'), group: t('home.sidebar.groupAbout') },
     { id: 'about', label: t('home.about.title'), group: t('home.sidebar.groupAbout') },
     // 英文首页不渲染「动态与规划」板块，目录里也不再挂一个点不到的空项
-    ...(lang === 'en'
+    ...(isContentLang(lang)
       ? []
       : [{ id: 'updates', label: t('home.updates.title'), group: t('home.sidebar.groupAbout') }]),
   ];
@@ -473,7 +474,7 @@ const Home = () => {
             }
             className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
           >
-            {lang !== 'en' && (
+            {(!isContentLang(lang) || hasLocalizedContent(lang, 'learn', 'postal-guide')) && (
               <Link to="/learn/postal-guide" className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
                 {t('home.postal')} <ArrowRight className="size-4" />
               </Link>

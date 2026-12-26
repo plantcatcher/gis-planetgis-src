@@ -49,36 +49,108 @@ const slugsOf = (dir) => {
   return out;
 };
 
-const untranslated = [];
-for (const folder of EN_FOLDERS) {
-  const zh = slugsOf(folder);
-  const en = slugsOf(path.join('en', folder));
-  for (const slug of [...zh].filter((s) => !en.has(s)).sort()) {
-    untranslated.push([folder, slug]);
+// 内容语言（en / ja / ko）：各自按「中文有、该语言没有」的差集生成精确 301。
+//
+// ⚠️ Cloudflare Pages 的 _redirects 有规则数上限（静态 + 动态共约 2,000 条量级），
+// 英文站建立较早、规则已占 ~1,000 条；日韩若照搬全量差集会再加 2,400+ 条，构建可能被拒。
+// 因此日/韩只对「译文正文里实际引用到的未译文 slug + 热度较高的未译文 slug」生成 301，
+// 保证站内链接不落 404，同时把规则总量控制在安全范围内；译文逐步补齐后这些规则会自动减少。
+const heat = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/heat.json'), 'utf8')) || {};
+  } catch {
+    return {};
   }
-}
+})();
 
-const enDetail = [
-  // 地图全屏壳 /maps/<slug>/full 与壳页静态资源只有中文版（英文详情页用 iframe 内嵌它，
-  // 并靠 ?lang=en 在运行时翻译），所以不论详情页有没有英文版，这两条都要回中文。
-  ...[...slugsOf('maps')].sort().flatMap((slug) => [
-    [`/en/maps/${slug}/full`, `/maps/${slug}/full`],
-    [`/en/maps/${slug}/*`, `/maps/${slug}/:splat`],
-  ]),
-  ...untranslated.map(([folder, slug]) => [`/en/${folder}/${slug}`, `/${folder}/${slug}`]),
-  // 标签专题页没有英文版，统一回中文
-  ['/en/tag/:tag', '/tag/:tag'],
-  // 游戏壳页与 /wiki 刻意不做英文版：游戏本体界面仍是中文，/wiki 收录的是中文平台。
-  ['/en/geoquiz', '/geoquiz'],
-  ['/en/geoshape', '/geoshape'],
-  ['/en/geotype', '/geotype'],
-  ['/en/chinapuzzle', '/chinapuzzle'],
-  ['/en/geodaily', '/geodaily'],
-  ['/en/japanpuzzle', '/japanpuzzle'],
-  ['/en/wiki', '/wiki'],
-  // 更新日志只有中文正文，英文站不预渲染该页；旧链接（或直接手打 /en/changelog）回中文页。
-  ['/en/changelog', '/changelog'],
-];
+/** 检查某语言译文正文里引用到的站内详情链接（`<folder>/<slug>`）。 */
+const linkedSlugs = (lang) => {
+  const out = new Set();
+  for (const folder of EN_FOLDERS) {
+    const abs = path.join(ROOT, 'content', lang, folder);
+    if (!fs.existsSync(abs)) continue;
+    for (const f of fs.readdirSync(abs)) {
+      if (!f.endsWith('.md')) continue;
+      const txt = fs.readFileSync(path.join(abs, f), 'utf8');
+      for (const re of [
+        /\]\(\s*\/(learn|maps|downloads|tools|works|games)\/([^/)#?\s]+)/g,
+        /href="\/(learn|maps|downloads|tools|works|games)\/([^/"#?\s]+)/g,
+      ]) {
+        for (const m of txt.matchAll(re)) {
+          let slug = m[2];
+          try {
+            slug = decodeURIComponent(slug);
+          } catch {
+            /* 保持原样 */
+          }
+          out.add(`${m[1]}/${slug}`);
+        }
+      }
+    }
+  }
+  return out;
+};
+
+const CONTENT_LANGS = ['en', 'ja', 'ko'];
+const GAME_SHELLS = ['geoquiz', 'geoshape', 'geotype', 'chinapuzzle', 'geodaily', 'japanpuzzle'];
+const HOT_PER_FOLDER = 4;
+const localeDetail = [];
+for (const lang of CONTENT_LANGS) {
+  const zhByFolder = {};
+  const locByFolder = {};
+  for (const folder of EN_FOLDERS) {
+    zhByFolder[folder] = slugsOf(folder);
+    locByFolder[folder] = slugsOf(path.join(lang, folder));
+  }
+  let untranslated;
+  let shellMapSlugs;
+  if (lang === 'en') {
+    untranslated = [];
+    for (const folder of EN_FOLDERS) {
+      for (const slug of [...zhByFolder[folder]].filter((s) => !locByFolder[folder].has(s)).sort()) {
+        untranslated.push([folder, slug]);
+      }
+    }
+    // 英文站地图壳页规则沿用全量（历史行为）
+    shellMapSlugs = [...zhByFolder.maps].sort();
+  } else {
+    const linked = linkedSlugs(lang);
+    const picked = new Set();
+    for (const folder of EN_FOLDERS) {
+      for (const slug of [...zhByFolder[folder]].filter((s) => !locByFolder[folder].has(s)).sort()) {
+        const key = `${folder}/${slug}`;
+        if (linked.has(key)) picked.add(key);
+      }
+      const hotList = [...zhByFolder[folder]]
+        .filter((s) => !locByFolder[folder].has(s) && (heat[s] || 0) > 0)
+        .sort((a, b) => (heat[b] || 0) - (heat[a] || 0))
+        .slice(0, HOT_PER_FOLDER);
+      for (const slug of hotList) picked.add(`${folder}/${slug}`);
+    }
+    untranslated = [...picked].sort().map((key) => {
+      const i = key.indexOf('/');
+      return [key.slice(0, i), key.slice(i + 1)];
+    });
+    // 只有已有译文的地图详情页才会出现 /<lang>/maps/<slug>/full 入口
+    shellMapSlugs = [...locByFolder.maps].sort();
+  }
+  localeDetail.push(
+    // 地图全屏壳 /maps/<slug>/full 与壳页静态资源只有中文版（详情页用 iframe 内嵌它，
+    // 并靠 ?lang=en / ?lang=zh-hant 在运行时翻译），所以外语详情页的入口要回中文。
+    ...shellMapSlugs.flatMap((slug) => [
+      [`/${lang}/maps/${slug}/full`, `/maps/${slug}/full`],
+      [`/${lang}/maps/${slug}/*`, `/maps/${slug}/:splat`],
+    ]),
+    ...untranslated.map(([folder, slug]) => [`/${lang}/${folder}/${slug}`, `/${folder}/${slug}`]),
+    // 标签专题页没有外语版，统一回中文
+    [`/${lang}/tag/:tag`, '/tag/:tag'],
+    // 游戏壳页与 /wiki、/changelog 刻意不做外语版（游戏本体界面仍是中文；
+    // wiki 收录的是中文平台；更新日志只有中文维护）。
+    ...GAME_SHELLS.map((g) => [`/${lang}/${g}`, `/${g}`]),
+    [`/${lang}/wiki`, '/wiki'],
+    [`/${lang}/changelog`, '/changelog'],
+  );
+}
 
 /** 误打到主站的旧地址 */
 const legacyPatterns = [
@@ -92,7 +164,7 @@ const legacyPatterns = [
 
 // Cloudflare 文档要求「静态规则排在动态规则之前」，否则动态规则会先吃掉请求。
 const isDynamic = (rule) => rule.includes(':') || rule.includes('*');
-const allExtra = [...enDetail, ...legacyPatterns];
+const allExtra = [...localeDetail, ...legacyPatterns];
 const staticExtra = allExtra.filter(([from]) => !isDynamic(from));
 const dynamicExtra = allExtra.filter(([from]) => isDynamic(from));
 
@@ -107,7 +179,7 @@ const lines = [
   '',
   ...staticExtra.map(([from, to]) => `${from}  ${to}  301`),
   '',
-  '# ===== 动态规则：英文站详情页 → 中文正文（英文版尚未建立）=====',
+  '# ===== 动态规则：外语站详情页 → 中文正文（译文尚未建立）=====',
   '',
   ...dynamicExtra.map(([from, to]) => `${from}  ${to}  301`),
 ];

@@ -23,7 +23,7 @@ const LangBanner: React.FC = () => {
   const [target, setTarget] = useState<Lang | null>(null);
 
   useEffect(() => {
-    if (lang === 'en') return;
+    if (lang !== 'zh') return;
     if (typeof navigator === 'undefined') return;
     let dismissed = false;
     try {
@@ -38,11 +38,20 @@ const LangBanner: React.FC = () => {
         ? navigator.languages
         : [navigator.language]
     ).filter(Boolean) as string[];
-    const wantsEn =
-      prefs.some((l) => /^en\b/i.test(l)) && !prefs.some((l) => /^zh\b/i.test(l));
-    if (wantsEn) {
-      setTarget('en');
-      return;
+    const hasZh = prefs.some((l) => /^zh\b/i.test(l));
+    if (!hasZh) {
+      if (prefs.some((l) => /^ja\b/i.test(l))) {
+        setTarget('ja');
+        return;
+      }
+      if (prefs.some((l) => /^ko\b/i.test(l))) {
+        setTarget('ko');
+        return;
+      }
+      if (prefs.some((l) => /^en\b/i.test(l))) {
+        setTarget('en');
+        return;
+      }
     }
     if (lang === 'zh') {
       const wantsHant = prefs.some((l) => /^zh[-_](hant|tw|hk|mo)\b/i.test(l));
@@ -63,22 +72,35 @@ const LangBanner: React.FC = () => {
   if (target === null) return null;
 
   const href = switchTarget(withLang(pathname, lang), target);
-  const isHant = target === 'zh-hant';
+  const bannerText =
+    target === 'zh-hant'
+      ? t('lang.hantBannerText')
+      : target === 'ja'
+        ? '本站已提供日文版。'
+        : target === 'ko'
+          ? '本站已提供韩文版。'
+          : t('lang.bannerText');
+  const bannerAction =
+    target === 'zh-hant'
+      ? t('lang.hantBannerAction')
+      : target === 'ja'
+        ? '切换到日文'
+        : target === 'ko'
+          ? '切换到韩文'
+          : t('lang.bannerAction');
 
   return (
     <div className="fixed bottom-24 left-4 right-4 sm:bottom-4 sm:left-auto sm:right-24 sm:max-w-sm z-[60]">
       <div className="flex items-start gap-3 rounded-xl border border-border bg-background/95 backdrop-blur-md shadow-lg p-4">
         <Languages className="w-5 h-5 text-primary shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium leading-snug">
-            {t(isHant ? 'lang.hantBannerText' : 'lang.bannerText')}
-          </p>
+          <p className="text-sm font-medium leading-snug">{bannerText}</p>
           <a
             href={href}
-            hrefLang={isHant ? 'zh-Hant' : 'en'}
+            hrefLang={target === 'zh-hant' ? 'zh-Hant' : target === 'ja' ? 'ja' : target === 'ko' ? 'ko' : 'en'}
             className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-2 transition-all"
           >
-            {t(isHant ? 'lang.hantBannerAction' : 'lang.bannerAction')} →
+            {bannerAction} →
           </a>
         </div>
         <button

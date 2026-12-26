@@ -37,7 +37,7 @@ const TeacherResources: React.FC = () => {
     description: copy.schemaDesc,
     url: canonical,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
-    isPartOf: { '@type': 'WebSite', name: lang === 'en' ? 'Planet Catcher' : lang === 'zh-hant' ? hant('星球小捕手') : '星球小捕手', url: SITE },
+    isPartOf: { '@type': 'WebSite', name: t('brand.name'), url: SITE },
     hasPart: copy.activities.map((a) => ({
       '@type': 'LearningResource',
       name: a.title,

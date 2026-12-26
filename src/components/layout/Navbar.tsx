@@ -9,6 +9,7 @@ import { useLearningData } from '@/hooks/useLearning';
 import { computeStreak } from '@/services/learningService';
 import { useI18n } from '@/i18n/LocaleContext';
 import { KIDS_NAV } from '@/data/kidsNav';
+import { isContentLang } from '@/i18n/config';
 
 const Navbar = () => {
   const location = useLocation();
@@ -31,9 +32,9 @@ const Navbar = () => {
   // 英文站不挂「动态与规划」「GIS 资源导航」：这两页只有中文，/en 下会 301 回中文。
   const siteLinks: { name: string; path: string }[] = [
     { name: t('nav.subdomains'), path: '/subdomains' },
-    ...(lang === 'en' ? [] : [{ name: t('nav.wiki'), path: '/wiki' }]),
+    ...(isContentLang(lang) ? [] : [{ name: t('nav.wiki'), path: '/wiki' }]),
     { name: t('nav.about'), path: '/about' },
-    ...(lang === 'en' ? [] : [{ name: t('nav.changelog'), path: '/changelog' }]),
+    ...(isContentLang(lang) ? [] : [{ name: t('nav.changelog'), path: '/changelog' }]),
   ];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -54,8 +55,8 @@ const Navbar = () => {
   const moreActive = [...siteLinks, ...KIDS_NAV].some((l) => isActive(l.path));
 
   // 英文标签比中文长，桌面导航要更宽一档才放得下（xl 起展开），避免在 1024px 折行。
-  const desktopNavCls = lang === 'en' ? 'hidden xl:flex' : 'hidden lg:flex';
-  const menuBtnCls = lang === 'en' ? 'xl:hidden' : 'lg:hidden';
+  const desktopNavCls = isContentLang(lang) ? 'hidden xl:flex' : 'hidden lg:flex';
+  const menuBtnCls = isContentLang(lang) ? 'xl:hidden' : 'lg:hidden';
 
   // 学习连续天数徽标：有连学记录时在「我的学习」图标上显示天数，形成回访钩子。
   // SSG 阶段 useLearningData 返回服务快照（空），streak=0，与客户端首帧一致，无 hydration 错位。

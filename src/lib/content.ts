@@ -346,20 +346,20 @@ const folderToType = (folder: string): ContentType =>
               ? 'resource'
               : 'article';
 
-// ===== 英文内容（content/en/）=====
-// 英文版与中文版同 slug 对齐：content/en/learn/china-ancient-capitals.md 就是
-// /learn/china-ancient-capitals 的英文正文。有没有英文版的唯一判据是文件存在与否，
-// 不需要 frontmatter 开关；索引由 gen-content-index.mjs 生成（完整 frontmatter，量小）。
-interface EnIndexRow {
+// ===== 多语言内容（content/en/、content/ja/、content/ko/）=====
+// 各内容语言与中文版同 slug 对齐：content/ja/learn/xxx.md 就是 /ja/learn/xxx 的日文正文。
+// 「某篇有没有该语言版」的唯一判据就是文件存在与否，不需要 frontmatter 开关。
+interface LocaleIndexRow {
   folder: string;
   filename: string;
   fm: Record<string, string>;
 }
-/** 英文索引行（ensureContentIndex(true) 之后填充） */
-let enDetailRows: EnIndexRow[] = [];
+/** 各内容语言的索引行（ensureContentIndex(lang) 之后填充） */
+const localeDetailRows: Record<ContentLang, LocaleIndexRow[]> = { en: [], ja: [], ko: [] };
 
-/** `type:slug` -> 英文索引行（folder/filename/完整 frontmatter） */
-const enIndexByKey: Record<string, EnIndexRow> = {};
+/** `type:slug` -> 该语言的索引行（folder/filename/完整 frontmatter） */
+const localeIndexByKey: Record<ContentLang, Record<string, LocaleIndexRow>> = { en: {}, ja: {}, ko: {} };
+type ContentLang = 'en' | 'ja' | 'ko';
 
 // ===== 繁体内容视图（/zh-hant）=====
 // 繁中站没有单独的 content/zh-hant 内容源，而是把简中内容在「显示边界」转换一次：
@@ -417,47 +417,70 @@ export function hantPool(list: ContentItem[]): ContentItem[] {
   return list.map((i) => hantItem(i));
 }
 
-/** 该篇是否有英文版（content/en/ 下存在同 slug 的 md） */
+/** 该篇是否有该语言版（content/<lang>/ 下存在同 slug 的 md） */
+export const hasLocalizedContent = (lang: ContentLang, type: ContentType, slug: string): boolean =>
+  `${type}:${slug}` in localeIndexByKey[lang];
+
+/** 兼容英文调用：该篇是否有英文版 */
 export const hasEnglishContent = (type: ContentType, slug: string): boolean =>
-  `${type}:${slug}` in enIndexByKey;
+  hasLocalizedContent('en', type, slug);
 
-/** 取该篇的英文 frontmatter（无英文版时 undefined）。值为 frontmatter 原始字符串。 */
+/** 取该篇某语言的 frontmatter（无该语言版时 undefined）。值为 frontmatter 原始字符串。 */
+export const getLocalizedFrontmatter = (
+  lang: ContentLang,
+  type: ContentType,
+  slug: string,
+): Record<string, string> | undefined => localeIndexByKey[lang][`${type}:${slug}`]?.fm;
+
+/** 取该篇的英文 frontmatter（无英文版时 undefined）。 */
 export const getEnFrontmatter = (type: ContentType, slug: string): Record<string, string> | undefined =>
-  enIndexByKey[`${type}:${slug}`]?.fm;
+  getLocalizedFrontmatter('en', type, slug);
 
-/** 供预渲染枚举所有英文详情页路径（形如 /learn/<slug>，不带 /en 前缀） */
-export const getEnDetailPaths = (): string[] =>
-  enDetailRows.map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
+/** 供预渲染枚举某语言的所有详情页路径（形如 /learn/<slug>，不带语言前缀） */
+export const getLocalizedDetailPaths = (lang: ContentLang): string[] =>
+  localeDetailRows[lang].map((row) => `/${row.folder}/${row.fm.slug || row.filename}`);
+
+/** 兼容英文调用：所有英文详情页路径 */
+export const getEnDetailPaths = (): string[] => getLocalizedDetailPaths('en');
 
 /**
- * 英文正文渲染前的站内链接重写：把指向「确有英文版详情页」的链接补上 /en 前缀，
- * 让英文读者留在英文站。
+ * 各内容语言正文渲染前的站内链接重写：把指向「确有该语言版详情页」的链接补上 /<lang> 前缀，
+ * 让读者留在当前语言站。
  *
- * 为什么在这里而不是写死在 md 文件里：英文内容是增量建设的——A 文翻译时 B 文可能还没有
- * 英文版，链接只能先指中文版；等 B 有了英文版，所有指向它的链接理应自动升级，
- * 不可能回头逐篇改旧文。渲染期重写一次到位，源文件永远写与语言无关的裸路径。
+ * 为什么在这里而不是写死在 md 文件里：内容是增量翻译的——A 文翻译时 B 文可能还没有该语言版，
+ * 链接只能先指中文版；等 B 有了译文，所有指向它的链接理应自动升级，不需要回头逐篇改旧文。
+ * 渲染期重写一次到位，源文件永远写与语言无关的裸路径。
  *
  * 只重写 /learn|maps|tools|works|downloads/<slug> 单段详情路径：
- * /maps/<slug>/full（全屏壳）、/catalog、/tag/x 等本就没有 /en 版本，不动；
- * 没有英文版的篇目保持指向中文版（读者能看到内容，只是界面是中文）。
- * Markdown 链接 [t](path) 与手写 HTML href="path" 两种形态都处理；图片 ![..](..) 不匹配。
- *
- * 注入给 renderMarkdown 使用（markdown.ts 不反向依赖本模块，避免循环引用）。
+ * /maps/<slug>/full（全屏壳）、/catalog、/tag/x 等本就没有该语言版本，不动；
+ * 没有该语言版的篇目保持指向中文版。
  */
-export function rewriteInternalLinksForEn(md: string): string {
+export function rewriteInternalLinksForLang(md: string, lang: ContentLang): string {
   const rewrite = (path: string): string => {
     const m = path.match(/^\/(learn|maps|tools|works|downloads)\/([^/?#\s]+)([?#].*)?$/);
     if (!m) return path;
     const type = folderToType(m[1]);
     const slug = m[2];
-    if (!type || !hasEnglishContent(type, decodeURIComponent(slug))) return path;
-    return `/en/${m[1]}/${slug}${m[3] || ''}`;
+    if (!type || !hasLocalizedContent(lang, type, decodeURIComponent(slug))) return path;
+    return `/${lang}/${m[1]}/${slug}${m[3] || ''}`;
   };
   // Markdown 链接（排除前面有 ! 的图片语法：用 (?<!!) 逆序否定）
   let out = md.replace(/(?<!!)\]\(\s*(\/[^)\s]+)\s*\)/g, (_m, p) => `](${rewrite(p)})`);
   // 手写 HTML 链接
   out = out.replace(/href="(\/[^"\s]+)"/g, (_m, p) => `href="${rewrite(p)}"`);
   return out;
+}
+
+/** 兼容英文调用：英文正文渲染前的站内链接重写 */
+export function rewriteInternalLinksForEn(md: string): string {
+  return rewriteInternalLinksForLang(md, 'en');
+}
+
+/** 繁中站正文渲染前的站内链接重写：给站内根相对链接补上 /zh-hant 前缀（繁中站是全量镜像）。 */
+export function rewriteInternalLinks(md: string, lang: Lang): string {
+  if (lang === 'zh-hant') return rewriteInternalLinksForHant(md);
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') return rewriteInternalLinksForLang(md, lang);
+  return md;
 }
 
 /**
@@ -468,7 +491,7 @@ export function rewriteInternalLinksForEn(md: string): string {
 export function rewriteInternalLinksForHant(md: string): string {
   const rewrite = (path: string): string => {
     if (!path.startsWith('/') || path.startsWith('//')) return path;
-    if (/^\/(en|zh-hant)(\/|$)/.test(path)) return path;
+    if (/^\/(en|zh-hant|ja|ko)(\/|$)/.test(path)) return path;
     if (/\.(png|jpe?g|gif|webp|svg|pdf|zip|geojson|json|csv|xlsx?|docx?|pptx?)($|[?#])/i.test(path)) return path;
     return `/zh-hant${path}`;
   };
@@ -504,13 +527,13 @@ const RESOURCE_DETAIL_FIELDS = [
   'timeline', 'trigger',
 ] as const;
 
-export function localizeItem(item: ContentItem, lang: Lang, enBody?: string): ContentItem {
+export function localizeItem(item: ContentItem, lang: Lang, localizedBody?: string): ContentItem {
   if (lang === 'zh-hant') {
     const view = hantItem(item);
-    return enBody ? { ...view, body: enBody } : view;
+    return localizedBody ? { ...view, body: localizedBody } : view;
   }
-  if (lang !== 'en') return item;
-  const row = enIndexByKey[`${item.type}:${item.slug}`];
+  if (lang !== 'en' && lang !== 'ja' && lang !== 'ko') return item;
+  const row = localeIndexByKey[lang][`${item.type}:${item.slug}`];
   if (!row) return item;
   const fm = row.fm;
   const merged: ContentItem = { ...item };
@@ -541,7 +564,7 @@ export function localizeItem(item: ContentItem, lang: Lang, enBody?: string): Co
   if (fm.group) merged.group = fm.group;
   if (fm.region) merged.region = fm.region;
   if (fm.dataFormat) merged.dataFormat = fm.dataFormat;
-  if (enBody) merged.body = enBody;
+  if (localizedBody) merged.body = localizedBody;
   return merged;
 }
 
@@ -558,28 +581,36 @@ export function localizeItem(item: ContentItem, lang: Lang, enBody?: string): Co
  */
 export function localizedView(item: ContentItem, lang: Lang): { view: ContentItem; hrefPrefix: string } {
   if (lang === 'zh-hant') return { view: hantItem(item), hrefPrefix: '/zh-hant' };
-  const isEn = lang === 'en' && hasEnglishContent(item.type, item.slug);
+  const isLocalized =
+    (lang === 'en' || lang === 'ja' || lang === 'ko') &&
+    hasLocalizedContent(lang, item.type, item.slug);
+  const prefix = lang === 'zh' ? '' : `/${lang}`;
   return {
-    view: isEn ? localizeItem(item, 'en') : item,
-    hrefPrefix: isEn ? '/en' : '',
+    view: isLocalized ? localizeItem(item, lang) : item,
+    hrefPrefix: isLocalized ? prefix : '',
   };
 }
 
 /**
- * 英文列表池：只保留**有英文正文**的条目，并逐条换成英文展示视图。
+ * 多语言列表池：只保留**有该语言正文**的条目，并逐条换成该语言展示视图。
  *
- * 英文站的列表页 / 首页 / 分页都应以它为数据源——否则英文页会混进大量
- * 只有中文的卡片（标题、摘要、分类全是中文），正是「列表里一半中文」的来源。
- * 中文站不受影响（lang 为 zh 时调用方根本不会走这里）。
+ * 英文 / 日文 / 韩文站的列表页 / 首页 / 分页都应以它为数据源——否则会混进大量
+ * 只有中文的卡片。简体中文站返回原列表；繁中站返回全量繁体视图。
  *
- * ⚠️ 池内条目的分类字段是英文（category: Spatial Planning、region: Nationwide、
- *    标签 Guangxi…）。凡是要拿它做分类判断的地方，都必须过 canonical() 折回中文
- *    规范值（resourceGroup / getAreaFacets / isProvinceTag / matchArea 已内置）。
+ * ⚠️ 池内条目的分类字段可能是译文（category: Spatial Planning …），凡是要拿它做
+ *    分类判断的地方，都必须过 canonical() 折回中文规范值。
  */
-export function englishPool(list: ContentItem[]): ContentItem[] {
+export function localizedPool(lang: Lang, list: ContentItem[]): ContentItem[] {
+  if (lang === 'zh-hant') return hantPool(list);
+  if (lang !== 'en' && lang !== 'ja' && lang !== 'ko') return list;
   return list
-    .filter((i) => hasEnglishContent(i.type, i.slug))
-    .map((i) => localizeItem(i, 'en'));
+    .filter((i) => hasLocalizedContent(lang, i.type, i.slug))
+    .map((i) => localizeItem(i, lang));
+}
+
+/** 兼容英文调用：只保留有英文正文的条目并换成英文视图 */
+export function englishPool(list: ContentItem[]): ContentItem[] {
+  return localizedPool('en', list);
 }
 
 /** `type:slug` -> 该篇正文的 loader（供 loadBody 按篇拉取） */
@@ -632,13 +663,26 @@ function buildItems(rows: IndexRow[]): void {
 }
 
 // ===== 索引按需加载 =====
-// 中文索引常驻（所有路由都要用）；英文索引只在 includeEn（或 lang === 'en'）时才拉取。
+// 中文索引常驻（所有路由都要用）；内容语言索引（en / ja / ko）按需拉取。
 // 幂等：并发调用共享同一个 Promise；加载失败时清掉缓存的 rejected Promise，允许重试。
 let indexLoading: Promise<void> | null = null;
-let enIndexLoading: Promise<void> | null = null;
+const localeIndexLoading: Partial<Record<ContentLang, Promise<void>>> = {};
+const localeIndexImporters: Record<ContentLang, () => Promise<{ default: unknown }>> = {
+  en: () => import('../data/content-index.en.json'),
+  ja: () => import('../data/content-index.ja.json'),
+  ko: () => import('../data/content-index.ko.json'),
+};
 
-export function ensureContentIndex(includeEn: boolean): Promise<void> {
-  if (includeEn) enIndexLoading = enIndexLoading ?? loadEnIndex();
+export function ensureContentIndex(include: boolean | Lang = false): Promise<void> {
+  const langs: ContentLang[] =
+    include === true
+      ? ['en', 'ja', 'ko']
+      : include === 'en' || include === 'ja' || include === 'ko'
+        ? [include]
+        : [];
+  for (const l of langs) {
+    if (!localeIndexLoading[l]) localeIndexLoading[l] = loadLocaleIndex(l);
+  }
   if (!indexLoading) {
     indexLoading = import('../data/content-index.client.json')
       .then((mod) => {
@@ -649,20 +693,25 @@ export function ensureContentIndex(includeEn: boolean): Promise<void> {
         throw err;
       });
   }
-  return Promise.all([indexLoading, includeEn ? enIndexLoading : undefined]).then(() => undefined);
+  return Promise.all([indexLoading, ...langs.map((l) => localeIndexLoading[l])]).then(
+    () => undefined,
+  );
 }
 
-async function loadEnIndex(): Promise<void> {
+async function loadLocaleIndex(lang: ContentLang): Promise<void> {
   try {
-    const mod = await import('../data/content-index.en.json');
-    enDetailRows = (mod.default as unknown as EnIndexRow[]) || [];
-    for (const row of enDetailRows) {
+    const mod = await localeIndexImporters[lang]();
+    const rows = (mod.default as unknown as LocaleIndexRow[]) || [];
+    localeDetailRows[lang] = rows;
+    for (const row of rows) {
       const slug = row.fm.slug || row.filename;
-      enIndexByKey[`${folderToType(row.folder)}:${slug}`] = row;
+      localeIndexByKey[lang][`${folderToType(row.folder)}:${slug}`] = row;
     }
   } catch (err) {
-    enIndexLoading = null;
-    throw err;
+    delete localeIndexLoading[lang];
+    // 索引缺失（例如该语言尚无译文）不阻断渲染，按空索引处理
+    localeDetailRows[lang] = [];
+    console.warn(`[content] ${lang} 内容索引加载失败，按空索引处理`, err);
   }
 }
 
@@ -674,13 +723,24 @@ async function loadEnIndex(): Promise<void> {
 // 这样首屏渲染拿到的正文与服务端完全一致；只有站内客户端跳转到另一篇时才走异步补载。
 const bodyLoading = new Map<string, Promise<void>>();
 
-// 英文正文缓存：`type:slug` -> { body, fm }。不进 item.body——item 是中英共享的
-// 单例，英文正文写进去会污染中文路由（同一 item 对象两个语言版本都要渲染）。
-const enBodyCache = new Map<string, { body: string }>();
+// 内容语言正文缓存：`type:slug` -> { body }。不进 item.body——item 是各语言共享的
+// 单例，译文正文写进去会污染中文路由（同一 item 对象多个语言版本都要渲染）。
+const localeBodyCache: Record<ContentLang, Map<string, { body: string }>> = {
+  en: new Map(),
+  ja: new Map(),
+  ko: new Map(),
+};
 
-/** 已缓存的英文正文（未加载时 undefined；无英文版时也 undefined，用 hasEnglishContent 区分） */
+/** 已缓存的某语言正文（未加载时 undefined；无该语言版时也 undefined，用 hasLocalizedContent 区分） */
+export const getLocalizedBody = (
+  lang: ContentLang,
+  type: ContentType,
+  slug: string,
+): string | undefined => localeBodyCache[lang].get(`${type}:${slug}`)?.body;
+
+/** 已缓存的英文正文（兼容旧调用） */
 export const getEnBody = (type: ContentType, slug: string): string | undefined =>
-  enBodyCache.get(`${type}:${slug}`)?.body;
+  getLocalizedBody('en', type, slug);
 
 // 繁体正文缓存：简中正文转换一次后单独存（不写回 item.body，避免污染简中路由）。
 const hantBodyCache = new Map<string, string>();
@@ -693,7 +753,7 @@ export const getHantBody = (type: ContentType, slug: string): string | undefined
  * 载入某篇正文（幂等；并发调用复用同一 Promise）。
  * lang='zh'：写入共享 item.body（中文是默认语言，原有行为）。
  * lang='zh-hant'：先确保简中正文已载入，再把正文转换一次存入 hantBodyCache。
- * lang='en'：写入 enBodyCache，前提是 content/en/ 下确有该篇英文 md。
+ * lang='en'|'ja'|'ko'：写入对应语言的正文缓存，前提是 content/<lang>/ 下确有该篇 md。
  */
 export function loadBody(type: ContentType, slug: string, lang: Lang = 'zh'): Promise<void> {
   const key = `${type}:${slug}`;
@@ -713,19 +773,20 @@ export function loadBody(type: ContentType, slug: string, lang: Lang = 'zh'): Pr
     return p;
   }
 
-  if (lang === 'en') {
-    if (enBodyCache.has(key)) return Promise.resolve();
-    const row = enIndexByKey[key];
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') {
+    const cache = localeBodyCache[lang];
+    if (cache.has(key)) return Promise.resolve();
+    const row = localeIndexByKey[lang][key];
     if (!row) return Promise.resolve();
-    const cacheKey = `en:${key}`;
+    const cacheKey = `${lang}:${key}`;
     const existing = bodyLoading.get(cacheKey);
     if (existing) return existing;
-    const loader = bodyGlob[`../../content/en/${row.folder}/${row.filename}.md`];
+    const loader = bodyGlob[`../../content/${lang}/${row.folder}/${row.filename}.md`];
     if (!loader) return Promise.resolve();
     const p = loader()
       .then((raw) => {
         const { content } = parseFrontmatter(raw);
-        enBodyCache.set(key, { body: content.trim() });
+        cache.set(key, { body: content.trim() });
       })
       .finally(() => bodyLoading.delete(cacheKey));
     bodyLoading.set(cacheKey, p);
@@ -752,14 +813,14 @@ export function loadBody(type: ContentType, slug: string, lang: Lang = 'zh'): Pr
 /**
  * 按 URL 路径预载正文——仅详情页路径会命中（`/<板块>/<slug>`，如 /learn/xxx）。
  * 列表页 / 首页 / 多级路径（/maps/x/full 等）不需要正文，直接返回。
- * 带 /en 前缀的路径预载英文正文（content/en/），其余预载中文正文；
- * 英文 md 不存在时安静跳过（那种 /en 详情页本就不会被预渲染，只会出现在
- * 客户端手动拼 URL 的场景，由页面按无英文版处理）。
+ * 带语言前缀的路径预载对应语言正文（content/<lang>/），其余预载中文正文；
+ * 该语言 md 不存在时安静跳过（这种详情页本就不会被预渲染，只会出现在
+ * 客户端手动拼 URL 的场景，由页面按无该语言版处理）。
  */
 export async function preloadRoute(pathname: string): Promise<void> {
   const lang = langFromPath(pathname);
   if (lang === 'zh-hant') await ensureHant();
-  await ensureContentIndex(lang === 'en');
+  await ensureContentIndex(lang === 'en' || lang === 'ja' || lang === 'ko' ? lang : false);
   const bare = stripLang(pathname);
   const m = /^\/(works|maps|games|tools|articles|learn|downloads)\/([^/]+?)\/?$/.exec(bare);
   if (!m) return;

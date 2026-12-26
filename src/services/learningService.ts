@@ -846,6 +846,16 @@ export interface InsightItem {
 export function formatDuration(sec: number, lang: import('@/i18n/config').Lang = 'zh'): string {
   const en = lang === 'en';
   const zhText = (s: string) => (lang === 'zh-hant' ? import_hant(s) : s);
+  if (lang === 'ja') {
+    if (sec <= 0) return '0分';
+    if (sec < 3600) return `${Math.max(1, Math.round(sec / 60))}分`;
+    return `${(sec / 3600).toFixed(1)}時間`;
+  }
+  if (lang === 'ko') {
+    if (sec <= 0) return '0분';
+    if (sec < 3600) return `${Math.max(1, Math.round(sec / 60))}분`;
+    return `${(sec / 3600).toFixed(1)}시간`;
+  }
   if (sec <= 0) return en ? '0 min' : zhText('0 分钟');
   if (sec < 3600) {
     const m = Math.max(1, Math.round(sec / 60));

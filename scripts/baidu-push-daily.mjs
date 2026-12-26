@@ -114,7 +114,7 @@ try {
   const before = candidates.length;
   candidates = candidates.filter((u) => {
     const p = String(u).replace(/^https?:\/\/[^/]+/i, '');
-    return p !== '/en' && !p.startsWith('/en/') && p !== '/zh-hant' && !p.startsWith('/zh-hant/');
+    return !/^\/(?:en|zh-hant|ja|ko)(?:\/|$)/.test(p);
   });
   if (before !== candidates.length) {
     console.log(`[baidu-daily] 已剔除英文站 / 繁体镜像 URL ${before - candidates.length} 条（不占百度日配额）。`);

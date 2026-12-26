@@ -78,7 +78,7 @@ export default function TocNav({ headings }: { headings: Heading[] }) {
   }, [activeId]);
 
   return (
-    <nav ref={navRef} aria-label={lang === 'zh-hant' ? hant('本文目录') : '本文目录'} className="space-y-1.5 text-sm">
+    <nav ref={navRef} aria-label={lang === 'ja' ? '本文の目次' : lang === 'ko' ? '문서 목차' : lang === 'zh-hant' ? hant('本文目录') : '本文目录'} className="space-y-1.5 text-sm">
       {headings.map((h) => {
         const active = h.id === activeId;
         return (

@@ -20,7 +20,7 @@ import type { Lang } from '@/i18n/config';
 import { getCurrencyDetailCopy } from '@/i18n/currencyPageCopy';
 import { biData, dataKey } from '@/i18n/bilingual';
 import { hant } from '@/lib/hant';
-import { CURRENCY_PROFILES } from '@/data/currencyProfiles';
+import { CURRENCY_PROFILES, getCurrencyProfile } from '@/data/currencyProfiles';
 import {
   FX_CURRENCIES,
   cleanFxAmountInput,
@@ -42,14 +42,14 @@ const MAJOR_CODES = ['CNY', 'USD', 'EUR', 'JPY', 'GBP', 'HKD', 'KRW', 'AUD', 'CA
 const RATE_TABLE_COUNT = 10;
 
 function listSeparator(lang: Lang): string {
-  return lang === 'en' ? ', ' : '、';
+  return lang === 'en' || lang === 'ko' ? ', ' : '、';
 }
 
 function formatPlaceList(names: string[], lang: Lang, max?: number): string {
   const sep = listSeparator(lang);
   if (max && names.length > max) {
     const head = names.slice(0, max).join(sep);
-    return lang === 'en' ? `${head} and others` : `${head} 等`;
+    return lang === 'en' ? `${head} and others` : lang === 'ja' ? `${head} など` : lang === 'ko' ? `${head} 외` : `${head} 等`;
   }
   return names.join(sep);
 }
@@ -57,7 +57,7 @@ function formatPlaceList(names: string[], lang: Lang, max?: number): string {
 const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
   const { lang, t } = useI18n();
   const copy = getCurrencyDetailCopy(lang);
-  const profile = useMemo(() => biData(CURRENCY_PROFILES[code], lang), [code, lang]);
+  const profile = useMemo(() => biData(getCurrencyProfile(code, lang) ?? CURRENCY_PROFILES[code], lang), [code, lang]);
   const lk = dataKey(lang);
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
 
@@ -74,7 +74,7 @@ const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
   const rates = snapshot.rates;
   const timeText = fxFormatUpdated(snapshot);
 
-  const defaultTarget = lang === 'en' ? 'USD' : 'CNY';
+  const defaultTarget = lang === 'en' || lang === 'ja' || lang === 'ko' ? 'USD' : 'CNY';
   const [targetCode, setTargetCode] = useState(() => (code === defaultTarget ? (defaultTarget === 'CNY' ? 'USD' : 'CNY') : defaultTarget));
   const [amountText, setAmountText] = useState('100');
 
@@ -99,10 +99,14 @@ const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
   const faqRate = fxFormatRate(fxUnitRate(code, faqTarget, rates));
   const digitsText = copy.digitsValue(meta.digits);
   const minorInfo = profile.minor
-    ? lang === 'en'
-      ? `The minor unit is ${profile.minor[lk]} (1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}).`
-      // 繁中：只转换静态词，minor / name 已由 biData / fxCurrencyName 转好，避免二次转换
-      : `${z('辅币单位为')}${profile.minor[lk]}，1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}。`
+    ? lang === 'ja'
+      ? `補助単位は${profile.minor[lk]}（1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}）。`
+      : lang === 'ko'
+        ? `보조 단위는 ${profile.minor[lk]}입니다(1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}).`
+        : lang === 'en'
+          ? `The minor unit is ${profile.minor[lk]} (1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}).`
+          // 繁中：只转换静态词，minor / name 已由 biData / fxCurrencyName 转好，避免二次转换
+          : `${z('辅币单位为')}${profile.minor[lk]}，1 ${name} = ${profile.minorRatio ?? 100} ${profile.minor[lk]}。`
     : copy.noMinor;
 
   const metaDesc = copy.metaDesc(name, code, places.length, shortList);
@@ -136,7 +140,23 @@ const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
   });
 
   const keywords =
-    lang === 'en'
+    lang === 'ja'
+      ? [
+          `${meta.en} (${code})`,
+          `${code} 為替レート`,
+          `${name} 記号`,
+          `${meta.en} を使用する国`,
+          `${code} → ${faqTarget}`,
+        ]
+      : lang === 'ko'
+        ? [
+            `${meta.en} (${code})`,
+            `${code} 환율`,
+            `${name} 기호`,
+            `${meta.en} 사용 국가`,
+            `${code} → ${faqTarget}`,
+          ]
+        : lang === 'en'
       ? [
           `${meta.en} (${code})`,
           `${code} exchange rate`,
@@ -196,7 +216,7 @@ const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
                     </span>
                   )}
                   <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-                    {lang === 'en' ? `${name} (${code})` : `${name}（${code}）`}
+                    {lang === 'en' || lang === 'ko' ? `${name} (${code})` : `${name}（${code}）`}
                   </h1>
                 </div>
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">

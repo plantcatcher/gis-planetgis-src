@@ -86,12 +86,13 @@ export const STATES: StateRow[] = [
 const BY_CODE: Record<string, StateRow> = Object.fromEntries(STATES.map((s) => [s.code, s]));
 
 export const stateByCode = (code: string): StateRow | undefined => BY_CODE[code];
+const enLike = (lang: Lang) => lang === 'en' || lang === 'ja' || lang === 'ko';
 export const stateName = (s: StateRow, lang: Lang): string =>
-  lang === 'en' ? s.name : lang === 'zh-hant' ? hant(s.nameZh) : s.nameZh;
+  enLike(lang) ? s.name : lang === 'zh-hant' ? hant(s.nameZh) : s.nameZh;
 export const stateCapital = (s: StateRow, lang: Lang): string =>
-  lang === 'en' ? s.capital : lang === 'zh-hant' ? hant(s.capitalZh) : s.capitalZh;
+  enLike(lang) ? s.capital : lang === 'zh-hant' ? hant(s.capitalZh) : s.capitalZh;
 export const regionLabel = (region: UsRegion, lang: Lang): string =>
-  lang === 'en' ? region : lang === 'zh-hant' ? hant(REGION_ZH[region]) : REGION_ZH[region];
+  enLike(lang) ? region : lang === 'zh-hant' ? hant(REGION_ZH[region]) : REGION_ZH[region];
 
 export const STATES_QUIZ_SIZE = 10;
 
@@ -169,8 +170,12 @@ export function promptText(q: StateQuestion, lang: Lang): string {
   const capital = stateCapital(q.state, lang);
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (q.kind === 'capital') {
+    if (lang === 'ja') return `${name}の州都は？`;
+    if (lang === 'ko') return `${name}의 주도는 어디인가요?`;
     return lang === 'en' ? `What is the capital of ${name}?` : `${name}${z('的首府是哪里？')}`;
   }
+  if (lang === 'ja') return `州都が${capital}なのはどの州？`;
+  if (lang === 'ko') return `주도가 ${capital}인 주는 어디인가요?`;
   return lang === 'en' ? `Which state has its capital at ${capital}?` : `${z('首府位于')}${capital}${z('的是哪个州？')}`;
 }
 
@@ -185,10 +190,14 @@ export function answerText(q: StateQuestion, lang: Lang): string {
   const capital = stateCapital(q.state, lang);
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
   if (q.kind === 'capital') {
+    if (lang === 'ja') return `${name}の州都は${capital}（${q.state.abbr}）。`;
+    if (lang === 'ko') return `${name}의 주도는 ${capital}(${q.state.abbr})입니다.`;
     return lang === 'en'
       ? `The capital of ${name} is ${capital} (${q.state.abbr}).`
       : `${name}${z('的首府是')}${capital}${z('（')}${q.state.abbr}${z('）。')}`;
   }
+  if (lang === 'ja') return `${capital}は${name}の州都（${q.state.abbr}）。`;
+  if (lang === 'ko') return `${capital}은(는) ${name}의 주도(${q.state.abbr})입니다.`;
   return lang === 'en'
     ? `${capital} is the capital of ${name} (${q.state.abbr}).`
     : `${capital}${z('是')}${name}${z('的首府（')}${q.state.abbr}${z('）。')}`;

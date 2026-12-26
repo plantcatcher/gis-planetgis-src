@@ -9,9 +9,11 @@ import {
 import { TooltipProvider } from './components/ui/tooltip';
 import AppShell from './AppShell';
 import { LocaleProvider } from './i18n/LocaleContext';
-import { langFromPath, OG_LOCALE } from './i18n/config';
+import { LANG_PREFIX, langFromPath, OG_LOCALE } from './i18n/config';
 import { zh as dictZh } from './i18n/dict.zh';
 import { en as dictEn } from './i18n/dict.en';
+import { ja as dictJa } from './i18n/dict.ja';
+import { ko as dictKo } from './i18n/dict.ko';
 import { hant } from './lib/hant';
 
 // 正文按篇懒加载（见 lib/content.ts）：预渲染脚本需在 renderToString 之前先预载
@@ -37,13 +39,17 @@ export function render(url: string): { html: string; head: string; lang: string 
   // 英文站整体挂在 /en basename 下，StaticRouter 剥掉 basename 后
   // 组件内 useLocation().pathname 与 CSR 端一致（都是 /learn 而非 /en/learn）。
   const lang = langFromPath(url);
-  const basename = lang === 'zh' ? '' : lang === 'zh-hant' ? '/zh-hant' : '/en';
+  const basename = LANG_PREFIX[lang];
   const brand =
     lang === 'en'
       ? dictEn['brand.name']
-      : lang === 'zh-hant'
-        ? hant(dictZh['brand.name'])
-        : dictZh['brand.name'];
+      : lang === 'ja'
+        ? dictJa['brand.name']
+        : lang === 'ko'
+          ? dictKo['brand.name']
+          : lang === 'zh-hant'
+            ? hant(dictZh['brand.name'])
+            : dictZh['brand.name'];
 
   // 渲染树必须与客户端 App.tsx 完全一致（同为 LocaleProvider + TooltipProvider + AppShell），
   // 否则 hydrateRoot 会判定 mismatch 而丢弃这里产出的静态 DOM。
@@ -124,8 +130,8 @@ export function render(url: string): { html: string; head: string; lang: string 
     .join('\n    ');
 
   const head = [metaTags, jsonLdTags].filter(Boolean).join('\n    ');
-  // 供 prerender.mjs 替换模板上的 <html lang>：英文页必须是 lang="en"，
-  // 否则屏幕阅读器与翻译工具会用中文规则朗读英文正文。
+  // 供 prerender.mjs 替换模板上的 <html lang>：非中文页必须是各自语言码，
+  // 否则屏幕阅读器与翻译工具会用中文规则朗读正文。
   return { html, head, lang };
 }
 

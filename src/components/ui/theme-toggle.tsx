@@ -34,7 +34,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={() => setIsDark(!isDark)}
       className="rounded-full"
-      aria-label={lang === 'zh-hant' ? (isDark ? hant('切换到浅色模式') : hant('切换到深色模式')) : isDark ? '切换到浅色模式' : '切换到深色模式'}
+      aria-label={lang === 'ja' ? (isDark ? 'ライトモードに切り替え' : 'ダークモードに切り替え') : lang === 'ko' ? (isDark ? '라이트 모드로 전환' : '다크 모드로 전환') : lang === 'zh-hant' ? (isDark ? hant('切换到浅色模式') : hant('切换到深色模式')) : isDark ? '切换到浅色模式' : '切换到深色模式'}
     >
       {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
     </Button>

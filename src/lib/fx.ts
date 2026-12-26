@@ -229,7 +229,7 @@ export function fxPlacesUsingCurrency(code: string): FxPlace[] {
 }
 
 export function fxPlaceName(p: FxPlace, lang: Lang): string {
-  if (lang === 'en') return p.nameEn;
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') return p.nameEn;
   if (lang === 'zh-hant') return hant(p.nameZh);
   return p.nameZh;
 }
@@ -237,7 +237,7 @@ export function fxPlaceName(p: FxPlace, lang: Lang): string {
 export function fxCurrencyName(code: string, lang: Lang): string {
   const c = MAP.currencies[code];
   if (!c) return code;
-  if (lang === 'en') return c.en;
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') return c.en;
   if (lang === 'zh-hant') return hant(c.zh);
   return c.zh;
 }
@@ -332,21 +332,27 @@ export function fxFormatAmountShort(value: number | null | undefined, code: stri
   const abs = Math.abs(value);
   const meta = MAP.currencies[code];
   const digits = meta?.digits ?? 2;
-  if (abs >= 1e12 && lang !== 'en') {
+  if (abs >= 1e12 && lang !== 'en' && lang !== 'ja' && lang !== 'ko') {
     const unit = lang === 'zh-hant' ? '兆' : '万亿';
     return joinSymbol(symbol, `${compactScaled(value / 1e12)}${unit}`);
   }
-  if (lang === 'en') {
+  if (lang === 'en' || lang === 'ko') {
     if (abs >= 1e3) {
       for (const [unit, suffix] of COMPACT_EN) {
         if (abs >= unit) return joinSymbol(symbol, `${compactScaled(value / unit)}${suffix}`);
       }
     }
   } else {
-    const wan = lang === 'zh-hant' ? '萬' : '万';
-    const yi = lang === 'zh-hant' ? '億' : '亿';
-    if (abs >= 1e8) return joinSymbol(symbol, `${compactScaled(value / 1e8)}${yi}`);
-    if (abs >= 1e4) return joinSymbol(symbol, `${compactScaled(value / 1e4)}${wan}`);
+    const wan = lang === 'zh-hant' || lang === 'ja' ? '萬' : '万';
+    const yi = lang === 'zh-hant' || lang === 'ja' ? '億' : '亿';
+    if (lang === 'ja') {
+      // 日文也用万/億，但用常用字体：万 / 億
+      if (abs >= 1e8) return joinSymbol(symbol, `${compactScaled(value / 1e8)}億`);
+      if (abs >= 1e4) return joinSymbol(symbol, `${compactScaled(value / 1e4)}万`);
+    } else {
+      if (abs >= 1e8) return joinSymbol(symbol, `${compactScaled(value / 1e8)}${yi}`);
+      if (abs >= 1e4) return joinSymbol(symbol, `${compactScaled(value / 1e4)}${wan}`);
+    }
   }
   const d = abs >= 100 ? 0 : abs >= 1 ? Math.min(digits, 3) : 4;
   return joinSymbol(symbol, fxFormatNumber(value, d, true));

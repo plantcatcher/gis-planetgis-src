@@ -74,7 +74,9 @@ export const ImageLightbox: React.FC<{
   onNav: (dir: 1 | -1) => void;
 }> = ({ state, onClose, onNav }) => {
   const { lang } = useI18n();
-  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
+  const JA: Record<string, string> = { 图片预览: '画像プレビュー', 关闭预览: 'プレビューを閉じる', 上一张: '前の画像', 下一张: '次の画像' };
+  const KO: Record<string, string> = { 图片预览: '이미지 미리보기', 关闭预览: '미리보기 닫기', 上一张: '이전 이미지', 下一张: '다음 이미지' };
+  const z = (s: string) => (lang === 'zh-hant' ? hant(s) : lang === 'ja' ? JA[s] ?? s : lang === 'ko' ? KO[s] ?? s : s);
   useEffect(() => {
     if (!state) return;
     const onKey = (e: KeyboardEvent) => {

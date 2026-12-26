@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Globe, Heart } from 'lucide-react';
 import { useI18n } from '@/i18n/LocaleContext';
 import { KIDS_NAV } from '@/data/kidsNav';
+import { isContentLang } from '@/i18n/config';
 
 const Footer = () => {
   const { t, lang } = useI18n();
@@ -26,7 +27,7 @@ const Footer = () => {
               <Link to="/about" className="hover:text-primary transition-colors">{t('footer.aboutUs')}</Link>
               <Link to="/privacy-policy" className="hover:text-primary transition-colors">{t('footer.privacy')}</Link>
               {/* 英文站不挂更新日志：/changelog 正文只有中文（见 Navbar 同名说明） */}
-              {lang !== 'en' && (
+              {!isContentLang(lang) && (
                 <Link to="/changelog" className="hover:text-primary transition-colors">{t('footer.changelog')}</Link>
               )}
               <Link to="/terms" className="hover:text-primary transition-colors">{t('footer.terms')}</Link>
@@ -37,7 +38,7 @@ const Footer = () => {
                   页脚是全站每页都渲染的，放这里才是真正的静态入口。 */}
               {/* /wiki 与 /changelog 同理：英文站不预渲染（EN_EXCLUDE），/en/wiki 会 301 回中文，
                   所以英文页脚不给这个入口。中文页脚照旧，爬虫的静态入口不受影响。 */}
-              {lang !== 'en' && (
+              {!isContentLang(lang) && (
                 <Link to="/wiki" className="hover:text-primary transition-colors">{t('nav.wiki')}</Link>
               )}
               <Link to="/subdomains" className="hover:text-primary transition-colors">{t('nav.subdomains')}</Link>

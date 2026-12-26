@@ -26,14 +26,15 @@ import NotFound from './NotFound';
  */
 const MapEmbed: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const work = getItem('map', slug || '');
   const asset = getVizMap(slug);
   // 兜底：登记册漏配时仍可用 link 推出入口，不至于整页 404
   const entry = asset?.entry || (work?.link ? `${work.link}/index.html` : '');
   // 英文 locale：给独立地图应用追加 ?lang=en，触发共享运行时英译层
   // （public/shared/map-i18n.js）。中文站不加任何参数，零副作用。
-  const iframeLang = lang === 'en' ? 'en' : lang === 'zh-hant' ? 'zh-hant' : '';
+  // 给独立地图应用追加 ?lang=<当前语言>，触发共享运行时词典层（en / ja / ko / zh-hant）
+  const iframeLang = lang === 'zh' ? '' : lang;
   const iframeSrc =
     iframeLang && entry
       ? entry + (entry.includes('?') ? `&lang=${iframeLang}` : `?lang=${iframeLang}`)
@@ -54,7 +55,7 @@ const MapEmbed: React.FC = () => {
       {/* canonical 指向详情页（/maps/<slug>）：全屏壳页没有正文，不参与收录，
           权重全部集中到详情页。 */}
       <PageMeta
-        title={`${view?.title || work.title} · ${lang === 'zh-hant' ? hant('互动地图') : '互动地图'}`}
+        title={`${view?.title || work.title} · ${t('nav.maps')}`}
         description={view?.summary || view?.title || work.title}
         canonical={`https://planetgis.cn/maps/${work.slug}`}
       />

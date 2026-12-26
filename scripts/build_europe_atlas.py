@@ -325,8 +325,8 @@ def build_nato() -> None:
         summit("stockholm-2024", 11, 2024, "斯德哥尔摩", "Stockholm", "瑞典", "Sweden", "SE", 59.3293, 18.0686,
                "2024年3月7日", "7 March 2024", "瑞典斯德哥尔摩 / 华盛顿", "Stockholm, Sweden / Washington, D.C.",
                "瑞典加入，成员国达到三十二国", "Sweden joins; thirty-two members",
-               "瑞典递交加入文书成为第 32 个成员国，波罗的海北岸全部由北约国家环绕；芬兰与瑞典入约后，波罗的海成为北约内海。",
-               "Sweden deposited its instrument of accession as the 32nd member; with Finland, it completed the NATO shoreline around the Baltic Sea."),
+               "瑞典递交加入文书成为第 32 个成员国。芬兰和瑞典加入后，波罗的海九个沿岸国家中，除俄罗斯外，其余八国均为北约成员。",
+               "Sweden deposited its instrument of accession as the 32nd member. With Finland and Sweden in NATO, eight of the nine Baltic Sea coastal countries are NATO members; Russia is the exception."),
     ]
     # a2 -> (分组, 加入年, 是否创始, 里程碑索引)
     SPEC = {
@@ -363,8 +363,8 @@ def build_nato() -> None:
                "Joined as West Germany in 1955; reunified Germany stayed in NATO as the Central European anchor."),
         "FI": ("2023 年入约，结束长期军事不结盟，把北约边界推至与俄罗斯接壤的卡累利阿一线。",
                "Joined in 2023 after decades of non-alignment, extending NATO's border to the Russian frontier."),
-        "SE": ("2024 年 3 月成为第 32 个成员国，与芬兰一起让波罗的海四周全部为北约成员。",
-               "Became the 32nd member in March 2024; with Finland, it put every Baltic shore inside NATO."),
+        "SE": ("2024 年 3 月成为第 32 个成员国。芬兰和瑞典加入后，波罗的海九个沿岸国家中，除俄罗斯外，其余八国均为北约成员。",
+               "Became the 32nd member in March 2024. With Finland and Sweden in NATO, eight of the nine Baltic Sea coastal countries are NATO members; Russia is the exception."),
         "AT": ("", ""),
     }
     members = []

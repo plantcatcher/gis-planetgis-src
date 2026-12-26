@@ -75,6 +75,61 @@ if (existsSync(APP_DIR)) {
 }
 DICT.apps = apps;
 
+// ── 日 / 韩词典覆盖层（locales/<lang>/{chrome,apps,games}.json）──
+// 引擎先装载英文基础词典，再用对应语言覆盖层覆盖同名 key；未译词条自动回退英文。
+// 覆盖层只收录已翻译的全局词典（chrome / apps / games），应用级 apps/<slug>.json 继续用英文。
+const locales = {};
+let localeExact = 0;
+if (existsSync(SRC)) {
+  for (const lang of ['ja', 'ko']) {
+    const dir = join(SRC, 'locales', lang);
+    if (!existsSync(dir)) continue;
+    const lExact = {};
+    const lSub = {};
+    for (const name of ['chrome', 'regions', 'apps', 'games']) {
+      const p = join(dir, name + '.json');
+      if (!existsSync(p)) continue;
+      const d = JSON.parse(readFileSync(p, 'utf-8'));
+      for (const [k, v] of Object.entries(d.exact || {})) {
+        const nk = norm(k);
+        if (nk && !(nk in lExact)) lExact[nk] = v;
+      }
+      for (const [k, v] of Object.entries(d.sub || {})) {
+        if (k && !(k in lSub)) lSub[k] = v;
+      }
+    }
+    if (Object.keys(lExact).length || Object.keys(lSub).length) {
+      locales[lang] = { exact: lExact, sub: lSub };
+      localeExact += Object.keys(lExact).length;
+    }
+    // 应用级日/韩覆盖层（locales/<lang>/apps/<slug>.json）
+    const lAppDir = join(dir, 'apps');
+    if (existsSync(lAppDir)) {
+      const lApps = {};
+      for (const file of readdirSync(lAppDir)) {
+        if (!file.endsWith('.json')) continue;
+        const slug = file.replace(/\.json$/, '');
+        const d = JSON.parse(readFileSync(join(lAppDir, file), 'utf-8'));
+        const aExact = {};
+        const aSub = {};
+        for (const [k, v] of Object.entries(d.exact || {})) {
+          const nk = norm(k);
+          if (nk && !(nk in aExact)) aExact[nk] = v;
+        }
+        for (const [k, v] of Object.entries(d.sub || {})) {
+          if (k && !(k in aSub)) aSub[k] = v;
+        }
+        if (Object.keys(aExact).length || Object.keys(aSub).length) lApps[slug] = { exact: aExact, sub: aSub };
+      }
+      if (Object.keys(lApps).length) {
+        locales[lang] = locales[lang] || { exact: {}, sub: {} };
+        locales[lang].apps = lApps;
+      }
+    }
+  }
+}
+if (Object.keys(locales).length) DICT.locales = locales;
+
 // ── 内联进模板 ──
 const tpl = readFileSync(TPL, 'utf-8');
 const MARK = '/*__DICT__*/null';
@@ -91,7 +146,7 @@ if (out.includes(MARK)) {
 mkdirSync(dirname(DST), { recursive: true });
 writeFileSync(DST, out, 'utf-8');
 const kb = (Buffer.byteLength(out, 'utf-8') / 1024).toFixed(1);
-console.log(`map-i18n.js: ${nExact} exact + ${Object.keys(subs).length} sub, ${nApp} app scopes, ${kb} KB -> public/shared/map-i18n.js`);
+console.log(`map-i18n.js: ${nExact} exact + ${Object.keys(subs).length} sub, ${nApp} app scopes, locales=${Object.keys(locales).join(',') || '-'} (+${localeExact}), ${kb} KB -> public/shared/map-i18n.js`);
 
 // ── 繁中运行时（?lang=zh-hant）：内联 OpenCC 转换核心 + 词典 ──
 // 仅繁中 iframe 按需加载；生成物含完整 s2twp 字典（与 src/lib/hant-dict.json 同源）。

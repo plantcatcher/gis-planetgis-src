@@ -47,7 +47,7 @@ const SITE = process.env.BAIDU_SITE || 'https://planetgis.cn';
 /** URL 是否属于英文站（https://planetgis.cn/en 或 /en/**） */
 const isEnUrl = (u) => {
   const p = String(u).replace(/^https?:\/\/[^/]+/i, '');
-  return p === '/en' || p.startsWith('/en/');
+  return /^\/(?:en|ja|ko)(?:\/|$)/.test(p);
 };
 /** URL 是否属于繁体镜像站（https://planetgis.cn/zh-hant 或 /zh-hant/**） */
 const isHantUrl = (u) => {

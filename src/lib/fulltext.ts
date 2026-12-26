@@ -29,12 +29,17 @@ import type { Lang } from '@/i18n/config';
 
 export function loadFullText(lang: Lang): Promise<FullTextCorpus> {
   // 繁中站复用简中语料（查询词会先经 toSimp 折回简体再扫描），不单独生成 1MB 语料
-  const key = lang === 'en' ? 'en' : 'zh';
+  const key = lang === 'en' || lang === 'ja' || lang === 'ko' ? lang : 'zh';
   const hit = cache.get(key);
   if (hit) return hit;
-  const url = key === 'en'
-    ? new URL('../data/search-text.en.json', import.meta.url)
-    : new URL('../data/search-text.zh.json', import.meta.url);
+  const url =
+    key === 'en'
+      ? new URL('../data/search-text.en.json', import.meta.url)
+      : key === 'ja'
+        ? new URL('../data/search-text.ja.json', import.meta.url)
+        : key === 'ko'
+          ? new URL('../data/search-text.ko.json', import.meta.url)
+          : new URL('../data/search-text.zh.json', import.meta.url);
   const p = fetch(url)
     .then(async (response): Promise<FullTextCorpus> => {
       if (!response.ok) throw new Error(`Search corpus: ${response.status}`);
@@ -51,8 +56,9 @@ export function loadFullText(lang: Lang): Promise<FullTextCorpus> {
   return p;
 }
 
-/** 与构建端 searchClean 同口径的归一：小写 + 只留汉字/字母/数字。 */
-export const normalizeTerm = (s: string): string => s.toLowerCase().replace(/[^一-龥a-z0-9]/g, '');
+/** 与构建端 searchClean 同口径的归一：小写 + 只留汉字/日文假名/谚文/字母/数字。 */
+export const normalizeTerm = (s: string): string =>
+  s.toLowerCase().replace(/[^一-龥\u3040-\u30ff\uac00-\ud7afa-z0-9]/g, '');
 
 /**
  * 全文扫描：返回按相关度排序的命中（不在语料里的篇目——如表格型速查页被剔除后

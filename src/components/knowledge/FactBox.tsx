@@ -7,8 +7,8 @@ import { hant } from '@/lib/hant';
 
 /** Wikipedia 式信息盒：详情页右侧的事实面板，把条目结构化元信息一屏呈现 */
 const FactBox = ({ title, rows }: { title?: string; rows: InfoboxRow[] }) => {
-  const { lang } = useI18n();
-  const fallback = lang === 'zh-hant' ? hant('词条信息') : '词条信息';
+  const { lang, t } = useI18n();
+  const fallback = lang === 'zh-hant' ? hant('词条信息') : t('detail.info.title');
   return (
   <aside className="rounded-xl border border-border bg-background p-5">
     <div className="flex items-center gap-2 mb-3 pb-3 border-b border-border">

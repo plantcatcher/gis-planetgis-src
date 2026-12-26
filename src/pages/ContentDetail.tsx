@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import PageMeta from '@/components/common/PageMeta';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import CoverImage from '@/components/common/CoverImage';
-import { getItem, getRelated, getByType, localizeItem, localizedView, englishPool, hasEnglishContent, rewriteInternalLinksForEn, rewriteInternalLinksForHant, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
+import { getItem, getRelated, getByType, localizeItem, localizedView, localizedPool, hasLocalizedContent, rewriteInternalLinks, BASE_PATH, type ContentType, type ContentItem } from '@/lib/content';
 import { hant } from '@/lib/hant';
 import { renderMarkdown, extractHeadings, extractFaq, extractSteps, type FaqEntry } from '@/lib/markdown';
 import { buildContentKey } from '@/services/learningService';
@@ -15,7 +15,7 @@ import InlineSlot from '@/components/common/InlineSlot';
 import { useJsonLd, localizeCanonical, AUTHOR, localizeAuthor } from '@/lib/seo';
 import { useI18n, type LocaleValue } from '@/i18n/LocaleContext';
 import { localizeLabel } from '@/i18n/labels';
-import { HTML_LANG } from '@/i18n/config';
+import { HTML_LANG, isContentLang } from '@/i18n/config';
 import { useImageLightbox, ImageLightbox } from '@/components/common/ImageLightbox';
 import { useContentBody } from '@/hooks/useContentBody';
 import NotFound from './NotFound';
@@ -233,7 +233,7 @@ const ArticleJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ ite
     ...(item.cover ? { image: [item.cover] } : {}),
     ...(item.date ? { datePublished: item.date, dateModified: item.updated || item.date } : {}),
     // abstract 的分隔符随语言：中文用全角分号，英文用 ASCII（takeaways 本身已按语言取）
-    ...(item.takeaways?.length ? { abstract: item.takeaways.join(lang === 'en' ? '; ' : '；') } : {}),
+    ...(item.takeaways?.length ? { abstract: item.takeaways.join(lang === 'en' || lang === 'ko' ? '; ' : '；') } : {}),
     author: localizeAuthor(lang),
     publisher: {
       '@type': 'Organization',
@@ -242,7 +242,7 @@ const ArticleJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ ite
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     keywords: Array.from(
-      new Set([...(item.tags || []), item.category, lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
+      new Set([...(item.tags || []), item.category, lang === 'ja' ? '地理' : lang === 'ko' ? '지리' : lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
     ).join(', '),
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
   };
@@ -310,7 +310,7 @@ const MapJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ item, t
     mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
     // tags 里通常已含「互动地图」等分类词，与 scope / category 去重后再拼
     keywords: Array.from(
-      new Set([...(item.tags || []), item.scope, item.category, lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
+      new Set([...(item.tags || []), item.scope, item.category, lang === 'ja' ? '地理' : lang === 'ko' ? '지리' : lang === 'en' ? 'geography' : lang === 'zh-hant' ? hant('地理') : '地理'].filter(Boolean)),
     ).join(', '),
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
   });
@@ -361,36 +361,34 @@ export default function ContentDetail({ type }: Props) {
   // 英文站渲染时重写站内链接：指向已有英文版详情页的链接补 /en 前缀，
   // 让英文读者留在英文站（见 content.ts rewriteInternalLinksForEn）。
   const mdOpts =
-    lang === 'en'
-      ? { preprocess: rewriteInternalLinksForEn }
-      : lang === 'zh-hant'
-        ? { preprocess: rewriteInternalLinksForHant, lang }
-        : undefined;
+    lang === 'zh'
+      ? undefined
+      : { preprocess: (md: string) => rewriteInternalLinks(md, lang), lang };
   // .md-body 容器：tableSearch 页的行级筛选作用域（见 components/knowledge/TableSearch）
   const bodyRef = useRef<HTMLDivElement>(null);
   // 外置大表（scripts/gen-table-data.mjs）加载完成后 +1，让 TableSearch 重跑当前查询。
   const [tablesVersion, setTablesVersion] = useState(0);
   const onTablesReady = useCallback(() => setTablesVersion((v) => v + 1), []);
   const tableDataKey = body.includes('data-lazy-table') && rawItem
-    ? `${lang === 'en' ? 'en' : 'zh'}/${rawItem.slug}`
+    ? `${lang === 'en' || lang === 'ja' || lang === 'ko' ? lang : 'zh'}/${rawItem.slug}`
     : '';
 
   const explore = useMemo(() => {
     if (!rawItem) return [];
-    const pool = getAllItems().filter((other) => lang !== 'en' || hasEnglishContent(other.type, other.slug));
+    const pool = getAllItems().filter((other) => !isContentLang(lang) || hasLocalizedContent(lang, other.type, other.slug));
     return crossBoardItems(rawItem, pool).map((other) => localizedView(other, lang).view);
   }, [rawItem, lang]);
   if (!item) return <NotFound />;
 
   const label = t(`detail.type.${type}` as const);
   const contentKey = buildContentKey(type, item.slug);
-  // 英文站的相关推荐 / 参见 / 同板块翻页都只在英文池里挑，卡片已是英文视图。
-  const enPool = lang === 'en' ? englishPool(getByType(type)) : undefined;
-  const related = getRelated(type, item.slug, 6, enPool).map((r) => localizedView(r, lang).view);
+  // 多语言站的相关推荐 / 参见 / 同板块翻页都只在该语言池里挑，卡片已是该语言视图。
+  const localePool = isContentLang(lang) ? localizedPool(lang, getByType(type)) : undefined;
+  const related = getRelated(type, item.slug, 6, localePool).map((r) => localizedView(r, lang).view);
   const toc = type === 'article' || type === 'learn' ? extractHeadings(body) : [];
   const showAds = type === 'article' || type === 'learn' || type === 'map';
   const infobox = buildInfobox(item, t, lang);
-  const seeAlso = getSeeAlso(item, 5, enPool);
+  const seeAlso = getSeeAlso(item, 5, localePool);
   const readingTime = type === 'article' || type === 'learn' ? getReadingTime(item) : 0;
   const wordCount = type === 'article' || type === 'learn' ? getWordCount(item) : 0;
 
@@ -401,7 +399,7 @@ export default function ContentDetail({ type }: Props) {
   const boardCfg = boardKey ? buildSeriesCfg(t, boardKey) : null;
   // 板块内条目同样按当前语言取展示视图（英文站有英文版就用英文标题/摘要）
   const boardSiblings = boardKey
-    ? (lang === 'en' ? englishPool(getByType(boardKey)) : getByType(boardKey)).map((b) => localizedView(b, lang).view)
+    ? localizedPool(lang, getByType(boardKey)).map((b) => localizedView(b, lang).view)
     : [];
   const boardIdx = boardKey ? boardSiblings.findIndex((s) => s.slug === item.slug) : -1;
   const boardPrev = boardIdx > 0 ? boardSiblings[boardIdx - 1] : undefined;
@@ -415,8 +413,8 @@ export default function ContentDetail({ type }: Props) {
   // 中英正文的小节标题不同（功能特点 / Features），两套标记都试；
   // 都没有时退到第一个 H2，保证入口卡仍落在介绍段之后。
   const splitMarks =
-    lang === 'en'
-      ? ['\n## Features', '\n## What It Is']
+    isContentLang(lang)
+      ? ['\n## Features', '\n## What It Is', '\n## 機能', '\n## 기능', '\n## 特点', '\n## 特點']
       : lang === 'zh-hant'
         ? [hant('\n## 功能特点'), '\n## 功能特點']
         : ['\n## 功能特点'];
@@ -530,7 +528,7 @@ export default function ContentDetail({ type }: Props) {
 
       {/* 英文站提示：仅在「这篇没有英文版」时出现（手动拼 /en URL 到达的场景）。
           有英文版的篇目正文本身就是英文，不再需要翻译预告。 */}
-      {lang === 'en' && !hasEnglishContent(type, item.slug) && (
+      {isContentLang(lang) && !hasLocalizedContent(lang, type, item.slug) && (
         <p className="mb-6 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           {t('detail.langNote')}
         </p>

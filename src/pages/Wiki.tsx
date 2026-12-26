@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { wikiCategories, wikiResources } from '@/data/wiki';
 import { hantDeep, toSimp } from '@/lib/hant';
+import { isContentLang } from '@/i18n/config';
 
 // 轻量化移植自 D:/MyWebs/wiki（GIS 资源导航聚合站）：只搬「数据 + 列表 UI」，
 // 不搬原站的 React 框架 / lucide 图标 / simple-icons CDN，复用主站现有组件与样式。
@@ -130,7 +131,7 @@ const Wiki: React.FC = () => {
             </div>
           )}
           {/* 英文站的资源条目仍是中文源数据，加一行说明管理预期 */}
-          {lang === 'en' && (
+          {isContentLang(lang) && (
             <p className="mt-8 text-sm text-muted-foreground italic">{t('wiki.langNote')}</p>
           )}
         </div>

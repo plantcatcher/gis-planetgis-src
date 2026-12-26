@@ -2,6 +2,8 @@
 
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
+import { KO_US_STATES } from './ko/eduCopy';
+import { JA_US_STATES } from './ja/eduCopy';
 
 export interface UsStatesCopy {
   metaTitle: string;
@@ -286,6 +288,6 @@ const ZH: UsStatesCopy = {
   backHub: '儿童地理启蒙',
 };
 
-export const US_STATES_COPY: Record<Lang, UsStatesCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const US_STATES_COPY: Partial<Record<Lang, UsStatesCopy>> = { zh: ZH, 'zh-hant': ZH, en: EN, ko: KO_US_STATES, ja: JA_US_STATES };
 export const getUsStatesCopy = (lang: Lang): UsStatesCopy =>
-  lang === 'zh-hant' ? hantDeep(ZH) : US_STATES_COPY[lang] || US_STATES_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH) : US_STATES_COPY[lang] ?? EN;

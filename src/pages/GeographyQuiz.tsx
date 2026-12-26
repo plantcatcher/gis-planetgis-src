@@ -23,6 +23,7 @@ import {
   BANK_CATEGORIES,
   BANK_LEVELS,
   BANK_QUESTIONS,
+  getBankQuestions,
   type BankCategory,
   type BankLevel,
 } from '@/data/geographyQuizBank';
@@ -58,7 +59,7 @@ const GeographyQuiz: React.FC = () => {
   const { lang, t } = useI18n();
   const copy = getQuizBankCopy(lang);
   const kids = getKidsCopy(lang);
-  const bank = useMemo(() => biData(BANK_QUESTIONS, lang), [lang]);
+  const bank = useMemo(() => biData(getBankQuestions(lang), lang), [lang]);
   const lk = dataKey(lang);
 
   const [level, setLevel] = useState<BankLevel | 'all'>('all');
@@ -97,22 +98,22 @@ const GeographyQuiz: React.FC = () => {
     description: copy.schemaDesc,
     url: canonical,
     inLanguage: HTML_LANG[lang] || HTML_LANG.zh,
-    educationalLevel: lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
+    educationalLevel: lang === 'ja' ? '8歳以上' : lang === 'ko' ? '8세 이상' : lang === 'en' ? 'Ages 8 and up' : lang === 'zh-hant' ? hant('8 岁以上') : '8 岁以上',
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     numberOfQuestions: BANK_QUESTIONS.length,
     about: {
       '@type': 'Thing',
-      name: lang === 'en' ? 'Geography' : lang === 'zh-hant' ? hant('地理') : '地理',
+      name: lang === 'ja' ? '地理' : lang === 'ko' ? '지리' : lang === 'en' ? 'Geography' : lang === 'zh-hant' ? hant('地理') : '地理',
     },
     hasPart: bank.map((q, i) => ({
       '@type': 'Question',
       position: i + 1,
       eduQuestionType: 'Flashcard',
-      name: lang === 'en' ? q.q.en : q.q[lk],
+      name: q.q[lk],
       acceptedAnswer: {
         '@type': 'Answer',
-        text: lang === 'en' ? q.a.en : q.a[lk],
+        text: q.a[lk],
       },
     })),
   });
@@ -355,7 +356,7 @@ const GeographyQuiz: React.FC = () => {
                             </span>
                           </div>
                           <h3 className="mt-2 text-base md:text-lg font-semibold leading-snug">
-                            {lang === 'en' ? q.q.en : q.q[lk]}
+                            {q.q[lk]}
                           </h3>
                           <details open={allOpen} className="group mt-3">
                             <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-primary hover:border-primary/40 transition-colors">
@@ -366,12 +367,12 @@ const GeographyQuiz: React.FC = () => {
                               <p>
                                 <span className="font-semibold text-foreground">{copy.answerLabel}: </span>
                                 <span className="font-medium">
-                                  {lang === 'en' ? q.a.en : q.a[lk]}
+                                  {q.a[lk]}
                                 </span>
                               </p>
                               <p className="mt-1.5 text-muted-foreground">
                                 <span className="font-semibold text-foreground">{copy.explanationLabel}: </span>
-                                {lang === 'en' ? q.why.en : q.why[lk]}
+                                {q.why[lk]}
                               </p>
                             </div>
                           </details>

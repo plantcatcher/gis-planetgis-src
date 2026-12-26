@@ -29,8 +29,14 @@ src/data/content-index.json
 src/data/content-index.client.json
 src/data/content-index.en.json
 src/data/content-index.en.keys.json
+src/data/content-index.ja.json
+src/data/content-index.ja.keys.json
+src/data/content-index.ko.json
+src/data/content-index.ko.keys.json
 src/data/search-text.zh.json
 src/data/search-text.en.json
+src/data/search-text.ja.json
+src/data/search-text.ko.json
 # 注意：src/data/table-data/ 是**已跟踪的正式数据**（content/learn 大表外置后的 JSON），
 # 正文 md 里只剩占位符，丢了 JSON 就丢表，不可忽略。
 

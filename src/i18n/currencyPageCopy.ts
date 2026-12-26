@@ -3,6 +3,8 @@
 
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
+import { KO_CURRENCY_HUB, KO_CURRENCY_DETAIL } from './ko/hubCopy';
+import { JA_CURRENCY_HUB, JA_CURRENCY_DETAIL } from './ja/hubCopy';
 
 export interface CurrencyHubCopy {
   metaTitle: string;
@@ -397,6 +399,8 @@ const HANT_DETAIL: { value: CurrencyDetailCopy | null } = { value: null };
 
 export function getCurrencyHubCopy(lang: Lang): CurrencyHubCopy {
   if (lang === 'en') return EN_HUB;
+  if (lang === 'ko') return KO_CURRENCY_HUB;
+  if (lang === 'ja') return JA_CURRENCY_HUB;
   if (lang === 'zh-hant') {
     if (!HANT_HUB.value) HANT_HUB.value = hantDeep(ZH_HUB);
     return HANT_HUB.value;
@@ -406,6 +410,8 @@ export function getCurrencyHubCopy(lang: Lang): CurrencyHubCopy {
 
 export function getCurrencyDetailCopy(lang: Lang): CurrencyDetailCopy {
   if (lang === 'en') return EN_DETAIL;
+  if (lang === 'ko') return KO_CURRENCY_DETAIL;
+  if (lang === 'ja') return JA_CURRENCY_DETAIL;
   if (lang === 'zh-hant') {
     if (!HANT_DETAIL.value) HANT_DETAIL.value = hantDeep(ZH_DETAIL);
     return HANT_DETAIL.value;

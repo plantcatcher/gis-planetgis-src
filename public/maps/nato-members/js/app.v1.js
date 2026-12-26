@@ -1,5 +1,5 @@
 /* 北约 · 互动逻辑
-   主题：1949 华盛顿《北大西洋公约》→ 2024 瑞典入约，11 个扩张里程碑 + 32 个成员国分布。
+   主题：1949 华盛顿《北大西洋公约》→ 2024 瑞典入约，1 个成立节点 + 10 轮扩员 + 32 个成员国分布。
    互动：时间轴回放 / 里程碑接力金线 / 举办地节点 / 加入分组与人口规模双着色 / 里程碑与成员档案卡。
    口径：计 32 个现任成员国（含美国、加拿大）；欧盟内非北约四国（奥地利、爱尔兰、马耳他、塞浦路斯）单列一档。人口为世行 WDI 最新估计值。
    合规：国界沿用本站统一底图（台湾并入中国）；微型成员补示意圆面；双语自带，不依赖 map-i18n。 */
@@ -331,8 +331,8 @@
       <div class="brand-line">NATO Member Atlas <i>1949 — 2024</i></div>
       <h1 class="side-title">${tr("北约成员国<em>分布地图</em>", "NATO <em>Member Atlas</em>")}</h1>
       <p class="side-sub">${tr(
-        "从 1949 年华盛顿签下《北大西洋公约》的十二国，到 2024 年瑞典成为第三十二个成员。十一站节点串起跨大西洋集体防御版图；点开任意国家，看它的入约时间，以及它和欧盟名单的差别。",
-        "From twelve founders signing the North Atlantic Treaty in Washington in 1949 to Sweden becoming the 32nd member in 2024. Eleven milestones trace the transatlantic defence map; open any country for its accession year and how it differs from the EU list."
+        "从 1949 年华盛顿签下《北大西洋公约》的十二国，到 2024 年瑞典成为第三十二个成员。十一站节点包含一个成立节点和十轮扩员，其中冷战期间三轮、冷战结束后七轮；点开任意国家，看它的入约时间，以及它和欧盟名单的差别。",
+        "From twelve founders signing the North Atlantic Treaty in Washington in 1949 to Sweden becoming the 32nd member in 2024. Eleven milestones comprise the founding event plus ten rounds of enlargement—three during the Cold War and seven post-Cold War rounds of enlargement; open any country for its accession year and how it differs from the EU list."
       )}</p>
       <div class="side-stats">
         <div class="side-stat"><b>${held}</b><span>${tr("个里程碑", "milestones")}</span></div>
@@ -353,8 +353,8 @@
       <div id="tab-body"></div>
       <div class="side-foot">
         <p><b>${tr("数据口径", "Basis")}</b>：${tr(
-          `截至 ${meta.asOf || '2026-12-25'}：共 ${held} 个扩张里程碑，${members.length} 个北约成员国。创始 12 国，2023 芬兰、2024 瑞典入约后达到 32 国；北约含美国与加拿大，不等同于欧盟。`,
-          `As of ${meta.asOf || '2026-12-25'}: ${held} enlargement milestones and ${members.length} NATO members. Twelve founders; Finland (2023) and Sweden (2024) brought the total to 32. NATO includes the US and Canada and is distinct from the EU.`
+          `截至 ${meta.asOf || '2026-12-25'}：共 ${held} 个时间节点（1 个成立节点 + 10 个扩员节点），${members.length} 个北约成员国。创始 12 国，2023 芬兰、2024 瑞典入约后达到 32 国；北约含美国与加拿大，不等同于欧盟。`,
+          `As of ${meta.asOf || '2026-12-25'}: ${held} timeline nodes (one founding event plus ten rounds of enlargement) and ${members.length} NATO members. Twelve founders; Finland (2023) and Sweden (2024) brought the total to 32. NATO includes the US and Canada and is distinct from the EU.`
         )}</p>
         <p>${tr(
           "国界沿用本站统一底图（台湾并入中国）。微型成员在 110m 底图中无面，以微型示意圆面表示。不加载第三方瓦片底图。",

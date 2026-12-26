@@ -5,6 +5,11 @@
 // 每道题同时提供英文与中文，页面按语言取对应字段；题目保持事实单一、答案无争议，
 // 有争议或随年份变化的数据（人口、冠军等）在解析里注明口径与年份。
 
+import type { Lang } from '@/i18n/config';
+import type { BankQuestionPatchMap } from './geographyQuizBank.i18n';
+import { BANK_QUESTIONS_JA } from './geographyQuizBank.ja';
+import { BANK_QUESTIONS_KO } from './geographyQuizBank.ko';
+
 export type BankCategory =
   | 'flags'
   | 'capitals'
@@ -1425,3 +1430,29 @@ export const bankByCategory = (cat: BankCategory): BankQuestion[] => BANK_QUESTI
 /** 分类元信息 */
 export const categoryMeta = (cat: BankCategory): BankCategoryMeta =>
   BANK_CATEGORIES.find((c) => c.id === cat) || BANK_CATEGORIES[0];
+
+// ===== 日 / 韩覆盖层 =====
+// 译文写入 en 槽位：dataKey('ja'|'ko') 仍返回 'en'，页面取值与搜索逻辑无需改动。
+const BANK_PATCHES: Record<'ja' | 'ko', BankQuestionPatchMap> = {
+  ja: BANK_QUESTIONS_JA,
+  ko: BANK_QUESTIONS_KO,
+};
+const localizedBankCache: Partial<Record<'ja' | 'ko', BankQuestion[]>> = {};
+
+export function getBankQuestions(lang: Lang = 'zh'): BankQuestion[] {
+  if (lang !== 'ja' && lang !== 'ko') return BANK_QUESTIONS;
+  if (!localizedBankCache[lang]) {
+    const patch = BANK_PATCHES[lang];
+    localizedBankCache[lang] = BANK_QUESTIONS.map((q) => {
+      const p = patch[q.id];
+      if (!p) return q;
+      return {
+        ...q,
+        q: { ...q.q, en: p.q },
+        a: { ...q.a, en: p.a },
+        why: { ...q.why, en: p.why },
+      };
+    });
+  }
+  return localizedBankCache[lang]!;
+}

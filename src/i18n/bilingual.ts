@@ -8,9 +8,9 @@ export interface Bilingual {
   en: string;
 }
 
-/** 数据取值用的语言键：繁中复用 zh 字段（数据已由 biData 转换） */
+/** 数据取值用的语言键：繁中复用 zh 字段（数据已由 biData 转换）；日/韩暂复用 en 字段 */
 export function dataKey(lang: Lang): 'zh' | 'en' {
-  return lang === 'en' ? 'en' : 'zh';
+  return lang === 'en' || lang === 'ja' || lang === 'ko' ? 'en' : 'zh';
 }
 
 /** 需要转换展示的双语数据：繁中返回 hantDeep 后的新对象（缓存）。 */
@@ -18,8 +18,8 @@ export function biData<T>(data: T, lang: Lang): T {
   return lang === 'zh-hant' ? hantDeep(data) : data;
 }
 
-/** 单个双语字段取值（zh-hant 时实时转换）。 */
+/** 单个双语字段取值（zh-hant 时实时转换；日/韩暂回退英文）。 */
 export function bi(obj: Bilingual, lang: Lang): string {
-  if (lang === 'en') return obj.en;
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') return obj.en;
   return lang === 'zh-hant' ? hantDeep(obj.zh) : obj.zh;
 }

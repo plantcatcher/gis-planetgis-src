@@ -175,51 +175,47 @@ const CLIENT_OUT = join(ROOT, 'src', 'data', 'content-index.client.json');
 writeFileSync(CLIENT_OUT, JSON.stringify(clientRows), 'utf-8');
 console.log(`[content-index] 客户端瘦身索引 -> src/data/content-index.client.json`);
 
-// ===== 英文内容索引（content-index.en.json）=====
+// ===== 多语言内容索引（content-index.<lang>.json）=====
 //
-// 英文详情页的正文与中文同 slug 对齐，存放在 content/en/<folder>/<filename>.md。
-// 「某篇有没有英文版」的唯一判据就是这个文件存在与否——不需要 frontmatter 开关。
-// 英文内容刚起步（一次几篇），量小，所以索引直接保留完整 frontmatter（不做瘦身），
-// 详情页渲染时用它的 title / summary / takeaways / tags 覆盖中文同名字段。
-//
-// 这份索引同时是三件事的唯一数据源：
-//   1. src/i18n/config.ts 的 hasEnglishVersion() —— 详情页要不要声明 hreflang="en"；
-//   2. scripts/site-routes.mjs 的 collectRoutes() —— 要不要预渲染 /en/<板块>/<slug>；
-//   3. src/lib/content.ts 的英文正文/元数据解析 —— 英文页展示什么。
-// 目录或文件不存在时输出空数组，构建照常进行（英文站退回只有静态页的状态）。
-const EN_CONTENT = join(CONTENT, 'en');
-const enRows = [];
-if (existsSync(EN_CONTENT)) {
-  for (const folder of readdirSync(EN_CONTENT, { withFileTypes: true })) {
-    if (!folder.isDirectory() || !FOLDERS.includes(folder.name)) continue;
-    const dir = join(EN_CONTENT, folder.name);
-    for (const f of readdirSync(dir)) {
-      if (!f.endsWith('.md')) continue;
-      const raw = readFileSync(join(dir, f), 'utf-8');
-      const { fm } = parseFrontmatter(raw);
-      enRows.push({ folder: folder.name, filename: f.replace(/\.md$/, ''), fm });
+// 内容语言（en / ja / ko）的详情页正文与中文同 slug 对齐，存放在 content/<lang>/<folder>/<filename>.md。
+// 「某篇有没有该语言版」的唯一判据就是这个文件存在与否，不需要 frontmatter 开关。
+// 每份索引同时是三件事的唯一数据源：
+//   1. src/i18n/config.ts 的 hasLocalizedVersion() —— 详情页要不要声明对应 hreflang；
+//   2. scripts/site-routes.mjs 的 collectRoutes() —— 要不要预渲染 /<lang>/<板块>/<slug>；
+//   3. src/lib/content.ts 的译文正文/元数据解析 —— 该语言页展示什么。
+// 目录或文件不存在时输出空数组，构建照常进行。
+const CONTENT_LANGS = ['en', 'ja', 'ko'];
+for (const lang of CONTENT_LANGS) {
+  const langDir = join(CONTENT, lang);
+  const langRows = [];
+  if (existsSync(langDir)) {
+    for (const folder of readdirSync(langDir, { withFileTypes: true })) {
+      if (!folder.isDirectory() || !FOLDERS.includes(folder.name)) continue;
+      const dir = join(langDir, folder.name);
+      for (const f of readdirSync(dir)) {
+        if (!f.endsWith('.md')) continue;
+        const raw = readFileSync(join(dir, f), 'utf-8');
+        const { fm } = parseFrontmatter(raw);
+        langRows.push({ folder: folder.name, filename: f.replace(/\.md$/, ''), fm });
+      }
     }
   }
+  langRows.sort((a, b) => `${a.folder}/${a.filename}`.localeCompare(`${b.folder}/${b.filename}`));
+  writeFileSync(join(ROOT, 'src', 'data', `content-index.${lang}.json`), JSON.stringify(langRows), 'utf-8');
+  console.log(`[content-index] ${lang} 内容索引 ${langRows.length} 条 -> src/data/content-index.${lang}.json`);
+
+  const langKeys = langRows.map((r) => `${r.folder}/${r.fm.slug || r.filename}`);
+  const langCounts = {};
+  for (const r of langRows) langCounts[r.folder] = (langCounts[r.folder] || 0) + 1;
+  writeFileSync(
+    join(ROOT, 'src', 'data', `content-index.${lang}.keys.json`),
+    JSON.stringify({ keys: langKeys, counts: langCounts }),
+    'utf-8',
+  );
+  console.log(`[content-index] ${lang} 键清单 ${langKeys.length} 条 -> src/data/content-index.${lang}.keys.json`);
 }
-enRows.sort((a, b) => `${a.folder}/${a.filename}`.localeCompare(`${b.folder}/${b.filename}`));
-writeFileSync(join(ROOT, 'src', 'data', 'content-index.en.json'), JSON.stringify(enRows), 'utf-8');
-console.log(`[content-index] 英文内容索引 ${enRows.length} 条 -> src/data/content-index.en.json`);
 
-// 英文索引的轻量键清单（content-index.en.keys.json）：
-// src/i18n/config.ts 的 hasEnglishVersion() 在渲染每个页面时同步判断 hreflang，
-// 但完整英文索引（~370KB）已改为按需动态加载（只在 /en 路由拉取，见 content.ts）。
-// 这里只写「folder/slug 键 + 各目录条目数」（~9KB），让 hreflang / 分页判断保持同步且同源。
-const enKeys = enRows.map((r) => `${r.folder}/${r.fm.slug || r.filename}`);
-const enCounts = {};
-for (const r of enRows) enCounts[r.folder] = (enCounts[r.folder] || 0) + 1;
-writeFileSync(
-  join(ROOT, 'src', 'data', 'content-index.en.keys.json'),
-  JSON.stringify({ keys: enKeys, counts: enCounts }),
-  'utf-8',
-);
-console.log(`[content-index] 英文键清单 ${enKeys.length} 条 -> src/data/content-index.en.keys.json`);
-
-// ===== 全文搜索语料（search-text.zh.json / search-text.en.json）=====
+// ===== 全文搜索语料（search-text.<lang>.json）=====
 //
 // 为什么需要它：站内搜索的元数据索引只有标题 / 摘要 / 标签 / 导语前 72 字，
 // 正文里出现的关键词（如「2100」「拉尼娜」、标准号细节）完全搜不到。
@@ -267,8 +263,8 @@ function searchClean(raw) {
   body = body.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
   // HTML 标签
   body = body.replace(/<\/?[a-zA-Z][^>]*>/g, ' ');
-  // 归一：只留汉字 / 小写字母 / 数字的连续流
-  return body.toLowerCase().replace(/[^一-龥a-z0-9]/g, '');
+  // 归一：只留汉字 / 日文假名 / 谚文 / 小写字母 / 数字的连续流
+  return body.toLowerCase().replace(/[^一-龥\u3040-\u30ff\uac00-\ud7afa-z0-9]/g, '');
 }
 
 function folderToTypeName(folder) {
@@ -289,7 +285,7 @@ function folderToTypeName(folder) {
 
 // 导航型二级标题：整节不进语料（见上方清洗口径 4）。
 const NAV_SECTION =
-  /^##\s*(?:目录|全书目录|Table of Contents|内页速览|Page Preview|相关资源|延伸阅读|相关推荐|同系列数据|相关阅读|Related Resources|Further Reading|Related|See also|Related Maps|Related Data|同系列|延伸|相关下载|相关资料|相关链接|延伸资料)\s*$/i;
+  /^##\s*(?:目录|全书目录|Table of Contents|内页速览|Page Preview|相关资源|延伸阅读|相关推荐|同系列数据|相关阅读|Related Resources|Further Reading|Related|See also|Related Maps|Related Data|同系列|延伸|相关下载|相关资料|相关链接|延伸资料|目次|関連記事|関連リソース|関連マップ|関連データ|목차|관련 기사|관련 자료|관련 지도|관련 데이터|더 읽기)\s*$/i;
 
 // 去掉导航型章节：从匹配的 `## ` 行起，到下一个 `## ` 行（或文末）为止；围栏代码块内的行不当作标题。
 function dropNavSections(body) {
@@ -356,20 +352,18 @@ console.log(
   `[content-index] 中文全文语料 ${zhCorpus.docs.length} 篇 / ${(JSON.stringify(zhCorpus).length / 1e6).toFixed(2)}MB -> src/data/search-text.zh.json`,
 );
 
-if (existsSync(EN_CONTENT)) {
-  const enCorpus = buildCorpus(EN_CONTENT, FOLDERS, {
-    resource: 2000,
-    map: 7000,
-    learn: 5000,
-    _: 3000,
-  });
-  writeFileSync(
-    join(ROOT, 'src', 'data', 'search-text.en.json'),
-    JSON.stringify(enCorpus),
-    'utf-8',
-  );
+const CORPUS_CAPS = {
+  en: { resource: 2000, map: 7000, learn: 5000, _: 3000 },
+  ja: { resource: 2000, map: 5000, learn: 3500, _: 2500 },
+  ko: { resource: 2000, map: 5000, learn: 3500, _: 2500 },
+};
+for (const lang of CONTENT_LANGS) {
+  const langDir = join(CONTENT, lang);
+  if (!existsSync(langDir)) continue;
+  const corpus = buildCorpus(langDir, FOLDERS, CORPUS_CAPS[lang]);
+  writeFileSync(join(ROOT, 'src', 'data', `search-text.${lang}.json`), JSON.stringify(corpus), 'utf-8');
   console.log(
-    `[content-index] 英文全文语料 ${enCorpus.docs.length} 篇 / ${(JSON.stringify(enCorpus).length / 1e6).toFixed(2)}MB -> src/data/search-text.en.json`,
+    `[content-index] ${lang} 全文语料 ${corpus.docs.length} 篇 / ${(JSON.stringify(corpus).length / 1e6).toFixed(2)}MB -> src/data/search-text.${lang}.json`,
   );
 }
 

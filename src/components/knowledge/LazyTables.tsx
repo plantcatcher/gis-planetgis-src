@@ -31,13 +31,35 @@ interface Props {
 
 const cache = new Map<string, Promise<TableData[]>>();
 
+/** 日/韩译文暂时没有独立的外置大表时：优先回退英文表，其次简体中文表。 */
+function tableCandidates(key: string): string[] {
+  const slash = key.indexOf('/');
+  if (slash > 0) {
+    const lang = key.slice(0, slash);
+    const rest = key.slice(slash + 1);
+    if (lang === 'ja' || lang === 'ko') return [key, `en/${rest}`, `zh/${rest}`];
+  }
+  return [key];
+}
+
+async function fetchTable(key: string): Promise<TableData[]> {
+  let lastErr: unknown;
+  for (const candidate of tableCandidates(key)) {
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}table-data/${candidate}.json`);
+      if (res.ok) return (await res.json()) as TableData[];
+      lastErr = new Error(`table-data ${candidate}: HTTP ${res.status}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(`table-data ${key}: unavailable`);
+}
+
 function loadTableData(key: string): Promise<TableData[]> {
   let p = cache.get(key);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}table-data/${key}.json`).then((res) => {
-      if (!res.ok) throw new Error(`table-data ${key}: HTTP ${res.status}`);
-      return res.json() as Promise<TableData[]>;
-    });
+    p = fetchTable(key);
     // 失败不缓存：下次路由回到本页可以重试。
     p.catch(() => cache.delete(key));
     cache.set(key, p);

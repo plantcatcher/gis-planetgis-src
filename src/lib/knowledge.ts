@@ -301,7 +301,7 @@ export const buildInfobox = (
       rows.push({
         // 地图叫「主题」、游戏叫「玩法」，与各自列表页的筛选器保持一致
         label: item.type === 'game' ? t('games.topic') : t('maps.topic'),
-        value: item.topics.map((v) => localizeLabel(v, lang)).join(lang === 'en' ? ', ' : '、'),
+        value: item.topics.map((v) => localizeLabel(v, lang)).join(lang === 'en' || lang === 'ko' ? ', ' : '、'),
       });
     }
     if (item.scope) {
@@ -319,8 +319,11 @@ export const buildInfobox = (
   if (item.type === 'map') {
     const viz = getVizMap(item.slug);
     if (viz) {
-      rows.push({ label: t('detail.info.crs'), value: localizeLabel(firstClause(viz.crs), lang) });
-      rows.push({ label: t('detail.info.basemap'), value: localizeLabel(firstBasemap(viz.basemap), lang) });
+      // vizmaps.json 的坐标系 / 底图说明目前只有中文：非中文站跳过，避免栏里夹中文段落。
+      if (lang === 'zh' || lang === 'zh-hant') {
+        rows.push({ label: t('detail.info.crs'), value: localizeLabel(firstClause(viz.crs), lang) });
+        rows.push({ label: t('detail.info.basemap'), value: localizeLabel(firstBasemap(viz.basemap), lang) });
+      }
       const volume = getDataVolume(item.slug);
       if (volume) {
         const unit = localizeUnit(volume.unit, lang) || t('maps.unit.default');
@@ -343,7 +346,7 @@ export const buildInfobox = (
   if (item.tags && item.tags.length) {
     rows.push({
       label: t('detail.info.tags'),
-      value: item.tags.join(lang === 'en' ? ', ' : '、'),
+      value: item.tags.join(lang === 'en' || lang === 'ko' ? ', ' : '、'),
     });
   }
   return rows;

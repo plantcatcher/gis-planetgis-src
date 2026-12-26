@@ -13,8 +13,7 @@ import {
   getMaps,
   getWorkTopics,
   getWorkScopes,
-  englishPool,
-  hantPool,
+  localizedPool,
   canonical,
   type ContentItem,
 } from '@/lib/content';
@@ -75,8 +74,10 @@ const MODES: {
  */
 const Maps: React.FC = () => {
   const { lang, t } = useI18n();
+  // 数据源/坐标系等资产登记册文案目前只有中文，非中文站不展示，避免外语页夹整段中文。
+  const showZhMeta = lang === 'zh' || lang === 'zh-hant';
   // 英文站只收有英文正文的地图，卡片文字直接是英文视图；中文站维持全量。
-  const pool = useMemo(() => (lang === 'en' ? englishPool(getMaps()) : lang === 'zh-hant' ? hantPool(getMaps()) : getMaps()), [lang]);
+  const pool = useMemo(() => (localizedPool(lang, getMaps())), [lang]);
   const maps = useMemo(
     () =>
       pool.map((w: ContentItem) => ({
@@ -461,7 +462,8 @@ const Maps: React.FC = () => {
                           <HeatTag heat={w.heat} />
                           {m && (
                             <span className="ml-auto hidden max-w-[45%] truncate text-xs text-muted-foreground sm:inline">
-                              {totalFeatures.toLocaleString()} {unit} · {hant(m.source)}
+                              {totalFeatures.toLocaleString()} {unit}
+                              {showZhMeta ? ` · ${hant(m.source)}` : ''}
                             </span>
                           )}
                         </div>
@@ -525,12 +527,14 @@ const Maps: React.FC = () => {
                                       `（${m.data.map((d) => d.features.toLocaleString()).join(' + ')}）`}
                                   </dd>
                                 </div>
-                                <div className="flex items-start gap-1.5">
-                                  <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                                  <dd className="line-clamp-2 min-w-0" title={hant(m.source)}>
-                                    {hant(m.source)}
-                                  </dd>
-                                </div>
+                                {showZhMeta && (
+                                  <div className="flex items-start gap-1.5">
+                                    <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                                    <dd className="line-clamp-2 min-w-0" title={hant(m.source)}>
+                                      {hant(m.source)}
+                                    </dd>
+                                  </div>
+                                )}
                               </>
                             )}
                           </dl>

@@ -4,6 +4,11 @@
 // 总面积口径（法国为本土面积并在字段里注明含海外领地口径），均标注年份与口径。
 // 每国包含：事实表、两段介绍、3 条冷知识、地图 slug、4 道自测题、4 条 FAQ。
 
+import type { Lang } from '@/i18n/config';
+import type { CountryFactsPatch } from './countryFacts.i18n';
+import { COUNTRY_FACTS_JA } from './countryFacts.ja';
+import { COUNTRY_FACTS_KO } from './countryFacts.ko';
+
 export interface BilingualText {
   en: string;
   zh: string;
@@ -1364,7 +1369,78 @@ export const COUNTRY_BY_SLUG: Record<string, CountryFact> = Object.fromEntries(
   COUNTRY_FACTS.map((c) => [c.slug, c]),
 );
 
-export const getCountryFact = (slug: string): CountryFact | undefined => COUNTRY_BY_SLUG[slug];
-
 /** 对比表排序：按 2024 人口从多到少 */
 export const COUNTRIES_BY_POP = [...COUNTRY_FACTS].sort((a, b) => b.pop2024 - a.pop2024);
+
+// ===== 日 / 韩覆盖层 =====
+// 译文字段写入 `en` 槽位：dataKey('ja'|'ko') 仍返回 'en'，页面的 [lk] 取值无需改动。
+const asText = (base: BilingualText, s?: string): BilingualText =>
+  s ? { ...base, en: s } : base;
+
+function applyCountryPatch(c: CountryFact, p: CountryFactsPatch): CountryFact {
+  return {
+    ...c,
+    name: asText(c.name, p.name),
+    official: asText(c.official, p.official),
+    metaTitle: asText(c.metaTitle, p.metaTitle),
+    metaDesc: asText(c.metaDesc, p.metaDesc),
+    tagline: asText(c.tagline, p.tagline),
+    continent: asText(c.continent, p.continent),
+    capital: asText(c.capital, p.capital),
+    population: asText(c.population, p.population),
+    area: asText(c.area, p.area),
+    currency: asText(c.currency, p.currency),
+    languages: asText(c.languages, p.languages),
+    government: asText(c.government, p.government),
+    divisions: asText(c.divisions, p.divisions),
+    highestPoint: asText(c.highestPoint, p.highestPoint),
+    intro: c.intro.map((v, i) => asText(v, p.intro[i])),
+    didYouKnow: c.didYouKnow.map((v, i) => ({
+      title: asText(v.title, p.didYouKnow[i]?.title),
+      text: asText(v.text, p.didYouKnow[i]?.text),
+    })),
+    quiz: c.quiz.map((q, i) => {
+      const pq = p.quiz[i];
+      if (!pq) return q;
+      return {
+        ...q,
+        q: asText(q.q, pq.q),
+        options: q.options.map((o, j) => asText(o, pq.options[j])),
+        why: asText(q.why, pq.why),
+      };
+    }),
+    faqs: c.faqs.map((f, i) => {
+      const pf = p.faqs[i];
+      return pf ? { q: asText(f.q, pf.q), a: asText(f.a, pf.a) } : f;
+    }),
+  };
+}
+
+const COUNTRY_PATCHES: Record<'ja' | 'ko', typeof COUNTRY_FACTS_JA> = {
+  ja: COUNTRY_FACTS_JA,
+  ko: COUNTRY_FACTS_KO,
+};
+const localizedCountryCache: Partial<Record<'ja' | 'ko', CountryFact[]>> = {};
+
+export const getCountryFacts = (lang: Lang = 'zh'): CountryFact[] => {
+  if (lang !== 'ja' && lang !== 'ko') return COUNTRY_FACTS;
+  if (!localizedCountryCache[lang]) {
+    const patches = COUNTRY_PATCHES[lang];
+    localizedCountryCache[lang] = COUNTRY_FACTS.map((c) =>
+      patches[c.slug] ? applyCountryPatch(c, patches[c.slug]) : c,
+    );
+  }
+  return localizedCountryCache[lang]!;
+};
+
+export const getCountriesByPop = (lang: Lang = 'zh'): CountryFact[] => {
+  if (lang !== 'ja' && lang !== 'ko') return COUNTRIES_BY_POP;
+  return [...getCountryFacts(lang)].sort((a, b) => b.pop2024 - a.pop2024);
+};
+
+export const getCountryFact = (slug: string, lang: Lang = 'zh'): CountryFact | undefined => {
+  if (lang === 'ja' || lang === 'ko') {
+    return getCountryFacts(lang).find((c) => c.slug === slug);
+  }
+  return COUNTRY_BY_SLUG[slug];
+};

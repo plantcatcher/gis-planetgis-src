@@ -1,8 +1,9 @@
 /*!
  * 独立地图/游戏应用 · 共享运行时英译层（由 scripts/gen-map-i18n.mjs 生成，请勿手改）
  *
- * 触发：URL 带 ?lang=en。主站英文 locale 下 MapEmbed/GameEmbed 会自动追加该参数；
- *       中文站访问时脚本首行即返回，零副作用。
+ * 触发：URL 带 ?lang=en / ?lang=ja / ?lang=ko。主站对应 locale 下 MapEmbed/GameEmbed
+ *       会自动追加该参数；中文站访问时脚本首行即返回，零副作用。
+ *       日/韩词典为覆盖层（DICT.locales），未覆盖词条回退英文基础词典。
  *
  * 机制：
  *   ① 元素级精确匹配——自顶向下遍历，textContent 归一化（去空白、去首尾图标字符）
@@ -40,11 +41,13 @@
     }
     return;
   }
-  if (langParam !== 'en') return;
-  // geoquiz 自带完整的 data-i18n 中英系统；通用英文层不介入，繁中仍走上面的 hant 分支。
+  if (langParam !== 'en' && langParam !== 'ja' && langParam !== 'ko') return;
+  // geoquiz 自带完整的 data-i18n 中英系统；通用词典层不介入，繁中仍走上面的 hant 分支。
   if (/\/games\/geoquiz\//.test(window.location.pathname)) return;
-  // 供共享应用脚本（regions-app.js 等）做数字格式 / 图例文案的英文分支
+  // 供共享应用脚本（regions-app.js 等）做数字格式 / 图例文案的多语言分支
   window.__mapI18nOn = true;
+  window.__mapI18nLang = langParam;
+  var LANG_PREFIX = '/' + langParam;
 
   var DICT = /*__DICT__*/null;
 
@@ -90,11 +93,20 @@
   function indexAppDict(slug) {
     var apps = DICT.apps || {};
     var d = apps[slug];
-    if (!d) return;
-    indexDict(d, true);
-    // 应用 sub 单独收集，替换时先于全局 sub 生效
-    for (var k in (d.sub || {})) {
-      if (k) appSub.push([k, d.sub[k]]);
+    var locApps = (DICT.locales && DICT.locales[langParam] && DICT.locales[langParam].apps) || {};
+    var ld = locApps[slug];
+    if (!d && !ld) return;
+    // 先装英文应用词典，再用日/韩应用覆盖层覆盖
+    if (d) indexDict(d, true);
+    if (ld) indexDict(ld, true);
+    // 应用 sub 单独收集，替换时先于全局 sub 生效；覆盖层 sub 排在最前
+    var subSrc = [];
+    if (ld) subSrc.push(ld);
+    if (d) subSrc.push(d);
+    for (var s = 0; s < subSrc.length; s++) {
+      for (var k in (subSrc[s].sub || {})) {
+        if (k) appSub.push([k, subSrc[s].sub[k]]);
+      }
     }
     appSub.sort(function (a, b) { return b[0].length - a[0].length; });
   }
@@ -149,12 +161,13 @@
       }
     }
 
-    // 站内链接补 /en 前缀
+    // 站内链接补当前语言前缀（/en、/ja、/ko），已带语言前缀的链接不动
     if (tag === 'A') {
       var href = node.getAttribute('href');
       if (href && href.charAt(0) === '/' && !/^\/(shared|maps\/_shared|games\/_shared)\//.test(href)
-          && !/\.(js|css|json|png|jpe?g|svg|webp|avif|ico|woff2?|html?)(\?|#|$)/i.test(href)) {
-        node.setAttribute('href', '/en' + href);
+          && !/\.(js|css|json|png|jpe?g|svg|webp|avif|ico|woff2?|html?)(\?|#|$)/i.test(href)
+          && !/^\/(?:en|ja|ko|zh-hant)(?:\/|$)/.test(href)) {
+        node.setAttribute('href', LANG_PREFIX + href);
         stats.links++;
       }
     }
@@ -226,12 +239,14 @@
 
   // ── 启动 ───────────────────────────────────────────────
   indexDict(DICT, false);
+  // 日/韩覆盖层：同名 key 覆盖英文基础词典，未覆盖处仍保留英文译文
+  if (DICT.locales && DICT.locales[langParam]) indexDict(DICT.locales[langParam], true);
   // 全局 sub 排序（长度降序）
   for (var _k in subMap) if (_k) subs.push([_k, subMap[_k]]);
   subs.sort(function (a, b) { return b[0].length - a[0].length; });
   // 应用作用域词典（覆盖全局）
   indexAppDict(currentApp());
-  document.documentElement.setAttribute('lang', 'en');
+  document.documentElement.setAttribute('lang', langParam);
 
   function boot() {
     translateNode(document.documentElement);

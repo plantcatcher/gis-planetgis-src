@@ -5,6 +5,8 @@
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
 import type { QuizMode } from '@/lib/kidsQuiz';
+import { KO_KIDS } from './ko/eduCopy';
+import { JA_KIDS } from './ja/eduCopy';
 
 export interface QuizModeCopy {
   /** 路由末段：/quiz/<mode> */
@@ -773,7 +775,7 @@ const ZH: KidsCopy = {
   },
 };
 
-export const KIDS_COPY: Record<Lang, KidsCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const KIDS_COPY: Partial<Record<Lang, KidsCopy>> = { zh: ZH, 'zh-hant': ZH, en: EN, ko: KO_KIDS, ja: JA_KIDS };
 
 export const getKidsCopy = (lang: Lang): KidsCopy =>
   lang === 'zh-hant' ? hantDeep(ZH) : KIDS_COPY[lang] || EN;

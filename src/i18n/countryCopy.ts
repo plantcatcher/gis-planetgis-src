@@ -4,6 +4,8 @@
 import type { Lang } from './config';
 import { hant, hantDeep } from '@/lib/hant';
 import type { CountryFact } from '@/data/countryFacts';
+import { KO_COUNTRY_HUB, KO_COUNTRY_PAGE } from './ko/hubCopy';
+import { JA_COUNTRY_HUB, JA_COUNTRY_PAGE } from './ja/hubCopy';
 
 export type FactKey =
   | 'capital'
@@ -368,14 +370,17 @@ const ZH_PAGE: CountryPageCopy = {
   flagAlt: (name) => `${name}国旗`,
 };
 
-export const COUNTRIES_HUB_COPY: Record<Lang, CountriesHubCopy> = { zh: ZH_HUB, 'zh-hant': ZH_HUB, en: EN_HUB };
+export const COUNTRIES_HUB_COPY: Partial<Record<Lang, CountriesHubCopy>> = { zh: ZH_HUB, 'zh-hant': ZH_HUB, en: EN_HUB, ko: KO_COUNTRY_HUB, ja: JA_COUNTRY_HUB };
 export const getCountriesHubCopy = (lang: Lang): CountriesHubCopy =>
-  lang === 'zh-hant' ? hantDeep(ZH_HUB) : COUNTRIES_HUB_COPY[lang] || COUNTRIES_HUB_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH_HUB) : COUNTRIES_HUB_COPY[lang] ?? EN_HUB;
 
-export const COUNTRY_PAGE_COPY: Record<Lang, CountryPageCopy> = { zh: ZH_PAGE, 'zh-hant': ZH_PAGE, en: EN_PAGE };
+export const COUNTRY_PAGE_COPY: Partial<Record<Lang, CountryPageCopy>> = { zh: ZH_PAGE, 'zh-hant': ZH_PAGE, en: EN_PAGE, ko: KO_COUNTRY_PAGE, ja: JA_COUNTRY_PAGE };
 export const getCountryPageCopy = (lang: Lang): CountryPageCopy =>
-  lang === 'zh-hant' ? hantDeep(ZH_PAGE) : COUNTRY_PAGE_COPY[lang] || COUNTRY_PAGE_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH_PAGE) : COUNTRY_PAGE_COPY[lang] ?? EN_PAGE;
 
 /** 取某国某字段的本地化文本 */
-export const factValue = (country: CountryFact, key: FactKey, lang: Lang): string =>
-  lang === 'zh-hant' ? hant(country[key].zh) : country[key][lang];
+export const factValue = (country: CountryFact, key: FactKey, lang: Lang): string => {
+  if (lang === 'zh-hant') return hant(country[key].zh);
+  if (lang === 'en' || lang === 'ja' || lang === 'ko') return country[key].en;
+  return country[key].zh;
+};

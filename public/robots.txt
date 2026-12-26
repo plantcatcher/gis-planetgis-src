@@ -14,13 +14,19 @@ Allow: /
 Disallow: /tag/
 Disallow: /zh-hant/tag/
 Disallow: /en/tag/
+Disallow: /ja/tag/
+Disallow: /ko/tag/
 # 全站搜索页与个人学习中心都是 noindex 的空壳页（见 prerender.mjs）
 Disallow: /search
 Disallow: /zh-hant/search
 Disallow: /en/search
+Disallow: /ja/search
+Disallow: /ko/search
 Disallow: /my
 Disallow: /zh-hant/my
 Disallow: /en/my
+Disallow: /ja/my
+Disallow: /ko/my
 
 # ── 百度（2026-12 起单独分组）─────────────────────────────────
 # 1) 百度不读 hreflang，也不适合把日配额分给 /en、/zh-hant 翻译镜像：
@@ -34,6 +40,8 @@ Allow: /
 Disallow: /tag/
 Disallow: /zh-hant/
 Disallow: /en/
+Disallow: /ja/
+Disallow: /ko/
 Disallow: /search
 Disallow: /my
 Sitemap: https://planetgis.cn/sitemap-zh.xml
@@ -98,5 +106,5 @@ Allow: /
 User-agent: PetalBot
 Allow: /
 
-# Google / Bing 等：完整多语言 sitemap（含 hreflang 注解，覆盖 zh-CN / zh-Hant / en）
+# Google / Bing 等：完整多语言 sitemap（含 hreflang 注解，覆盖 zh-CN / zh-Hant / en / ja / ko）
 Sitemap: https://planetgis.cn/sitemap.xml

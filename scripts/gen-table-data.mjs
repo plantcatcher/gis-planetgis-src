@@ -88,9 +88,11 @@ const DRY_RUN = process.argv.includes('--dry-run');
 export function runTableData() {
   const zh = build(CONTENT, 'zh');
   const en = build(join(CONTENT, 'en'), 'en');
+  const ja = build(join(CONTENT, 'ja'), 'ja');
+  const ko = build(join(CONTENT, 'ko'), 'ko');
   if (DRY_RUN) console.log('[table-data] --dry-run: 不写文件');
-  else console.log(`[table-data] 外置表格 中文 ${zh} / 英文 ${en} 张 -> src/data/table-data/`);
-  return { zh, en };
+  else console.log(`[table-data] 外置表格 中文 ${zh} / 英文 ${en} / 日文 ${ja} / 韩文 ${ko} 张 -> src/data/table-data/`);
+  return { zh, en, ja, ko };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

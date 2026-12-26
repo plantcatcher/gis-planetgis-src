@@ -3,6 +3,16 @@
 // 字段说明：issuer 发行机构；minor 辅币名称（无辅币留空）；minorRatio 1 单位等于多少辅币；intro 货币简介。
 
 import type { Bilingual } from '@/i18n/bilingual';
+import type { Lang } from '@/i18n/config';
+import type { CurrencyProfilePatch, CurrencyProfilePatchMap } from './currencyProfiles.i18n';
+import { CURRENCY_PROFILES_JA } from './currencyProfiles.ja';
+import { CURRENCY_PROFILES_KO_A } from './currencyProfiles.ko.a';
+import { CURRENCY_PROFILES_KO_B } from './currencyProfiles.ko.b';
+
+const CURRENCY_PROFILES_KO: CurrencyProfilePatchMap = {
+  ...CURRENCY_PROFILES_KO_A,
+  ...CURRENCY_PROFILES_KO_B,
+};
 
 export interface CurrencyProfile {
   issuer: Bilingual;
@@ -160,3 +170,35 @@ export const CURRENCY_PROFILES: Record<string, CurrencyProfile> = {
 };
 
 export const CURRENCY_PROFILE_CODES = Object.keys(CURRENCY_PROFILES);
+
+// ===== 日 / 韩覆盖层 =====
+// 译文写入 en 槽位：dataKey('ja'|'ko') 仍返回 'en'，页面取值逻辑无需改动。
+const CURRENCY_PATCHES: Record<'ja' | 'ko', CurrencyProfilePatchMap> = {
+  ja: CURRENCY_PROFILES_JA,
+  ko: CURRENCY_PROFILES_KO,
+};
+const localizedProfileCache: Partial<Record<'ja' | 'ko', Record<string, CurrencyProfile>>> = {};
+
+function applyProfilePatch(base: CurrencyProfile, p: CurrencyProfilePatch): CurrencyProfile {
+  return {
+    ...base,
+    issuer: { ...base.issuer, en: p.issuer || base.issuer.en },
+    minor: base.minor ? { ...base.minor, en: p.minor || base.minor.en } : base.minor,
+    intro: { ...base.intro, en: p.intro || base.intro.en },
+  };
+}
+
+export const getCurrencyProfile = (code: string, lang: Lang = 'zh'): CurrencyProfile | undefined => {
+  const base = CURRENCY_PROFILES[code];
+  if (!base) return undefined;
+  if (lang !== 'ja' && lang !== 'ko') return base;
+  if (!localizedProfileCache[lang]) {
+    const patches = CURRENCY_PATCHES[lang];
+    const out: Record<string, CurrencyProfile> = {};
+    for (const [k, v] of Object.entries(CURRENCY_PROFILES)) {
+      out[k] = patches[k] ? applyProfilePatch(v, patches[k]) : v;
+    }
+    localizedProfileCache[lang] = out;
+  }
+  return localizedProfileCache[lang]![code];
+};

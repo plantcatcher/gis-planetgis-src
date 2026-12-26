@@ -3,6 +3,8 @@
 
 import type { Lang } from './config';
 import { hantDeep } from '@/lib/hant';
+import { KO_QUIZ_BANK } from './ko/eduCopy';
+import { JA_QUIZ_BANK } from './ja/eduCopy';
 import type { BankCategory, BankLevel } from '@/data/geographyQuizBank';
 
 export interface QuizBankCopy {
@@ -313,6 +315,6 @@ const ZH: QuizBankCopy = {
   ],
 };
 
-export const QUIZ_BANK_COPY: Record<Lang, QuizBankCopy> = { zh: ZH, 'zh-hant': ZH, en: EN };
+export const QUIZ_BANK_COPY: Partial<Record<Lang, QuizBankCopy>> = { zh: ZH, 'zh-hant': ZH, en: EN, ko: KO_QUIZ_BANK, ja: JA_QUIZ_BANK };
 export const getQuizBankCopy = (lang: Lang): QuizBankCopy =>
-  lang === 'zh-hant' ? hantDeep(ZH) : QUIZ_BANK_COPY[lang] || QUIZ_BANK_COPY.en;
+  lang === 'zh-hant' ? hantDeep(ZH) : QUIZ_BANK_COPY[lang] ?? EN;

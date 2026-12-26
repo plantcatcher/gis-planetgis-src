@@ -10,7 +10,7 @@ import { hant } from '@/lib/hant';
 import { getCountriesHubCopy } from '@/i18n/countryCopy';
 import { useJsonLd, localizeCanonical, SITE } from '@/lib/seo';
 import { flagUrl } from '@/lib/kidsQuiz';
-import { COUNTRIES_BY_POP, type CountryFact } from '@/data/countryFacts';
+import { getCountriesByPop, type CountryFact } from '@/data/countryFacts';
 
 /**
  * 国别事实对比页：/countries。
@@ -25,10 +25,10 @@ const num = (n: number): string => n.toLocaleString('en-US');
 const Countries: React.FC = () => {
   const { lang, t } = useI18n();
   const copy = getCountriesHubCopy(lang);
-  const data = useMemo(() => biData(COUNTRIES_BY_POP, lang), [lang]);
+  const data = useMemo(() => biData(getCountriesByPop(lang), lang), [lang]);
   const lk = dataKey(lang);
   const z = (s: string) => (lang === 'zh-hant' ? hant(s) : s);
-  const brand = lang === 'en' ? 'Planet Catcher' : z('星球小捕手');
+  const brand = t('brand.name');
   const canonical = localizeCanonical(`${SITE}/countries`, lang);
 
   useJsonLd({
@@ -41,7 +41,7 @@ const Countries: React.FC = () => {
     isPartOf: { '@type': 'WebSite', name: brand, url: SITE },
     hasPart: data.map((c) => ({
       '@type': 'WebPage',
-      name: lang === 'en' ? `${c.name.en} facts` : lang === 'zh-hant' ? `${c.name[lk]}${z('事实')}` : c.name.zh,
+      name: lang === 'ja' ? `${c.name[lk]}の事実` : lang === 'ko' ? `${c.name[lk]} 사실` : lang === 'en' ? `${c.name.en} facts` : lang === 'zh-hant' ? `${c.name[lk]}${z('事实')}` : c.name.zh,
       description: c.metaDesc[lk],
       url: localizeCanonical(`${SITE}/countries/${c.slug}`, lang),
     })),
@@ -57,10 +57,16 @@ const Countries: React.FC = () => {
     })),
   });
 
-  const compactPop = (c: CountryFact): string =>
-    lang === 'en' ? `${(c.pop2024 / 1e6).toFixed(1)}M` : `${(c.pop2024 / 1e8).toFixed(2)} ${z('亿')}`;
-  const compactArea = (c: CountryFact): string =>
-    lang === 'en' ? `${(c.areaKm2 / 1e6).toFixed(2)}M km²` : `${(c.areaKm2 / 1e4).toFixed(1)} ${z('万')} km²`;
+  const compactPop = (c: CountryFact): string => {
+    if (lang === 'ja') return `${(c.pop2024 / 1e8).toFixed(2)}億人`;
+    if (lang === 'ko') return `${(c.pop2024 / 1e8).toFixed(2)}억 명`;
+    return lang === 'en' ? `${(c.pop2024 / 1e6).toFixed(1)}M` : `${(c.pop2024 / 1e8).toFixed(2)} ${z('亿')}`;
+  };
+  const compactArea = (c: CountryFact): string => {
+    if (lang === 'ja') return `${(c.areaKm2 / 1e4).toFixed(1)}万 km²`;
+    if (lang === 'ko') return `${(c.areaKm2 / 1e4).toFixed(1)}만 km²`;
+    return lang === 'en' ? `${(c.areaKm2 / 1e6).toFixed(2)}M km²` : `${(c.areaKm2 / 1e4).toFixed(1)} ${z('万')} km²`;
+  };
 
   const rows = useMemo(
     () =>
@@ -123,7 +129,7 @@ const Countries: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <img
                       src={flagUrl(c.code)}
-                      alt={lang === 'en' ? `Flag of ${c.name.en}` : `${c.name[lk]}${z('国旗')}`}
+                      alt={lang === 'ja' ? `${c.name[lk]}の国旗` : lang === 'ko' ? `${c.name[lk]} 국기` : lang === 'en' ? `Flag of ${c.name.en}` : `${c.name[lk]}${z('国旗')}`}
                       width={64}
                       height={43}
                       loading="lazy"
