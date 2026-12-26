@@ -209,6 +209,7 @@
 /en/maps/rus-regions/full  /maps/rus-regions/full  301
 /en/maps/sau-regions/full  /maps/sau-regions/full  301
 /en/maps/schengen-area/full  /maps/schengen-area/full  301
+/en/maps/sea-level-dial/full  /maps/sea-level-dial/full  301
 /en/maps/sgp-regions/full  /maps/sgp-regions/full  301
 /en/maps/starlink/full  /maps/starlink/full  301
 /en/maps/steam-brightness/full  /maps/steam-brightness/full  301
@@ -1389,6 +1390,7 @@
 /en/maps/rus-regions/*  /maps/rus-regions/:splat  301
 /en/maps/sau-regions/*  /maps/sau-regions/:splat  301
 /en/maps/schengen-area/*  /maps/schengen-area/:splat  301
+/en/maps/sea-level-dial/*  /maps/sea-level-dial/:splat  301
 /en/maps/sgp-regions/*  /maps/sgp-regions/:splat  301
 /en/maps/starlink/*  /maps/starlink/:splat  301
 /en/maps/steam-brightness/*  /maps/steam-brightness/:splat  301

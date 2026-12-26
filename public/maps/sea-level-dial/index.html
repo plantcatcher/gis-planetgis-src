@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>全球海平面升降地图 · 从冰期陆桥到未来海岸</title>
+  <meta name="description" content="拖动水位刻度盘，让全球海平面在 −120 米到 +65 米之间升降：海退露出白令陆桥、多格滩与巽他古陆，海进淹没低平三角洲与珊瑚岛国。基于 NOAA ETOPO1 真实高程与水深，可点任意位置读出海拔、查看纬度剖面与面积变化。" />
+  <meta name="keywords" content="海平面上升,海平面下降,海退,海进,陆桥,白令陆桥,多格滩,巽他古陆,大陆架,高程,水深,ETOPO1,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/sea-level-dial" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="map"></canvas>
+    <div id="map-vignette" aria-hidden="true"></div>
+    <div id="landmark-layer"></div>
+    <div id="probe-layer" aria-hidden="true"></div>
+    <div id="scale-bar" aria-hidden="true"></div>
+  </div>
+
+  <!-- 顶栏 -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <div class="brand-text">
+        <h1>全球海平面升降地图</h1>
+        <p>从冰期陆桥到未来海岸</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="top-btn" id="btnProfile" aria-pressed="false" title="沿纬线看地形剖面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l4-7 4 4 3-6 3 5 6-6"/><path d="M2 20h20"/></svg>
+        <span>纬度剖面</span>
+      </button>
+      <button type="button" class="top-btn" id="btnCompare" aria-pressed="false" title="锁定当前水位作为对照">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M4 8h5M15 16h5"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <span>锁定对照</span>
+      </button>
+      <button type="button" class="top-btn" id="btnInfo" title="数据来源与模型说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></svg>
+        <span>方法与数据</span>
+      </button>
+      <span class="top-sep"></span>
+      <a class="top-link" href="/maps/sea-level-dial" target="_top">作品介绍</a>
+      <a class="top-link" href="/maps" target="_top">全部地图</a>
+    </div>
+  </header>
+
+  <!-- 左：水位刻度盘 -->
+  <aside class="panel" id="panel" aria-label="水位刻度盘">
+    <div class="panel-head">
+      <div class="panel-eyebrow"><span class="dot"></span> 水位刻度盘</div>
+      <button type="button" class="panel-collapse" id="btnCollapse" aria-label="收起刻度盘" title="收起刻度盘">‹</button>
+    </div>
+
+    <div class="panel-scroll" id="panelScroll">
+      <div class="level-readout">
+        <div class="level-main"><span id="levelSign">±</span><b id="levelVal">0.0</b><em>m</em></div>
+        <div class="level-meta">
+          <span class="state-chip" id="stateChip">现代基准</span>
+          <span class="era-text" id="eraText">1950—今</span>
+        </div>
+        <p class="stop-desc" id="stopDesc">1901—2018 年全球平均海平面已上升约 15—25 厘米；本图以现代平均海平面作为 0 米基准。</p>
+      </div>
+
+      <div class="dial-block">
+        <div class="dial-wrap">
+          <div class="dial-axis" id="dialAxis" tabindex="0" role="slider" aria-label="海平面高度刻度" aria-valuemin="-120" aria-valuemax="65" aria-valuenow="0">
+            <div class="dial-water" id="dialWater"></div>
+            <div class="dial-zero" id="dialZero"></div>
+            <div class="dial-handle" id="dialHandle"></div>
+          </div>
+          <div class="dial-ticks" id="dialTicks"></div>
+        </div>
+        <div class="dial-nudge">
+          <button type="button" id="btnDown" title="水位下降 1 米" aria-label="水位下降 1 米">−</button>
+          <button type="button" id="btnZero" title="回到现代 0 米" aria-label="回到现代 0 米">0 米</button>
+          <button type="button" id="btnUp" title="水位上升 1 米" aria-label="水位上升 1 米">+</button>
+        </div>
+        <div class="dial-play">
+          <button type="button" id="btnPlay" class="play-btn"><i id="playIcon">▶</i><span>播放升降过程</span></button>
+          <div class="fine-slider">
+            <label for="fineRange">精细调节</label>
+            <input type="range" id="fineRange" min="-20" max="20" step="0.1" value="0" aria-label="精细调节水位（−20 至 +20 米）" />
+          </div>
+        </div>
+      </div>
+
+      <section class="card">
+        <header><small>地质水位节点</small><small class="muted">点击平滑过渡</small></header>
+        <div class="stops" id="stops"></div>
+      </section>
+
+      <section class="card">
+        <header><small>面积—高程分布</small><small class="muted">−150 至 +100 米</small></header>
+        <canvas id="hypso" width="520" height="190" aria-label="全球面积高程分布曲线"></canvas>
+        <p class="hypso-note">曲线越宽，说明这一高度带的陆地或陆架越广。0 米附近每升降 1 米，改写的是数十万平方公里的海岸。</p>
+      </section>
+
+      <section class="legend">
+        <div class="leg-row"><i class="sw sw-shelf"></i><span>海退新露出的大陆架</span></div>
+        <div class="leg-row"><i class="sw sw-flood"></i><span>海进新增淹没区</span></div>
+        <div class="leg-row"><i class="sw sw-now"></i><span>现代 0 米海岸线</span></div>
+        <div class="leg-row"><i class="sw sw-compare" id="legCompare" hidden></i><span id="legCompareTxt">对照水位海岸线</span></div>
+      </section>
+    </div>
+  </aside>
+  <button type="button" class="panel-open" id="btnOpen" aria-label="展开刻度盘" title="展开刻度盘" hidden>›</button>
+
+  <!-- 右：地理档案 / 探测 -->
+  <aside class="panel right" id="rightPanel" aria-label="地理档案与点位探测">
+    <div class="panel-head">
+      <div class="panel-eyebrow"><span class="dot warm"></span> 地理档案</div>
+      <button type="button" class="panel-collapse" id="btnCollapseRight" aria-label="收起档案" title="收起档案">›</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab active" data-tab="landmarks">地标档案</button>
+      <button type="button" class="tab" data-tab="probe">点位探测</button>
+    </div>
+
+    <div class="panel-scroll" id="rightScroll">
+      <div id="tabLandmarks">
+        <div class="filter-row" id="lmFilters">
+          <button type="button" class="chip active" data-filter="all">全部</button>
+          <button type="button" class="chip" data-filter="regression">海退陆桥</button>
+          <button type="button" class="chip" data-filter="transgression">海进低地</button>
+        </div>
+        <p class="panel-hint" id="lmHint">点地标飞抵并阅读它的故事；状态随水位实时变化。</p>
+        <div class="landmark-list" id="landmarkList"></div>
+        <div class="story" id="story" hidden></div>
+      </div>
+
+      <div id="tabProbe" hidden>
+        <p class="panel-hint">在地图上点任意位置，读取该格高程与临界水位。</p>
+        <div class="probe-card" id="probeCard" hidden></div>
+        <div class="probe-empty" id="probeEmpty">
+          <div class="probe-icon" aria-hidden="true">⌖</div>
+          <p>尚未选点</p>
+          <small>点击地图任意陆地或海底，看它什么时候成陆、什么时候入海。</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <button type="button" class="panel-open right" id="btnOpenRight" aria-label="展开档案" title="展开档案" hidden>‹</button>
+
+  <!-- 底部：实时统计 + 时代说明 -->
+  <footer id="bottombar">
+    <div class="stats" id="stats">
+      <div class="stat"><small>当前陆地面积</small><b id="statLand">—</b><em>百万 km²</em></div>
+      <div class="stat"><small>相对今日变化</small><b id="statDelta">—</b><em>百万 km²</em></div>
+      <div class="stat shelf"><small>新露出陆架</small><b id="statShelf">—</b><em>百万 km²</em></div>
+      <div class="stat flood"><small>新增淹没区</small><b id="statFlood">—</b><em>百万 km²</em></div>
+    </div>
+    <div class="bottom-note" id="bottomNote">浴缸模型 · 不含地壳回弹、地面沉降与风暴潮</div>
+  </footer>
+
+  <!-- 纬度剖面条 -->
+  <section id="profileStrip" hidden aria-label="沿纬线地形剖面">
+    <header>
+      <span><b>纬度剖面</b> <em id="profileLatText">31°N</em></span>
+      <div class="profile-presets" id="profilePresets">
+        <button type="button" data-lat="52.2">52°N 北海·荷兰</button>
+        <button type="button" data-lat="31.2">31°N 长江口</button>
+        <button type="button" data-lat="22.5">22°N 珠三角</button>
+        <button type="button" data-lat="64.5">64°N 白令海峡</button>
+      </div>
+      <button type="button" id="profileClose" aria-label="关闭剖面">✕</button>
+    </header>
+    <canvas id="profileCanvas" width="2161" height="150"></canvas>
+  </section>
+
+  <!-- 方法与数据弹窗 -->
+  <div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-label="方法与数据说明">
+    <div class="modal-card">
+      <header><h2>方法与数据说明</h2><button type="button" id="infoClose" aria-label="关闭">✕</button></header>
+      <div class="modal-body">
+        <h3>地形数据</h3>
+        <p>高程与水深取自 <b>NOAA ETOPO1</b> 全球地形模型（公有领域）经 10 弧分中值滤波的版本，网格间隔 1/6°（赤道约 18.5 km），纬度覆盖 84°N—62°S。陆地与海底共用同一套高程值，所以海平面升降时，海岸线是从真实高程场重新算出来的，而不是给现代海岸线加一圈缓冲。</p>
+        <h3>模型口径</h3>
+        <p>采用<b>「浴缸模型」</b>：把全球平均海平面整体抬升或降低，再与网格高程逐格比较。它不计算冰盖卸载后的地壳回弹、地面沉降、海堤与抽水工程、海水的重力与旋转效应、潮汐与风暴潮；因此适合理解大陆尺度的地貌变化，<b>不能用于具体城市的精确淹没预测或工程决策</b>。面积统计不含南极洲（网格裁至 62°S），现代非南极陆地约 134.3 百万 km²。</p>
+        <h3>关键参考值</h3>
+        <ul>
+          <li>末次冰盛期（约 2.1 万年前）：海平面比今日低约 <b>120 米</b>。</li>
+          <li>IPCC AR6：高排放路径 SSP5-8.5 下，2100 年较 1995—2014 年上升约 <b>0.65—1.01 米</b>（可能范围）。</li>
+          <li>格陵兰冰盖海平面当量约 <b>7.4 米</b>；南极冰盖约 <b>58 米</b>；全球陆地冰合计约 <b>65 米</b>。</li>
+        </ul>
+        <h3>地标档案</h3>
+        <p>地标卡片的「成陆 / 淹没临界水位」采用公开地理资料整理的参考高程，用于讲清典型地貌与水位的对应关系；它们与 10 弧分网格的格网平均值不同。点位探测读数则直接来自网格，代表所在约 18 km 格网的平均高程。</p>
+        <p class="modal-foot">地形与统计仅供科普演示。参照 <a href="/terms" target="_top">服务条款</a>。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spin"></div><span>正在加载全球高程与水深网格…</span></div>
+  <div id="toast" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
