@@ -289,8 +289,11 @@ export async function collectRoutes(vite) {
     ...pageRoutes('/works', getWorks().length, PAGE_SIZES.works),
   ];
   const currencyRoutes = getCurrencyRoutes();
+  const { lessons, lessonPath } = await vite.ssrLoadModule('/src/classroom/catalog.ts');
   const zhRoutes = [
     ...staticRoutes,
+    '/classroom',
+    ...lessons.map(lessonPath),
     ...pagedRoutes,
     ...currencyRoutes,
     ...getAllDetailPaths(),

@@ -110,7 +110,7 @@ export function keyToPath(key: string): string | null {
 // 工具函数
 // -----------------------------------------------------------------------------
 
-function todayStr(d = new Date()): string {
+export function todayStr(d = new Date()): string {
   // 用本地日期（非 UTC），否则中国用户（UTC+8）在本地午夜附近会因 UTC 日界
   // 偏移导致「连续学习天数」少算/多算一天。
   const y = d.getFullYear();
@@ -155,7 +155,8 @@ function isFirstAction(): boolean {
     Object.keys(d.learning.readingProgress).length === 0 &&
     d.learning.favorites.length === 0 &&
     d.games.records.length === 0 &&
-    d.downloads.records.length === 0
+    d.downloads.records.length === 0 &&
+    !d.classroom.startedOn
   );
 }
 
@@ -163,6 +164,35 @@ function fireActivateIfFirst(actionType: string): void {
   if (isFirstAction()) {
     trackEvent('activate', { action_type: actionType });
   }
+}
+
+/** 只在实际操作后记活跃。课堂演示、自由探索不改学生的选项。 */
+export function saveLesson(
+  slug: string,
+  step: { guess: number; value: number; pass: number } | { correct: boolean; review: boolean },
+) {
+  fireActivateIfFirst('classroom');
+  const day = todayStr();
+  update(data => {
+    const c = data.classroom;
+    const classroom = { ...c, startedOn: c.startedOn || day };
+    if ('guess' in step) {
+      classroom.pending = { slug, ...step };
+      if (slug === 'tide' && (step.value === 2 || step.value === 3)) {
+        classroom.pass = step.value === 2 ? 4 : 3;
+      }
+    } else {
+      if (c.pending?.slug === slug) classroom.pending = undefined;
+      classroom.results = {
+        ...c.results,
+        [slug]: { ...step, day, attempts: (c.results[slug]?.attempts || 0) + 1 },
+      };
+    }
+    return {
+      ...data, classroom,
+      profile: { ...data.profile, lastActiveAt: new Date().toISOString(), activeDates: addActiveDate(data.profile.activeDates, day) },
+    };
+  });
 }
 
 // -----------------------------------------------------------------------------

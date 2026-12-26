@@ -15,11 +15,12 @@ const Navbar = () => {
   const location = useLocation();
   const { t, lang } = useI18n();
 
-  // 一级导航只留五大内容入口 + 资料下载，避免 8 个等权重链接挤成一排。
+  // 地理课堂首期在简中与繁中开放。
   // 文案随语言走（不能在模块级写死中文）；路径保持语言无关：英文站由 Router 的 /en basename 自动补前缀。
   const navLinks: { name: string; path: string; hot?: boolean }[] = [
     { name: t('nav.learn'), path: '/learn' },
     { name: t('nav.maps'), path: '/maps' },
+    ...(!isContentLang(lang) ? [{ name: t('nav.classroom'), path: '/classroom' }] : []),
     { name: t('nav.games'), path: '/games' },
     { name: t('nav.tools'), path: '/tools' },
     { name: t('nav.works'), path: '/works' },

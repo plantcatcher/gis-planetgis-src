@@ -1,4 +1,7 @@
 import { getToolCards } from '@/lib/toolCards';
+import ProgressCard from '@/classroom/ProgressCard';
+import { lessons } from '@/classroom/catalog';
+import { GraduationCap } from 'lucide-react';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -233,6 +236,7 @@ const Home = () => {
     { key: 'learn' },
     { key: 'works' },
     { key: 'maps' },
+    ...(!isContentLang(lang) ? [{ key: 'classroom' }] : []),
     { key: 'games' },
     { key: 'downloads' },
     { key: 'tools' },
@@ -297,6 +301,7 @@ const Home = () => {
     { id: 'learn', label: t('nav.learn'), meta: String(learns.length), group: t('home.sidebar.groupContent'), subjects },
     { id: 'works', label: t('nav.works'), meta: String(worksShown.length), group: t('home.sidebar.groupContent') },
     { id: 'maps', label: t('nav.maps'), meta: String(maps.length), group: t('home.sidebar.groupContent') },
+    ...(!isContentLang(lang) ? [{ id: 'classroom', label: t('nav.classroom'), meta: String(lessons.length), group: t('home.sidebar.groupContent') }] : []),
     { id: 'games', label: t('nav.games'), meta: String(games.length), group: t('home.sidebar.groupContent') },
     { id: 'downloads', label: t('nav.downloads'), meta: String(resources.length), hot: true, group: t('home.sidebar.groupContent') },
     { id: 'tools', label: t('nav.tools'), meta: String(tools.length), group: t('home.sidebar.groupContent') },
@@ -376,6 +381,7 @@ const Home = () => {
               <div className="mt-3 grid grid-cols-2 gap-x-3 sm:grid-cols-3">
                 {([
                   ['maps', Globe], ['learn', BookOpen], ['downloads', Download],
+                  ...(!isContentLang(lang) ? [['classroom', GraduationCap] as const] : []),
                   ['tools', Wrench], ['games', Gamepad2], ['works', Box],
                 ] as const).map(([id, Icon]) => (
                   <Link key={id} to={`/${id}`} className="flex min-h-11 items-center gap-2 border-b border-border/60 text-sm font-medium hover:text-primary">
@@ -508,6 +514,14 @@ const Home = () => {
                 );
               })}
             </div>
+          </SectionWrapper>
+        );
+      case 'classroom':
+        return (
+          <SectionWrapper id="classroom" title={t('nav.classroom')}
+            className="rounded-3xl border border-border bg-card/40 px-5 md:px-8"
+            action={<Link to="/classroom" className="text-sm text-primary font-medium inline-flex items-center gap-1">{t('common.viewAll')} <ArrowRight size={15} /></Link>}>
+            <ProgressCard />
           </SectionWrapper>
         );
       case 'games':

@@ -103,7 +103,15 @@ export interface MapViewRecord {
   viewedAt: string;
 }
 
+export interface ClassroomProgress {
+  startedOn?: string;
+  pass?: 3 | 4;
+  pending?: { slug: string; value: number; guess: number; pass: number };
+  results: Record<string, { day: string; correct: boolean; review: boolean; attempts: number }>;
+}
+
 export interface LearningData {
+  classroom: ClassroomProgress;
   version: number;
   profile: {
     createdAt: string;
@@ -165,6 +173,7 @@ function createEmptyData(): LearningData {
       favorites: [],
     },
     games: { records: [] },
+    classroom: { results: {} },
     downloads: { records: [] },
     maps: { records: [] },
     searches: { records: [] },
@@ -215,6 +224,10 @@ function mergeWithDefault(partial: Partial<LearningData>): LearningData {
       favorites: partial.learning?.favorites || [],
     },
     games: { records: partial.games?.records || [] },
+    classroom: {
+      ...partial.classroom,
+      results: partial.classroom?.results || {},
+    },
     downloads: { records: partial.downloads?.records || [] },
     maps: { records: partial.maps?.records || [] },
     searches: { records: partial.searches?.records || [] },
@@ -300,7 +313,8 @@ function isFirstActionNow(): boolean {
     Object.keys(d.learning.readingProgress).length === 0 &&
     d.learning.favorites.length === 0 &&
     d.games.records.length === 0 &&
-    d.downloads.records.length === 0
+    d.downloads.records.length === 0 &&
+    !d.classroom.startedOn
   );
 }
 

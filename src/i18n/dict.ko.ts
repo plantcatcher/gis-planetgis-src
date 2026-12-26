@@ -37,6 +37,7 @@ export const ko: Record<keyof Dict, string> = {
   'nav.maps': '인터랙티브 지도',
   'nav.currencyMap': '환율 지도',
   'nav.games': '지리 미니게임',
+  'nav.classroom': '지리 교실',
   'nav.tools': '지리 도구',
   'nav.downloads': '자료실',
   'nav.more': '더보기',

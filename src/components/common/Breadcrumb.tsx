@@ -25,6 +25,7 @@ const pageNameMap: Record<string, DictKey> = {
   works: 'nav.works',
   games: 'nav.games',
   maps: 'nav.maps',
+  classroom: 'nav.classroom',
   'currency-map': 'nav.currencyMap',
   tools: 'nav.tools',
   learn: 'nav.learn',

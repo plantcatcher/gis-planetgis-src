@@ -21,6 +21,8 @@ const GameEmbed = lazyPage(() => import('./pages/GameEmbed'), 'src/pages/GameEmb
 const ResourceDetail = lazyPage(() => import('./pages/ResourceDetail'), 'src/pages/ResourceDetail.tsx');
 const Games = lazyPage(() => import('./pages/Games'), 'src/pages/Games.tsx');
 const Maps = lazyPage(() => import('./pages/Maps'), 'src/pages/Maps.tsx');
+const Classroom = lazyPage(() => import('./pages/Classroom'), 'src/pages/Classroom.tsx');
+const LessonPage = lazyPage(() => import('./pages/LessonPage'), 'src/pages/LessonPage.tsx');
 const CurrencyMap = lazyPage(() => import('./pages/CurrencyMap'), 'src/pages/CurrencyMap.tsx');
 const CurrencyHub = lazyPage(() => import('./pages/CurrencyHub'), 'src/pages/CurrencyHub.tsx');
 const CurrencyDetail = lazyPage(() => import('./pages/CurrencyDetail'), 'src/pages/CurrencyDetail.tsx');
@@ -45,6 +47,8 @@ interface RouteConfig {
 }
 
 const routes: RouteConfig[] = [
+  { name: '地理课堂', path: '/classroom', element: <Classroom /> },
+  { name: '互动实验课', path: '/classroom/:slug', element: <LessonPage />, visible: false },
   {
     name: '首页',
     path: '/',

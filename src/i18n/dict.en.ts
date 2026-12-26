@@ -41,6 +41,7 @@ export const en: Record<keyof Dict, string> = {
   'nav.maps': 'Interactive Maps',
   'nav.currencyMap': 'FX Map',
   'nav.games': 'Geo Games',
+  'nav.classroom': 'Geography Classroom',
   'nav.tools': 'Geo Tools',
   'nav.downloads': 'Downloads',
   'nav.more': 'More',

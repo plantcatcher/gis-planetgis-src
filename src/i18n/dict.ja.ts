@@ -38,6 +38,7 @@ export const ja: Record<keyof Dict, string> = {
   'nav.maps': 'インタラクティブ地図',
   'nav.currencyMap': '為替地図',
   'nav.games': '地理ミニゲーム',
+  'nav.classroom': '地理教室',
   'nav.tools': '地理ツール',
   'nav.downloads': '資料ダウンロード',
   'nav.more': 'もっと見る',

@@ -547,6 +547,8 @@ export function localizeItem(item: ContentItem, lang: Lang, localizedBody?: stri
   // 不覆盖的话英文卡片与筛选 chip 会一边英文标题一边中文主题。
   if (fm.topics) merged.topics = fm.topics.split(',').map((s) => s.trim()).filter(Boolean);
   if (fm.scope) merged.scope = fm.scope;
+  if (fm.tableSearch) merged.tableSearch = fm.tableSearch === 'true' || fm.tableSearch === '1';
+  if (fm.tableSearchPlaceholder) merged.tableSearchPlaceholder = fm.tableSearchPlaceholder;
   // 资料元数据（信息卡 / 下载区 / 筛选轴显示的值）：英文 md 里写的是英文就覆盖，
   // 没写的字段保持中文原值（宁缺毋滥，不做机器翻译）。
   for (const k of RESOURCE_TEXT_FIELDS) {

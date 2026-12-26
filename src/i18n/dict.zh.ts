@@ -35,6 +35,7 @@ export const zh = {
   'nav.maps': '互动地图',
   'nav.currencyMap': '汇率小工具',
   'nav.games': '地理小游戏',
+  'nav.classroom': '地理课堂',
   'nav.tools': '地理小工具',
   'nav.downloads': '资料下载',
   'nav.more': '更多',

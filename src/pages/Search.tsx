@@ -9,16 +9,22 @@ import { Input } from '@/components/ui/input';
 import { getAllItems, searchAll, TYPE_BASE, type SearchHit } from '@/lib/knowledge';
 import { localizedPool, localizedView, type ContentType, type ContentItem } from '@/lib/content';
 import type { FullTextHit } from '@/lib/fulltext';
+import { isContentLang } from '@/i18n/config';
+import { lessons, lessonPath, seriesOf, series, type Lesson } from '@/classroom/catalog';
+import { useClassText } from '@/classroom/progress';
 import { toSimp } from '@/lib/hant';
 import { useSearchTracking } from '@/hooks/use-search-tracking';
 import { useI18n, type DictKey } from '@/i18n/LocaleContext';
 import { FACET_ALL, localizeLabel } from '@/i18n/labels';
 
 // 板块展示顺序：互动地图与知识库是搜索主力，资料下载量最大，工具/作品/文章殿后。
-const TYPE_ORDER: ContentType[] = ['map', 'learn', 'resource', 'game', 'tool', 'work', 'article'];
+type SearchType = ContentType | 'classroom';
+type LessonResult = { type: 'classroom'; lesson: Lesson };
+const TYPE_ORDER: SearchType[] = ['map', 'learn', 'classroom', 'resource', 'game', 'tool', 'work', 'article'];
 
 // 板块名的词典 key（复用导航与 meta 的既有文案，不另起一套译名）。
-const TYPE_LABEL_KEY: Record<ContentType, DictKey> = {
+const TYPE_LABEL_KEY: Record<SearchType, DictKey> = {
+  classroom: 'nav.classroom',
   map: 'nav.maps',
   game: 'nav.games',
   learn: 'nav.learn',
@@ -210,8 +216,10 @@ const ResultCard: React.FC<{ item: ContentItem; view: 'grid' | 'list'; typeLabel
  */
 const Search: React.FC = () => {
   const { lang, t } = useI18n();
+  const tr = useClassText();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get('q') || '');
+  // /search 的预渲染首屏没有查询串。接管同一份 DOM 后，再由下面的 URL 同步逻辑读取课程等关键词。
+  const [query, setQuery] = useState('');
   const [activeType, setActiveType] = useState<string>(FACET_ALL);
   const [shown, setShown] = useState(TYPE_PAGE);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -318,14 +326,21 @@ const Search: React.FC = () => {
 
   // 按板块分组（组内保持 searchAll 的相关度排序）
   const byType = useMemo(() => {
-    const m = new Map<ContentType, ContentItem[]>();
+    const m = new Map<SearchType, (ContentItem | LessonResult)[]>();
+    // 互动课为独立路由，没有文章正文。检索题名、章节与知识点，不改全文打分。
+    if (qSearch && !isContentLang(lang)) {
+      const matches = lessons.filter(l => ['地理课堂', l.title, l.summary, l.topic, l.link, series[seriesOf(l)]]
+        .some(text => text.includes(qSearch)));
+      if (matches.length) m.set('classroom', matches.map(lesson => ({ type: 'classroom', lesson })));
+    }
     for (const h of hits) {
       const arr = m.get(h.type) || [];
       arr.push(h.item);
       m.set(h.type, arr);
     }
     return m;
-  }, [hits]);
+  }, [hits, qSearch, lang]);
+  const resultCount = hits.length + (byType.get('classroom')?.length || 0);
 
   // chip 计数只统计有命中的板块；保持 TYPE_ORDER 顺序
   const typeCounts = TYPE_ORDER.filter((ty) => byType.has(ty)).map((ty) => ({
@@ -340,7 +355,7 @@ const Search: React.FC = () => {
 
   // 搜索词变化后若当前板块已无命中，退回「全部」
   useEffect(() => {
-    if (ft && activeType !== FACET_ALL && !byType.has(activeType as ContentType)) setActiveType(FACET_ALL);
+    if (ft && activeType !== FACET_ALL && !byType.has(activeType as SearchType)) setActiveType(FACET_ALL);
   }, [byType, activeType, ft]);
 
   // 空关键词的落地内容：全站热度最高的条目，让裸 /search 不是空壳。
@@ -364,7 +379,7 @@ const Search: React.FC = () => {
   // 结果渲染：网格紧凑卡 / 列表横排。
   // 网格列数按内容类型分档：资料的竖屏书封窄，一行放得下 6 个（桌面 xl）；
   // 其余类型横版封面宽，4 列。列表模式不分类型，统一横排。
-  const renderItems = (arr: ContentItem[], dense = false) => (
+  const renderItems = (arr: (ContentItem | LessonResult)[], dense = false) => (
     <div
       className={
         view === 'grid'
@@ -374,7 +389,13 @@ const Search: React.FC = () => {
           : 'flex flex-col gap-2'
       }
     >
-      {arr.map((item) => (
+      {arr.map((item) => item.type === 'classroom' ? (
+        <Link key={item.lesson.slug} to={lessonPath(item.lesson)} className="rounded-xl border bg-card p-4 hover:border-primary/60">
+          <span className="text-xs font-medium text-primary">{t('nav.classroom')} · {tr(item.lesson.topic)}</span>
+          <h3 className="my-2 text-sm font-bold">{tr(item.lesson.title)}</h3>
+          <p className="text-sm text-muted-foreground">{tr(item.lesson.summary)}</p>
+        </Link>
+      ) : (
         <ResultCard key={`${item.type}:${item.slug}`} item={item} view={view} typeLabel={t(TYPE_LABEL_KEY[item.type])} />
       ))}
     </div>
@@ -412,7 +433,7 @@ const Search: React.FC = () => {
                 <h2 className="text-lg font-semibold">{t('search.trending')}</h2>
               </div>
               <div className="mb-5 flex flex-wrap gap-2">
-                {[null, ...TYPE_ORDER.filter((ty) => pool.some((item) => item.type === ty))].map((ty) => (
+                {[null, ...TYPE_ORDER.filter((ty): ty is ContentType => ty !== 'classroom' && pool.some((item) => item.type === ty))].map((ty) => (
                   <button key={ty ?? 'all'} type="button" aria-pressed={hotType === ty} onClick={() => setHotType(ty)}
                     className="rounded-full border px-3 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-primary-foreground">
                     {ty ? t(TYPE_LABEL_KEY[ty]) : t('common.all')}
@@ -437,7 +458,7 @@ const Search: React.FC = () => {
                 </div>
               )}
             </section>
-          ) : hits.length === 0 ? (
+          ) : resultCount === 0 ? (
             <div className="py-16 text-center">
               <p role="status" className="text-muted-foreground">{ft ? t('search.empty', { q }) : t('common.loading')}</p>
             </div>
@@ -454,7 +475,7 @@ const Search: React.FC = () => {
                       : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
                 >
-                  {t('common.all')} <span className="ml-1 text-xs opacity-70">{hits.length}</span>
+                  {t('common.all')} <span className="ml-1 text-xs opacity-70">{resultCount}</span>
                 </button>
                 {typeCounts.map(({ type, count }) => (
                   <button
@@ -472,7 +493,7 @@ const Search: React.FC = () => {
                 ))}
               </div>
               <div className="flex items-center justify-between gap-3 mb-6">
-                <p className="text-sm text-muted-foreground">{t('search.results', { n: hits.length, q })}</p>
+                <p className="text-sm text-muted-foreground">{t('search.results', { n: resultCount, q })}</p>
                 {/* 视图切换：与资料下载页同款分段控件 */}
                 <div className="inline-flex h-9 shrink-0 items-center gap-0.5 rounded-lg border border-border bg-muted/40 p-1">
                   <button
@@ -534,7 +555,7 @@ const Search: React.FC = () => {
               ) : (
                 /* 单板块模式：拍平展示，「显示更多」按 24 条追加 */
                 (() => {
-                  const arr = byType.get(activeType as ContentType) || [];
+                  const arr = byType.get(activeType as SearchType) || [];
                   const visible = arr.slice(0, shown);
                   return (
                     <section>
@@ -552,7 +573,7 @@ const Search: React.FC = () => {
                       )}
                       <div className="mt-6 text-center">
                         <Link
-                          to={`/${TYPE_BASE[activeType as ContentType]}`}
+                          to={activeType === 'classroom' ? '/classroom' : `/${TYPE_BASE[activeType as ContentType]}`}
                           className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:gap-2 transition-all"
                         >
                           {t('search.browseBoard', { name: t(TYPE_LABEL_KEY[activeType as ContentType]) })}

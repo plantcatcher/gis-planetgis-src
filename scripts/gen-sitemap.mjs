@@ -26,6 +26,7 @@ const STATIC_PRIORITY = {
   '/tools': 0.8,
   '/games': 0.8,
   '/maps': 0.8,
+  '/classroom': 0.8,
   '/currency-map': 0.8,
   '/currency-map/currencies': 0.7,
   '/geography-for-kids': 0.8,
