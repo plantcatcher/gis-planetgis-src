@@ -33,7 +33,7 @@ export const zh = {
   'nav.learn': '地理知识库',
   'nav.works': '精选作品',
   'nav.maps': '互动地图',
-  'nav.currencyMap': '汇率地图',
+  'nav.currencyMap': '汇率小工具',
   'nav.games': '地理小游戏',
   'nav.tools': '地理小工具',
   'nav.downloads': '资料下载',

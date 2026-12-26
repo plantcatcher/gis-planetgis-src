@@ -1,3 +1,4 @@
+import { getToolCards } from '@/lib/toolCards';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PAGE_SIZE, usePageNav, usePageParam } from '@/lib/pagination';
@@ -14,7 +15,6 @@ import { Input } from '@/components/ui/input';
 import {
   getWorks,
   getWorkCategories,
-  getTools,
   getLearns,
   getResources,
   getLearnCategories,
@@ -259,7 +259,7 @@ const ToolGrid = () => {
   const { lang, t } = useI18n();
   // 默认按热度（近 30 天 GA4 浏览量）降序，与资料下载页、其它列表页一致；可切回手动序。
   const [sortMode, setSortMode] = useState<'latest' | 'heat'>('heat');
-  const pool = localizedPool(lang, getTools());
+  const pool = getToolCards(lang);
   const sorted = [...pool].sort((a, b) =>
     sortMode === 'heat' ? (b.heat || 0) - (a.heat || 0) || a.order - b.order : a.order - b.order,
   );
@@ -290,7 +290,7 @@ const ToolGrid = () => {
           return (
           <CardAnim key={item.slug} delay={i * 0.08}>
             <Link
-              to={`/tools/${item.slug}`}
+              to={item.to}
               className="group flex gap-6 p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-border/50 hover:border-secondary/50 hover:shadow-xl hover:shadow-secondary/10 transition-all duration-300"
             >
               <div className="shrink-0 w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">

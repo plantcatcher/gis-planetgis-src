@@ -1,6 +1,6 @@
 // 从 GA4 拉取各板块页面近 30 天浏览量，生成 src/data/heat.json（slug -> 浏览量）。
 // 覆盖：资料下载 /downloads/、地理知识库 /learn/、精选作品 /works/、互动地图 /maps/、
-//       地理小游戏 /games/、地理小工具 /tools/。
+//       地理小游戏 /games/、地理小工具 /tools/ 和 /currency-map。
 // 取数按「路径前缀 → slug」剥离，同一 slug 在多条路径（如 /works/<slug> + /maps/<slug>）
 // 上的浏览量**求和**，得到「该内容总热度」，供各列表页统一按热度排序。
 // 该脚本不参与日常构建，按需手动执行，或用 GitHub Actions 定时跑（见下方说明）。
@@ -127,15 +127,20 @@ async function run() {
 
   // 覆盖全站各板块详情页路径前缀；同一 slug 跨路径的浏览量在下方汇总时求和。
   const PREFIXES = ['/downloads/', '/learn/', '/works/', '/maps/', '/games/', '/tools/'];
+  // 汇率小工具直接使用独立路由，只汇总五种语言的工具首页，排除货币大全及单币种页。
+  const currencyHome = '^/((zh-hant|en|ja|ko)/)?currency-map([.]html)?/?$';
   const body = {
     dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
     dimensions: [{ name: 'pagePath' }],
     metrics: [{ name: 'screenPageViews' }],
     dimensionFilter: {
       orGroup: {
-        expressions: PREFIXES.map((p) => ({
-          filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: p } },
-        })),
+        expressions: [
+          ...PREFIXES.map((p) => ({
+            filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: p } },
+          })),
+          { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: currencyHome } } },
+        ],
       },
     },
     orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
@@ -150,11 +155,12 @@ async function run() {
   if (data.error) throw new Error(`runReport 失败: ${JSON.stringify(data.error)}`);
 
   const heat = {};
+  const currencyPath = new RegExp(currencyHome);
   for (const row of data.rows || []) {
     let path = (row.dimensionValues?.[0]?.value || '').split('?')[0];
     path = path.replace(/\.html$/, '').replace(/\/+$/, '');
     // 剥离已知前缀得到 slug（一个 work 的 /works/<slug> 与 /maps/<slug> 指向同一 slug）
-    let slug = path;
+    let slug = currencyPath.test(path) ? 'currency-map' : path;
     for (const p of PREFIXES) {
       if (slug.startsWith(p)) {
         slug = slug.slice(p.length);

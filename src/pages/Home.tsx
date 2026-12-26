@@ -1,3 +1,4 @@
+import { getToolCards } from '@/lib/toolCards';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -11,7 +12,6 @@ import { localizedPool,
   getWorks,
   getMaps,
   getGames,
-  getTools,
   getLearns,
   getResources,
   getChangelogTimeline,
@@ -260,7 +260,7 @@ const Home = () => {
   const worksShown = works;
   // 每个卡片板块首页只露一行三个，其余进各自的汇总页
   const HOME_CARD_LIMIT = 3;
-  const tools = pick(getTools());
+  const tools = getToolCards(lang);
   const resources = pick(getResources());
   const learns = pick(getLearns());
   // 学科方向名来自 md 的 subject 字段（中文），英文站下按映射表显示。

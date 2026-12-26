@@ -110,7 +110,7 @@ const ZH_HUB: CurrencyHubCopy = {
     '世界货币列表',
     '汇率地图',
   ],
-  crumbMap: '汇率地图',
+  crumbMap: '汇率小工具',
   crumb: '世界货币大全',
   kicker: 'WORLD CURRENCIES · 货币百科',
   h1: '世界各国货币大全',
@@ -124,7 +124,7 @@ const ZH_HUB: CurrencyHubCopy = {
   cardCountries: (n) => `${n} 个国家和地区`,
   count: (shown, total) => `显示 ${shown} / ${total} 种货币`,
   emptySearch: '没有找到匹配的货币，试试输入货币代码或国家名称。',
-  backToMap: '打开全球汇率地图',
+  backToMap: '打开汇率小工具',
   introTitle: '为什么要有货币介绍页？',
   introParas: [
     '每一种货币背后都对应着一个国家或地区的经济、中央银行与汇率制度。按货币而不是按国家整理，可以避免欧元这类多国共用货币的重复页面，也让同一货币下的所有使用地集中呈现。',
@@ -215,7 +215,7 @@ const ZH_DETAIL: CurrencyDetailCopy = {
   metaTitle: (name, code) => `${name}（${code}）汇率、符号与使用国家 – 货币介绍｜星球小捕手`,
   metaDesc: (name, code, n, list) =>
     `${name}（${code}）货币介绍：发行机构、符号、辅币、实时汇率与换算工具，并列出使用${name}的 ${n} 个国家和地区（${list}）。`,
-  crumbMap: '汇率地图',
+  crumbMap: '汇率小工具',
   crumbHub: '世界货币大全',
   kicker: '货币档案 · ISO 4217',
   stats: {
@@ -278,10 +278,10 @@ const ZH_DETAIL: CurrencyDetailCopy = {
   relatedTitle: '继续探索',
   related: [
     {
-      title: '全球汇率地图',
+      title: '汇率小工具',
       desc: '在世界地图上点击任意国家，输入一笔钱，实时换算成当地货币，并一览 205 个国家和地区的汇率。',
       to: '/currency-map',
-      cta: '打开汇率地图',
+      cta: '打开汇率小工具',
     },
     {
       title: '世界货币大全',

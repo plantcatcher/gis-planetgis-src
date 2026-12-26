@@ -190,6 +190,7 @@ const CurrencyDetailView: React.FC<{ code: string }> = ({ code }) => {
       <Breadcrumb
         items={[
           { label: t('nav.breadcrumbHome'), path: '/' },
+          { label: t('nav.tools'), path: '/tools' },
           { label: copy.crumbMap, path: '/currency-map' },
           { label: copy.crumbHub, path: '/currency-map/currencies' },
           { label: name },

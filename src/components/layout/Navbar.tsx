@@ -20,7 +20,6 @@ const Navbar = () => {
   const navLinks: { name: string; path: string; hot?: boolean }[] = [
     { name: t('nav.learn'), path: '/learn' },
     { name: t('nav.maps'), path: '/maps' },
-    { name: t('nav.currencyMap'), path: '/currency-map' },
     { name: t('nav.games'), path: '/games' },
     { name: t('nav.tools'), path: '/tools' },
     { name: t('nav.works'), path: '/works' },
@@ -49,6 +48,7 @@ const Navbar = () => {
       return location.pathname === '/' && location.hash === path.slice(1);
     }
     if (path === '/') return location.pathname === '/' && !location.hash;
+    if (path === '/tools' && /^\/currency-map(?:\/|$)/.test(location.pathname)) return true;
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 

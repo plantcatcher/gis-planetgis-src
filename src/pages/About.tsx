@@ -1,3 +1,4 @@
+import { getToolCards } from '@/lib/toolCards';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -9,7 +10,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import { useI18n } from '@/i18n/LocaleContext';
 import { hant } from '@/lib/hant';
 import { useJsonLd, SITE, localizeAuthor, localizeCanonical } from '@/lib/seo';
-import { getTools, getMaps, getWorks, getLearns, getResources, localizedPool, type ContentItem } from '@/lib/content';
+import { getMaps, getWorks, getLearns, getResources, localizedPool, type ContentItem } from '@/lib/content';
 
 // 社交渠道的稳定 id：平台名与描述走词典（中英切换），id 用于二维码弹窗判定。
 type SocialId = 'wechat' | 'official' | 'weibo' | 'bilibili' | 'xiaohongshu' | 'youtube' | 'blog' | 'email';
@@ -25,10 +26,9 @@ const About = () => {
   });
   const [wechatOpen, setWechatOpen] = useState(false);
   const [officialOpen, setOfficialOpen] = useState(false);
-  // 工具数量从 content/tools/*.md 实时统计，避免手工维护的数字过时。
   // 多语言站只统计有该语言正文的条目，与首页 / 各列表页的数字口径一致。
   const pick = (list: ContentItem[]) => localizedPool(lang, list);
-  const toolCount = pick(getTools()).length;
+  const toolCount = getToolCards(lang).length;
   const learnCount = pick(getLearns()).length;
   const mapCount = pick(getMaps()).length;
   const workCount = pick(getWorks()).length;

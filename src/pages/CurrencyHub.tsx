@@ -135,6 +135,7 @@ const CurrencyHub: React.FC = () => {
       <Breadcrumb
         items={[
           { label: t('nav.breadcrumbHome'), path: '/' },
+          { label: t('nav.tools'), path: '/tools' },
           { label: copy.crumbMap, path: '/currency-map' },
           { label: copy.crumb },
         ]}

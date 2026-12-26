@@ -193,7 +193,7 @@ const routes: RouteConfig[] = [
     element: <Maps />,
   },
   {
-    name: '全球汇率地图',
+    name: '汇率小工具',
     path: '/currency-map',
     element: <CurrencyMap />,
   },

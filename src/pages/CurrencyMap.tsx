@@ -174,7 +174,11 @@ const CurrencyMap: React.FC = () => {
   return (
     <>
       <Breadcrumb
-        items={[{ label: t('nav.breadcrumbHome'), path: '/' }, { label: copy.crumb }]}
+        items={[
+          { label: t('nav.breadcrumbHome'), path: '/' },
+          { label: t('nav.tools'), path: '/tools' },
+          { label: copy.crumb },
+        ]}
       />
       <PageMeta title={copy.metaTitle} description={copy.metaDesc} keywords={copy.keywords} />
 

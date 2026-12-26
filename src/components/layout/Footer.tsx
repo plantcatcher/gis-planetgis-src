@@ -42,7 +42,7 @@ const Footer = () => {
                 <Link to="/wiki" className="hover:text-primary transition-colors">{t('nav.wiki')}</Link>
               )}
               <Link to="/subdomains" className="hover:text-primary transition-colors">{t('nav.subdomains')}</Link>
-              <Link to="/currency-map" className="hover:text-primary transition-colors">{t('nav.currencyMap')}</Link>
+              <Link to="/tools" className="hover:text-primary transition-colors">{t('nav.tools')}</Link>
             </div>
           </div>
 
