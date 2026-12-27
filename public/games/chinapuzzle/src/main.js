@@ -14,7 +14,8 @@ import { Renderer } from './engine/renderer.js';
 import { DragController } from './engine/dragController.js';
 import { Modals } from './ui/modals.js';
 import { AudioManager } from './engine/audio.js';
-import { recordResult, getLevelScore, getRecent, formatTime, getTotals } from './engine/scoreStore.js';
+import { recordResult, getLevelScore, getRecent, formatTime } from './engine/scoreStore.js';
+import { renderScores } from './ui/homeStats.js';
 import { clientToSvg } from './engine/geo.js';
 import { launchConfetti } from './engine/confetti.js';
 import { drawShareCard } from './engine/shareCard.js';
@@ -541,33 +542,7 @@ const STAT_LEVELS = [
 ];
 
 function renderHomeStats() {
-  const m = selectedMeta();
-  const s = getLevelScore(selectedLevelId);
-  const best = s.bestTime != null ? formatTime(s.bestTime) : '—';
-  const minE = s.minErrors != null ? s.minErrors : '—';
-  const tot = getTotals(STAT_LEVELS);
-
-  // 当前关卡三指标
-  let html = `<div class="stat-grid">
-    <div class="stat-cell"><div class="stat-num">${best}</div><div class="stat-label">${m.tag}最佳</div></div>
-    <div class="stat-cell"><div class="stat-num">${minE}</div><div class="stat-label">最少失误</div></div>
-    <div class="stat-cell"><div class="stat-num">${s.plays}</div><div class="stat-label">通关次数</div></div>
-  </div>`;
-
-  // 累计（跨关卡）
-  html += `<div class="home-cum">累计拼完 <b>${tot.totalPieces}</b> 块 · 共 <b>${tot.totalPlays}</b> 局` +
-    (tot.provincesCleared > 0 ? ` · 已解锁 <b>${tot.provincesCleared}</b>/${PROVINCE_LIST.length} 省` : '') +
-    (tot.perfectClears > 0 ? ` · <b>${tot.perfectClears}</b> 关零失误` : '') + `</div>`;
-
-  // 最近一局
-  if (tot.recent) {
-    const r = tot.recent;
-    const modeLabel = r.mode === 'challenge' ? '挑战' : '练习';
-    const d = new Date(r.at);
-    const date = `${d.getMonth() + 1}/${d.getDate()}`;
-    html += `<div class="home-recent">最近一局 · <b>${r.levelTag}</b> ${modeLabel} ${formatTime(r.time)} · ${r.errors} 失误 · ${date}</div>`;
-  }
-  homeStats.innerHTML = html;
+  renderScores(homeStats, STAT_LEVELS, selectedLevelId);
 }
 function buildHomeMap() {
   // 数据源可能不含南海诸岛描边（CHINA.background 为空），有才画，避免 d="undefined" 的 SVG 报错
@@ -600,7 +575,8 @@ buildHomeMap();
 renderHomeLevels();
 selectMode(selectedMode);
 refreshHomeSelection();
-renderHomeStats();
+// 首次打开时优先展示最近通关的地图。
+renderScores(homeStats, STAT_LEVELS);
 homeScreen.classList.remove('hidden');
 
 // ---- 开始弹层：地图 + 模式选择 ----

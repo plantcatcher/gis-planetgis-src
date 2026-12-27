@@ -279,6 +279,27 @@ UI = {
     '开始游戏': 'Start Game',
     '点击进入 · 先选地图与模式': 'Click to enter — pick a map and a mode first',
     '我的成绩': 'My Scores',
+    '全关进度': 'Overall progress',
+    '累计通关': 'Total clears',
+    '累计拼块': 'Pieces placed',
+    '省份地市通关': 'City maps cleared',
+    '挑战零失误通关': 'Perfect challenge maps',
+    '挑战最佳': 'Best time',
+    '挑战最少失误': 'Fewest errors',
+    '本关通关': 'Clears',
+    '完成本关挑战后，可查看用时趋势': 'Complete a challenge to see your times',
+    '完成本关后，可查看每局失误': 'Clear this map to see your errors',
+    '平均用时': 'Avg. time',
+    '平均失误': 'Avg. errors',
+    '最近通关': 'Recent clears',
+    '模式': 'Mode',
+    '用时': 'Time',
+    '失误': 'Errors',
+    '日期': 'Date',
+    '查看关卡成绩': 'View scores by map',
+    '挑战用时': 'Challenge times',
+    '全部失误': 'All errors',
+    '从早到晚': 'Oldest first',
     # ── 开始界面 v2（宽版双栏）──
     '星球小捕手': 'Planet Catcher',
     '中国地理 · 交互拼图': 'CHINA GEOGRAPHY · INTERACTIVE PUZZLE',
@@ -323,6 +344,10 @@ UI = {
     '简称': 'Abbr.',
     '面积': 'Area',
 }
+for zh, en in prov_en.items():
+    put(zh + ' · 地市拼图', en + ' · Cities')
+for n in range(1, 11):
+    put('近 %d 局 · 从早到晚' % n, 'Last %d · Oldest first' % n)
 for zh, en in UI.items():
     put(zh, en)
 

@@ -71,8 +71,7 @@ export function getAllScores() {
 // 累计统计：跨所有关卡的全局数据
 // levels 元素支持 { id, pieces } 或 { id, regions:[] } 两种形态；
 // kind === 'province' 的关卡会额外计入「已解锁省份数」。
-export function getTotals(levels) {
-  const all = loadAll();
+export function getTotals(levels, all = loadAll()) {
   let totalPlays = 0;
   let totalPieces = 0; // 累计拼过的区块数 = 每关(通关次数 × 该关区块数)
   let perfectClears = 0; // 零失误通关的关卡数
@@ -90,7 +89,7 @@ export function getTotals(levels) {
     if (s.minErrors === 0) perfectClears += 1;
     if (s.history && s.history[0]) {
       if (!recent || s.history[0].at > recent.at) {
-        recent = { ...s.history[0], levelTitle: l.title, levelTag: l.tag };
+        recent = { ...s.history[0], levelId: l.id, levelTitle: l.title, levelTag: l.tag };
       }
     }
   }
