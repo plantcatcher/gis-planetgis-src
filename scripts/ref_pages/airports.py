@@ -125,7 +125,7 @@ def build():
     multi_rows = [[c, '、'.join(f"{o['name'].split('/')[-1]}（{o['iata']}）" for o in v)] for c, v in multi.items() if len(v) > 1]
 
     body = f"""
-> 数据更新：**{UPDATED}**。机场清单与旅客吞吐量取自民航局 **《2025 年全国民用运输机场吞吐量排名》**（共 {len(out)} 个有统计数据的境内运输机场）。顶部搜索框可直接输入三字码、四字码、城市或机场名，例如 `PKX`、`ZGSZ`、`成都`。
+> 数据更新：**{UPDATED}**。机场清单与旅客吞吐量取自民航局 **《2025 年全国民用运输机场吞吐量排名》**（共 {len(out)} 个有统计数据的境内运输机场）。顶部搜索框可直接输入三字码、四字码、城市或机场名，例如 `PKX`、`ZGSZ`、`成都`。想在全球地图上按代码查机场，请打开[全球机场代码查询互动地图](/maps/global-airport-codes)或[中国机场代码国家页](/maps/global-airport-codes/countries/cn)。
 
 ## 一、三字码和四字码有什么区别
 
@@ -185,7 +185,7 @@ def build():
     ('通用机场有三字码吗？',
      '大多数通用机场没有 IATA 三字码，只有部分开通短途运输的才有。本表只收录运输机场。'),
     ('想要全国机场的点位数据做地图？',
-     f'本站整理了[2025 全球机场分布数据 SHP](/downloads/global-airports-2025)，含 ICAO / IATA 标识与经纬度，可以直接用代码与本表挂接。'),
+     f'本站整理了[2025 全球机场分布数据 SHP](/downloads/global-airports-2025)，含 ICAO / IATA 标识与经纬度，可以直接用代码与本表挂接；也可以直接打开[全球机场代码查询互动地图](/maps/global-airport-codes)按代码、机场名、城市或国家检索。'),
 ])}
 
 ## 七、数据来源

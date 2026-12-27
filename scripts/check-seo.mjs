@@ -71,6 +71,11 @@ for (const file of files) {
   //    只有 dist/games/<game>/** 才是从 public/games 复制来的游戏资源（含 geotype 城市页）。
   if (/^games\/(geoquiz|geoshape|geotype|chinapuzzle|geodaily|japanpuzzle)\//.test(rel)) continue;
 
+  // 独立静态实验室应用（public/labs/<slug>/**）：自带 noindex、非 React 路由，
+  // 与 games/<game>/** 同属独立应用资源（无 #root、SVG sprite 用 display:none），
+  // 不参与主站 canonical / 预渲染正文校验。
+  if (/^labs\/[^/]+\//.test(rel)) continue;
+
   // 游戏 iframe 壳页（prerender 产物 dist/<game>.html，对应对外路由 /<game>）：
   // 画面由 iframe 承载、壳页正文自然很短，与上面同理豁免，避免误报导致构建失败。
   if (/^(?:(?:zh-hant|en|ja|ko)\/)?(geoquiz|geoshape|geotype|chinapuzzle|geodaily|japanpuzzle)\.html$/.test(rel)) continue;

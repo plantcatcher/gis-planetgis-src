@@ -10,7 +10,7 @@ tableSearch: true
 tableSearchPlaceholder: Enter a 3-letter/4-letter code or airport name, e.g. SZX / ZGSZ / Bao'an
 ---
 
-> Data updated: **2026-11-15**. The airport list and passenger figures come from the CAAC's **2025 National Civil Transport Airport Throughput Ranking** (268 mainland transport airports with statistical data). The search box at the top accepts a 3-letter code, 4-letter code, city or airport name directly — try `PKX`, `ZGSZ` or `Chengdu`.
+> Data updated: **2026-11-15**. The airport list and passenger figures come from the CAAC's **2025 National Civil Transport Airport Throughput Ranking** (268 mainland transport airports with statistical data). The search box at the top accepts a 3-letter code, 4-letter code, city or airport name directly — try `PKX`, `ZGSZ` or `Chengdu`. To look up airports worldwide on a map, open the [Global Airport Codes Map](/en/maps/global-airport-codes).
 
 ## 1. What Is the Difference Between 3-Letter and 4-Letter Codes?
 

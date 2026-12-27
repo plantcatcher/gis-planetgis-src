@@ -5162,6 +5162,48 @@
         "desc": "网格参数与数据口径说明、1 米分辨率面积—高程直方图与累计面积（4202 档）、10 个地质水位节点、17 处海退陆桥与海进低地地标档案（参考高程、时代与解读）、关键水位面积预统计"
       }
     ]
-  }
+  },
+    {
+      "slug": "global-airport-codes",
+      "entry": "/maps/global-airport-codes/index.html",
+      "bbox": [-180, -58, 180, 76],
+      "crs": "WGS84 / EPSG:4326（与 Esri World Imagery / World Shaded Relief 底图同源，无偏移；不叠加 GCJ-02 底图）",
+      "basemap": "Esri World Imagery 卫星影像（默认）/ Esri World Shaded Relief 地形晕渲 / 深色无底图；可叠加 IATA 代码标注与 20° 经纬网格",
+      "source": "OurAirports 公有领域 CSV（https://ourairports.com/data/，每晚更新，2026-12-27 快照）：86,611 座机场，默认筛选 scheduled_service=yes 且非 closed 的 4,333 座定期客运机场，其中 4,135 座有 IATA 三字码、4,333 座有 ICAO 四字码；其余拆分按需加载。国家名取自 Unicode CLDR（中英日韩），中国机场中文名挂接 /learn/china-airport-codes。中国香港、中国澳门、中国台湾的机场按中国一部分并入 CN 统计。非实时航班信息，不冒充官方航行情报或导航数据。构建脚本 scripts/build_global_airport_codes.py。",
+      "updated": "2026-12-28",
+      "viewport": "全球总览 bounds=[-180,-58,180,76]，移动端 boundsMobile=[-18,-48,148,65]（MapLibre renderWorldCopies:false 竖屏硬约束）；代码精确优先搜索（3 位优先 IATA、4 位优先 ICAO、1–2 位仅代码前缀），地图与结果列表双向联动，详情卡显示坐标/海拔/代码/数据日期；默认仅加载 396KB 定时客运集，地图渲染上限 25,000 点，支持 #a/PEK 与 ?country=CN&q= 深链。",
+      "data": [
+        {
+          "file": "maps/global-airport-codes/data/airports-scheduled.json",
+          "features": 4333,
+          "unit": "个定期客运机场",
+          "desc": "默认加载集：[iata, icao, name, city, cc, typeIdx, lat, lon, elevM, scheduled, zh, sub]，含 4,135 个 IATA 码与全部 ICAO 码、中国机场中文名"
+        },
+        {
+          "file": "maps/global-airport-codes/data/airports-other.json",
+          "features": 58987,
+          "unit": "个其他机场/场站",
+          "desc": "按需懒加载：非定期客运的大型/中型/小型机场、水上基地、热气球港与已关闭场站"
+        },
+        {
+          "file": "maps/global-airport-codes/data/airports-heliports.json",
+          "features": 23291,
+          "unit": "个直升机坪",
+          "desc": "按需懒加载：非定期客运的直升机坪"
+        },
+        {
+          "file": "maps/global-airport-codes/data/countries.json",
+          "features": 244,
+          "unit": "个国家/地区",
+          "desc": "四语国家名、定期客运与全量计数、机场经纬度范围、主要枢纽代码；国家筛选与快捷入口"
+        },
+        {
+          "file": "maps/global-airport-codes/data/meta.json",
+          "features": 12,
+          "unit": "项元数据",
+          "desc": "数据日期 2026-12-27、来源与许可、字段字典、类型四语名称与统计口径"
+        }
+      ]
+    }
 ]
 }

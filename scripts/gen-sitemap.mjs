@@ -53,7 +53,7 @@ const STATIC_PRIORITY = {
 //
 // ⚠️ URL 一律**去掉 .html 后缀**，与全站无尾斜杠扁平化规范一致（canonical/sitemap/Link 三处统一），
 // 也与 check-seo.mjs 的 fileToUrlPath() 期望一致；Cloudflare Pages 对静态 html 支持无后缀直出。
-const MAP_CONTENT_SUBDIRS = ['libraries', 'provinces'];
+const MAP_CONTENT_SUBDIRS = ['libraries', 'provinces', 'countries'];
 
 /**
  * 地图内容页的 lastmod：取 public/ 下源文件最后一次提交的日期。

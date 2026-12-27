@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国机场代码查询 · China IATA / ICAO 对照与互动地图</title>
+  <meta name="description" content="中国（CN）机场代码查询：OurAirports 公有领域数据（2026-12-27 快照）收录 282 座有定期客运服务的机场，其中 278 座有 IATA 三字码、78 座大型机场。含主要国际机场 IATA / ICAO 对照表、海拔与代码规律解读，内嵌可按国家筛选的互动地图。非实时航班信息。" />
+  <meta name="keywords" content="中国机场代码,中国机场三字码,CN机场,机场四字码,IATA,ICAO,OurAirports,互动地图" />
+  <link rel="canonical" href="https://planetgis.cn/maps/global-airport-codes/countries/cn" />
+  <meta property="og:url" content="https://planetgis.cn/maps/global-airport-codes/countries/cn" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="中国机场代码查询 · China IATA / ICAO 对照与互动地图" />
+  <meta property="og:description" content="中国（CN）机场代码查询：OurAirports 公有领域数据（2026-12-27 快照）收录 282 座有定期客运服务的机场，其中 278 座有 IATA 三字码、78 座大型机场。含主要国际机场 IATA / ICAO 对照表、海拔与代码规律解读，内嵌可按国家筛选的互动地图。非实时航班信息。" />
+  <meta property="og:site_name" content="星球小捕手 · PlanetGIS" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body { margin: 0; background: #060d18; color: #dbe6f5;
+      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .p-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; background: rgba(8,15,26,.96); border-bottom: 1px solid rgba(148,178,214,.16); font-size: 13px; }
+    .p-topbar a { color: #fda4af; text-decoration: none; }
+    .p-topbar a:hover { text-decoration: underline; }
+    .p-topbar .crumb { color: #7d91ac; font-size: 12px; }
+    .p-wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    .p-hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); color: #fff; line-height: 1.3; }
+    .p-sub { margin: 0 0 10px; color: #9fb4cd; font-size: 14px; }
+    .p-tag { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px;
+      background: rgba(251,113,133,.12); border: 1px solid rgba(251,113,133,.3); color: #fda4af; }
+    .p-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 22px 0; }
+    .p-kpi { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(148,178,214,.16); }
+    .p-kpi .k { font-size: 11px; color: #7d91ac; }
+    .p-kpi .v { font-size: 22px; font-weight: 700; color: #fda4af; font-variant-numeric: tabular-nums; line-height: 1.35; }
+    .p-kpi .v small { font-size: 12px; font-weight: 400; color: #9fb4cd; margin-left: 4px; }
+    .p-kpi .d { font-size: 11px; color: #9fb4cd; margin-top: 2px; }
+    .p-map-wrap { border: 1px solid rgba(148,178,214,.2); border-radius: 14px; overflow: hidden; margin: 20px 0 28px; }
+    .p-map-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; background: rgba(8,15,26,.96); border-bottom: 1px solid rgba(148,178,214,.16); font-size: 12.5px; }
+    .p-map-bar a { color: #fda4af; text-decoration: none; }
+    .p-map { width: 100%; height: 520px; display: block; border: 0; background: #060d18; }
+    .p-sec { margin: 28px 0; }
+    .p-sec h2 { font-size: 20px; color: #fff; margin: 0 0 10px; padding-left: 10px; border-left: 3px solid #fb7185; }
+    .p-sec p { color: #bdd0e6; margin: 0 0 12px; }
+    .p-sec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em;
+      padding: 1px 5px; border-radius: 4px; background: rgba(251,113,133,.12); color: #fda4af; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(148,178,214,.14); }
+    th { color: #7d91ac; font-weight: 600; font-size: 12px; background: rgba(255,255,255,.03); }
+    td code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fda4af; }
+    .p-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+    .p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .p-links a { display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 12.5px;
+      text-decoration: none; color: #fda4af; background: rgba(251,113,133,.09); border: 1px solid rgba(251,113,133,.24); }
+    .p-links a:hover { background: rgba(251,113,133,.18); }
+    .p-note { padding: 12px 14px; border-left: 3px solid #fb7185; border-radius: 0 10px 10px 0;
+      background: rgba(255,255,255,.035); color: #9fb4cd; font-size: 12.5px; margin-top: 24px; }
+    .p-note b { color: #fda4af; }
+    @media (max-width: 760px) { .p-grid { grid-template-columns: 1fr; } .p-map { height: 400px; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"中国机场代码查询 · China IATA / ICAO 对照与互动地图","description":"中国（CN）机场代码查询：OurAirports 公有领域数据（2026-12-27 快照）收录 282 座有定期客运服务的机场，其中 278 座有 IATA 三字码、78 座大型机场。含主要国际机场 IATA / ICAO 对照表、海拔与代码规律解读，内嵌可按国家筛选的互动地图。非实时航班信息。","url":"https://planetgis.cn/maps/global-airport-codes/countries/cn","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"PlanetGIS","url":"https://planetgis.cn"}}
+  </script>
+</head>
+<body>
+  <nav class="p-topbar">
+    <a class="back" href="../index.html">← 返回全球机场代码互动地图</a>
+    <span class="crumb">首页 / 全球机场代码地图 / 中国</span>
+  </nav>
+
+  <div class="p-wrap">
+    <header class="p-hero">
+      <h1>中国机场代码查询 · China</h1>
+      <p class="p-sub">ISO 3166 二字母码 <code>CN</code> · AS · OurAirports 数据日期 2026-12-27</p>
+      <div class="p-tag">Z 字头 ICAO 代码 · 268 座运输机场 · 2025 年民航局口径</div>
+    </header>
+
+    <section class="p-kpis">
+      <div class="p-kpi"><div class="k">定期客运机场</div><div class="v">282<small>座</small></div><div class="d">scheduled_service = yes</div></div>
+      <div class="p-kpi"><div class="k">有 IATA 三字码</div><div class="v">278<small>座</small></div><div class="d">可直接按三字码检索</div></div>
+      <div class="p-kpi"><div class="k">大型 / 中型机场</div><div class="v">78<small>/ 164</small></div><div class="d">large / medium airport</div></div>
+      <div class="p-kpi"><div class="k">最高海拔机场</div><div class="v">4411<small>m</small></div><div class="d">稻城亚丁机场</div></div>
+    </section>
+
+    <div class="p-map-wrap">
+      <div class="p-map-bar">
+        <span><b>按 中国（CN）筛选的互动地图</b> · 可按 IATA / ICAO 代码、机场名、城市继续检索</span>
+        <a href="../index.html?country=CN" target="_blank" rel="noopener">全屏打开 ›</a>
+      </div>
+      <iframe class="p-map" src="../index.html?country=CN" title="中国机场代码互动地图" loading="lazy"></iframe>
+    </div>
+
+    <section class="p-sec">
+      <h2>本页统计口径与航空格局</h2>
+      <p>中国大陆的 ICAO 四字码一律以 <code>Z</code> 开头，第二位再按民航地区管理局划分：ZB 华北、ZG / ZH 中南、ZS 华东、ZU 西南、ZL 西北、ZY 东北、ZW 新疆、ZJ 海南、ZP 云南。IATA 三字码则常留存旧式拼写，如广州 <code>CAN</code>（Canton）、北京 <code>PEK</code>（Peking）、重庆 <code>CKG</code>（Chungking）。本页统计基于 OurAirports 定期客运口径，与民航局 268 座运输机场的颁证口径略有差别。</p>
+      <p>除 <code>Z</code> 字头规律外，一城多机场在中国尤其常见：北京 <code>PEK</code> / <code>PKX</code>、上海 <code>PVG</code> / <code>SHA</code>、成都 <code>CTU</code> / <code>TFU</code>、广州 <code>CAN</code> 与临近的 <code>SZX</code>。港澳台机场（中国香港 <code>HKG</code>、中国澳门 <code>MFM</code>、中国台湾 <code>TPE</code> 等）在本页按中国（CN）合并统计，并在地图详情卡中细分标注。</p>
+    </section>
+
+    <div class="p-grid">
+      <section class="p-sec">
+        <h2>主要国际机场代码表</h2>
+        <p>按主要枢纽地位排序，海拔单位为米（由英尺换算取整）。在上方地图搜索框输入任意代码即可定位。</p>
+        <table>
+          <thead><tr><th>IATA 三字码</th><th>ICAO 四字码</th><th>机场名称</th><th>城市</th><th>海拔</th></tr></thead>
+          <tbody>
+<tr><td><code>PEK</code></td><td><code>ZBAA</code></td><td>北京首都机场</td><td>Beijing</td><td>35 m</td></tr>
+<tr><td><code>PKX</code></td><td><code>ZBAD</code></td><td>北京大兴机场</td><td>Beijing</td><td>30 m</td></tr>
+<tr><td><code>PVG</code></td><td><code>ZSPD</code></td><td>上海浦东机场</td><td>Shanghai (Pudong)</td><td>4 m</td></tr>
+<tr><td><code>SHA</code></td><td><code>ZSSS</code></td><td>上海虹桥机场</td><td>Shanghai (Minhang)</td><td>3 m</td></tr>
+<tr><td><code>CAN</code></td><td><code>ZGGG</code></td><td>广州白云机场</td><td>Guangzhou (Huadu)</td><td>15 m</td></tr>
+<tr><td><code>SZX</code></td><td><code>ZGSZ</code></td><td>深圳宝安机场</td><td>Shenzhen</td><td>4 m</td></tr>
+<tr><td><code>CTU</code></td><td><code>ZUUU</code></td><td>成都双流机场</td><td>Chengdu (Shuangliu)</td><td>495 m</td></tr>
+<tr><td><code>TFU</code></td><td><code>ZUTF</code></td><td>成都天府机场</td><td>Chengdu (Jianyang)</td><td>439 m</td></tr>
+<tr><td><code>CKG</code></td><td><code>ZUCK</code></td><td>重庆江北机场</td><td>Chongqing</td><td>416 m</td></tr>
+<tr><td><code>XIY</code></td><td><code>ZLXY</code></td><td>西安咸阳机场</td><td>Xi&#x27;an</td><td>479 m</td></tr>
+<tr><td><code>HGH</code></td><td><code>ZSHC</code></td><td>杭州萧山机场</td><td>Hangzhou</td><td>7 m</td></tr>
+<tr><td><code>KMG</code></td><td><code>ZPPP</code></td><td>昆明长水机场</td><td>Kunming</td><td>2104 m</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="p-sec">
+        <h2>机场类型分布</h2>
+        <table>
+          <thead><tr><th>类型</th><th>数量</th></tr></thead>
+          <tbody>
+<tr><td>中型机场</td><td>164</td></tr>
+<tr><td>大型机场</td><td>78</td></tr>
+<tr><td>小型机场</td><td>38</td></tr>
+<tr><td>直升机坪</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:#7d91ac">海拔范围：2 m · 佛山沙堤机场 ～ 4411 m · 稻城亚丁机场（仅统计有海拔记录的机场）。</p>
+      </section>
+    </div>
+
+    <section class="p-sec">
+      <h2>互链与延伸阅读</h2>
+      <div class="p-links">
+        <a href="/maps/cn-provinces">中国省情一图览 ›</a>
+        <a href="../index.html">全球机场代码查询互动地图 ›</a>
+        <a href="/maps/global-airport-codes">全球机场代码介绍页 ›</a>
+        <a href="/downloads/global-airports-2025">2025 全球机场分布数据 SHP ›</a>
+        <a href="/learn/china-airport-codes">全国机场三字码 / 四字码对照表 ›</a>
+        <a href="/learn/china-airport-codes">全国机场三字码 / 四字码对照表</a>（民航局 2025 吞吐量排名全表）
+      </div>
+      <div class="p-links" style="margin-top:8px"><span style="font-size:12px;color:#7d91ac;align-self:center">其他国家页：</span><a href="us">美国</a> · <a href="jp">日本</a> · <a href="kr">韩国</a> · <a href="gb">英国</a> · <a href="au">澳大利亚</a></div>
+    </section>
+
+    <p class="p-note"><b>数据日期 2026-12-27 · 免责声明</b>：数据来自 <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a> 公有领域 CSV（每晚更新，不保证准确性）。本页<b>不是实时航班信息，也不冒充官方航行情报或导航数据</b>；订票、飞行计划与导航请以航空公司及民航主管部门公布为准。中国香港、中国澳门、中国台湾的机场按中国一部分并入 CN 统计。</p>
+  </div>
+</body>
+</html>

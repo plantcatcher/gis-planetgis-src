@@ -18,7 +18,7 @@ format: SHP（ZIP 压缩包）
 size: 7.85 MB
 ---
 
-> 本数据集为 **2025 年全球机场分布数据**，以 Shapefile 形式提供，共 **82,262 座**机场点位（Point），覆盖全球各大洲。坐标系为 **GCS_WGS_1984（WGS84，EPSG:4326 经纬度）**，属性含 ident（ICAO/IATA 标识）、type（机场类型）、name（名称）、latitude_d / longitude_（经纬度）、elevation_（海拔）、continent（所属大洲），可直接用于全球航空网络分析与制图。**未标注官方审图号**。
+> 本数据集为 **2025 年全球机场分布数据**，以 Shapefile 形式提供，共 **82,262 座**机场点位（Point），覆盖全球各大洲。坐标系为 **GCS_WGS_1984（WGS84，EPSG:4326 经纬度）**，属性含 ident（ICAO/IATA 标识）、type（机场类型）、name（名称）、latitude_d / longitude_（经纬度）、elevation_（海拔）、continent（所属大洲），可直接用于全球航空网络分析与制图。**未标注官方审图号**。想先在线按 IATA / ICAO 代码检索机场再下载，可打开[全球机场代码查询互动地图](/maps/global-airport-codes)；国内运输机场代码核对见[全国机场三字码 / 四字码对照表](/learn/china-airport-codes)。
 
 ![airport_1](https://blogphoto.planetgis.cn/PicGo/2026-09-23-airport_1.jpg)
 

@@ -131,7 +131,11 @@
     if (node.nodeType === 3) {                       // 文本节点
       var tv = node.nodeValue || '';
       var nt = norm(tv);
-      if (nt && exact[nt] != null) { node.nodeValue = exact[nt]; stats.exact++; return; }
+      // 恒等词条（如日语「日本」→「日本」）不回写，否则 MutationObserver 会无限重触发
+      if (nt && exact[nt] != null) {
+        if (exact[nt] !== tv) { node.nodeValue = exact[nt]; stats.exact++; }
+        return;
+      }
       var t = subText(tv);
       if (t !== tv) { node.nodeValue = t; stats.sub++; }
       return;
@@ -153,8 +157,7 @@
       if (!av) continue;
       var nav = norm(av);
       if (nav && exact[nav] != null) {
-        node.setAttribute(attrs[i], exact[nav]);
-        stats.exact++;
+        if (exact[nav] !== av) { node.setAttribute(attrs[i], exact[nav]); stats.exact++; }
       } else {
         var sv = subText(av);
         if (sv !== av) { node.setAttribute(attrs[i], sv); stats.sub++; }
@@ -175,7 +178,7 @@
     // title 元素
     if (tag === 'TITLE') {
       var nt = norm(node.textContent);
-      if (nt && exact[nt] != null) node.textContent = exact[nt];
+      if (nt && exact[nt] != null && exact[nt] !== node.textContent) node.textContent = exact[nt];
       return;
     }
 
@@ -205,8 +208,8 @@
       }
       var textOnlyInChildren = tr.indexOf('<') === -1 && node.childElementCount > 0 && !norm(ownText);
       if (!hasIdChild && !hasControl && !textOnlyInChildren) {
-        node.innerHTML = tr;
-        stats.exact++;
+        // 恒等译文不回写 innerHTML，避免 MutationObserver 死循环
+        if (tr !== full) { node.innerHTML = tr; stats.exact++; }
         return;                                     // 子树已是译文，不再下沉
       }
     }
