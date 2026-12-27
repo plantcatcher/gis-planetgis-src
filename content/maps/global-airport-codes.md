@@ -1,6 +1,7 @@
 ---
 slug: global-airport-codes
 title: 全球机场代码查询互动地图 · IATA 三字码 / ICAO 四字码即时检索
+cover: /maps/global-airport-codes/cover.svg
 summary: 基于 OurAirports 公有领域数据（2026-12-27 快照）的全球机场代码查询互动地图：收录 86,611 座机场，默认显示 4,333 座有定期客运服务的机场，支持按 IATA 三字码、ICAO 四字码、机场名、城市及国家即时检索，地图与结果列表双向联动，显示坐标、海拔、代码与数据日期，并提供中英日韩四种语言查询入口。非实时航班信息，不可作官方导航数据。
 link: /maps/global-airport-codes/full
 order: 106

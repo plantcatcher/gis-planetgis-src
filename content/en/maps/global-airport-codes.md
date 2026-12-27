@@ -1,6 +1,7 @@
 ---
 slug: global-airport-codes
 title: Global Airport Codes Map · Instant IATA / ICAO Lookup
+cover: /maps/global-airport-codes/cover.svg
 summary: Explore 86,611 airports from OurAirports Public Domain CSV (2026-12-27 snapshot). Defaults to 4,333 airports with scheduled passenger service. Search by IATA 3-letter code, ICAO 4-letter code, airport name, city or country, with two-way map/list sync, coordinates, elevation and data date. Not live flight information.
 link: /maps/global-airport-codes/full
 order: 106

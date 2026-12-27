@@ -1,6 +1,7 @@
 ---
 slug: global-airport-codes
 title: 世界空港コード検索マップ · IATA / ICAO 即時検索
+cover: /maps/global-airport-codes/cover.svg
 summary: OurAirports パブリックドメイン CSV（2026-12-27 スナップショット）に基づく世界の空港コード検索マップ。定期旅客便のある 4,333 空港を既定表示し、IATA 3文字・ICAO 4文字コード、空港名、都市、国名で検索できます。地図と結果リストの双方向連動、座標・標高・データ日付を表示。リアルタイム運航情報ではありません。
 link: /maps/global-airport-codes/full
 order: 106

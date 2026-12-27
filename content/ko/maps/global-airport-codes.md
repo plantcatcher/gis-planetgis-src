@@ -1,6 +1,7 @@
 ---
 slug: global-airport-codes
 title: 세계 공항 코드 조회 지도 · IATA / ICAO 검색
+cover: /maps/global-airport-codes/cover.svg
 summary: OurAirports 퍼블릭 도메인 CSV(2026-12-27 스냅샷) 기반의 세계 공항 코드 검색 지도. 정기 여객편이 있는 4,333개 공항을 기본 표시하며 IATA 3자리·ICAO 4자리 코드, 공항명, 도시, 국가로 검색할 수 있습니다. 지도와 결과 목록 양방향 연동, 좌표·해발·데이터 날짜 표시. 실시간 항공편 정보가 아닙니다.
 link: /maps/global-airport-codes/full
 order: 106
