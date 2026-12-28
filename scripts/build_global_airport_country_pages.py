@@ -42,14 +42,14 @@ COPY = {
     },
     'KR': {
         'tag': 'RK 字头 ICAO 代码 · 仁川门户 · 5 位邮编与空港对照',
-        'intro': '韩国 ICAO 四字码以 <code>RK</code> 开头：<code>RKSI</code> 仁川、<code>RKSS</code> 首尔金浦、<code>RKPK</code> 釜山金海、<code>RKTT</code> 济州。IATA 三字码更直观：<code>ICN</code> 仁川、<code>GMP</code> 金浦、<code>PUS</code> 釜山、<code>CJU</code> 济州。仁川与金浦同服务首都圈，前者承担国际长途，后者以国内与短途国际为主。',
+        'intro': '韩国 ICAO 四字码以 <code>RK</code> 开头：<code>RKSI</code> 仁川、<code>RKSS</code> 首尔金浦、<code>RKPK</code> 釜山金海、<code>RKPC</code> 济州。IATA 三字码更直观：<code>ICN</code> 仁川、<code>GMP</code> 金浦、<code>PUS</code> 釜山、<code>CJU</code> 济州。仁川与金浦同服务首都圈，前者承担国际长途，后者以国内与短途国际为主。',
         'pattern': '韩国国土面积不大，定期客运机场数量有限，但济州岛与釜山、大邱、光州等地方枢纽共同构成密集的国内航线网。把本页与<strong>韩国邮政编码地图</strong>并排看，可以用 5 位邮编前两位对应的 17 个道市，对照各道市的航空可达性。',
         'geo': '/maps/kor-regions', 'geoName': '韩国行政区划地图',
         'extra': '<a href="/maps/korea-postal-codes">韩国邮政编码地图</a> · <a href="/learn/korea-postal-codes">韩国邮政编码速查页</a>',
     },
     'GB': {
         'tag': 'EG 字头 ICAO 代码 · 伦敦多机场体系 · 全球枢纽网络',
-        'intro': '英国 ICAO 四字码以 <code>EG</code> 开头（苏格兰部分为 <code>EP</code>），如 <code>EGLL</code> 希思罗、<code>EGKK</code> 盖特威克、<code>EGSS</code> 斯坦斯特德。伦敦是典型的「一城多机场」：希思罗 <code>LHR</code>、盖特威克 <code>LGW</code>、斯坦斯特德 <code>STN</code>、卢顿 <code>LTN</code>、伦敦城市 <code>LCY</code> 分属不同航司与航线定位，订票时选错机场代价很高。',
+        'intro': '英国 ICAO 四字码统一以 <code>EG</code> 开头，包括苏格兰地区，如 <code>EGLL</code> 希思罗、<code>EGKK</code> 盖特威克、<code>EGSS</code> 斯坦斯特德，苏格兰则有爱丁堡 <code>EGPH</code>、阿伯丁 <code>EGPD</code>。伦敦是典型的「一城多机场」：希思罗 <code>LHR</code>、盖特威克 <code>LGW</code>、斯坦斯特德 <code>STN</code>、卢顿 <code>LTN</code>、伦敦城市 <code>LCY</code> 分属不同航司与航线定位，订票时选错机场代价很高。',
         'pattern': '英国还有大量二战遗留与通用航空机场，切换到「大型 / 中型 / 小型机场」可看到不列颠岛与北爱尔兰上更细密的点位。IATA 码多取机场名而非城市名（<code>LHR</code> 来自 Heathrow、<code>LGW</code> 来自 Gatwick），这正是「按机场名搜」比「按城市搜」更可靠的原因。',
         'geo': '/maps/uk-regions', 'geoName': '英国行政区划地图',
         'extra': '<a href="/maps/uk-postcodes">英国邮编地图</a> · <a href="/learn/uk-postcodes">英国邮编速查表</a>',
