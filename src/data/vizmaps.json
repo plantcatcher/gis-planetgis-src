@@ -5204,6 +5204,65 @@
           "desc": "数据日期 2026-12-27、来源与许可、字段字典、类型四语名称与统计口径"
         }
       ]
+    },
+    {
+      "slug": "solar-eclipse-2027",
+      "entry": "/maps/solar-eclipse-2027/index.html",
+      "bbox": [
+        -78,
+        -42,
+        114,
+        72
+      ],
+      "crs": "WGS84 / EPSG:4326（自绘世界陆地轮廓与 Esri World Imagery / World Shaded Relief 底图同源，无偏移；经纬度直接来自 WGS84 椭球上的贝塞尔要素求解，不叠加 GCJ-02 底图）",
+      "basemap": "深色自绘陆地轮廓（默认，底色 #0c1829，与日食影区高对比）/ Esri World Imagery 卫星影像 / Esri World Shaded Relief 地形晕渲；可叠加 10° 经纬网、10 分钟等时线、本影/半影实时圈层",
+      "source": "NASA GSFC（Fred Espenak）2027-08-02 日全食贝塞尔要素与路径表（https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html 、https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html ；Eclipse Predictions by Fred Espenak, NASA's GSFC），ΔT=71.7 s，海平面观测者、平均月缘（无月面地形）。浏览器内用 Meeus《Astronomical Algorithms》第 54 章与 Explanatory Supplement 第 8 章的本地食方程求解 C1–C4、食分、太阳高度/方位。与 NASA 路径表 102 行（每 2 分钟）逐行对照：中心线偏差 ≤0.53 km、全食带宽 ≤1.4 km、中心全食时长 ≤0.19 s、食分 ≤0.001、太阳高度 ≤0.49°、方位 ≤0.51°、时刻 ≤0.2 s；任意地点时刻精度约 ±1–2 s。城市库 GeoNames cities15000（CC BY 4.0，4 语名称），UTC 偏移由 IANA tzdata 2026.6 计算，点击落点时间区由 0.5° 时区网格反查。构建脚本 scripts/build_solar_eclipse.py + scripts/eclipse_core.py，前端共享内核 public/maps/_shared/eclipse/eclipse-core.js（按事件配置驱动，可复用于其他年份日食）。",
+      "updated": "2026-12-28",
+      "viewport": "全球视野 view center=[19,27] zoom=2.05，bounds=[-78,-42,114,72]，移动端 boundsMobile=[-16,-2,88,50]，minZoom 0.5 / maxZoom 11；时间轴覆盖 07:30:05–12:43:10 UTC，默认停在食甚 10:06 UTC，1×/2×/4×/8× 播放；56 个重点观测城市分全食/偏食两组并支持国家筛选，城市与坐标搜索（4 语名），点击地图任意位置实时求解；分享深链 #v=lat,lon,zoom&s=h:<gid>|c:<gid>|p:<lat>,<lon>&t=<utHour> 保留视野、选中地点与时刻。",
+      "data": [
+        {
+          "file": "maps/solar-eclipse-2027/data/event.json",
+          "features": 1,
+          "unit": "个日食事件",
+          "desc": "事件元数据：贝塞尔系数（x,y,d,l1,l2,tanF1,tanF2）、ΔT=71.7 s、timeline（初亏/全食始/中心线始/食甚/中心线终/全食终/复圆 UT）、greatestEclipse（25.505°N 33.183°E，太阳高度 81.7°，路径宽 257.7 km，中心全食 382.6 s）、stats（最大带宽 258.6 km、最长全食 383.1 s、全食 11 国 + 偏食 135 国）、validation（NASA 102 行对照）"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/path.geojson",
+          "features": 44,
+          "unit": "个要素",
+          "desc": "全食带几何：band 多边形（392 点中心线采样、785 顶点）、center/north/south 三条 LineString（392 点）、20 条 10 分钟等时线 iso 与 20 个 isoLabel；properties 含 kind、label、ut（UT 小时）"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/penumbra.geojson",
+          "features": 1,
+          "unit": "个要素",
+          "desc": "偏食可见范围（MultiPolygon）：1.5 分钟步长（209 步）半影锥与椭球交面的叠加外包络，覆盖约 135 个可观赏偏食的国家/地区"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/countries.json",
+          "features": 146,
+          "unit": "个国家/地区",
+          "desc": "按可见类型分组：total 11 个全食国家/地区（DZ EG ES GI LY MA SA SD SO TN YE）、partial 135 个仅偏食国家/地区；每项含 cc、iso3、四语国名（nameEn/nameZh 等）"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/highlights.json",
+          "features": 56,
+          "unit": "个重点观测城市",
+          "desc": "28 个全食城市 + 28 个偏食城市：四语名称、别名、坐标、国家、时区（offsetMin/abbr）、分组与预先求解的 res（kind/visible/reason/c1/c2/tmax/c3/c4 为 UT 小时、totalitySec、partialSec、magnitude、obscuration、sunAlt、sunAz、日出没截断标记）"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/cities.json",
+          "features": 12423,
+          "unit": "个城市",
+          "desc": "按需懒加载的城市搜索库：188 个国家、284 个时区（含 2027-08-02 的 UTC 偏移与缩写）、12,423 座人口 1.5 万以上城市（gid/名称/经纬度/国家索引/时区索引/人口 + 中英日韩四语名）；加载前 913 KB，首次聚焦搜索框时请求"
+        },
+        {
+          "file": "maps/solar-eclipse-2027/data/tzgrid.json",
+          "features": 240864,
+          "unit": "个网格单元",
+          "desc": "时区查询网格：0.5° 分辨率、386 列 × 234 行（lon0=-78.5, lat0=-44.5）、277 个 IANA 时区、base64 小端 uint16 编码；点击地图任意位置时用最近格点反查当地时区（按需加载，249 KB）"
+        }
+      ]
     }
 ]
 }

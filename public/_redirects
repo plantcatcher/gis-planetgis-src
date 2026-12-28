@@ -162,6 +162,7 @@
 /en/maps/g20-summits/full  /maps/g20-summits/full  301
 /en/maps/gba-cities/full  /maps/gba-cities/full  301
 /en/maps/gha-regions/full  /maps/gha-regions/full  301
+/en/maps/global-airport-codes/full  /maps/global-airport-codes/full  301
 /en/maps/grc-regions/full  /maps/grc-regions/full  301
 /en/maps/hist-imagery/full  /maps/hist-imagery/full  301
 /en/maps/hk-macao-tw-visa-free/full  /maps/hk-macao-tw-visa-free/full  301
@@ -211,6 +212,7 @@
 /en/maps/schengen-area/full  /maps/schengen-area/full  301
 /en/maps/sea-level-dial/full  /maps/sea-level-dial/full  301
 /en/maps/sgp-regions/full  /maps/sgp-regions/full  301
+/en/maps/solar-eclipse-2027/full  /maps/solar-eclipse-2027/full  301
 /en/maps/starlink/full  /maps/starlink/full  301
 /en/maps/steam-brightness/full  /maps/steam-brightness/full  301
 /en/maps/swe-regions/full  /maps/swe-regions/full  301
@@ -959,6 +961,7 @@
 /ja/maps/g20-summits/full  /maps/g20-summits/full  301
 /ja/maps/gba-cities/full  /maps/gba-cities/full  301
 /ja/maps/gha-regions/full  /maps/gha-regions/full  301
+/ja/maps/global-airport-codes/full  /maps/global-airport-codes/full  301
 /ja/maps/grc-regions/full  /maps/grc-regions/full  301
 /ja/maps/hist-imagery/full  /maps/hist-imagery/full  301
 /ja/maps/hk-macao-tw-visa-free/full  /maps/hk-macao-tw-visa-free/full  301
@@ -1007,6 +1010,7 @@
 /ja/maps/sau-regions/full  /maps/sau-regions/full  301
 /ja/maps/schengen-area/full  /maps/schengen-area/full  301
 /ja/maps/sgp-regions/full  /maps/sgp-regions/full  301
+/ja/maps/solar-eclipse-2027/full  /maps/solar-eclipse-2027/full  301
 /ja/maps/starlink/full  /maps/starlink/full  301
 /ja/maps/steam-brightness/full  /maps/steam-brightness/full  301
 /ja/maps/swe-regions/full  /maps/swe-regions/full  301
@@ -1058,6 +1062,7 @@
 /ja/maps/world-xiaomi-share/full  /maps/world-xiaomi-share/full  301
 /ja/maps/xuanzang-route/full  /maps/xuanzang-route/full  301
 /ja/maps/zaf-regions/full  /maps/zaf-regions/full  301
+/ja/maps/sea-level-dial  /maps/sea-level-dial  301
 /ja/geoquiz  /geoquiz  301
 /ja/geoshape  /geoshape  301
 /ja/geotype  /geotype  301
@@ -1149,6 +1154,7 @@
 /ko/maps/g20-summits/full  /maps/g20-summits/full  301
 /ko/maps/gba-cities/full  /maps/gba-cities/full  301
 /ko/maps/gha-regions/full  /maps/gha-regions/full  301
+/ko/maps/global-airport-codes/full  /maps/global-airport-codes/full  301
 /ko/maps/grc-regions/full  /maps/grc-regions/full  301
 /ko/maps/hist-imagery/full  /maps/hist-imagery/full  301
 /ko/maps/hk-macao-tw-visa-free/full  /maps/hk-macao-tw-visa-free/full  301
@@ -1197,6 +1203,7 @@
 /ko/maps/sau-regions/full  /maps/sau-regions/full  301
 /ko/maps/schengen-area/full  /maps/schengen-area/full  301
 /ko/maps/sgp-regions/full  /maps/sgp-regions/full  301
+/ko/maps/solar-eclipse-2027/full  /maps/solar-eclipse-2027/full  301
 /ko/maps/starlink/full  /maps/starlink/full  301
 /ko/maps/steam-brightness/full  /maps/steam-brightness/full  301
 /ko/maps/swe-regions/full  /maps/swe-regions/full  301
@@ -1248,6 +1255,7 @@
 /ko/maps/world-xiaomi-share/full  /maps/world-xiaomi-share/full  301
 /ko/maps/xuanzang-route/full  /maps/xuanzang-route/full  301
 /ko/maps/zaf-regions/full  /maps/zaf-regions/full  301
+/ko/maps/sea-level-dial  /maps/sea-level-dial  301
 /ko/geoquiz  /geoquiz  301
 /ko/geoshape  /geoshape  301
 /ko/geotype  /geotype  301
@@ -1343,6 +1351,7 @@
 /en/maps/g20-summits/*  /maps/g20-summits/:splat  301
 /en/maps/gba-cities/*  /maps/gba-cities/:splat  301
 /en/maps/gha-regions/*  /maps/gha-regions/:splat  301
+/en/maps/global-airport-codes/*  /maps/global-airport-codes/:splat  301
 /en/maps/grc-regions/*  /maps/grc-regions/:splat  301
 /en/maps/hist-imagery/*  /maps/hist-imagery/:splat  301
 /en/maps/hk-macao-tw-visa-free/*  /maps/hk-macao-tw-visa-free/:splat  301
@@ -1392,6 +1401,7 @@
 /en/maps/schengen-area/*  /maps/schengen-area/:splat  301
 /en/maps/sea-level-dial/*  /maps/sea-level-dial/:splat  301
 /en/maps/sgp-regions/*  /maps/sgp-regions/:splat  301
+/en/maps/solar-eclipse-2027/*  /maps/solar-eclipse-2027/:splat  301
 /en/maps/starlink/*  /maps/starlink/:splat  301
 /en/maps/steam-brightness/*  /maps/steam-brightness/:splat  301
 /en/maps/swe-regions/*  /maps/swe-regions/:splat  301
@@ -1527,6 +1537,7 @@
 /ja/maps/g20-summits/*  /maps/g20-summits/:splat  301
 /ja/maps/gba-cities/*  /maps/gba-cities/:splat  301
 /ja/maps/gha-regions/*  /maps/gha-regions/:splat  301
+/ja/maps/global-airport-codes/*  /maps/global-airport-codes/:splat  301
 /ja/maps/grc-regions/*  /maps/grc-regions/:splat  301
 /ja/maps/hist-imagery/*  /maps/hist-imagery/:splat  301
 /ja/maps/hk-macao-tw-visa-free/*  /maps/hk-macao-tw-visa-free/:splat  301
@@ -1575,6 +1586,7 @@
 /ja/maps/sau-regions/*  /maps/sau-regions/:splat  301
 /ja/maps/schengen-area/*  /maps/schengen-area/:splat  301
 /ja/maps/sgp-regions/*  /maps/sgp-regions/:splat  301
+/ja/maps/solar-eclipse-2027/*  /maps/solar-eclipse-2027/:splat  301
 /ja/maps/starlink/*  /maps/starlink/:splat  301
 /ja/maps/steam-brightness/*  /maps/steam-brightness/:splat  301
 /ja/maps/swe-regions/*  /maps/swe-regions/:splat  301
@@ -1710,6 +1722,7 @@
 /ko/maps/g20-summits/*  /maps/g20-summits/:splat  301
 /ko/maps/gba-cities/*  /maps/gba-cities/:splat  301
 /ko/maps/gha-regions/*  /maps/gha-regions/:splat  301
+/ko/maps/global-airport-codes/*  /maps/global-airport-codes/:splat  301
 /ko/maps/grc-regions/*  /maps/grc-regions/:splat  301
 /ko/maps/hist-imagery/*  /maps/hist-imagery/:splat  301
 /ko/maps/hk-macao-tw-visa-free/*  /maps/hk-macao-tw-visa-free/:splat  301
@@ -1758,6 +1771,7 @@
 /ko/maps/sau-regions/*  /maps/sau-regions/:splat  301
 /ko/maps/schengen-area/*  /maps/schengen-area/:splat  301
 /ko/maps/sgp-regions/*  /maps/sgp-regions/:splat  301
+/ko/maps/solar-eclipse-2027/*  /maps/solar-eclipse-2027/:splat  301
 /ko/maps/starlink/*  /maps/starlink/:splat  301
 /ko/maps/steam-brightness/*  /maps/steam-brightness/:splat  301
 /ko/maps/swe-regions/*  /maps/swe-regions/:splat  301

@@ -1,0 +1,40 @@
+{
+  "eventId": "2027-08-02",
+  "slug": "solar-eclipse-2027",
+  "date": "2027-08-02",
+  "kind": "total",
+  "title": "2027 Total Solar Eclipse",
+  "deltaT": 71.7,
+  "epochTdtUtc": "2027-08-02T00:00:00",
+  "t0TdtHour": 10.0,
+  "validTdtHour": [7.0, 13.0],
+  "ephemeris": "VSOP87/ELP2000-85",
+  "gamma": 0.1421,
+  "greatestEclipse": {
+    "ut": "10:06:37.7",
+    "lat": 25.505,
+    "lon": 33.1833,
+    "sunAltitude": 81.7,
+    "sunAzimuth": 202.0,
+    "pathWidthKm": 257.7,
+    "centralDurationSec": 382.6,
+    "magnitude": 1.079
+  },
+  "besselian": {
+    "x": [-0.019645, 0.5447105, -0.0000444, -0.0000091],
+    "y": [0.160063, -0.2111569, -0.0001217, 0.0000037],
+    "d": [17.76247, -0.010181, -0.000004],
+    "l1": [0.530596, 0.0000138, -0.0000128],
+    "l2": [-0.015464, 0.0000137, -0.0000128],
+    "mu": [328.42249, 15.002093],
+    "tanF1": 0.0046064,
+    "tanF2": 0.0045834
+  },
+  "sources": {
+    "besselian": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html",
+    "pathTable": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+    "nasaMap": "https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20270802",
+    "copyright": "https://eclipse.gsfc.nasa.gov/SEpubs/copyright.html",
+    "credit": "Eclipse Predictions by Fred Espenak, NASA's GSFC"
+  }
+}

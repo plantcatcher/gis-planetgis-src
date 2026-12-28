@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年 8 月 2 日日全食互动地图 · 全食带、可见范围与各地食相时刻</title>
+  <meta name="description" content="2027 年 8 月 2 日日全食互动地图：全食带自大西洋经西班牙南部、北非、阿拉伯半岛至索马里，基于 NASA GSFC 贝塞尔要素实时计算任意地点的初亏、食甚、复圆时刻、全食时长、食分与太阳高度，支持时间滑块动画、城市搜索、国家筛选与中文、英文、日文、韩文界面。" />
+  <meta name="keywords" content="2027 日全食,日全食地图,2027年8月2日,日食路径,全食带,日食时间表,卢克索日食,埃及日全食,沙特日全食,日食查询,NASA 贝塞尔要素" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/solar-eclipse-2027" />
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <aside class="intro" id="intro" data-i18n-skip="1">
+    <div class="intro-head">
+      <a class="btn-back" data-path="/maps/solar-eclipse-2027" href="/maps/solar-eclipse-2027" target="_top"><i>&#8249;</i> <span data-t="backIntro">作品介绍</span></a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>&#9673;</i> <span data-t="overview">全球总览</span></button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b data-t="barTitle">2027 年 8 月 2 日日全食</b>
+      <span><em id="introBarText" data-t="collapse">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> TOTAL SOLAR ECLIPSE · 2027-08-02</small>
+      <h1><span data-t="h1a">2027 年 8 月 2 日</span><b data-t="h1b">日全食互动地图</b></h1>
+      <p class="lead" id="leadText"></p>
+
+      <div class="lang-entry" data-i18n-skip="1">
+        <a href="https://planetgis.cn/maps/solar-eclipse-2027" target="_top">中文</a>
+        <a href="https://planetgis.cn/en/maps/solar-eclipse-2027" target="_top">English</a>
+        <a href="https://planetgis.cn/ja/maps/solar-eclipse-2027" target="_top">日本語</a>
+        <a href="https://planetgis.cn/ko/maps/solar-eclipse-2027" target="_top">한국어</a>
+      </div>
+
+      <div class="facts">
+        <span><small data-t="fDate">日期</small><b><span class="v"><em id="fDate">2027-08-02</em></span></b></span>
+        <span><small data-t="fDur">最长全食</small><b><span class="v"><em id="fDur">—</em></span></b></span>
+        <span><small data-t="fWidth">全食带最宽</small><b><span class="v"><em id="fWidth">—</em></span></b></span>
+        <span><small data-t="fVis">可见全食</small><b><span class="v"><em id="fVis">—</em><i id="fVisUnit"></i></span></b></span>
+      </div>
+
+      <section class="block">
+        <header><small data-t="secSearch">搜索城市 / 坐标</small><small class="hint-n" data-t="hintSearch">支持中英日韩城市名与「纬度, 经度」；也可直接点击地图</small></header>
+        <div class="searchbox">
+          <input type="search" id="searchInput" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="block">
+        <header><small data-t="secHL">重点观测城市</small><small class="hint-n" data-t="hlHint">点击即可定位 · 可按国家筛选</small></header>
+        <div class="chips" id="groupChips">
+          <button type="button" data-tab="total" class="active" data-t="tabTotal">全食城市</button>
+          <button type="button" data-tab="partial" data-t="tabPartial">偏食城市</button>
+        </div>
+        <div class="country-select">
+          <select id="countrySelect" aria-label="国家"></select>
+        </div>
+        <div class="unit-list hl-list" id="highlightList"></div>
+      </section>
+
+      <section class="block">
+        <p class="note safety" id="safetyNote"></p>
+      </section>
+
+      <section class="block src">
+        <p id="srcText"></p>
+      </section>
+
+      <div class="intro-nav">
+        <a data-path="/maps/solar-eclipse-2027" href="/maps/solar-eclipse-2027" target="_top" data-t="navAbout">作品介绍</a>
+        <a data-path="/maps" href="/maps" target="_top" data-t="navMaps">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail" hidden data-i18n-skip="1">
+    <header>
+      <small id="dtRole">ECLIPSE</small>
+      <div class="dt-actions">
+        <button type="button" id="dtShare" class="dt-share" data-t="share">分享</button>
+        <button type="button" id="dtClose">&#10005;</button>
+      </div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+    <div class="dt-badge" id="dtBadge"></div>
+    <div class="dt-times" id="dtTimes"></div>
+    <div class="dt-meta dt-metrics" id="dtMetrics"></div>
+    <section class="dt-desc">
+      <small id="dtDescLb">LOCAL CIRCUMSTANCES</small>
+      <p id="dtDesc">—</p>
+    </section>
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <div class="dock">
+    <div class="legend" id="legend" data-i18n-skip="1"></div>
+  </div>
+
+  <div class="timebar" id="timebar" data-i18n-skip="1">
+    <button type="button" class="tb-play" id="btnPlay" aria-label="播放">&#9654;</button>
+    <div class="tb-main">
+      <div class="tb-top">
+        <b id="tbClock">10:06:37 UTC</b>
+        <span id="tbPhase">—</span>
+      </div>
+      <input type="range" id="timeSlider" min="0" max="100" step="1" value="0" aria-label="UTC time" />
+      <div class="tb-ends"><span id="tbStart">—</span><span id="tbCenter">—</span><span id="tbEnd">—</span></div>
+    </div>
+    <button type="button" class="tb-speed" id="btnSpeed">1&times;</button>
+    <button type="button" class="tb-share" id="btnShare" data-t="share">分享</button>
+  </div>
+
+  <button class="panel-gear" id="panelGear" type="button" aria-label="图层与底图设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel" data-i18n-skip="1">
+    <button type="button" id="panelClose" class="panel-close" title="收起">&#10005;</button>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span data-t="ckLabel">城市与时间标注</span></label>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span data-t="ckGrat">10° 经纬网</span></label>
+      <label class="row"><input type="checkbox" id="ckIso" checked /><span data-t="ckIso">10 分钟等时线</span></label>
+      <label class="row"><input type="checkbox" id="ckRings" checked /><span data-t="ckRings">实时影圈</span></label>
+      <div class="divider"></div>
+      <div class="bm-title" data-t="bmTitle">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span data-t="bmDark">暗色</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span data-t="bmImg">卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span data-t="bmVec">地形晕渲</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note" data-t="panelNote"></p>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="/maps/_shared/eclipse/eclipse-core.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

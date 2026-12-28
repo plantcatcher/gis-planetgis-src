@@ -1,0 +1,882 @@
+{
+ "total": [
+  {
+   "cc": "DZ",
+   "iso3": "DZA",
+   "nameEn": "Algeria",
+   "nameZh": "阿尔及利亚"
+  },
+  {
+   "cc": "EG",
+   "iso3": "EGY",
+   "nameEn": "Egypt",
+   "nameZh": "埃及"
+  },
+  {
+   "cc": "GI",
+   "iso3": "GIB",
+   "nameEn": "Gibraltar",
+   "nameZh": "直布罗陀"
+  },
+  {
+   "cc": "LY",
+   "iso3": "LBY",
+   "nameEn": "Libya",
+   "nameZh": "利比亚"
+  },
+  {
+   "cc": "MA",
+   "iso3": "MAR",
+   "nameEn": "Morocco",
+   "nameZh": "摩洛哥"
+  },
+  {
+   "cc": "SA",
+   "iso3": "SAU",
+   "nameEn": "Saudi Arabia",
+   "nameZh": "沙特阿拉伯"
+  },
+  {
+   "cc": "SO",
+   "iso3": "SOM",
+   "nameEn": "Somalia",
+   "nameZh": "索马里"
+  },
+  {
+   "cc": "ES",
+   "iso3": "ESP",
+   "nameEn": "Spain",
+   "nameZh": "西班牙"
+  },
+  {
+   "cc": "SD",
+   "iso3": "SDN",
+   "nameEn": "Sudan",
+   "nameZh": "苏丹"
+  },
+  {
+   "cc": "TN",
+   "iso3": "TUN",
+   "nameEn": "Tunisia",
+   "nameZh": "突尼斯"
+  },
+  {
+   "cc": "YE",
+   "iso3": "YEM",
+   "nameEn": "Yemen",
+   "nameZh": "也门"
+  }
+ ],
+ "partial": [
+  {
+   "cc": "AF",
+   "iso3": "AFG",
+   "nameEn": "Afghanistan",
+   "nameZh": "阿富汗"
+  },
+  {
+   "cc": "AL",
+   "iso3": "ALB",
+   "nameEn": "Albania",
+   "nameZh": "阿尔巴尼亚"
+  },
+  {
+   "cc": "AD",
+   "iso3": "AND",
+   "nameEn": "Andorra",
+   "nameZh": "安道尔"
+  },
+  {
+   "cc": "AM",
+   "iso3": "ARM",
+   "nameEn": "Armenia",
+   "nameZh": "亚美尼亚"
+  },
+  {
+   "cc": "AT",
+   "iso3": "AUT",
+   "nameEn": "Austria",
+   "nameZh": "奥地利"
+  },
+  {
+   "cc": "AZ",
+   "iso3": "AZE",
+   "nameEn": "Azerbaijan",
+   "nameZh": "阿塞拜疆"
+  },
+  {
+   "cc": "BH",
+   "iso3": "BHR",
+   "nameEn": "Bahrain",
+   "nameZh": "巴林"
+  },
+  {
+   "cc": "BD",
+   "iso3": "BGD",
+   "nameEn": "Bangladesh",
+   "nameZh": "孟加拉国"
+  },
+  {
+   "cc": "BY",
+   "iso3": "BLR",
+   "nameEn": "Belarus",
+   "nameZh": "白俄罗斯"
+  },
+  {
+   "cc": "BE",
+   "iso3": "BEL",
+   "nameEn": "Belgium",
+   "nameZh": "比利时"
+  },
+  {
+   "cc": "BJ",
+   "iso3": "BEN",
+   "nameEn": "Benin",
+   "nameZh": "贝宁"
+  },
+  {
+   "cc": "BT",
+   "iso3": "BTN",
+   "nameEn": "Bhutan",
+   "nameZh": "不丹"
+  },
+  {
+   "cc": "BA",
+   "iso3": "BIH",
+   "nameEn": "Bosnia and Herz.",
+   "nameZh": "波斯尼亚和黑塞哥维那"
+  },
+  {
+   "cc": "BG",
+   "iso3": "BGR",
+   "nameEn": "Bulgaria",
+   "nameZh": "保加利亚"
+  },
+  {
+   "cc": "BF",
+   "iso3": "BFA",
+   "nameEn": "Burkina Faso",
+   "nameZh": "布基纳法索"
+  },
+  {
+   "cc": "BI",
+   "iso3": "BDI",
+   "nameEn": "Burundi",
+   "nameZh": "布隆迪"
+  },
+  {
+   "cc": "CV",
+   "iso3": "CPV",
+   "nameEn": "Cabo Verde",
+   "nameZh": "佛得角"
+  },
+  {
+   "cc": "KH",
+   "iso3": "KHM",
+   "nameEn": "Cambodia",
+   "nameZh": "柬埔寨"
+  },
+  {
+   "cc": "CM",
+   "iso3": "CMR",
+   "nameEn": "Cameroon",
+   "nameZh": "喀麦隆"
+  },
+  {
+   "cc": "CA",
+   "iso3": "CAN",
+   "nameEn": "Canada",
+   "nameZh": "加拿大"
+  },
+  {
+   "cc": "CF",
+   "iso3": "CAF",
+   "nameEn": "Central African Rep.",
+   "nameZh": "中非共和国"
+  },
+  {
+   "cc": "TD",
+   "iso3": "TCD",
+   "nameEn": "Chad",
+   "nameZh": "乍得"
+  },
+  {
+   "cc": "CN",
+   "iso3": "CHN",
+   "nameEn": "China",
+   "nameZh": "中国"
+  },
+  {
+   "cc": "CX",
+   "iso3": "CXR",
+   "nameEn": "Christmas Island",
+   "nameZh": "圣诞岛"
+  },
+  {
+   "cc": "CC",
+   "iso3": "CCK",
+   "nameEn": "Cocos (Keeling) Islands",
+   "nameZh": "科科斯（基林）群岛"
+  },
+  {
+   "cc": "KM",
+   "iso3": "COM",
+   "nameEn": "Comoros",
+   "nameZh": "科摩罗"
+  },
+  {
+   "cc": "CG",
+   "iso3": "COG",
+   "nameEn": "Congo",
+   "nameZh": "刚果（布）"
+  },
+  {
+   "cc": "HR",
+   "iso3": "HRV",
+   "nameEn": "Croatia",
+   "nameZh": "克罗地亚"
+  },
+  {
+   "cc": "CY",
+   "iso3": "CYP",
+   "nameEn": "Cyprus",
+   "nameZh": "塞浦路斯"
+  },
+  {
+   "cc": "CZ",
+   "iso3": "CZE",
+   "nameEn": "Czechia",
+   "nameZh": "捷克"
+  },
+  {
+   "cc": "CI",
+   "iso3": "CIV",
+   "nameEn": "Côte d'Ivoire",
+   "nameZh": "Côte d'Ivoire"
+  },
+  {
+   "cc": "CD",
+   "iso3": "COD",
+   "nameEn": "Dem. Rep. Congo",
+   "nameZh": "刚果（金）"
+  },
+  {
+   "cc": "DK",
+   "iso3": "DNK",
+   "nameEn": "Denmark",
+   "nameZh": "丹麦"
+  },
+  {
+   "cc": "DJ",
+   "iso3": "DJI",
+   "nameEn": "Djibouti",
+   "nameZh": "吉布提"
+  },
+  {
+   "cc": "GQ",
+   "iso3": "GNQ",
+   "nameEn": "Eq. Guinea",
+   "nameZh": "赤道几内亚"
+  },
+  {
+   "cc": "ER",
+   "iso3": "ERI",
+   "nameEn": "Eritrea",
+   "nameZh": "厄立特里亚"
+  },
+  {
+   "cc": "EE",
+   "iso3": "EST",
+   "nameEn": "Estonia",
+   "nameZh": "爱沙尼亚"
+  },
+  {
+   "cc": "ET",
+   "iso3": "ETH",
+   "nameEn": "Ethiopia",
+   "nameZh": "埃塞俄比亚"
+  },
+  {
+   "cc": "FO",
+   "iso3": "FRO",
+   "nameEn": "Faroe Islands",
+   "nameZh": "法罗群岛"
+  },
+  {
+   "cc": "FI",
+   "iso3": "FIN",
+   "nameEn": "Finland",
+   "nameZh": "芬兰"
+  },
+  {
+   "cc": "FR",
+   "iso3": "FRA",
+   "nameEn": "France",
+   "nameZh": "法国"
+  },
+  {
+   "cc": "GA",
+   "iso3": "GAB",
+   "nameEn": "Gabon",
+   "nameZh": "加蓬"
+  },
+  {
+   "cc": "GM",
+   "iso3": "GMB",
+   "nameEn": "Gambia",
+   "nameZh": "冈比亚"
+  },
+  {
+   "cc": "GE",
+   "iso3": "GEO",
+   "nameEn": "Georgia",
+   "nameZh": "格鲁吉亚"
+  },
+  {
+   "cc": "DE",
+   "iso3": "DEU",
+   "nameEn": "Germany",
+   "nameZh": "德国"
+  },
+  {
+   "cc": "GH",
+   "iso3": "GHA",
+   "nameEn": "Ghana",
+   "nameZh": "加纳"
+  },
+  {
+   "cc": "GR",
+   "iso3": "GRC",
+   "nameEn": "Greece",
+   "nameZh": "希腊"
+  },
+  {
+   "cc": "GL",
+   "iso3": "",
+   "nameEn": "Greenland",
+   "nameZh": "格陵兰"
+  },
+  {
+   "cc": "GG",
+   "iso3": "GGY",
+   "nameEn": "Guernsey",
+   "nameZh": "根西岛"
+  },
+  {
+   "cc": "GN",
+   "iso3": "GIN",
+   "nameEn": "Guinea",
+   "nameZh": "几内亚"
+  },
+  {
+   "cc": "GW",
+   "iso3": "GNB",
+   "nameEn": "Guinea-Bissau",
+   "nameZh": "几内亚比绍"
+  },
+  {
+   "cc": "VA",
+   "iso3": "VAT",
+   "nameEn": "Holy See (Vatican City State)",
+   "nameZh": "梵蒂冈"
+  },
+  {
+   "cc": "HU",
+   "iso3": "HUN",
+   "nameEn": "Hungary",
+   "nameZh": "匈牙利"
+  },
+  {
+   "cc": "IS",
+   "iso3": "ISL",
+   "nameEn": "Iceland",
+   "nameZh": "冰岛"
+  },
+  {
+   "cc": "IN",
+   "iso3": "IND",
+   "nameEn": "India",
+   "nameZh": "印度"
+  },
+  {
+   "cc": "ID",
+   "iso3": "IDN",
+   "nameEn": "Indonesia",
+   "nameZh": "印度尼西亚"
+  },
+  {
+   "cc": "IR",
+   "iso3": "IRN",
+   "nameEn": "Iran",
+   "nameZh": "伊朗"
+  },
+  {
+   "cc": "IQ",
+   "iso3": "IRQ",
+   "nameEn": "Iraq",
+   "nameZh": "伊拉克"
+  },
+  {
+   "cc": "IE",
+   "iso3": "IRL",
+   "nameEn": "Ireland",
+   "nameZh": "爱尔兰"
+  },
+  {
+   "cc": "IM",
+   "iso3": "IMN",
+   "nameEn": "Isle of Man",
+   "nameZh": "马恩岛"
+  },
+  {
+   "cc": "IL",
+   "iso3": "ISR",
+   "nameEn": "Israel",
+   "nameZh": "以色列"
+  },
+  {
+   "cc": "IT",
+   "iso3": "ITA",
+   "nameEn": "Italy",
+   "nameZh": "意大利"
+  },
+  {
+   "cc": "JE",
+   "iso3": "JEY",
+   "nameEn": "Jersey",
+   "nameZh": "泽西岛"
+  },
+  {
+   "cc": "JO",
+   "iso3": "JOR",
+   "nameEn": "Jordan",
+   "nameZh": "约旦"
+  },
+  {
+   "cc": "KZ",
+   "iso3": "KAZ",
+   "nameEn": "Kazakhstan",
+   "nameZh": "哈萨克斯坦"
+  },
+  {
+   "cc": "KE",
+   "iso3": "KEN",
+   "nameEn": "Kenya",
+   "nameZh": "肯尼亚"
+  },
+  {
+   "cc": "KW",
+   "iso3": "KWT",
+   "nameEn": "Kuwait",
+   "nameZh": "科威特"
+  },
+  {
+   "cc": "KG",
+   "iso3": "KGZ",
+   "nameEn": "Kyrgyzstan",
+   "nameZh": "吉尔吉斯斯坦"
+  },
+  {
+   "cc": "LA",
+   "iso3": "LAO",
+   "nameEn": "Laos",
+   "nameZh": "老挝"
+  },
+  {
+   "cc": "LV",
+   "iso3": "LVA",
+   "nameEn": "Latvia",
+   "nameZh": "拉脱维亚"
+  },
+  {
+   "cc": "LB",
+   "iso3": "LBN",
+   "nameEn": "Lebanon",
+   "nameZh": "黎巴嫩"
+  },
+  {
+   "cc": "LR",
+   "iso3": "LBR",
+   "nameEn": "Liberia",
+   "nameZh": "利比里亚"
+  },
+  {
+   "cc": "LI",
+   "iso3": "LIE",
+   "nameEn": "Liechtenstein",
+   "nameZh": "列支敦士登"
+  },
+  {
+   "cc": "LT",
+   "iso3": "LTU",
+   "nameEn": "Lithuania",
+   "nameZh": "立陶宛"
+  },
+  {
+   "cc": "LU",
+   "iso3": "LUX",
+   "nameEn": "Luxembourg",
+   "nameZh": "卢森堡"
+  },
+  {
+   "cc": "MK",
+   "iso3": "MKD",
+   "nameEn": "Macedonia",
+   "nameZh": "北马其塞?"
+  },
+  {
+   "cc": "MG",
+   "iso3": "MDG",
+   "nameEn": "Madagascar",
+   "nameZh": "马达加斯加"
+  },
+  {
+   "cc": "MW",
+   "iso3": "MWI",
+   "nameEn": "Malawi",
+   "nameZh": "马拉维"
+  },
+  {
+   "cc": "MY",
+   "iso3": "MYS",
+   "nameEn": "Malaysia",
+   "nameZh": "马来西亚"
+  },
+  {
+   "cc": "MV",
+   "iso3": "MDV",
+   "nameEn": "Maldives",
+   "nameZh": "马尔代夫"
+  },
+  {
+   "cc": "ML",
+   "iso3": "MLI",
+   "nameEn": "Mali",
+   "nameZh": "马里"
+  },
+  {
+   "cc": "MT",
+   "iso3": "MLT",
+   "nameEn": "Malta",
+   "nameZh": "马耳他"
+  },
+  {
+   "cc": "MR",
+   "iso3": "MRT",
+   "nameEn": "Mauritania",
+   "nameZh": "毛里塔尼亚"
+  },
+  {
+   "cc": "MU",
+   "iso3": "MUS",
+   "nameEn": "Mauritius",
+   "nameZh": "毛里求斯"
+  },
+  {
+   "cc": "YT",
+   "iso3": "MYT",
+   "nameEn": "Mayotte",
+   "nameZh": "马约特"
+  },
+  {
+   "cc": "MD",
+   "iso3": "MDA",
+   "nameEn": "Moldova",
+   "nameZh": "摩尔多瓦"
+  },
+  {
+   "cc": "MC",
+   "iso3": "MCO",
+   "nameEn": "Monaco",
+   "nameZh": "摩纳哥"
+  },
+  {
+   "cc": "ME",
+   "iso3": "MNE",
+   "nameEn": "Montenegro",
+   "nameZh": "黑山"
+  },
+  {
+   "cc": "MZ",
+   "iso3": "MOZ",
+   "nameEn": "Mozambique",
+   "nameZh": "莫桑比克"
+  },
+  {
+   "cc": "MM",
+   "iso3": "MMR",
+   "nameEn": "Myanmar",
+   "nameZh": "缅甸"
+  },
+  {
+   "cc": "NP",
+   "iso3": "NPL",
+   "nameEn": "Nepal",
+   "nameZh": "尼泊尔"
+  },
+  {
+   "cc": "NL",
+   "iso3": "NLD",
+   "nameEn": "Netherlands",
+   "nameZh": "荷兰"
+  },
+  {
+   "cc": "NE",
+   "iso3": "NER",
+   "nameEn": "Niger",
+   "nameZh": "尼日尔"
+  },
+  {
+   "cc": "NG",
+   "iso3": "NGA",
+   "nameEn": "Nigeria",
+   "nameZh": "尼日利亚"
+  },
+  {
+   "cc": "NO",
+   "iso3": "NOR",
+   "nameEn": "Norway",
+   "nameZh": "挪威"
+  },
+  {
+   "cc": "OM",
+   "iso3": "OMN",
+   "nameEn": "Oman",
+   "nameZh": "阿曼"
+  },
+  {
+   "cc": "PK",
+   "iso3": "PAK",
+   "nameEn": "Pakistan",
+   "nameZh": "巴基斯坦"
+  },
+  {
+   "cc": "PS",
+   "iso3": "PSE",
+   "nameEn": "Palestine",
+   "nameZh": "巴勒斯坦"
+  },
+  {
+   "cc": "PL",
+   "iso3": "POL",
+   "nameEn": "Poland",
+   "nameZh": "波兰"
+  },
+  {
+   "cc": "PT",
+   "iso3": "PRT",
+   "nameEn": "Portugal",
+   "nameZh": "葡萄牙"
+  },
+  {
+   "cc": "QA",
+   "iso3": "QAT",
+   "nameEn": "Qatar",
+   "nameZh": "卡塔尔"
+  },
+  {
+   "cc": "RO",
+   "iso3": "ROU",
+   "nameEn": "Romania",
+   "nameZh": "罗马尼亚"
+  },
+  {
+   "cc": "RU",
+   "iso3": "RUS",
+   "nameEn": "Russia",
+   "nameZh": "俄罗斯"
+  },
+  {
+   "cc": "RW",
+   "iso3": "RWA",
+   "nameEn": "Rwanda",
+   "nameZh": "卢旺达"
+  },
+  {
+   "cc": "RE",
+   "iso3": "REU",
+   "nameEn": "Réunion",
+   "nameZh": "留尼汪"
+  },
+  {
+   "cc": "SS",
+   "iso3": "SSD",
+   "nameEn": "S. Sudan",
+   "nameZh": "南苏丹"
+  },
+  {
+   "cc": "PM",
+   "iso3": "SPM",
+   "nameEn": "Saint Pierre and Miquelon",
+   "nameZh": "圣皮埃尔和密克隆"
+  },
+  {
+   "cc": "SM",
+   "iso3": "SMR",
+   "nameEn": "San Marino",
+   "nameZh": "圣马力诺"
+  },
+  {
+   "cc": "SN",
+   "iso3": "SEN",
+   "nameEn": "Senegal",
+   "nameZh": "塞内加尔"
+  },
+  {
+   "cc": "RS",
+   "iso3": "SRB",
+   "nameEn": "Serbia",
+   "nameZh": "塞尔维亚"
+  },
+  {
+   "cc": "SC",
+   "iso3": "SYC",
+   "nameEn": "Seychelles",
+   "nameZh": "塞舌尔"
+  },
+  {
+   "cc": "SL",
+   "iso3": "SLE",
+   "nameEn": "Sierra Leone",
+   "nameZh": "塞拉利昂"
+  },
+  {
+   "cc": "SG",
+   "iso3": "SGP",
+   "nameEn": "Singapore",
+   "nameZh": "新加坡"
+  },
+  {
+   "cc": "SK",
+   "iso3": "SVK",
+   "nameEn": "Slovakia",
+   "nameZh": "斯洛伐克"
+  },
+  {
+   "cc": "SI",
+   "iso3": "SVN",
+   "nameEn": "Slovenia",
+   "nameZh": "斯洛文尼亚"
+  },
+  {
+   "cc": "LK",
+   "iso3": "LKA",
+   "nameEn": "Sri Lanka",
+   "nameZh": "斯里兰卡"
+  },
+  {
+   "cc": "SE",
+   "iso3": "SWE",
+   "nameEn": "Sweden",
+   "nameZh": "瑞典"
+  },
+  {
+   "cc": "CH",
+   "iso3": "CHE",
+   "nameEn": "Switzerland",
+   "nameZh": "瑞士"
+  },
+  {
+   "cc": "SY",
+   "iso3": "SYR",
+   "nameEn": "Syria",
+   "nameZh": "叙利亚"
+  },
+  {
+   "cc": "TJ",
+   "iso3": "TJK",
+   "nameEn": "Tajikistan",
+   "nameZh": "塔吉克斯坦"
+  },
+  {
+   "cc": "TZ",
+   "iso3": "TZA",
+   "nameEn": "Tanzania",
+   "nameZh": "坦桑尼亚"
+  },
+  {
+   "cc": "TH",
+   "iso3": "THA",
+   "nameEn": "Thailand",
+   "nameZh": "泰国"
+  },
+  {
+   "cc": "TG",
+   "iso3": "TGO",
+   "nameEn": "Togo",
+   "nameZh": "多哥"
+  },
+  {
+   "cc": "TR",
+   "iso3": "TUR",
+   "nameEn": "Turkey",
+   "nameZh": "土耳其"
+  },
+  {
+   "cc": "TM",
+   "iso3": "TKM",
+   "nameEn": "Turkmenistan",
+   "nameZh": "土库曼斯坦"
+  },
+  {
+   "cc": "UG",
+   "iso3": "UGA",
+   "nameEn": "Uganda",
+   "nameZh": "乌干达"
+  },
+  {
+   "cc": "UA",
+   "iso3": "UKR",
+   "nameEn": "Ukraine",
+   "nameZh": "乌克兰"
+  },
+  {
+   "cc": "AE",
+   "iso3": "ARE",
+   "nameEn": "United Arab Emirates",
+   "nameZh": "阿拉伯联合酋长国"
+  },
+  {
+   "cc": "GB",
+   "iso3": "GBR",
+   "nameEn": "United Kingdom",
+   "nameZh": "英国"
+  },
+  {
+   "cc": "US",
+   "iso3": "USA",
+   "nameEn": "United States of America",
+   "nameZh": "美国"
+  },
+  {
+   "cc": "UZ",
+   "iso3": "UZB",
+   "nameEn": "Uzbekistan",
+   "nameZh": "乌兹别克斯坦"
+  },
+  {
+   "cc": "VN",
+   "iso3": "VNM",
+   "nameEn": "Vietnam",
+   "nameZh": "越南"
+  },
+  {
+   "cc": "EH",
+   "iso3": "",
+   "nameEn": "W. Sahara",
+   "nameZh": "西撒哈拉"
+  },
+  {
+   "cc": "ZM",
+   "iso3": "ZMB",
+   "nameEn": "Zambia",
+   "nameZh": "赞比亚"
+  },
+  {
+   "cc": "AX",
+   "iso3": "ALA",
+   "nameEn": "Åland Islands",
+   "nameZh": "奥兰群岛"
+  }
+ ]
+}
