@@ -21,6 +21,9 @@
     })
   };
   var BM = 'none';
+  var panelAutoFolded = false;
+  var wasMobile = window.innerWidth <= 900;
+  function isMobile() { return window.innerWidth <= 900; }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -252,12 +255,29 @@
   }
 
   // ── 选中省份 ────────────────────────────────────────
+  function setDetailState(on) {
+    document.body.classList.toggle('has-detail', on);
+    // 移动端详情卡与左侧面板同为底部抽屉：打开详情卡时自动收起面板，关闭时恢复
+    if (isMobile()) {
+      if (on) {
+        if (!$('panel').classList.contains('folded')) {
+          $('panel').classList.add('folded');
+          panelAutoFolded = true;
+        } else { panelAutoFolded = false; }
+      } else if (panelAutoFolded) {
+        $('panel').classList.remove('folded');
+        panelAutoFolded = false;
+      }
+    }
+  }
   function selectProvince(name, fly) {
     var p = byName[name];
     if (!p) return;
     selectedName = name;
     var feats = GEO.features.filter(function (f) { return f.properties.name === name; });
     if (map && map.getSource('sel')) map.getSource('sel').setData({ type: 'FeatureCollection', features: feats });
+    if (isMobile()) $('settings').hidden = true;
+    setDetailState(true);
     renderDetail(p);
     if (fly && feats.length) {
       var b = bboxOf(feats[0]);
@@ -275,6 +295,7 @@
     if (map && map.getSource('sel')) map.getSource('sel').setData({ type: 'FeatureCollection', features: [] });
     $('detail').hidden = true;
     $('overview').hidden = true;
+    setDetailState(false);
     positionAll();
   }
 
@@ -313,6 +334,7 @@
     $('dishList').innerHTML = list;
     $('dtFooter').textContent = '中心城市：' + p.capital + ' · 主食与口味口径同「中国味道地图」';
     dt.hidden = false;
+    void dt.offsetWidth;
     requestAnimationFrame(function () { dt.classList.remove('enter'); });
   }
 
@@ -468,8 +490,39 @@
     si.addEventListener('input', function () { doSearch(si.value); });
     si.addEventListener('keydown', function (e) { if (e.key === 'Escape') { si.value = ''; doSearch(''); si.blur(); } });
 
-    $('brandFold').addEventListener('click', function () { $('brand').classList.toggle('folded'); });
-    $('panelFold').addEventListener('click', function () { $('panel').classList.toggle('folded'); });
+    $('brandFold').addEventListener('click', function () {
+      var folded = $('brand').classList.toggle('folded');
+      document.body.classList.toggle('brand-folded', folded);
+      $('brandFold').title = folded ? '展开标题' : '收起标题';
+      $('brandFold').setAttribute('aria-label', $('brandFold').title);
+    });
+    $('panelFold').addEventListener('click', function () {
+      var folded = $('panel').classList.toggle('folded');
+      if (!folded) {
+        panelAutoFolded = false;
+        if (isMobile()) {
+          $('settings').hidden = true;
+          if (selectedName) clearSelection();
+        }
+      }
+      $('panelFold').title = folded ? '展开面板' : '收起面板';
+      $('panelFold').setAttribute('aria-label', $('panelFold').title);
+    });
+    window.addEventListener('resize', function () {
+      var mobile = isMobile();
+      if (mobile === wasMobile) return;
+      wasMobile = mobile;
+      if (mobile) {
+        $('settings').hidden = true;
+        if (selectedName && !$('panel').classList.contains('folded')) {
+          $('panel').classList.add('folded');
+          panelAutoFolded = true;
+        }
+      } else if (panelAutoFolded) {
+        $('panel').classList.remove('folded');
+        panelAutoFolded = false;
+      }
+    });
 
     function setLine(on) {
       lineOn = on;
@@ -485,7 +538,15 @@
     $('ckLine').addEventListener('change', function () { setLine(this.checked); });
 
     $('gear').classList.add('show');
-    $('gear').addEventListener('click', function () { $('settings').hidden = !$('settings').hidden; });
+    $('gear').addEventListener('click', function () {
+      var open = $('settings').hidden;
+      // 移动端设置卡与详情卡同为浮层：打开设置时先收起详情卡，保持面板折叠
+      if (open && isMobile() && selectedName) {
+        panelAutoFolded = false;
+        clearSelection();
+      }
+      $('settings').hidden = !open;
+    });
     $('settingsClose').addEventListener('click', function () { $('settings').hidden = true; });
     Array.prototype.forEach.call($('bmSeg').children, function (b) {
       b.addEventListener('click', function () {

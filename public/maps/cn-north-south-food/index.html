@@ -21,64 +21,66 @@
   <div id="labels" aria-hidden="true"></div>
   <div id="lineLabels" aria-hidden="true"></div>
 
-  <!-- 左上品牌区 -->
-  <header class="brand" id="brand">
-    <div class="brand-seal"><span>北</span><span>南</span></div>
-    <div class="brand-text">
-      <small>PLANETGIS · NORTH / SOUTH TABLE</small>
-      <h1>一河分南北<span>中国饮食南北差异地图</span></h1>
-      <p><b id="statProv">34</b> 个省级行政区 · <b id="statCross">6</b> 省跨秦岭—淮河</p>
-    </div>
-    <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题">⌃</button>
-  </header>
+  <!-- 左侧卡片栈：品牌 / 返回链接 / 控制面板（流式排布，避免硬编码定位导致堆叠） -->
+  <div class="left-stack">
+    <header class="brand" id="brand">
+      <div class="brand-seal"><span>北</span><span>南</span></div>
+      <div class="brand-text">
+        <small>PLANETGIS · NORTH / SOUTH TABLE</small>
+        <h1>一河分南北<span>中国饮食南北差异地图</span></h1>
+        <p><b id="statProv">34</b> 个省级行政区 · <b id="statCross">6</b> 省跨秦岭—淮河</p>
+      </div>
+      <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题">⌃</button>
+    </header>
 
-  <a class="back-link" href="/maps/cn-north-south-food" target="_top">‹ 作品介绍</a>
+    <a class="back-link" href="/maps/cn-north-south-food" target="_top">‹ 作品介绍</a>
 
-  <!-- 左侧控制面板 -->
-  <aside class="panel" id="panel">
-    <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板">‹</button>
+    <!-- 左侧控制面板 -->
+    <aside class="panel" id="panel">
+      <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板">‹</button>
 
-    <div class="panel-scroll">
-      <section class="sec">
-        <div class="sec-hd">
-          <span class="sec-no">壹</span><h2>换个维度看南北</h2>
-          <button class="mini-toggle on" id="lineToggle" type="button" title="显示 / 隐藏秦岭—淮河示意线">秦岭—淮河线</button>
-        </div>
-        <div class="dim-tabs" id="dimTabs" role="tablist"></div>
-        <p class="dim-note" id="dimNote"></p>
-        <div class="legend" id="legend"></div>
-        <p class="legend-tip" id="legendTip"></p>
-      </section>
+      <div class="panel-scroll">
+        <section class="sec">
+          <div class="sec-hd">
+            <span class="sec-no">壹</span><h2>换个维度看南北</h2>
+            <button class="mini-toggle on" id="lineToggle" type="button" title="显示 / 隐藏秦岭—淮河示意线">秦岭—淮河线</button>
+          </div>
+          <div class="dim-tabs" id="dimTabs" role="tablist"></div>
+          <p class="dim-note" id="dimNote"></p>
+          <div class="legend" id="legend"></div>
+          <p class="legend-tip" id="legendTip"></p>
+        </section>
 
-      <section class="sec sec-cmp">
-        <div class="sec-hd"><span class="sec-no">贰</span><h2>南北两省对照</h2></div>
-        <p class="cmp-lead">挑两省摆在同一张餐桌上，看主食、口味与冬季怎么分。</p>
-        <div class="cmp-pickers">
-          <label class="cmp-field"><small>甲方</small><select id="cmpA" aria-label="选择第一个省份"></select></label>
-          <span class="cmp-vs">VS</span>
-          <label class="cmp-field"><small>乙方</small><select id="cmpB" aria-label="选择第二个省份"></select></label>
-        </div>
-        <div class="cmp-actions">
-          <button class="cmp-btn" id="cmpRandom" type="button">↻ 随机一组</button>
-          <button class="cmp-btn ghost" id="cmpLocate" type="button">◎ 地图定位两省</button>
-        </div>
-        <div class="cmp-result" id="cmpResult" hidden></div>
-      </section>
+        <section class="sec sec-cmp">
+          <div class="sec-hd"><span class="sec-no">贰</span><h2>南北两省对照</h2></div>
+          <p class="cmp-lead">挑两省摆在同一张餐桌上，看主食、口味与冬季怎么分。</p>
+          <div class="cmp-pickers">
+            <label class="cmp-field"><small>甲方</small><select id="cmpA" aria-label="选择第一个省份"></select></label>
+            <span class="cmp-vs">VS</span>
+            <label class="cmp-field"><small>乙方</small><select id="cmpB" aria-label="选择第二个省份"></select></label>
+          </div>
+          <div class="cmp-actions">
+            <button class="cmp-btn" id="cmpRandom" type="button">↻ 随机一组</button>
+            <button class="cmp-btn ghost" id="cmpLocate" type="button">◎ 地图定位两省</button>
+          </div>
+          <div class="cmp-result" id="cmpResult" hidden></div>
+        </section>
 
-      <section class="sec">
-        <div class="sec-hd"><span class="sec-no">叁</span><h2>找省份 / 找一道菜</h2></div>
-        <div class="searchbox">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
-          <input type="search" id="searchInput" placeholder="试试「饺子」「汤圆」「河南」…" autocomplete="off" spellcheck="false" />
-        </div>
-        <div class="search-results" id="searchResults"></div>
-      </section>
+        <section class="sec">
+          <div class="sec-hd"><span class="sec-no">叁</span><h2>找省份 / 找一道菜</h2></div>
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+            <input type="search" id="searchInput" placeholder="试试「饺子」「汤圆」「河南」…" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </section>
 
-      <section class="sec sec-src">
-        <p>南北归属以秦岭—淮河与 400mm 等降水量线为参照，是饮食地理的通俗简化，不是行政划分；主食与口味口径与站内「中国味道地图」一致。省界采用站内统一合规数据（GCJ-02，含台湾省与九段线），九段线不填色、不参与交互。底图为高德瓦片，正式用途请以自然资源部标准地图为准。</p>
-      </section>
-    </div>
-  </aside>
+        <section class="sec sec-src">
+          <p>南北归属以秦岭—淮河与 400mm 等降水量线为参照，是饮食地理的通俗简化，不是行政划分；主食与口味口径与站内「中国味道地图」一致。省界采用站内统一合规数据（GCJ-02，含台湾省与九段线），九段线不填色、不参与交互。底图为高德瓦片，正式用途请以自然资源部标准地图为准。</p>
+        </section>
+      </div>
+    </aside>
+  </div>
 
   <!-- 右侧省份详情卡 -->
   <aside class="detail" id="detail" hidden aria-live="polite">
