@@ -5352,6 +5352,41 @@
           "desc": "都道府県界线（N03-2025 简化，默认隐藏，可在图层面板开启）"
         }
       ]
+    },
+    {
+      "slug": "us-embassies-china",
+      "entry": "/maps/us-embassies-china/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "WGS84 / EPSG:4326（省级面复用站内中国省级面，机构点位按公开馆址定位并统一到 WGS84，与天地图底图对齐）",
+      "basemap": "天地图：卫星影像（默认，压暗叠加领区色）/ 深色无底图 / 矢量路网",
+      "source": "美国国务院驻华使领馆官网 china.usembassy-china.org.cn（联系我们、各馆历史、2024-06-20 领区变化声明）、美国驻港澳总领事馆 hk.usconsulate.gov、中国外交部 2020-07-24 公告；现设 1 座大使馆 + 4 座大陆总领事馆 + 1 座驻港澳总领事馆，覆盖 33 个省级行政区，中国台湾地区无美国驻台外交或领事机构不着色。构建脚本 _g/build_us_embassies_china.py，地图应用 public/maps/us-embassies-china/。",
+      "updated": "2026-12-30",
+      "viewport": "中国全国默认 center=[104.5,34.6] zoom=3.9，minZoom=2.2 / maxZoom=11，fitBounds([73,17.5,135.5,54.5])；1979—2026 逐年时间轴（可播放、拖动、点关键年份刻度跳转），省级面预置 o1979..o2026 归属字段，切年只 setPaintProperty 不 setData；环形节点区分大使馆/总领事馆/已闭馆（成都 1985—2019），机构与省份双详情卡、机构目录与即时检索、#y=&o= 深链。",
+      "data": [
+        {
+          "file": "maps/us-embassies-china/data/provinces.geojson",
+          "features": 35,
+          "unit": "个省级单元与九段线",
+          "desc": "中国省级面（含台湾、香港、澳门与九段线），每个面预置 o1979..o2026 共 48 个领区归属字段，逐年还原开馆、成都闭馆与 2024 年领区调整"
+        },
+        {
+          "file": "maps/us-embassies-china/data/offices.geojson",
+          "features": 7,
+          "unit": "座使领馆",
+          "desc": "北京大使馆、广州/上海/沈阳/武汉/驻港澳总领事馆及已闭馆成都总领馆点位：中英文名称、类型、城市、开闭馆年份、领区配色与 WGS84 坐标"
+        },
+        {
+          "file": "maps/us-embassies-china/data/meta.json",
+          "features": 7,
+          "unit": "座使领馆",
+          "desc": "机构详情（馆址、电话、开馆口径、现行领区与历史沿革）、1979—2026 关键事件、现行领区清单、正式来源链接"
+        }
+      ]
     }
 ]
 }

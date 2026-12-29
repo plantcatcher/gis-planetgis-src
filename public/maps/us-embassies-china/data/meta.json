@@ -1,0 +1,330 @@
+{
+ "title": "美国驻华使领馆分布图",
+ "asOf": "2026-12-30",
+ "startYear": 1979,
+ "endYear": 2026,
+ "colors": {
+  "beijing": "#38bdf8",
+  "shanghai": "#818cf8",
+  "guangzhou": "#34d399",
+  "shenyang": "#fbbf24",
+  "wuhan": "#f472b6",
+  "hk": "#c084fc",
+  "chengdu": "#fb7185"
+ },
+ "noData": "#33404f",
+ "offices": [
+  {
+   "id": "beijing",
+   "name": "美国驻华大使馆",
+   "en": "U.S. Embassy in China",
+   "type": "大使馆",
+   "city": "北京",
+   "province": "北京市",
+   "rank": 1,
+   "coord": [
+    116.46022,
+    39.95344
+   ],
+   "coordSrc": "维基百科公开坐标（WGS84）",
+   "openYear": 1979,
+   "closeYear": null,
+   "openText": "1979 年 1 月 1 日（中美建交重开）",
+   "address": "北京市朝阳区安家楼路 55 号（100600）",
+   "phone": "010-8531-3000",
+   "districtNow": [
+    "北京市",
+    "天津市",
+    "重庆市",
+    "河北省",
+    "山西省",
+    "山东省",
+    "陕西省",
+    "甘肃省",
+    "青海省",
+    "宁夏回族自治区",
+    "新疆维吾尔自治区",
+    "四川省",
+    "西藏自治区"
+   ],
+   "history": "1862 年美国在北京设公使馆；1979 年 1 月 1 日随中美建交重开大使馆，2008 年 8 月 8 日迁入安家楼路现址。2020 年成都总领馆闭馆后，四川、重庆、西藏的领事业务由使馆代管；2024 年 6 月领区正式调整后，使馆辖 13 个省级行政区，是辖省最多的驻华机构。",
+   "url": "https://china.usembassy-china.org.cn/zh/contact-zh/"
+  },
+  {
+   "id": "guangzhou",
+   "name": "美国驻广州总领事馆",
+   "en": "U.S. Consulate General Guangzhou",
+   "type": "总领事馆",
+   "city": "广州",
+   "province": "广东省",
+   "rank": 2,
+   "coord": [
+    113.31453,
+    23.11936
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1979,
+   "closeYear": null,
+   "openText": "1979 年 8 月 31 日",
+   "address": "广州市天河区珠江新城华就路 43 号（510623）",
+   "phone": "020-3814-5000",
+   "districtNow": [
+    "福建省",
+    "广东省",
+    "广西壮族自治区",
+    "海南省",
+    "贵州省",
+    "云南省"
+   ],
+   "history": "美国在广州的领事机构可溯至 18 世纪后期；1949 年闭馆，1979 年 8 月 31 日重开，最初设于流花路东方宾馆，1990 年迁沙面南街 1 号，2013 年夏迁入珠江新城现址。2024 年 6 月新增贵州、云南两省，现辖 6 省区，是中国大陆唯一办理美国移民签证的领事馆。",
+   "url": "https://china.usembassy-china.org.cn/zh/embassy-consulates-zh/guangzhou-zh/"
+  },
+  {
+   "id": "shanghai",
+   "name": "美国驻上海总领事馆",
+   "en": "U.S. Consulate General Shanghai",
+   "type": "总领事馆",
+   "city": "上海",
+   "province": "上海市",
+   "rank": 2,
+   "coord": [
+    121.4429,
+    31.21028
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1980,
+   "closeYear": null,
+   "openText": "1980 年 4 月 28 日",
+   "address": "上海市徐汇区淮海中路 1469 号（200031）；领事处：南京西路 1038 号梅龙镇广场 9 楼",
+   "phone": "021-8011-2200",
+   "districtNow": [
+    "上海市",
+    "江苏省",
+    "浙江省",
+    "安徽省"
+   ],
+   "history": "1844 年《望厦条约》后设立，是美国在远东历史最悠久的领事机构之一；1941 年日军占领租界后闭馆，1945 年重开，1950 年 4 月 25 日降旗关闭。1980 年 4 月 28 日在淮海中路现址重开，辖上海、江苏、浙江、安徽，领区人口超过 2.17 亿。",
+   "url": "https://china.usembassy-china.org.cn/zh/history-shanghai-zh/"
+  },
+  {
+   "id": "shenyang",
+   "name": "美国驻沈阳总领事馆",
+   "en": "U.S. Consulate General Shenyang",
+   "type": "总领事馆",
+   "city": "沈阳",
+   "province": "辽宁省",
+   "rank": 2,
+   "coord": [
+    123.42041,
+    41.78105
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1984,
+   "closeYear": null,
+   "openText": "1984 年（1904 年首设）",
+   "address": "沈阳市和平区十四纬路 52 号（110003）；领事处：沈河区青年大街 185 号茂业天地购物中心 5 层",
+   "phone": "024-2322-1198",
+   "districtNow": [
+    "辽宁省",
+    "吉林省",
+    "黑龙江省",
+    "内蒙古自治区"
+   ],
+   "history": "1904 年开馆，兼管哈尔滨、大连等领馆；1949 年闭馆，1984 年重新开馆。2024 年 6 月领区增加内蒙古自治区，现辖东北三省与内蒙古。签证服务不受户口限制，受理居住在中国其他各省居民的申请。",
+   "url": "https://china.usembassy-china.org.cn/zh/embassy-consulates-zh/shenyang-zh"
+  },
+  {
+   "id": "wuhan",
+   "name": "美国驻武汉总领事馆",
+   "en": "U.S. Consulate General Wuhan",
+   "type": "总领事馆",
+   "city": "武汉",
+   "province": "湖北省",
+   "rank": 2,
+   "coord": [
+    114.26773,
+    30.59667
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2008,
+   "closeYear": null,
+   "openText": "2008 年 11 月 20 日（1861 年首设）",
+   "address": "武汉市江汉区新华路 396 号武汉民生银行大厦 5—6 层（430015）",
+   "phone": "027-8563-2800",
+   "districtNow": [
+    "河南省",
+    "湖北省",
+    "湖南省",
+    "江西省"
+   ],
+   "history": "1861 年汉口设领，1903 年升格总领馆，1937 年曾临时充当美国驻华大使馆近一年，1949 年 12 月闭馆。依据 1981 年中美领事机构换文，2008 年 11 月 20 日重开，是五座大陆总领馆中最晚重开者；2024 年 3 月 28 日迁入民生银行大厦新馆并全面开通签证面谈。",
+   "url": "https://china.usembassy-china.org.cn/embassy-consulates/wuhan/"
+  },
+  {
+   "id": "hk",
+   "name": "美国驻港澳总领事馆",
+   "en": "U.S. Consulate General Hong Kong & Macau",
+   "type": "总领事馆",
+   "city": "中国香港",
+   "province": "香港特别行政区",
+   "rank": 2,
+   "coord": [
+    114.15866,
+    22.27819
+   ],
+   "coordSrc": "维基共享资源公开坐标（WGS84）",
+   "openYear": 1997,
+   "closeYear": null,
+   "openText": "1997 年保留（1843 年溯源）",
+   "address": "中国香港中环花园道 26 号",
+   "phone": "+852-2841-2211",
+   "districtNow": [
+    "香港特别行政区",
+    "澳门特别行政区"
+   ],
+   "history": "美国自 1843 年起在香港设领，1950 年代末迁入花园道 26 号现址。1997 年香港回归后，中美签署协定保留总领馆；1999 年 12 月 20 日起领区扩至中国澳门。该馆直属美国国务院，不隶属美国驻华大使馆。",
+   "url": "https://hk.usconsulate.gov/zhhk/contact-zh/"
+  },
+  {
+   "id": "chengdu",
+   "name": "美国驻成都总领事馆（已闭馆）",
+   "en": "U.S. Consulate General Chengdu (Closed)",
+   "type": "已闭馆",
+   "city": "成都",
+   "province": "四川省",
+   "rank": 3,
+   "coord": [
+    104.06611,
+    30.62694
+   ],
+   "coordSrc": "维基百科公开坐标（WGS84）",
+   "openYear": 1985,
+   "closeYear": 2020,
+   "openText": "1985 年 10 月 16 日开馆 · 2020 年 7 月 27 日闭馆",
+   "address": "成都市武侯区领事馆路 4 号（原址）",
+   "phone": "—",
+   "districtNow": [],
+   "history": "1985 年 10 月 16 日开馆，领区为四川、重庆、云南、贵州、西藏；1993 年迁入领事馆路 4 号。2020 年 7 月 24 日中国外交部通知撤销其设立和运行许可，7 月 27 日上午 10 时闭馆，原领区业务由驻华大使馆等接手。截至 2026 年 12 月未复馆。",
+   "url": "https://china.usembassy-china.org.cn/u-s-consulate-general-chengdu-closed"
+  }
+ ],
+ "events": [
+  {
+   "year": 1979,
+   "title": "建交重开",
+   "desc": "1 月 1 日中美建交，北京大使馆重开；8 月 31 日广州总领馆重开。"
+  },
+  {
+   "year": 1980,
+   "title": "上海重开",
+   "desc": "4 月 28 日上海总领馆在淮海中路 1469 号重开，辖沪苏浙皖。"
+  },
+  {
+   "year": 1984,
+   "title": "沈阳重开",
+   "desc": "沈阳总领馆重开，辖辽宁、吉林、黑龙江。"
+  },
+  {
+   "year": 1985,
+   "title": "成都开馆",
+   "desc": "10 月 16 日成都总领馆开馆，辖川渝云贵藏，西南领事版图成形。"
+  },
+  {
+   "year": 1997,
+   "title": "港澳保留",
+   "desc": "香港回归，中美协定保留美国驻港澳总领事馆；1999 年领区扩至澳门。"
+  },
+  {
+   "year": 2008,
+   "title": "武汉重开",
+   "desc": "11 月 20 日武汉总领馆重开，形成 1 使馆 + 5 总领馆格局。"
+  },
+  {
+   "year": 2020,
+   "title": "成都闭馆",
+   "desc": "7 月 27 日成都总领馆闭馆，西南领事业务转由驻华大使馆等代管。"
+  },
+  {
+   "year": 2024,
+   "title": "领区调整",
+   "desc": "6 月 20 日使团宣布：贵州、云南划入广州，内蒙古划入沈阳。"
+  },
+  {
+   "year": 2026,
+   "title": "现行格局",
+   "desc": "1 座大使馆 + 4 座大陆总领馆 + 1 座驻港澳总领馆，覆盖 33 个省级行政区。"
+  }
+ ],
+ "districtCurrent": {
+  "beijing": [
+   "北京市",
+   "天津市",
+   "重庆市",
+   "河北省",
+   "山西省",
+   "山东省",
+   "陕西省",
+   "甘肃省",
+   "青海省",
+   "宁夏回族自治区",
+   "新疆维吾尔自治区",
+   "四川省",
+   "西藏自治区"
+  ],
+  "guangzhou": [
+   "福建省",
+   "广东省",
+   "广西壮族自治区",
+   "海南省",
+   "贵州省",
+   "云南省"
+  ],
+  "shanghai": [
+   "上海市",
+   "江苏省",
+   "浙江省",
+   "安徽省"
+  ],
+  "shenyang": [
+   "辽宁省",
+   "吉林省",
+   "黑龙江省",
+   "内蒙古自治区"
+  ],
+  "wuhan": [
+   "河南省",
+   "湖北省",
+   "湖南省",
+   "江西省"
+  ],
+  "hk": [
+   "香港特别行政区",
+   "澳门特别行政区"
+  ]
+ },
+ "districtChengdu": [
+  "四川省",
+  "重庆市",
+  "云南省",
+  "贵州省",
+  "西藏自治区"
+ ],
+ "sources": [
+  {
+   "name": "美国驻华大使馆和领事馆 · 联系我们",
+   "url": "https://china.usembassy-china.org.cn/zh/contact-zh/"
+  },
+  {
+   "name": "关于美国驻华使团领区变化的声明（2024-06-20）",
+   "url": "https://china.usembassy-china.org.cn/statement-announcing-changes-to-u-s-consular-districts-in-china/"
+  },
+  {
+   "name": "美国驻港澳总领事馆 · 联络我们",
+   "url": "https://hk.usconsulate.gov/zhhk/contact-zh/"
+  },
+  {
+   "name": "中国外交部通知美方关闭美国驻成都总领事馆（2020-07-24）",
+   "url": "https://www.fmprc.gov.cn/web/zyxw/202007/t20200724_348377.shtml"
+  }
+ ]
+}

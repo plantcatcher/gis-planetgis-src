@@ -228,6 +228,7 @@
 /en/maps/uk-postcodes/full  /maps/uk-postcodes/full  301
 /en/maps/uk-regions/full  /maps/uk-regions/full  301
 /en/maps/ukr-regions/full  /maps/ukr-regions/full  301
+/en/maps/us-embassies-china/full  /maps/us-embassies-china/full  301
 /en/maps/us-national-forests/full  /maps/us-national-forests/full  301
 /en/maps/us-quakes/full  /maps/us-quakes/full  301
 /en/maps/us-rivers/full  /maps/us-rivers/full  301
@@ -572,6 +573,7 @@
 /en/maps/truesize  /maps/truesize  301
 /en/maps/tza-regions  /maps/tza-regions  301
 /en/maps/uk-postcodes  /maps/uk-postcodes  301
+/en/maps/us-embassies-china  /maps/us-embassies-china  301
 /en/maps/us-quakes  /maps/us-quakes  301
 /en/maps/us-rivers  /maps/us-rivers  301
 /en/maps/us-visa-free  /maps/us-visa-free  301
@@ -1426,6 +1428,7 @@
 /en/maps/uk-postcodes/*  /maps/uk-postcodes/:splat  301
 /en/maps/uk-regions/*  /maps/uk-regions/:splat  301
 /en/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
+/en/maps/us-embassies-china/*  /maps/us-embassies-china/:splat  301
 /en/maps/us-national-forests/*  /maps/us-national-forests/:splat  301
 /en/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /en/maps/us-rivers/*  /maps/us-rivers/:splat  301
