@@ -20,7 +20,7 @@
       return 'https://wprd' + s + '.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=2&style=7';
     })
   };
-  var BM = 'none';
+  var BM = 'sat';
   var panelAutoFolded = false;
   var wasMobile = window.innerWidth <= 900;
   function isMobile() { return window.innerWidth <= 900; }
@@ -142,8 +142,9 @@
       if (mobile) { map.setPadding({ top: 20, bottom: Math.round(window.innerHeight * 0.54), left: 10, right: 10 }); }
       map.addSource('bm-sat', { type: 'raster', tiles: AMAP.sat, tileSize: 256, attribution: '© 高德地图' });
       map.addSource('bm-vec', { type: 'raster', tiles: AMAP.vec, tileSize: 256, attribution: '© 高德地图' });
-      map.addLayer({ id: 'bm-sat-layer', type: 'raster', source: 'bm-sat', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.62, 'raster-saturation': -0.35 } });
-      map.addLayer({ id: 'bm-vec-layer', type: 'raster', source: 'bm-vec', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.5, 'raster-saturation': -0.6, 'raster-brightness-max': 0.75 } });
+      map.addLayer({ id: 'bm-sat-layer', type: 'raster', source: 'bm-sat', layout: { visibility: BM === 'sat' ? 'visible' : 'none' }, paint: { 'raster-opacity': 0.62, 'raster-saturation': -0.35 } });
+      map.addLayer({ id: 'bm-vec-layer', type: 'raster', source: 'bm-vec', layout: { visibility: BM === 'vec' ? 'visible' : 'none' }, paint: { 'raster-opacity': 0.5, 'raster-saturation': -0.6, 'raster-brightness-max': 0.75 } });
+      map.setPaintProperty('bg', 'background-color', BM === 'none' ? '#10191b' : 'rgba(16,25,27,0)');
 
       map.addSource('ns', { type: 'geojson', data: GEO });
       map.addLayer({ id: 'ns-fill', type: 'fill', source: 'ns',
@@ -495,6 +496,7 @@
       document.body.classList.toggle('brand-folded', folded);
       $('brandFold').title = folded ? '展开标题' : '收起标题';
       $('brandFold').setAttribute('aria-label', $('brandFold').title);
+      $('brandFold').setAttribute('aria-expanded', folded ? 'false' : 'true');
     });
     $('panelFold').addEventListener('click', function () {
       var folded = $('panel').classList.toggle('folded');
@@ -507,6 +509,7 @@
       }
       $('panelFold').title = folded ? '展开面板' : '收起面板';
       $('panelFold').setAttribute('aria-label', $('panelFold').title);
+      $('panelFold').setAttribute('aria-expanded', folded ? 'false' : 'true');
     });
     window.addEventListener('resize', function () {
       var mobile = isMobile();
@@ -566,10 +569,12 @@
   }
 
   function setBasemap(bm) {
-    if (!map || !map.loaded()) return;
-    map.setLayoutProperty('bm-sat-layer', 'visibility', bm === 'sat' ? 'visible' : 'none');
-    map.setLayoutProperty('bm-vec-layer', 'visibility', bm === 'vec' ? 'visible' : 'none');
-    map.setPaintProperty('bg', 'background-color', bm === 'none' ? '#10191b' : 'rgba(16,25,27,0)');
+    if (!map) return;
+    if (map.getLayer('bm-sat-layer')) {
+      map.setLayoutProperty('bm-sat-layer', 'visibility', bm === 'sat' ? 'visible' : 'none');
+      map.setLayoutProperty('bm-vec-layer', 'visibility', bm === 'vec' ? 'visible' : 'none');
+      map.setPaintProperty('bg', 'background-color', bm === 'none' ? '#10191b' : 'rgba(16,25,27,0)');
+    }
   }
 
   bindUI();

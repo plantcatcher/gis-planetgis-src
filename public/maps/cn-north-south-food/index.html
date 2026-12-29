@@ -11,7 +11,7 @@
   <meta name="author" content="PlanetGIS" />
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://planetgis.cn/maps/cn-north-south-food" />
 </head>
@@ -30,14 +30,14 @@
         <h1>一河分南北<span>中国饮食南北差异地图</span></h1>
         <p><b id="statProv">34</b> 个省级行政区 · <b id="statCross">6</b> 省跨秦岭—淮河</p>
       </div>
-      <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题">⌃</button>
+      <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题" aria-expanded="true"><span class="bf-ico">⌃</span><span class="bf-txt">展开标题</span></button>
     </header>
 
     <a class="back-link" href="/maps/cn-north-south-food" target="_top">‹ 作品介绍</a>
 
     <!-- 左侧控制面板 -->
     <aside class="panel" id="panel">
-      <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板">‹</button>
+      <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板" aria-expanded="true"><span class="pf-ico">‹</span><span class="pf-txt">展开面板</span></button>
 
       <div class="panel-scroll">
         <section class="sec">
@@ -115,14 +115,14 @@
     <div class="settings-body">
       <div class="set-label">底图</div>
       <div class="bm-seg" id="bmSeg">
-        <button type="button" data-bm="none" class="on">南北底色</button>
-        <button type="button" data-bm="sat">卫星影像</button>
+        <button type="button" data-bm="none">南北底色</button>
+        <button type="button" data-bm="sat" class="on">卫星影像</button>
         <button type="button" data-bm="vec">矢量路网</button>
       </div>
       <label class="set-row"><input type="checkbox" id="ckLine" checked /><span>秦岭—淮河示意线</span></label>
       <label class="set-row"><input type="checkbox" id="ckLabel" checked /><span>省份简称标注</span></label>
       <label class="set-row"><input type="checkbox" id="ckBorder" checked /><span>省界描边</span></label>
-      <p class="set-note">默认「南北底色」为纯专题图。秦岭—淮河线为空间参照示意，不是精确分界；省界与高德底图存在数百米级偏移。按 <b>Esc</b> 关闭详情卡。</p>
+      <p class="set-note">默认「卫星影像」底图已压暗去饱和，也可切回纯色「南北底色」或「矢量路网」。秦岭—淮河线为空间参照示意，不是精确分界；省界与高德底图存在数百米级偏移。按 <b>Esc</b> 关闭详情卡。</p>
     </div>
   </div>
 
@@ -132,6 +132,6 @@
   <div class="toast" id="toast" hidden></div>
 
   <script src="/maps/_shared/maplibre-gl.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
