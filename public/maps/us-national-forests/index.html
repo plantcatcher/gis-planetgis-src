@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>美国国家森林分布地图 · 按大区与面积查询</title>
+  <meta name="description" content="美国国家森林分布地图：按 USFS 现行 112 个行政管理单元绘制 154 座国家森林与 20 处国家草原的真实边界，可按九大区或面积分级着色，检索中英文名称、州份与大区，查看每片森林的面积、排名与所在州。" />
+  <meta name="keywords" content="美国国家森林,美国国家森林公园,National Forest,USFS,林务局大区,阿拉斯加通加斯国家森林,美国森林分布,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/us-national-forests" />
+</head>
+<body data-i18n-skip="1">
+
+  <div id="map"></div>
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- 左侧主面板 -->
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" id="btnBack" href="/maps/us-national-forests" target="_top"><i>&#8249;</i> <span data-t="navAbout">作品介绍</span></a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>&#9673;</i> <span data-t="overview">全美总览</span></button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b data-t="h1">美国国家森林分布地图</b>
+      <span><em id="introBarText" data-t="collapse">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> <span data-t="eyebrow">USDA FOREST SERVICE · NATIONAL FOREST SYSTEM</span></small>
+      <h1 data-t="h1">美国国家森林分布地图</h1>
+      <p class="lead" data-t="lead"></p>
+
+      <div class="lang-entry" id="langEntry">
+        <a href="/maps/us-national-forests" target="_top">中文</a>
+        <a href="/en/maps/us-national-forests" target="_top">English</a>
+        <a href="/ja/maps/us-national-forests" target="_top">日本語</a>
+        <a href="/ko/maps/us-national-forests" target="_top">한국어</a>
+      </div>
+
+      <div class="facts" id="facts">
+        <span><small data-t="fUnits">行政管理单元</small><b><em id="fUnits">—</em><i data-t="unitUnit">个</i></b></span>
+        <span><small data-t="fForests">国家森林</small><b><em id="fForests">154</em></b></span>
+        <span><small data-t="fAcres">边界总面积</small><b><em id="fAcres">—</em><i data-t="acreUnit">亿英亩</i></b></span>
+        <span><small data-t="fStates">涉及州与领地</small><b><em id="fStates">—</em><i data-t="stateUnit">个</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small data-t="secView">换个维度看分布</small></header>
+        <div class="chips tabs" id="modeTabs">
+          <button type="button" data-mode="region" class="active" data-t="tabRegion">按林务局大区</button>
+          <button type="button" data-mode="area" data-t="tabArea">按面积分级</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="block">
+        <header><small data-t="allRegions">全部大区</small></header>
+        <div class="chips regions" id="regionChips"></div>
+        <div class="select-wrap">
+          <small data-t="secState">按州筛选</small>
+          <select id="stateSelect" aria-label="State"></select>
+        </div>
+      </section>
+
+      <section class="block">
+        <header><small data-t="secSearch">搜索森林 / 州 / 大区</small></header>
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+          <input type="search" id="searchInput" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="block">
+        <header>
+          <small data-t="secList">面积排行</small>
+          <small class="hint-n" data-t="listHint">点击定位 · 单位：万英亩</small>
+        </header>
+        <div class="unit-list" id="unitList"></div>
+        <button type="button" class="btn-more" id="btnMore"></button>
+      </section>
+
+      <section class="block src">
+        <header><small data-t="secNote">口径说明</small></header>
+        <p data-t="srcNote"></p>
+      </section>
+
+      <div class="intro-nav">
+        <a data-path="/maps/us-national-forests" href="/maps/us-national-forests" target="_top" data-t="navAbout">作品介绍</a>
+        <a data-path="/maps" href="/maps" target="_top" data-t="navMaps">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧详情卡 -->
+  <aside class="detail" id="detail" hidden aria-live="polite">
+    <button class="dt-close" id="dtClose" type="button" title="关闭" aria-label="关闭">✕</button>
+    <div class="dt-hero">
+      <div class="dt-seal" id="dtSeal">US</div>
+      <div class="dt-title">
+        <small id="dtRegionTag">—</small>
+        <h2 id="dtName">—</h2>
+        <p id="dtNameEn">—</p>
+      </div>
+    </div>
+    <div class="dt-badges" id="dtBadges"></div>
+    <div class="dt-body">
+      <p class="dt-note" id="dtNote" hidden></p>
+      <dl class="dt-facts" id="dtFacts"></dl>
+      <div class="dt-states-hd"><span data-t="dtStates">所在州与领地</span></div>
+      <div class="dt-states" id="dtStates"></div>
+    </div>
+    <footer class="dt-footer">
+      <button type="button" class="dt-btn" id="dtLocate"><i>&#9673;</i> <span data-t="dtLocate">地图定位</span></button>
+      <button type="button" class="dt-btn ghost" id="dtShare"><i>&#8635;</i> <span data-t="dtShare">复制链接</span></button>
+    </footer>
+  </aside>
+
+  <!-- 图层设置 -->
+  <button class="gear" id="gear" type="button" title="底图与标注" aria-label="底图与标注">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+  <div class="settings" id="settings" hidden>
+    <div class="settings-hd"><span data-t="settings">底图与标注</span> <button type="button" id="settingsClose" title="收起">✕</button></div>
+    <div class="settings-body">
+      <label class="set-row"><input type="checkbox" id="ckState" checked /><span data-t="ckState">州界描边</span></label>
+      <label class="set-row"><input type="checkbox" id="ckGrat" checked /><span data-t="ckGrat">10° 经纬网</span></label>
+      <label class="set-row"><input type="checkbox" id="ckLabel" checked /><span data-t="ckLabel">主要森林名称</span></label>
+      <p class="set-note" data-t="settingsNote"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

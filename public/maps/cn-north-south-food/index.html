@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>一河分南北 · 中国南北饮食差异地图 | 主食、口味与冬季餐桌</title>
+  <meta name="description" content="以秦岭—淮河为参照，一张地图看懂中国南北饮食差异：34 个省级行政区按南北归属、主食结构与口味倾向切换着色，6 个跨线省份一省内兼有南北食俗；还可任选两省做并排对照。" />
+  <meta name="keywords" content="中国南北饮食差异,南米北面,南甜北咸,秦岭淮河,饮食地理,主食地图,口味地图,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/cn-north-south-food" />
+</head>
+<body>
+
+  <div id="map"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="lineLabels" aria-hidden="true"></div>
+
+  <!-- 左上品牌区 -->
+  <header class="brand" id="brand">
+    <div class="brand-seal"><span>北</span><span>南</span></div>
+    <div class="brand-text">
+      <small>PLANETGIS · NORTH / SOUTH TABLE</small>
+      <h1>一河分南北<span>中国饮食南北差异地图</span></h1>
+      <p><b id="statProv">34</b> 个省级行政区 · <b id="statCross">6</b> 省跨秦岭—淮河</p>
+    </div>
+    <button class="brand-fold" id="brandFold" type="button" title="收起标题" aria-label="收起标题">⌃</button>
+  </header>
+
+  <a class="back-link" href="/maps/cn-north-south-food" target="_top">‹ 作品介绍</a>
+
+  <!-- 左侧控制面板 -->
+  <aside class="panel" id="panel">
+    <button class="panel-fold" id="panelFold" type="button" title="收起面板" aria-label="收起面板">‹</button>
+
+    <div class="panel-scroll">
+      <section class="sec">
+        <div class="sec-hd">
+          <span class="sec-no">壹</span><h2>换个维度看南北</h2>
+          <button class="mini-toggle on" id="lineToggle" type="button" title="显示 / 隐藏秦岭—淮河示意线">秦岭—淮河线</button>
+        </div>
+        <div class="dim-tabs" id="dimTabs" role="tablist"></div>
+        <p class="dim-note" id="dimNote"></p>
+        <div class="legend" id="legend"></div>
+        <p class="legend-tip" id="legendTip"></p>
+      </section>
+
+      <section class="sec sec-cmp">
+        <div class="sec-hd"><span class="sec-no">贰</span><h2>南北两省对照</h2></div>
+        <p class="cmp-lead">挑两省摆在同一张餐桌上，看主食、口味与冬季怎么分。</p>
+        <div class="cmp-pickers">
+          <label class="cmp-field"><small>甲方</small><select id="cmpA" aria-label="选择第一个省份"></select></label>
+          <span class="cmp-vs">VS</span>
+          <label class="cmp-field"><small>乙方</small><select id="cmpB" aria-label="选择第二个省份"></select></label>
+        </div>
+        <div class="cmp-actions">
+          <button class="cmp-btn" id="cmpRandom" type="button">↻ 随机一组</button>
+          <button class="cmp-btn ghost" id="cmpLocate" type="button">◎ 地图定位两省</button>
+        </div>
+        <div class="cmp-result" id="cmpResult" hidden></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd"><span class="sec-no">叁</span><h2>找省份 / 找一道菜</h2></div>
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+          <input type="search" id="searchInput" placeholder="试试「饺子」「汤圆」「河南」…" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+
+      <section class="sec sec-src">
+        <p>南北归属以秦岭—淮河与 400mm 等降水量线为参照，是饮食地理的通俗简化，不是行政划分；主食与口味口径与站内「中国味道地图」一致。省界采用站内统一合规数据（GCJ-02，含台湾省与九段线），九段线不填色、不参与交互。底图为高德瓦片，正式用途请以自然资源部标准地图为准。</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 右侧省份详情卡 -->
+  <aside class="detail" id="detail" hidden aria-live="polite">
+    <button class="dt-close" id="dtClose" type="button" title="关闭" aria-label="关闭">✕</button>
+    <div class="dt-hero">
+      <div class="dt-seal" id="dtSeal">京</div>
+      <div class="dt-title">
+        <small>PROVINCE · <span id="dtAdcode">—</span></small>
+        <h2 id="dtName">—</h2>
+        <p id="dtTagline">—</p>
+      </div>
+    </div>
+    <div class="dt-badges" id="dtBadges"></div>
+    <div class="dt-body">
+      <div class="dt-note" id="dtNote">—</div>
+      <dl class="dt-facts" id="dtFacts"></dl>
+      <div class="dt-dishes-hd"><span>代表味道</span><small id="dtDishCount">—</small></div>
+      <ol class="dish-list" id="dishList"></ol>
+    </div>
+    <footer class="dt-footer" id="dtFooter">—</footer>
+  </aside>
+
+  <!-- 底图设置 -->
+  <button class="gear" id="gear" type="button" title="底图与标注" aria-label="底图与标注">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0-4h-.09a1.65 1.65 0 0 0-1.51-1z"></path>
+    </svg>
+  </button>
+  <div class="settings" id="settings" hidden>
+    <div class="settings-hd">底图与标注 <button type="button" id="settingsClose" title="收起">✕</button></div>
+    <div class="settings-body">
+      <div class="set-label">底图</div>
+      <div class="bm-seg" id="bmSeg">
+        <button type="button" data-bm="none" class="on">南北底色</button>
+        <button type="button" data-bm="sat">卫星影像</button>
+        <button type="button" data-bm="vec">矢量路网</button>
+      </div>
+      <label class="set-row"><input type="checkbox" id="ckLine" checked /><span>秦岭—淮河示意线</span></label>
+      <label class="set-row"><input type="checkbox" id="ckLabel" checked /><span>省份简称标注</span></label>
+      <label class="set-row"><input type="checkbox" id="ckBorder" checked /><span>省界描边</span></label>
+      <p class="set-note">默认「南北底色」为纯专题图。秦岭—淮河线为空间参照示意，不是精确分界；省界与高德底图存在数百米级偏移。按 <b>Esc</b> 关闭详情卡。</p>
+    </div>
+  </div>
+
+  <!-- 全国总览按钮 -->
+  <button class="overview" id="overview" type="button" hidden>◎ 全国总览</button>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

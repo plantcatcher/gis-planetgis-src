@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10191b"/><stop offset="1" stop-color="#1b2a2c"/>
+    </linearGradient>
+    <linearGradient id="north" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6a94c" stop-opacity="0.22"/><stop offset="1" stop-color="#e6a94c" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="south" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#3fb892" stop-opacity="0.22"/><stop offset="1" stop-color="#3fb892" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="bowlN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6a94c"/><stop offset="1" stop-color="#b8762d"/>
+    </linearGradient>
+    <linearGradient id="bowlS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb892"/><stop offset="1" stop-color="#237a60"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="600" height="630" fill="url(#north)"/>
+  <rect x="600" y="0" width="600" height="630" fill="url(#south)"/>
+
+  <!-- 抽象南北分界波线 -->
+  <path d="M600 0 C568 130 632 240 600 360 C572 470 628 550 600 630" fill="none" stroke="#fff0c8" stroke-opacity="0.75" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="546" y="286" width="108" height="44" rx="22" fill="#10191b" stroke="#fff0c8" stroke-opacity="0.55"/>
+  <text x="600" y="315" text-anchor="middle" fill="#fff2d8" font-family="Songti SC,Noto Serif SC,serif" font-size="18" letter-spacing="3">秦岭—淮河</text>
+
+  <!-- 左：北方面食碗（饺子元素） -->
+  <g transform="translate(250,220)">
+    <circle cx="0" cy="0" r="112" fill="#e6a94c" fill-opacity="0.08" stroke="#e6a94c" stroke-opacity="0.32"/>
+    <path d="M-68 30 Q-58 -22 0 -22 Q58 -22 68 30 Z" fill="url(#bowlN)"/>
+    <ellipse cx="0" cy="30" rx="68" ry="14" fill="#f0c47d"/>
+    <ellipse cx="0" cy="30" rx="54" ry="9" fill="#10191b" fill-opacity="0.35"/>
+    <g fill="#fff1d2" stroke="#c88b3d" stroke-width="2">
+      <path d="M-40 18 Q-30 -8 -14 18 Z"/>
+      <path d="M-8 14 Q4 -12 22 14 Z"/>
+      <path d="M24 20 Q34 -2 48 20 Z"/>
+    </g>
+    <path d="M-22 72 Q0 82 22 72" fill="none" stroke="#e6a94c" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <text x="250" y="392" text-anchor="middle" fill="#e6a94c" font-family="Songti SC,Noto Serif SC,serif" font-size="34" font-weight="700" letter-spacing="6">北 · 麦面</text>
+  <text x="250" y="428" text-anchor="middle" fill="#aebbb7" font-family="PingFang SC,sans-serif" font-size="17" letter-spacing="2">腌腊酱咸 · 冬至饺子</text>
+
+  <!-- 右：南方稻米碗（米粒/汤圆元素） -->
+  <g transform="translate(950,220)">
+    <circle cx="0" cy="0" r="112" fill="#3fb892" fill-opacity="0.08" stroke="#3fb892" stroke-opacity="0.32"/>
+    <path d="M-68 30 Q-58 -22 0 -22 Q58 -22 68 30 Z" fill="url(#bowlS)"/>
+    <ellipse cx="0" cy="30" rx="68" ry="14" fill="#7fe0be"/>
+    <ellipse cx="0" cy="30" rx="54" ry="9" fill="#10191b" fill-opacity="0.35"/>
+    <g fill="#f2f7ee">
+      <circle cx="-30" cy="18" r="11"/><circle cx="-2" cy="13" r="12"/><circle cx="28" cy="18" r="11"/>
+    </g>
+    <path d="M-22 72 Q0 82 22 72" fill="none" stroke="#3fb892" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <text x="950" y="392" text-anchor="middle" fill="#3fb892" font-family="Songti SC,Noto Serif SC,serif" font-size="34" font-weight="700" letter-spacing="6">南 · 稻米</text>
+  <text x="950" y="428" text-anchor="middle" fill="#aebbb7" font-family="PingFang SC,sans-serif" font-size="17" letter-spacing="2">清蒸煲汤 · 冬至汤圆</text>
+
+  <!-- 标题区 -->
+  <text x="600" y="505" text-anchor="middle" fill="#f2f0e8" font-family="Songti SC,Noto Serif SC,serif" font-size="58" font-weight="700" letter-spacing="8">一河分南北</text>
+  <text x="600" y="556" text-anchor="middle" fill="#aebbb7" font-family="PingFang SC,sans-serif" font-size="22" letter-spacing="4">中国南北饮食差异互动地图 · 34 省主食、口味与冬季餐桌对照</text>
+  <text x="600" y="600" text-anchor="middle" fill="#7d8e8a" font-family="PingFang SC,sans-serif" font-size="14" letter-spacing="3">PLANETGIS · INTERACTIVE MAP</text>
+</svg>

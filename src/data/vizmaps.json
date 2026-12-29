@@ -26,6 +26,30 @@
       ]
     },
     {
+      "slug": "cn-north-south-food",
+      "entry": "/maps/cn-north-south-food/index.html",
+      "bbox": [73.0, 17.5, 135.5, 54.5],
+      "crs": "GCJ-02（省界与高德瓦片对齐）。复用站内统一合规省级边界（含台湾省与九段线），九段线要素 nsOk=0，不填色、不参与交互；秦岭—淮河为 GCJ-02 空间参照示意线，不表示精确地理界线。",
+      "basemap": "南北底色（默认，深墨青纯专题图）/ 高德卫星影像 style=6（压暗去饱和）/ 高德矢量路网 style=7；可开关秦岭—淮河示意线、省界描边与省份简称标注",
+      "source": "以秦岭—淮河与 400mm 等降水量线为参照的饮食地理通俗整理，非行政划分、非官方评选。主食结构与口味倾向直接复用站内「中国味道地图」（public/maps/cn-food/data/food.json）的 34 省归类，保证口径一致；本图新增南北归属（北方麦面带 11 / 南北过渡带 4 / 南方稻作带 14 / 西部牧区高原 5）、跨秦岭—淮河标记（6 省）、冬季餐桌与保存方式、代表食材、节令食俗与南北对照。构建脚本 scripts/build_cn_north_south_food.py，输出 food-divide.json 与富化省界 provinces-divide.json。",
+      "updated": "2026-12-29",
+      "viewport": "全国取景 center=[104,35] zoom=3.9，minZoom=2.5 / maxZoom=10；省界按当前维度分组填色（fill-opacity 0.68，选中组 0.92、其余压暗 0.14），「南北」维度叠加虚线描边标出 6 个跨线省份与秦岭—淮河示意线（可开关）；点省出右侧详情卡并 fitBounds，甲乙方两省对照在地图上分别描麦金与稻青双色边；搜索匹配省名/简称/中心城市/菜品/食材/食俗；Esc 关闭详情卡。",
+      "data": [
+        {
+          "file": "maps/cn-north-south-food/data/food-divide.json",
+          "features": 34,
+          "unit": "个省级行政区",
+          "desc": "34 省详情 + 三个维度分组定义（南北归属/主食/口味）与秦岭—淮河示意线坐标；每省含南北归属、跨线标记、冬季餐桌、代表食材、节令食俗、南北差异点睛与 3 道代表菜"
+        },
+        {
+          "file": "maps/cn-north-south-food/data/provinces-divide.json",
+          "features": 35,
+          "unit": "个要素",
+          "desc": "富化省界（GCJ-02，含台湾省与九段线）：预置 nsZone/nsCross/nsStaple/nsTaste/nsShort/nsOk 字段，九段线 nsOk=0 不填色不交互"
+        }
+      ]
+    },
+    {
       "slug": "world-developed-countries",
       "entry": "/maps/world-developed-countries/index.html",
       "bbox": [
@@ -5261,6 +5285,41 @@
           "features": 240864,
           "unit": "个网格单元",
           "desc": "时区查询网格：0.5° 分辨率、386 列 × 234 行（lon0=-78.5, lat0=-44.5）、277 个 IANA 时区、base64 小端 uint16 编码；点击地图任意位置时用最近格点反查当地时区（按需加载，249 KB）"
+        }
+      ]
+    },
+    {
+      "slug": "us-national-forests",
+      "entry": "/maps/us-national-forests/index.html",
+      "bbox": [
+        -168.0,
+        17.5,
+        -65.0,
+        71.5
+      ],
+      "crs": "WGS84 / EPSG:4326（USFS 行政边界与站内美国州界均为 WGS84，自绘矢量底图，不叠加 GCJ-02 瓦片、不加载境外第三方瓦片）",
+      "basemap": "深色自绘矢量州界（默认，叠 10° 经纬网与主要森林名称标注，不加载任何第三方瓦片）；森林多边形按林务局九大区或 5 级面积色阶填色，可开关州界、经纬网与名称标注",
+      "source": "USDA Forest Service 企业数据仓库（EDW）Automated Lands Program：S_USA.BdyAdm_LSRS_AdministrativeForest（现行 AdministrativeForest 行政管理单元，经 Esri US Federal Data 托管镜像获取，CC BY 4.0；112 个单元对应 154 座国家森林 + 20 处国家草原，GIS_ACRES 为 NAD83 Albers 等积投影计算的行政边界总面积约 2.37 亿英亩，含非联邦插花地，不等于官方约 1.93 亿英亩的国家森林系统用地净面积）。州界复用站内 public/maps/us-rivers/data/states.geojson，所属州按几何相交面积 ≥1% 计算。构建脚本 scripts/build_us_national_forests.py，地图应用 public/maps/us-national-forests/。",
+      "updated": "2026-12-30",
+      "viewport": "美国本土默认 center=[-98.5,39.2] zoom=3.05，移动端 center=[-99.5,38.5] zoom=2.15，minZoom=1.6 / maxZoom=10；「全美总览」fitBounds([-168,17],[-65,71]) 包含阿拉斯加与夏威夷；支持九大区与 43 州/领地双重筛选、面积排行、中英文即时检索、按大区或面积分级着色、详情卡与 #f=<forestorgcode> 分享深链，中英日韩四语界面。",
+      "data": [
+        {
+          "file": "maps/us-national-forests/data/forests.geojson",
+          "features": 112,
+          "unit": "个行政管理单元",
+          "desc": "USFS 现行 AdministrativeForest 边界与属性：中英文名称、所属大区、GIS_ACRES 英亩与 km²、面积排名、主要所在州及占比、标签点、bbox 与 30 余个代表性单元看点短注（WGS84，拓扑简化 0.002°）"
+        },
+        {
+          "file": "maps/us-national-forests/data/states.geojson",
+          "features": 51,
+          "unit": "个州/特区",
+          "desc": "自绘深色底图州界底本：50 州 + 哥伦比亚特区，含中文名、英文名与 US-xx 代码，复用站内美国行政区划数据并做 0.03° 简化"
+        },
+        {
+          "file": "maps/us-national-forests/data/meta.json",
+          "features": 112,
+          "unit": "个行政管理单元",
+          "desc": "元数据与九大区配置：区号 01–06、08–10 的中英日韩名称、总部、配色、单元数与中英文简介，以及源数据口径与总面统计"
         }
       ]
     }

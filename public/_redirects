@@ -120,6 +120,7 @@
 /en/maps/cn-lawson/full  /maps/cn-lawson/full  301
 /en/maps/cn-luckin/full  /maps/cn-luckin/full  301
 /en/maps/cn-mixue/full  /maps/cn-mixue/full  301
+/en/maps/cn-north-south-food/full  /maps/cn-north-south-food/full  301
 /en/maps/cn-plains/full  /maps/cn-plains/full  301
 /en/maps/cn-plateaus/full  /maps/cn-plateaus/full  301
 /en/maps/cn-pop-density/full  /maps/cn-pop-density/full  301
@@ -226,6 +227,7 @@
 /en/maps/uk-postcodes/full  /maps/uk-postcodes/full  301
 /en/maps/uk-regions/full  /maps/uk-regions/full  301
 /en/maps/ukr-regions/full  /maps/ukr-regions/full  301
+/en/maps/us-national-forests/full  /maps/us-national-forests/full  301
 /en/maps/us-quakes/full  /maps/us-quakes/full  301
 /en/maps/us-rivers/full  /maps/us-rivers/full  301
 /en/maps/us-visa-free/full  /maps/us-visa-free/full  301
@@ -376,6 +378,7 @@
 /en/learn/cee90ce  /learn/cee90ce  301
 /en/learn/china-hot-springs-geography  /learn/china-hot-springs-geography  301
 /en/learn/china-mobile-brands-global-share  /learn/china-mobile-brands-global-share  301
+/en/learn/china-north-south-food-geography  /learn/china-north-south-food-geography  301
 /en/learn/china-province-population-shift  /learn/china-province-population-shift  301
 /en/learn/china-railway-station-codes  /learn/china-railway-station-codes  301
 /en/learn/china-statistical-area-codes  /learn/china-statistical-area-codes  301
@@ -488,6 +491,7 @@
 /en/maps/cn-lawson  /maps/cn-lawson  301
 /en/maps/cn-luckin  /maps/cn-luckin  301
 /en/maps/cn-mixue  /maps/cn-mixue  301
+/en/maps/cn-north-south-food  /maps/cn-north-south-food  301
 /en/maps/cn-plateaus  /maps/cn-plateaus  301
 /en/maps/cn-pop-density  /maps/cn-pop-density  301
 /en/maps/cn-pop-migration  /maps/cn-pop-migration  301
@@ -1024,6 +1028,7 @@
 /ja/maps/uk-postcodes/full  /maps/uk-postcodes/full  301
 /ja/maps/uk-regions/full  /maps/uk-regions/full  301
 /ja/maps/ukr-regions/full  /maps/ukr-regions/full  301
+/ja/maps/us-national-forests/full  /maps/us-national-forests/full  301
 /ja/maps/us-quakes/full  /maps/us-quakes/full  301
 /ja/maps/us-rivers/full  /maps/us-rivers/full  301
 /ja/maps/us-visa-free/full  /maps/us-visa-free/full  301
@@ -1217,6 +1222,7 @@
 /ko/maps/uk-postcodes/full  /maps/uk-postcodes/full  301
 /ko/maps/uk-regions/full  /maps/uk-regions/full  301
 /ko/maps/ukr-regions/full  /maps/ukr-regions/full  301
+/ko/maps/us-national-forests/full  /maps/us-national-forests/full  301
 /ko/maps/us-quakes/full  /maps/us-quakes/full  301
 /ko/maps/us-rivers/full  /maps/us-rivers/full  301
 /ko/maps/us-visa-free/full  /maps/us-visa-free/full  301
@@ -1309,6 +1315,7 @@
 /en/maps/cn-lawson/*  /maps/cn-lawson/:splat  301
 /en/maps/cn-luckin/*  /maps/cn-luckin/:splat  301
 /en/maps/cn-mixue/*  /maps/cn-mixue/:splat  301
+/en/maps/cn-north-south-food/*  /maps/cn-north-south-food/:splat  301
 /en/maps/cn-plains/*  /maps/cn-plains/:splat  301
 /en/maps/cn-plateaus/*  /maps/cn-plateaus/:splat  301
 /en/maps/cn-pop-density/*  /maps/cn-pop-density/:splat  301
@@ -1415,6 +1422,7 @@
 /en/maps/uk-postcodes/*  /maps/uk-postcodes/:splat  301
 /en/maps/uk-regions/*  /maps/uk-regions/:splat  301
 /en/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
+/en/maps/us-national-forests/*  /maps/us-national-forests/:splat  301
 /en/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /en/maps/us-rivers/*  /maps/us-rivers/:splat  301
 /en/maps/us-visa-free/*  /maps/us-visa-free/:splat  301
@@ -1600,6 +1608,7 @@
 /ja/maps/uk-postcodes/*  /maps/uk-postcodes/:splat  301
 /ja/maps/uk-regions/*  /maps/uk-regions/:splat  301
 /ja/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
+/ja/maps/us-national-forests/*  /maps/us-national-forests/:splat  301
 /ja/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /ja/maps/us-rivers/*  /maps/us-rivers/:splat  301
 /ja/maps/us-visa-free/*  /maps/us-visa-free/:splat  301
@@ -1785,6 +1794,7 @@
 /ko/maps/uk-postcodes/*  /maps/uk-postcodes/:splat  301
 /ko/maps/uk-regions/*  /maps/uk-regions/:splat  301
 /ko/maps/ukr-regions/*  /maps/ukr-regions/:splat  301
+/ko/maps/us-national-forests/*  /maps/us-national-forests/:splat  301
 /ko/maps/us-quakes/*  /maps/us-quakes/:splat  301
 /ko/maps/us-rivers/*  /maps/us-rivers/:splat  301
 /ko/maps/us-visa-free/*  /maps/us-visa-free/:splat  301
