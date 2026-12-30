@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我国的博物院分布图 · 7188 家备案博物馆版图 · 互动地图</title>
+  <meta name="description" content="国家文物局 2022—2025 分省备案博物馆数量版图，叠加 60 座代表性博物院与博物馆点位。拖动时间轴看各省增减，点省份看排名、占比与代表馆，点圆环看馆藏特色。" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/cn-museums" />
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <!-- ── 左：介绍栏 ─────────────────────────────────────────── -->
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/cn-museums" target="_top"><i>‹</i> 作品介绍</a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>◉</i> 全网总览</button>
+    </div>
+
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b>我国的博物院分布</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow"><i class="ic-eq"></i> MUSEUMS OF CHINA · 2022—2025</small>
+      <h1><span>我国的</span><b>博物院分布图</b></h1>
+      <p class="lead">截至 <b>2025 年</b>，全国备案博物馆达 <b>7188 家</b>，平均每 20 万人一座。颜色标出 31 省备案数量，圆环标出 <b>60 座代表性博物院与博物馆</b>。拖动时间轴，看四年间哪里的博物馆越建越多、哪里反而在减少。</p>
+
+      <div class="facts">
+        <span><small>全国备案</small><b><span class="v"><em id="fTotal">7188</em></span><i>家</i></b></span>
+        <span><small>代表馆点位</small><b><span class="v"><em id="fMuseums">60</em></span><i>座</i></b></span>
+        <span><small>统计年份</small><b><span class="v"><em id="fYear">2025</em></span><i>年</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small>代表博物院目录 <span id="dirCount" class="dir-count"></span></small></header>
+        <label class="search-wrap">
+          <input id="search" type="search" placeholder="搜馆名、城市或省份，如：故宫 / 河南" autocomplete="off" />
+        </label>
+        <div class="office-list" id="officeList"></div>
+        <div class="prov-hits" id="provHits" hidden></div>
+      </section>
+
+      <section class="block legend-block">
+        <header><small>备案数量图例</small></header>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="block">
+        <header><small>怎么读这张图</small></header>
+        <p class="note">颜色代表<b>该省当年备案博物馆数量</b>（含未定级与非国有馆，不含港澳台与新疆兵团）。圆环代表<b>代表性博物院 / 博物馆</b>：金环为央属或港澳台馆，青环为省级龙头与地方代表馆；名称正式含「博物院」的馆在标签中带 <b>◆</b>。</p>
+        <p class="note">点省份看当年数量、全国排名、占 31 省比重与逐年增减；点圆环看建馆年份、简介与代表藏品。时间轴有 2022、2023、2024、2025 四档，每一档均为国家文物局年报系统公开分省实数。</p>
+      </section>
+
+      <section class="block">
+        <header><small>口径说明</small></header>
+        <p class="note">采用<b>备案博物馆</b>口径，与国家统计局《中国统计年鉴》的「博物馆机构数」不同，两套数据不可混用。新疆生产建设兵团（2025 年 19 家）单列，不计入新疆维吾尔自治区省级面，但计入全国总数。中国香港、中国澳门、中国台湾地区不在国家文物局备案分省统计内，图上保留代表馆点位但不做数量着色。</p>
+      </section>
+
+      <section class="block src">
+        <p><b>数据来源</b>：国家文物局「全国博物馆年度报告信息系统」nb.ncha.gov.cn（2022—2025 年报分省数据）与历年 5·18 国际博物馆日发布。代表馆坐标按馆址近似定位并统一到 WGS84，用于全国尺度展示。核验日期 2026-12-30。</p>
+      </section>
+
+      <div class="intro-nav">
+        <a href="/learn">地理学习</a>
+        <a href="/downloads">资料下载</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── 右上：详情卡 ────────────────────────────────────── -->
+  <aside class="detail" id="detail" hidden>
+    <header>
+      <small id="dtRole">MUSEUM OF CHINA</small>
+      <div class="dt-actions">
+        <button type="button" id="dtClose" title="关闭">✕</button>
+      </div>
+    </header>
+    <h2 id="dtName">—</h2>
+    <p id="dtSub">—</p>
+    <div class="dt-metrics">
+      <span><small id="dtLb1">备案数量</small><b><em id="dtV1">—</em><i id="dtU1"></i></b></span>
+      <span><small id="dtLb2">全国排名</small><b><em id="dtV2">—</em><i id="dtU2"></i></b></span>
+      <span><small id="dtLb3">占 31 省比重</small><b><em id="dtV3">—</em><i id="dtU3"></i></b></span>
+    </div>
+    <section class="dt-desc">
+      <small id="dtDescLb">逐年变化</small>
+      <p id="dtDesc">—</p>
+    </section>
+    <section class="dt-desc dt-history">
+      <small id="dtHistLb">代表博物院</small>
+      <p id="dtHist">—</p>
+    </section>
+    <footer id="dtFooter">—</footer>
+  </aside>
+
+  <!-- ── 左下：设置 ─────────────────────────────────────────── -->
+  <button class="panel-gear" id="panelGear" type="button" title="图层与底图设置" aria-label="图层与底图设置" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <div class="panel closed" id="panel">
+    <div class="panel-head" id="panelHead">
+      <span>设置</span>
+      <button type="button" id="panelClose" class="panel-close" title="收起">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody">
+      <label class="row"><input type="checkbox" id="ckLabel" checked /><span>博物院与省名标注</span></label>
+      <label class="row"><input type="checkbox" id="ckDistrict" checked /><span>备案数量着色</span></label>
+      <label class="row"><input type="checkbox" id="ckGraticule" /><span>经纬网格</span></label>
+      <div class="divider"></div>
+      <div class="bm-title">底图</div>
+      <div class="bm-seg">
+        <label class="bm-opt active"><input type="radio" name="basemap" value="img" checked /><span>卫星影像</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="none" /><span>深色</span></label>
+        <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span>矢量路网</span></label>
+      </div>
+      <div class="divider"></div>
+      <p class="panel-note">默认<b>卫星影像</b>：数量色块叠加在真实地形上。切到<b>深色</b>做纯专题图，省际梯度对比最清楚。</p>
+    </div>
+  </div>
+
+  <!-- ── 底部：时间轴 ───────────────────────────────────────── -->
+  <div class="timeline" id="timeline">
+    <button class="tl-play" id="tlPlay" type="button" title="播放年份变化" aria-label="播放年份变化">▶</button>
+    <div class="tl-slider-wrap">
+      <div class="tl-top">
+        <span class="tl-year" id="tlYear">2025</span>
+        <span class="tl-event" id="tlEvent">7188 家 · 新增 142 家，增速放缓至近十年低点</span>
+      </div>
+      <input class="tl-slider" id="tlSlider" type="range" min="0" max="3" step="1" value="3" aria-label="年份档位" />
+      <div class="tl-scale" id="tlScale">
+        <button type="button" data-y="2022">2022</button>
+        <button type="button" data-y="2023">2023</button>
+        <button type="button" data-y="2024">2024</button>
+        <button type="button" data-y="2025">2025</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="/maps/_shared/thematic/thematic.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
