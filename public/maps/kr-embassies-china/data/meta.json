@@ -1,0 +1,459 @@
+{
+ "title": "韩国驻华使领馆分布图",
+ "asOf": "2026-12-30",
+ "startYear": 1991,
+ "endYear": 2026,
+ "colors": {
+  "beijing": "#38bdf8",
+  "shanghai": "#818cf8",
+  "qingdao": "#2dd4bf",
+  "shenyang": "#fbbf24",
+  "shenyang_office": "#fbbf24",
+  "dalian": "#fb7185",
+  "guangzhou": "#34d399",
+  "chengdu": "#c084fc",
+  "xian": "#a3e635",
+  "wuhan": "#e879f9",
+  "hk": "#f97316"
+ },
+ "noData": "#33404f",
+ "offices": [
+  {
+   "id": "beijing",
+   "name": "大韩民国驻华大使馆",
+   "en": "Embassy of the Republic of Korea in China",
+   "type": "大使馆",
+   "city": "北京",
+   "province": "北京市",
+   "rank": 1,
+   "coord": [
+    116.45864,
+    39.95193
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1992,
+   "closeYear": null,
+   "openText": "1992 年 8 月 27 日开馆（8 月 28 日代表处升格）",
+   "address": "北京市朝阳区第三使馆区东方东路 20 号（100600）；领事部同址（2017 年 7 月迁入馆内）",
+   "phone": "010-8531-0700（总机） / 010-8532-0404（领事）",
+   "districtNow": [
+    "北京市",
+    "天津市",
+    "河北省",
+    "山西省",
+    "内蒙古自治区",
+    "新疆维吾尔自治区",
+    "西藏自治区",
+    "青海省"
+   ],
+   "history": "1991 年 1 月 30 日设立驻北京贸易代表处；1992 年 8 月 24 日中韩建交，8 月 27 日驻华大使馆开馆，8 月 28 日代表处升格为大使馆。1999 年 6 月迁三里屯使馆区，2006 年 10 月迁至东方东路现址，2017 年 9 月领事部新办公楼竣工。现辖京、津、冀、晋、蒙、新、藏、青共 8 个省级行政区；2023 年 8 月起签证受理与交付移交北京签证申请中心。",
+   "url": "https://chn.mofa.go.kr/cn-zh/"
+  },
+  {
+   "id": "shanghai",
+   "name": "大韩民国驻上海总领事馆",
+   "en": "Consulate General of the Republic of Korea in Shanghai",
+   "type": "总领事馆",
+   "city": "上海",
+   "province": "上海市",
+   "rank": 2,
+   "coord": [
+    121.39708,
+    31.2063
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1993,
+   "closeYear": null,
+   "openText": "1993 年 7 月 14 日开馆（6 月设立）",
+   "address": "上海市长宁区万山路 60 号（200336）",
+   "phone": "021-6295-5000",
+   "districtNow": [
+    "上海市",
+    "江苏省",
+    "浙江省",
+    "安徽省"
+   ],
+   "history": "1992 年 12 月 30 日中韩换文互设上海与釜山总领事馆，1993 年 6 月设立驻上海总领事馆，7 月 14 日举行开馆仪式。现辖上海、江苏、浙江、安徽，是韩国在华最早设立的总领事馆，也是长三角韩侨与韩资企业的领事服务中心。",
+   "url": "https://overseas.mofa.go.kr/cn-shanghai-zh/"
+  },
+  {
+   "id": "qingdao",
+   "name": "大韩民国驻青岛总领事馆",
+   "en": "Consulate General of the Republic of Korea in Qingdao",
+   "type": "总领事馆",
+   "city": "青岛",
+   "province": "山东省",
+   "rank": 2,
+   "coord": [
+    120.43015,
+    36.31563
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 1994,
+   "closeYear": null,
+   "openText": "1994 年 9 月 12 日开馆",
+   "address": "山东省青岛市城阳区春阳路 88 号（266109）",
+   "phone": "0532-8897-6001",
+   "districtNow": [
+    "山东省"
+   ],
+   "history": "依据 1993 年中韩关于在青岛设立总领事馆的换文设立，1994 年 9 月 12 日在汇泉王朝大酒店开馆；2001 年迁秦岭路 17 号韩中贸易中心，2006 年迁香港东路 101 号，2015 年 11 月迁至城阳区春阳路现址。管辖山东省全境，是韩国在华东沿海的第二座总领事馆。",
+   "url": "https://overseas.mofa.go.kr/cn-qingdao-zh/"
+  },
+  {
+   "id": "shenyang_office",
+   "name": "驻华大使馆领事部驻沈阳办事处",
+   "en": "Consular Office of the Embassy of the Republic of Korea in China, Shenyang",
+   "type": "领事办公室",
+   "city": "沈阳",
+   "province": "辽宁省",
+   "rank": 3,
+   "coord": [
+    123.42063,
+    41.78153
+   ],
+   "coordSrc": "与沈阳总领馆同址示意（腾讯 POI 逆算 WGS84）",
+   "openYear": 1999,
+   "closeYear": 2003,
+   "openText": "1999 年 7 月 8 日设立 · 2003 年 4 月升格",
+   "address": "辽宁省沈阳市和平区南十三纬路 37 号（与升格后的总领馆同址）",
+   "phone": "—",
+   "districtNow": [],
+   "history": "1999 年 7 月 8 日设立，隶属大韩民国驻华大使馆领事部，负责东北三省的领事业务；2003 年 4 月 17 日依中韩换文升格为大韩民国驻沈阳总领事馆。时间轴上以小圆环表示这一「办事处阶段」，与 2003 年后的总领馆阶段互斥显示，领区同为辽、吉、黑三省。",
+   "url": "https://www.mofa.go.kr/cn-shenyang-zh/"
+  },
+  {
+   "id": "shenyang",
+   "name": "大韩民国驻沈阳总领事馆",
+   "en": "Consulate General of the Republic of Korea in Shenyang",
+   "type": "总领事馆",
+   "city": "沈阳",
+   "province": "辽宁省",
+   "rank": 2,
+   "coord": [
+    123.42063,
+    41.78153
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2003,
+   "closeYear": null,
+   "openText": "2003 年 4 月 17 日升格（1999 年设办事处）",
+   "address": "辽宁省沈阳市和平区南十三纬路 37 号（110003）",
+   "phone": "024-2385-3388",
+   "districtNow": [
+    "辽宁省",
+    "吉林省",
+    "黑龙江省"
+   ],
+   "history": "前身为 1999 年 7 月 8 日设立的驻华大使馆领事部驻沈阳办事处，2003 年 4 月 17 日升格为总领事馆。现辖辽宁、吉林、黑龙江三省，其中大连市由隶属该馆的驻大连领事办公室单独管辖。东北三省与韩国地缘相近，朝鲜族聚居与独立运动史使这一领区具有特殊的人文联系。",
+   "url": "https://www.mofa.go.kr/cn-shenyang-zh/"
+  },
+  {
+   "id": "dalian",
+   "name": "驻沈阳总领事馆驻大连领事办公室",
+   "en": "Dalian Consular Office of the Consulate General of the ROK in Shenyang",
+   "type": "领事办公室",
+   "city": "大连",
+   "province": "辽宁省",
+   "rank": 3,
+   "coord": [
+    121.64433,
+    38.92199
+   ],
+   "coordSrc": "虹源大厦腾讯 POI 逆算 WGS84",
+   "openYear": 2012,
+   "closeYear": null,
+   "openText": "2012 年 8 月 29 日举行开馆仪式",
+   "address": "辽宁省大连市中山区人民路 23 号虹源大厦 33 楼",
+   "phone": "0411-8235-6288",
+   "districtNow": [
+    "大连市"
+   ],
+   "history": "依据 2010 年 5 月中韩首脑会晤达成的协议设立，作为驻沈阳总领事馆的下属机构，2012 年 8 月 29 日举行开馆仪式。领区为大连市，大使馆 2026 年 2 月《签证申请及签发程序》细列其范围为中山区、西岗区、沙河口区、甘井子区、旅顺口区、金州区、普兰店区、瓦房店市、庄河市、长海县。省级行政面无法表达「省 minus 市」的嵌套，因此辽宁在省级面上仍按沈阳总领馆着色，点位单独标出。",
+   "url": "https://www.mfa.gov.cn/web/lbfw_673061/lsgmd_673079/201312/t20131219_7981283.shtml"
+  },
+  {
+   "id": "guangzhou",
+   "name": "大韩民国驻广州总领事馆",
+   "en": "Consulate General of the Republic of Korea in Guangzhou",
+   "type": "总领事馆",
+   "city": "广州",
+   "province": "广东省",
+   "rank": 2,
+   "coord": [
+    113.31416,
+    23.10415
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2001,
+   "closeYear": null,
+   "openText": "2001 年 8 月 28 日开馆（4 月设立）",
+   "address": "广东省广州市海珠区赤岗领事馆区友邻三路 18 号（510310）",
+   "phone": "020-2919-2999",
+   "districtNow": [
+    "广东省",
+    "福建省",
+    "广西壮族自治区",
+    "海南省"
+   ],
+   "history": "依据 2000 年中韩换文设立，2001 年 4 月 24 日设立总领馆、8 月 28 日正式开馆；2012 年 12 月迁至海珠区赤岗领事馆区现址。现辖广东、福建、广西、海南，是韩国在华南的领事与签证中心。",
+   "url": "https://www.mofa.go.kr/cn-guangzhou-zh/"
+  },
+  {
+   "id": "chengdu",
+   "name": "大韩民国驻成都总领事馆",
+   "en": "Consulate General of the Republic of Korea in Chengdu",
+   "type": "总领事馆",
+   "city": "成都",
+   "province": "四川省",
+   "rank": 2,
+   "coord": [
+    104.06429,
+    30.65834
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2005,
+   "closeYear": null,
+   "openText": "2005 年 2 月 26 日开馆",
+   "address": "四川省成都市锦江区东御街 18 号百扬大厦 14 楼（610016）",
+   "phone": "028-8616-5800",
+   "districtNow": [
+    "四川省",
+    "重庆市",
+    "云南省",
+    "贵州省"
+   ],
+   "history": "依据 2004 年中韩关于在成都设立总领事馆的换文设立，2005 年 2 月 26 日开馆，初期设于下南大街 2 号天府绿洲大厦，后迁东御街百扬大厦现址。现辖四川、重庆、云南、贵州。重庆曾是抗战时期韩国临时政府最后六年办公所在地，因此在韩国与西南的交往史中占据特殊位置。",
+   "url": "https://www.mofa.go.kr/cn-chengdu-zh/"
+  },
+  {
+   "id": "xian",
+   "name": "大韩民国驻西安总领事馆",
+   "en": "Consulate General of the Republic of Korea in Xi'an",
+   "type": "总领事馆",
+   "city": "西安",
+   "province": "陕西省",
+   "rank": 2,
+   "coord": [
+    108.89912,
+    34.23373
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2007,
+   "closeYear": null,
+   "openText": "2007 年 9 月 20 日开馆",
+   "address": "陕西省西安市高新技术产业开发区科技路 33 号高新国际商务中心 19 层（710075）",
+   "phone": "029-8835-1001",
+   "districtNow": [
+    "陕西省",
+    "甘肃省",
+    "宁夏回族自治区"
+   ],
+   "history": "2005 年《中韩联合公报》达成设立协议，2006 年换文确认，2007 年 9 月 20 日开馆。现辖陕西、甘肃、宁夏。2012 年三星电子半导体工厂落户西安后，西北三省与韩国的产业与经贸联系显著加深。",
+   "url": "https://www.mofa.go.kr/cn-xian-zh/"
+  },
+  {
+   "id": "wuhan",
+   "name": "大韩民国驻武汉总领事馆",
+   "en": "Consulate General of the Republic of Korea in Wuhan",
+   "type": "总领事馆",
+   "city": "武汉",
+   "province": "湖北省",
+   "rank": 2,
+   "coord": [
+    114.26962,
+    30.59273
+   ],
+   "coordSrc": "腾讯地图 POI 逆算 WGS84",
+   "openYear": 2010,
+   "closeYear": null,
+   "openText": "2010 年 10 月 25 日开馆",
+   "address": "湖北省武汉市江汉区新华路 218 号浦发银行大厦 4 楼（签证部）、19 楼（430022）",
+   "phone": "027-8556-1085",
+   "districtNow": [
+    "湖北省",
+    "湖南省",
+    "河南省",
+    "江西省"
+   ],
+   "history": "2010 年 10 月 25 日开馆，是韩国在中国内地开办的第八座总领事馆，也是华中地区首个韩国总领事馆。现辖湖北、湖南、河南、江西四省，辖区留存大韩民国临时政府长沙活动旧址等韩国独立运动遗迹。",
+   "url": "https://cn.mofa.go.kr/cn-wuhan-zh/"
+  },
+  {
+   "id": "hk",
+   "name": "大韩民国驻香港总领事馆",
+   "en": "Consulate General of the Republic of Korea in Hong Kong",
+   "type": "总领事馆",
+   "city": "中国香港",
+   "province": "香港特别行政区",
+   "rank": 2,
+   "coord": [
+    114.164,
+    22.28019
+   ],
+   "coordSrc": "远东金融中心公开 WGS84 坐标",
+   "openYear": 1949,
+   "closeYear": null,
+   "openText": "1949 年 5 月 1 日开馆 · 同年 11 月升格 · 1997 年后保留",
+   "address": "中国香港金钟夏悫道 16 号远东金融中心 5—6 楼",
+   "phone": "+852-2529-4141",
+   "districtNow": [
+    "香港特别行政区",
+    "澳门特别行政区"
+   ],
+   "history": "1949 年 5 月 1 日在当时的英属香港开馆，同年 11 月 29 日升格为总领事馆，是韩国建国后最早设立的海外使领机构之一。1997 年中国香港回归后依中韩协议保留。现辖中国香港特别行政区与中国澳门特别行政区，直属韩国外交部；韩国驻澳门总领事馆关闭后，澳门领区由该馆接管。因此时间轴起点 1991 年时，港澳已有领区归属，内地则待 1992 年建交开馆才着色。",
+   "url": "https://hk.mofa.go.kr/"
+  }
+ ],
+ "events": [
+  {
+   "year": 1991,
+   "title": "贸易代表处",
+   "desc": "1 月 30 日正式设立驻北京贸易代表处；中韩尚未建交，内地无韩国使领馆，仅驻香港总领馆（1949 年开馆）辖港澳。"
+  },
+  {
+   "year": 1992,
+   "title": "建交与开馆",
+   "desc": "8 月 24 日中韩建交，8 月 27 日驻华大使馆开馆，8 月 28 日代表处升格；内地由大使馆兜底。"
+  },
+  {
+   "year": 1993,
+   "title": "上海开馆",
+   "desc": "7 月 14 日驻上海总领事馆开馆，辖沪苏浙皖。"
+  },
+  {
+   "year": 1994,
+   "title": "青岛开馆",
+   "desc": "9 月 12 日驻青岛总领事馆开馆，山东从大使馆领区单独划出。"
+  },
+  {
+   "year": 1999,
+   "title": "沈阳设办",
+   "desc": "7 月 8 日设立驻华大使馆领事部驻沈阳办事处，管辖东北三省。"
+  },
+  {
+   "year": 2001,
+   "title": "广州开馆",
+   "desc": "8 月 28 日驻广州总领事馆开馆，辖粤闽桂琼。"
+  },
+  {
+   "year": 2003,
+   "title": "沈阳升格",
+   "desc": "4 月 17 日沈阳办事处升格为驻沈阳总领事馆。"
+  },
+  {
+   "year": 2005,
+   "title": "成都开馆",
+   "desc": "2 月 26 日驻成都总领事馆开馆，川渝云贵划出。"
+  },
+  {
+   "year": 2007,
+   "title": "西安开馆",
+   "desc": "9 月 20 日驻西安总领事馆开馆，陕甘宁划出。"
+  },
+  {
+   "year": 2010,
+   "title": "武汉开馆",
+   "desc": "10 月 25 日驻武汉总领事馆开馆，鄂湘豫赣划出。"
+  },
+  {
+   "year": 2012,
+   "title": "大连设办",
+   "desc": "8 月 29 日驻大连领事办公室开馆，大连市成为单独的市级领区。"
+  },
+  {
+   "year": 2026,
+   "title": "现行格局",
+   "desc": "1 座大使馆 + 8 座总领事馆 + 1 个领事办公室，覆盖 33 个省级行政区。"
+  }
+ ],
+ "districtCurrent": {
+  "beijing": [
+   "北京市",
+   "天津市",
+   "河北省",
+   "山西省",
+   "内蒙古自治区",
+   "新疆维吾尔自治区",
+   "西藏自治区",
+   "青海省"
+  ],
+  "shanghai": [
+   "上海市",
+   "江苏省",
+   "浙江省",
+   "安徽省"
+  ],
+  "qingdao": [
+   "山东省"
+  ],
+  "shenyang": [
+   "辽宁省",
+   "吉林省",
+   "黑龙江省"
+  ],
+  "guangzhou": [
+   "广东省",
+   "福建省",
+   "广西壮族自治区",
+   "海南省"
+  ],
+  "chengdu": [
+   "四川省",
+   "重庆市",
+   "云南省",
+   "贵州省"
+  ],
+  "xian": [
+   "陕西省",
+   "甘肃省",
+   "宁夏回族自治区"
+  ],
+  "wuhan": [
+   "湖北省",
+   "湖南省",
+   "河南省",
+   "江西省"
+  ],
+  "hk": [
+   "香港特别行政区",
+   "澳门特别行政区"
+  ]
+ },
+ "districtSpecial": {
+  "dalian": [
+   "大连市"
+  ],
+  "shenyang_excl": "大连市由大韩民国驻沈阳总领事馆驻大连领事办公室管辖"
+ },
+ "sources": [
+  {
+   "name": "大韩民国驻华大使馆 · 使馆简史（在华使领馆简史）",
+   "url": "https://www.mofa.go.kr/cn-zh/wpge/m_21041/contents.do"
+  },
+  {
+   "name": "大韩民国驻华大使馆 · 在华使领馆（地址、电话、管辖地区）",
+   "url": "https://cn.mofa.go.kr/cn-wuhan-zh/wpge/m_25676/contents.do"
+  },
+  {
+   "name": "大韩民国驻华大使馆领事部 · 签证申请及签发程序（2026 年 2 月）",
+   "url": "https://overseas.mofa.go.kr/cn-zh/brd/m_23455/down.do?brd_id=14261&seq=2&data_tp=A&file_seq=1"
+  },
+  {
+   "name": "中国外交部 · 韩国驻我外交机构信息",
+   "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676524/1206x1_676538/ggzwwjjgxx_676542/"
+  },
+  {
+   "name": "中国外交部 · 外国驻华领事机构信息（驻大连领事办公室）",
+   "url": "https://www.mfa.gov.cn/web/lbfw_673061/lsgmd_673079/201312/t20131219_7981283.shtml"
+  },
+  {
+   "name": "中国外交部 · 中国同韩国的关系",
+   "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676524/sbgx_676528"
+  },
+  {
+   "name": "韩国外交部 · Consular Office in Dalian Opening Ceremony (2012-08-28)",
+   "url": "https://chn.mofa.go.kr/eng/brd/m_5676/view.do?seq=311397"
+  }
+ ]
+}
