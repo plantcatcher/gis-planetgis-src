@@ -5457,6 +5457,47 @@
           "desc": "机构详情（馆址、电话、开馆口径、现行领区与历史沿革）、1991—2026 关键事件、现行领区清单、正式来源链接"
         }
       ]
+    },
+    {
+      "slug": "cn-ielts-centers",
+      "entry": "/maps/cn-ielts-centers/index.html",
+      "bbox": [
+        73.0,
+        17.5,
+        135.5,
+        54.5
+      ],
+      "crs": "WGS84 / EPSG:4326（省级面复用站内中国省级面，高校考点匹配站内高校坐标主数据，其余按城市中心定位，统一到 WGS84 与天地图底图对齐）",
+      "basemap": "天地图：卫星影像（默认，压暗叠加省级密度色）/ 深色无底图 / 矢量路网",
+      "source": "教育部教育考试院（NEEA）「雅思考点入校/入场要求」名单（news.neea.cn，核验 2026-12-30）：140 个中国大陆雅思考点，覆盖 28 个省级行政区、45 座城市；含机考 51、纸笔 11、生活技能类 3、名称未注明 75。考试形式仅按考点名称标注归类，不作推测；51 个高校考点按校区定位，其余 89 个为城市级近似点位，不代表具体考场地址。构建脚本 _g/build_cn_ielts.py，地图应用 public/maps/cn-ielts-centers/。",
+      "updated": "2026-12-30",
+      "viewport": "中国全国默认 center=[104.5,34.6] zoom=3.8，minZoom=2.2 / maxZoom=11，fitBounds([73,17.5,135.5,54.5])；省级密度六档（按当前筛选实时汇总），zoom<5.5 显示 45 座城市聚合环（半径 ∝ √考点数），zoom≥5.5 展开 140 个单考点环（按考试形式着色）；实时搜索、考试形式筛选、按省分组目录、考点/城市/省份三级详情卡、底图切换与 #c=&city=&p= 深链。",
+      "data": [
+        {
+          "file": "maps/cn-ielts-centers/data/provinces.geojson",
+          "features": 35,
+          "unit": "个省级单元与九段线",
+          "desc": "中国省级面（含台湾、香港、澳门与九段线），附 cnt（考点数）与 ncity（覆盖城市数），用于动态密度着色"
+        },
+        {
+          "file": "maps/cn-ielts-centers/data/cities.geojson",
+          "features": 45,
+          "unit": "座城市",
+          "desc": "城市聚合点：城市名、所属省份、考点总数、名称标注的机考与纸笔数，低缩放显示"
+        },
+        {
+          "file": "maps/cn-ielts-centers/data/centers.geojson",
+          "features": 140,
+          "unit": "个雅思考点",
+          "desc": "考点点位：考点代码、名称、省份、城市、机构类型、考试形式、定位精度与 WGS84 坐标，高缩放显示"
+        },
+        {
+          "file": "maps/cn-ielts-centers/data/meta.json",
+          "features": 140,
+          "unit": "个雅思考点",
+          "desc": "考点详情与省别/形式汇总、来源与核验日期"
+        }
+      ]
     }
 ]
 }
