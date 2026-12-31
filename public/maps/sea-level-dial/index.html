@@ -24,6 +24,11 @@
     <div id="scale-bar" aria-hidden="true"></div>
   </div>
 
+  <div id="split" hidden>
+    <button type="button" id="divider" role="slider" aria-label="卷帘位置" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">‹ ›</button>
+    <span id="splitLeft"></span><span id="splitRight"></span>
+  </div>
+
   <!-- 顶栏 -->
   <header id="topbar">
     <div class="brand">
@@ -42,6 +47,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M4 8h5M15 16h5"/><circle cx="12" cy="12" r="2.2"/></svg>
         <span>锁定对照</span>
       </button>
+      <button type="button" class="top-btn" id="btnSwipe" aria-pressed="false" title="卷帘对比">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h7m-4-4-4 4 4 4m10-4h7m-3-4 4 4-4 4"/></svg>
+        <span>卷帘对比</span>
+      </button>
+      <button type="button" class="top-btn" id="btnShare" title="分享当前视角">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>
+        <span>分享</span>
+      </button>
       <button type="button" class="top-btn" id="btnInfo" title="数据来源与模型说明">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></svg>
         <span>方法与数据</span>
@@ -51,6 +64,30 @@
       <a class="top-link" href="/maps" target="_top">全部地图</a>
     </div>
   </header>
+
+  <nav id="tools" aria-label="地图工具">
+    <select id="region" aria-label="选择高清区域"><option value="">全球 · 10′</option></select>
+    <button type="button" id="btnLabels" aria-pressed="true">地名</button>
+    <button type="button" id="btnTour" aria-pressed="false">冰期导览</button>
+    <button type="button" id="btnFit" title="回到初始视角">复位</button>
+  </nav>
+  <section id="tour" hidden>
+    <header><button id="tourPrev" aria-label="上一站">‹</button><strong id="tourTitle"></strong>
+      <button id="tourPause">暂停</button><button id="tourNext" aria-label="下一站">›</button>
+      <button id="tourClose" aria-label="退出导览">✕</button></header>
+    <p id="tourText"></p>
+  </section>
+  <div id="quick" hidden><div id="scene"><small id="sceneEra"></small><b id="sceneTitle"></b></div></div>
+  <div id="dock">
+    <div><button id="dockPlay" aria-label="播放升降过程">▶</button>
+      <output id="dockLevel">±0.0 m</output>
+      <input type="range" id="dockRange" aria-label="水位" min="-120" max="65" step="0.1" value="0">
+    </div>
+    <div><button id="dockGauge" aria-expanded="false" aria-controls="panel">水位刻度盘</button>
+      <button id="dockPlaces" aria-expanded="false" aria-controls="rightPanel">地理档案</button></div>
+  </div>
+  <dialog id="shareDialog"><form method="dialog"><label for="shareUrl">分享当前视角</label>
+    <button>✕</button></form><input readonly id="shareUrl"></dialog>
 
   <!-- 左：水位刻度盘 -->
   <aside class="panel" id="panel" aria-label="水位刻度盘">
@@ -132,8 +169,8 @@
           <button type="button" class="chip" data-filter="transgression">海进低地</button>
         </div>
         <p class="panel-hint" id="lmHint">点地标飞抵并阅读它的故事；状态随水位实时变化。</p>
-        <div class="landmark-list" id="landmarkList"></div>
         <div class="story" id="story" hidden></div>
+        <div class="landmark-list" id="landmarkList"></div>
       </div>
 
       <div id="tabProbe" hidden>
@@ -182,6 +219,7 @@
       <div class="modal-body">
         <h3>地形数据</h3>
         <p>高程与水深取自 <b>NOAA ETOPO1</b> 全球地形模型（公有领域）经 10 弧分中值滤波的版本，网格间隔 1/6°（赤道约 18.5 km），纬度覆盖 84°N—62°S。陆地与海底共用同一套高程值，所以海平面升降时，海岸线是从真实高程场重新算出来的，而不是给现代海岸线加一圈缓冲。</p>
+        <p id="gridNote"></p>
         <h3>模型口径</h3>
         <p>采用<b>「浴缸模型」</b>：把全球平均海平面整体抬升或降低，再与网格高程逐格比较。它不计算冰盖卸载后的地壳回弹、地面沉降、海堤与抽水工程、海水的重力与旋转效应、潮汐与风暴潮；因此适合理解大陆尺度的地貌变化，<b>不能用于具体城市的精确淹没预测或工程决策</b>。面积统计不含南极洲（网格裁至 62°S），现代非南极陆地约 134.3 百万 km²。</p>
         <h3>关键参考值</h3>
@@ -191,7 +229,7 @@
           <li>格陵兰冰盖海平面当量约 <b>7.4 米</b>；南极冰盖约 <b>58 米</b>；全球陆地冰合计约 <b>65 米</b>。</li>
         </ul>
         <h3>地标档案</h3>
-        <p>地标卡片的「成陆 / 淹没临界水位」采用公开地理资料整理的参考高程，用于讲清典型地貌与水位的对应关系；它们与 10 弧分网格的格网平均值不同。点位探测读数则直接来自网格，代表所在约 18 km 格网的平均高程。</p>
+        <p id="landmarkNote"></p>
         <p class="modal-foot">地形与统计仅供科普演示。参照 <a href="/terms" target="_top">服务条款</a>。</p>
       </div>
     </div>

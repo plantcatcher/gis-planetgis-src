@@ -18,10 +18,16 @@ export function provinceColor(index, total) {
 }
 
 // Fisher–Yates 洗牌
-export function shuffle(arr) {
+export function shuffle(arr, seed) {
+  // 好友和每日挑战按同一种子洗牌，保证初始顺序一致。
+  function random() {
+    if (seed == null) return Math.random();
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

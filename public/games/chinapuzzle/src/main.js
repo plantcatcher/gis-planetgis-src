@@ -14,11 +14,12 @@ import { Renderer } from './engine/renderer.js';
 import { DragController } from './engine/dragController.js';
 import { Modals } from './ui/modals.js';
 import { AudioManager } from './engine/audio.js';
-import { recordResult, getLevelScore, getRecent, formatTime } from './engine/scoreStore.js';
+import { recordResult, formatTime } from './engine/scoreStore.js';
+import { dailyRun, readInvite, scoreText } from './engine/runs.js';
+import { renderDaily, renderMedals } from './ui/achievements.js';
 import { renderScores } from './ui/homeStats.js';
 import { clientToSvg } from './engine/geo.js';
 import { launchConfetti } from './engine/confetti.js';
-import { drawShareCard } from './engine/shareCard.js';
 import { CHINA } from '../data/chinaData.js';
 
 // ---- 本地设置（持久化到 localStorage）----
@@ -228,11 +229,6 @@ function selectMode(m) {
   homeModeDesc.textContent = MODE_DESC[m];
 }
 const confettiCanvas = document.getElementById('confetti');
-const shareModal = document.getElementById('shareModal');
-const shareCanvas = document.getElementById('shareCanvas');
-const shareImg = document.getElementById('shareImg');
-const shareDownload = document.getElementById('shareDownload');
-const shareClose = document.getElementById('shareClose');
 
 levelTitleEl.textContent = level.subtitle;
 totalEl.textContent = level.regions.length;
@@ -276,17 +272,27 @@ function mapUnitsPerPixel() {
 }
 document.getElementById('zoomIn').addEventListener('click', () => { audio.playClick(); zoomBy(1.25); });
 document.getElementById('zoomOut').addEventListener('click', () => { audio.playClick(); zoomBy(0.8); });
+function resetView() {
+  mapPointers.clear();
+  tap = null;
+  pinchDist = 0;
+  view.k = 1; view.tx = 0; view.ty = 0;
+  applyView();
+}
 document.getElementById('zoomReset').addEventListener('click', () => {
   audio.playClick();
-  view.k = 1; view.tx = 0; view.ty = 0; applyView();
+  resetView();
 });
 
 // 平移 + 双指缩放：单指拖动平移；两指 pinch 以指间中点为锚缩放、随中点平移。
 // 用 Map 跟踪所有触点， pinchDist 记录上一帧指距；剩余一指时回落为平移。
 const mapPointers = new Map();
+let tap = null;
 let pinchDist = 0;
 svg.addEventListener('pointerdown', (e) => {
   mapPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  tap = mapPointers.size === 1 && mode === 'practice' && e.target.matches('.placed')
+    ? { x: e.clientX, y: e.clientY, id: e.target.dataset.id } : null;
   if (mapPointers.size === 2) {
     const [p, q] = [...mapPointers.values()];
     pinchDist = Math.hypot(p.x - q.x, p.y - q.y);
@@ -296,6 +302,7 @@ svg.addEventListener('pointerdown', (e) => {
 svg.addEventListener('pointermove', (e) => {
   const prev = mapPointers.get(e.pointerId);
   if (!prev) return;
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 7) tap = null;
   if (mapPointers.size === 1) {
     // 单指平移：屏幕位移按 svg 外层比例换算，任何缩放级别都严格跟手
     const f = mapUnitsPerPixel();
@@ -317,6 +324,8 @@ svg.addEventListener('pointermove', (e) => {
 });
 function endMapPointer(e) {
   if (!mapPointers.delete(e.pointerId)) return;
+  if (tap && e.type === 'pointerup') modals.showCard(engine.regionById(tap.id), level.provinceId);
+  tap = null;
   try { svg.releasePointerCapture(e.pointerId); } catch {}
   if (mapPointers.size < 2) pinchDist = 0;
 }
@@ -337,17 +346,17 @@ mapWrap.addEventListener(
 let mode = 'practice';
 let timerHandle = null;
 let startTime = 0;
-let elapsed = 0;
 let errors = 0;
-let lastResult = null;
+let run;
+let fullResult;
+const missed = new Set();
 
 function tick() {
-  elapsed = (performance.now() - startTime) / 1000;
+  const elapsed = (performance.now() - startTime) / 1000;
   timerEl.textContent = formatTime(elapsed);
 }
 function startTimer() {
   startTime = performance.now();
-  elapsed = 0;
   timerEl.textContent = '00:00';
   if (timerHandle) clearInterval(timerHandle);
   timerHandle = setInterval(tick, 250);
@@ -367,26 +376,40 @@ function updateProgress() {
   }
 }
 
-async function startGame(levelId, m) {
+async function startGame(options) {
+  const base = await resolveLevel(options.levelId);
+  const { reviewIds, mode: m } = options;
+  const lvl = reviewIds ? {
+    ...base,
+    regions: base.regions.filter(r => reviewIds.has(r.id)),
+    context: base.regions.filter(r => !reviewIds.has(r.id)),
+    subtitle: '错题重练 · ' + reviewIds.size + ' 块',
+  } : base;
+  run = { ...options, seed: options.seed ?? Math.floor(Math.random() * 100000) };
   mode = m;
-  const lvl = await resolveLevel(levelId); // 省份关卡按需 dynamic import
   level = lvl;
+  missed.clear();
+  modals.hideAll();
+  confettiCanvas.hidden = true;
+  resetView();
+  document.getElementById('tray').scrollTop = 0;
   engine.setLevel(lvl);
-  renderer.setLevel(lvl);
-  // 练习模式默认显示各区域名称（学习向）；挑战模式隐藏名称及其控件
   const practice = m === 'practice';
-  renderer.showNames = practice;        // 练习=True，挑战=False
-  renderer._practiceLabels = practice;   // 让游戏内「名称」按钮即时切换生效
-  renderer.showGhostLabels(practice);    // 练习模式常显轮廓名（挑战模式不显示）
+  renderer.setLevel(lvl, practice, run.seed);
+  svg.classList.toggle('reviewing', !!reviewIds);
+  svg.classList.toggle('learning', practice);
+  renderer.showNames = practice && settings.showNames;
+  renderer.showGhostLabels(renderer.showNames);
   if (btnNames) {
-    btnNames.style.display = practice ? '' : 'none';
-    btnNames.classList.toggle('active', practice);
+    btnNames.style.display = practice ? 'block' : 'none';
+    btnNames.classList.toggle('active', renderer.showNames);
   }
   levelTitleEl.textContent = lvl.subtitle;
   totalEl.textContent = lvl.regions.length;
   errors = 0;
   updateProgress();
-  hudMode.textContent = (m === 'challenge' ? '挑战模式' : '练习模式') + ' · ' + lvl.tag;
+  hudMode.textContent = reviewIds ? '错题重练' : run.friend ? '好友 · ' + scoreText(m, run.friend)
+    : (run.day ? '每日挑战' : practice ? '练习模式' : '挑战模式') + ' · ' + lvl.tag;
   if (m === 'challenge') {
     hudTimer.innerHTML = '⏱ <span id="timer">00:00</span>';
     timerEl = document.getElementById('timer');
@@ -399,29 +422,34 @@ async function startGame(levelId, m) {
 }
 
 function finishGame() {
+  const t = mode === 'challenge' ? Math.round((performance.now() - startTime) / 1000) : 0;
   stopTimer();
+  if (mode === 'challenge') timerEl.textContent = formatTime(t);
   audio.stopBGM();
   audio.playWin(); // 两种模式完成均播放胜利音
+  confettiCanvas.hidden = false;
   launchConfetti(confettiCanvas);
-  const t = Math.round(elapsed);
-  const score = recordResult(level.id, { mode, time: t, errors });
+  modals.clearHint();
+  if (run.reviewIds) {
+    modals.showReview(level.regions.length, missed.size);
+    return;
+  }
+  const score = recordResult(level.id, { mode, time: t, errors, day: run.day });
   // 成绩打通：每完成一局，写回主站「我的学习」档案（同源 iframe 内已由 /games-sync.js 注入 window.PlanetLearning）
   try {
     if (window.PlanetLearning && typeof window.PlanetLearning.recordGame === 'function') {
       window.PlanetLearning.recordGame({
         gameId: 'chinapuzzle',
         title: '中国地图拼图挑战',
-        subtitle: `${level.subtitle} · ${mode === 'challenge' ? '挑战' : '练习'} · 用时 ${formatTime(t)} · ${errors} 失误`,
+        subtitle: `${level.subtitle} · ${mode === 'challenge' ? `挑战 · 用时 ${formatTime(t)}` : '练习'} · ${errors} 失误`,
         score: null,
         total: null,
-        // 本局用时（秒）：finishGame 里已由计时器算出 elapsed
         durationSec: t,
       });
     }
   } catch (e) {}
-  lastResult = { mode, time: t, errors };
-  const recent = getRecent(level.id, 5);
-  modals.showResult({ mode, time: t, errors, score, recent, total: level.regions.length });
+  fullResult = { ...run, level, time: t, errors, score, missed: new Set(missed) };
+  modals.showResult(fullResult);
 }
 
 // ---- 拖拽回调 ----
@@ -443,14 +471,10 @@ const drag = new DragController({
       finishGame();
       return;
     }
-    // 挑战模式不弹窗；练习模式仅当未勾选「不再弹出」时弹知识卡
-    if (mode === 'practice' && !settings.suppressCards) {
-      modals.showCard(region, settings.suppressCards);
-    } else {
-      modals.toast(`🎉 ${region.short} 完成！`);
-    }
+    if (mode === 'practice' && !settings.suppressCards) modals.hint(region, level.provinceId);
   },
-  onError: () => {
+  onError: (region) => {
+    missed.add(region.id);
     errors += 1;
     audio.playError();
   },
@@ -458,11 +482,9 @@ const drag = new DragController({
 
 // ---- 弹窗 ----
 const modals = new Modals({
-  onCloseCard: (suppress) => {
-    settings.suppressCards = suppress; // 记住「不再弹出」选择
-  },
   onToggleCards: (on) => {
-    settings.suppressCards = !on; // 设置里开关：on=true 表示启用弹窗
+    settings.suppressCards = !on;
+    if (!on) modals.clearHint();
   },
   onToggleNames: (on) => setNames(on),
   onToggleAudio: (on) => {
@@ -476,14 +498,25 @@ const modals = new Modals({
     settings.bgmMuted = !on;
     if (on) audio.startBGM(); else audio.stopBGM();
   },
-  onReshuffle: () => {
-    startGame(level.id, mode);
-    modals.toast('已重新打乱');
-  },
+  onReshuffle: replay,
   onClick: () => audio.playClick(), // 弹窗内按钮（关闭/重玩/开关/重打乱）统一点击音效
-  onCloseResult: () => {},
-  onReplay: () => startGame(selectedLevelId, mode),
+  onReplay: () => replay(fullResult),
 });
+
+function replay(target = run) {
+  const { levelId, mode, day, friend, seed, reviewIds } = target;
+  return startGame({ levelId, mode, day, friend, reviewIds, seed: day || friend ? seed : undefined });
+}
+
+function review(ids) {
+  return startGame({ levelId: fullResult.levelId, mode: 'practice', reviewIds: new Set(ids) });
+}
+document.getElementById('reviewStart').onclick = () => review(fullResult.missed);
+document.getElementById('reviewAgain').onclick = () => review(missed.size ? missed : run.reviewIds);
+document.getElementById('reviewBack').onclick = () => {
+  modals.hideAll();
+  modals.showResult(fullResult);
+};
 
 // 省名显示：设置开关与游戏内控件共用，同步渲染器与按钮态
 function setNames(on) {
@@ -509,27 +542,9 @@ btnSettings.addEventListener('click', () => {
     names: settings.showNames,
     mode,
     inGame: true,
+    fixedOrder: !!(run?.day || run?.friend),
   });
 });
-// ---- 成绩分享卡 ----
-document.getElementById('resultShare').addEventListener('click', () => { audio.playClick(); openShare(); });
-shareClose.addEventListener('click', () => { audio.playClick(); shareModal.classList.add('hidden'); });
-
-function openShare() {
-  if (!lastResult) return;
-  drawShareCard(shareCanvas, {
-    level,
-    mode: lastResult.mode,
-    time: lastResult.time,
-    errors: lastResult.errors,
-    score: getLevelScore(level.id),
-  });
-  const url = shareCanvas.toDataURL('image/png');
-  shareImg.src = url;
-  shareDownload.href = url;
-  shareModal.classList.remove('hidden');
-}
-
 // ---- 主页 ----
 // 统计口径：所有可玩关卡（整图关卡 + 34 个省的地市关卡），合集入口本身不计
 const STAT_LEVELS = [
@@ -541,6 +556,10 @@ const STAT_LEVELS = [
   })),
 ];
 
+function refreshRewards() {
+  renderMedals();
+  renderDaily(STAT_LEVELS);
+}
 function renderHomeStats() {
   renderScores(homeStats, STAT_LEVELS, selectedLevelId);
 }
@@ -555,6 +574,7 @@ function buildHomeMap() {
   homeMap.innerHTML = html;
 }
 function showHome() {
+  confettiCanvas.hidden = true;
   stopTimer();
   audio.stopBGM();
   modals.hideAll();
@@ -567,6 +587,7 @@ function showHome() {
   selectMode(selectedMode);
   refreshHomeSelection();
   renderHomeStats();
+  refreshRewards();
   homeScreen.classList.remove('hidden');
 }
 
@@ -577,6 +598,16 @@ selectMode(selectedMode);
 refreshHomeSelection();
 // 首次打开时优先展示最近通关的地图。
 renderScores(homeStats, STAT_LEVELS);
+refreshRewards();
+// 页面跨北京时间零点时切换今日地图，已经开始的一局仍按开始日结算。
+function scheduleDaily() {
+  const untilMidnight = 86400000 - (Date.now() + 8 * 3600000) % 86400000;
+  setTimeout(() => { renderDaily(STAT_LEVELS); scheduleDaily(); }, untilMidnight + 50);
+}
+scheduleDaily();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) renderDaily(STAT_LEVELS);
+});
 homeScreen.classList.remove('hidden');
 
 // ---- 开始弹层：地图 + 模式选择 ----
@@ -600,26 +631,66 @@ startModal.addEventListener('click', (e) => {
   if (e.target === startModal) closeStartModal(); // 点背景关闭
 });
 
-startConfirmBtn.addEventListener('click', async () => {
+const inviteModal = document.getElementById('inviteModal');
+let launching = false;
+async function launch(options, button) {
+  if (launching) return;
+  launching = true;
   audio.ensure();
   audio.playClick();
-  const label = startConfirmBtn.textContent;
-  startConfirmBtn.disabled = true;
-  startConfirmBtn.textContent = '加载中…';
+  button.disabled = true;
   try {
-    await startGame(selectedLevelId, selectedMode);
+    await startGame(options);
+    selectedLevelId = options.levelId;
+    selectMode(options.mode);
     startModal.classList.add('hidden');
+    inviteModal.classList.add('hidden');
     homeScreen.classList.add('hidden');
-    // 推一层历史：游戏中按系统返回（侧滑/安卓返回键）只退回主页，不直接退出游戏页
     history.pushState({ cmp: 'game' }, '');
   } catch (err) {
     console.error('关卡加载失败', err);
-    modals.toast('关卡加载失败，请重试');
+    modals.toast('关卡加载失败，请重试', 2400);
   } finally {
-    startConfirmBtn.disabled = false;
-    startConfirmBtn.textContent = label;
+    button.disabled = false;
+    launching = false;
   }
-});
+}
+startConfirmBtn.onclick = () => launch({ levelId: selectedLevelId, mode: selectedMode }, startConfirmBtn);
+document.getElementById('dailyStart').onclick = e => launch(dailyRun(), e.currentTarget);
+document.getElementById('medalGrid').onclick = e => {
+  const button = e.target.closest('[data-map]');
+  if (!button) return;
+  selectedLevelId = button.dataset.map;
+  showProvinceGrid();
+  const search = homeProvinces.querySelector('input');
+  search.value = '';
+  search.dispatchEvent(new Event('input'));
+  openStartModal();
+  homeProvinces.querySelector('.selected').scrollIntoView({ block: 'nearest' });
+};
+
+// 主站预渲染的 iframe 地址不带访问时的查询串，直接从同源壳页取邀请。
+function currentInvite() {
+  const vs = new URLSearchParams(location.search).get('vs');
+  if (vs || window.parent === window) return readInvite(vs);
+  try {
+    return readInvite(new URLSearchParams(window.parent.location.search).get('vs'));
+  } catch {
+    return null; // 第三方嵌入无法读取父页，正常展示首页。
+  }
+}
+const invite = currentInvite();
+if (invite) {
+  const map = STAT_LEVELS.find(l => l.id === invite.levelId);
+  document.getElementById('inviteTitle').textContent = map.title + ' · ' + map.pieces + ' 块';
+  document.getElementById('inviteScore').textContent = '好友成绩  ' + scoreText(invite.mode, invite.friend);
+  document.getElementById('inviteRules').textContent = invite.mode === 'challenge'
+    ? '碎片顺序相同。先比用时，同秒比失误。'
+    : '练习模式 · 相同顺序，不计时，失误更少者胜。';
+  document.getElementById('inviteClose').onclick = () => inviteModal.classList.add('hidden');
+  document.getElementById('inviteStart').onclick = e => launch(invite, e.currentTarget);
+  inviteModal.classList.remove('hidden');
+}
 homeModeSeg.querySelectorAll('.mode-seg-btn').forEach((btn) => {
   btn.addEventListener('click', () => { audio.playClick(); selectMode(btn.dataset.mode); });
 });
@@ -637,7 +708,7 @@ btnHome.addEventListener('click', () => {
   audio.playClick();
   if (backPending) return;
   // 有弹层先关弹层（结算/设置/知识卡），不打断当前这一局
-  const openModal = ['resultModal', 'settingsModal', 'cardModal', 'shareModal']
+  const openModal = ['resultModal', 'reviewModal', 'settingsModal', 'cardModal']
     .map((id) => document.getElementById(id))
     .find((m) => m && !m.classList.contains('hidden'));
   if (openModal) {

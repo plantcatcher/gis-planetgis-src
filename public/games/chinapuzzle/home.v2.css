@@ -134,7 +134,7 @@
 }
 .hs-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   margin-top: 32px;
   border-top: 1px solid rgba(148, 163, 184, 0.16);
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
@@ -516,3 +516,58 @@
   .hs-copy, .hs-visual, .hs-score, .hs-map { animation: none; }
   .hs-scan { display: none; }
 }
+
+.daily-start {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: min(100%, 300px);
+  margin: 12px 0;
+  gap: 10px;
+  padding: 11px 15px;
+  font-family: inherit;
+  color: #daedff;
+  background: linear-gradient(110deg, #142d43, #191e39);
+  border: 1px solid #324665;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.daily-start:hover { border-color: #7dd3fc; }
+.daily-start svg { width: 22px; flex: none; color: #7dd3fc; }
+.daily-start b { font-size: 14px; }
+.daily-start small { display: block; font-size: 11px; margin-top: 3px; color: #a8bedc; }
+#dailyStatus { margin-left: auto; font-size: 12px; color: #98d5ff; }
+#dailyStatus.done { color: #72ebd4; }
+@media (max-width: 600px) { .daily-start { width: 100%; } }
+
+.medals {
+  margin-bottom: 14px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #101a2c;
+}
+.medals summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 15px 0; }
+#medalCount { float: right; color: #72ebd4; font-variant-numeric: tabular-nums; }
+.medals p { color: #abbcd4; font-size: 12px; line-height: 1.65; margin: 0 0 12px; }
+#medalGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 12px 2px; padding-bottom: 18px; }
+.medal { cursor: pointer; background: none; color: #97abc7; border: 0; padding: 0; font: 12px system-ui, sans-serif; }
+.medal b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 6px;
+  font-size: 14px;
+  border-radius: 50%;
+  border: 1px dashed #465575;
+  background: #192538;
+}
+.medal:hover b { border-color: #e8f5ff; }
+.medal.lit b, .medal.gold b {
+  color: #092f3d;
+  background: linear-gradient(145deg, #cbffef, #59cbd8 65%, #247ea2);
+  border: 3px double #12747b;
+}
+.medal.gold b { color: #613512; background: linear-gradient(145deg, #fff8cb, #ffc85f 65%, #e2882a); border-color: #af6927; }
+.medal.lit, .medal.gold { color: #eaf1ff; }

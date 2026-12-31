@@ -1,0 +1,7 @@
+[
+  {"id":"taiwan","zh":"台湾海峡","en":"Taiwan Strait","west":114,"east":125,"south":20,"north":29},
+  {"id":"yellowsea","zh":"黄海与渤海","en":"Yellow & Bohai Seas","west":116,"east":128,"south":30,"north":42},
+  {"id":"pearl","zh":"珠江三角洲","en":"Pearl River Delta","west":111,"east":116,"south":21,"north":24},
+  {"id":"beringia","zh":"白令海峡","en":"Bering Strait","west":178,"east":202,"south":58,"north":71},
+  {"id":"sundaland","zh":"巽他陆架","en":"Sunda Shelf","west":97,"east":119,"south":-9,"north":10}
+]

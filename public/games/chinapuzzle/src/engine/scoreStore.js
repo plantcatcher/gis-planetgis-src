@@ -31,7 +31,7 @@ export function getLevelScore(levelId) {
 }
 
 // 仅挑战模式计入最佳成绩
-export function recordResult(levelId, { mode, time, errors }) {
+export function recordResult(levelId, { mode, time, errors, day }) {
   const all = loadAll();
   const s = all[levelId] || {
     bestTime: null,
@@ -41,6 +41,10 @@ export function recordResult(levelId, { mode, time, errors }) {
   };
   s.plays += 1;
   if (mode === 'challenge') {
+    if (day != null && (s.daily?.day !== day || time < s.daily.time ||
+      (time === s.daily.time && errors < s.daily.errors))) {
+      s.daily = { day, time, errors };
+    }
     if (s.bestTime == null || time < s.bestTime) s.bestTime = time;
     if (s.minErrors == null || errors < s.minErrors) s.minErrors = errors;
   }

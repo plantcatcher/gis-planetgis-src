@@ -102,6 +102,10 @@ export class Renderer {
   drawBackground() {
     this.bgLayer.innerHTML = '';
     const bg = this.level.background;
+    // 错题重练保留整幅底图，已掌握的区域只作定位参照。
+    for (const r of this.level.context || []) {
+      this.bgLayer.appendChild(svgEl('path', { class: 'review-context', d: r.path }));
+    }
     if (!bg) return;
     const [x, y, w, h] = bg.box;
     this.bgLayer.appendChild(svgEl('rect', { class: 'bg-frame', x, y, width: w, height: h, rx: 8 }));
@@ -154,7 +158,7 @@ export class Renderer {
     // 已放置的区域不进托盘：跨断点重建 / 换关卡时不能把拼好的碎片又摆回来
     const remaining = this.level.regions.filter((r) => !this.placedPathById.has(r.id));
     if (reshuffle || this.trayOrder.length !== remaining.length) {
-      this.trayOrder = shuffle(remaining);
+      this.trayOrder = shuffle(remaining, this.seed);
     }
     // 元素按队列顺序创建，位置统一交给 _reflowTray 排（空位补齐也走它）
     this.trayOrder.forEach((r) => this._trayPiece(r, 0, 0));
@@ -396,6 +400,7 @@ export class Renderer {
       d: this.pathOf(region),
       fill: this.colorOf(region.id),
     });
+    p.dataset.id = region.id;
     this.pieceLayer.appendChild(p);
     this.placedPathById.set(region.id, p);
     return p;
@@ -447,7 +452,10 @@ export class Renderer {
   }
 
   // 切换关卡：替换数据并整体重建渲染
-  setLevel(level) {
+  setLevel(level, practice, seed) {
+    this.seed = seed;
+    this._practiceLabels = practice;
+    this.trayPan = 0;
     this.level = level;
     this.total = level.regions.length;
     this.build();

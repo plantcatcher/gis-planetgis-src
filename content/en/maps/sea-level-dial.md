@@ -18,10 +18,13 @@ Sea level does not only rise. At the Last Glacial Maximum about 21,000 years ago
 
 This map puts both directions of that story into a draggable **sea-level dial**. Pull it down and the sea retreats, revealing ice-age land bridges and ancient river valleys; push it up and the sea advances, redrawing low deltas, lagoons and coral island nations metre by metre. It follows the geological thread of **regression and transgression**, rather than projecting city-by-city inundation under a single emissions scenario.
 
-The basemap is not a buffer drawn around today's coastline. It comes from a real **NOAA ETOPO1** elevation and bathymetry grid (10 arc-minutes, about 18.5 km per cell): land and seafloor share one elevation field, so each change of level reclassifies every cell, redraws the shoreline contour and recomputes global land area.
+The basemap is not a buffer drawn around today's coastline. It comes from a real **NOAA ETOPO1** elevation and bathymetry grid (10 arc-minutes, about 18.5 km per cell): land and seafloor share one elevation field, so each change of level updates the affected cells, redraws the shoreline contour and recomputes global land area.
 
 ## Features
 
+- Follow the **Ice age tour** from Beringia to the modern Taiwan Strait. Pinch to zoom on touchscreens.
+- Explore five regions on demand at 1 arc-minute spacing using [NOAA ETOPO1](https://www.ncei.noaa.gov/products/etopo-global-relief-model). These cover the Taiwan Strait, Yellow and Bohai Seas, Pearl River Delta, Bering Strait and Sunda Shelf.
+- Use **Swipe** to compare the current level on the right with today's coast or a locked level on the left. **Share** copies the current view.
 - **Two-way sea-level dial (−120 m to +65 m)**: a non-linear scale gives extra room to the sensitive zone around 0 m; drag, nudge, fine-tune or play the full rise-and-fall cycle.
 - **Ten geological presets**: Last Glacial Maximum, deglacial land bridges, drowning of Doggerland, Holocene transgression, modern baseline, 2100 high-emissions scenario, full Greenland melt, full Antarctic melt and more — each with a short historical note.
 - **Regression / transgression highlights**: newly exposed shelf is tinted warm sand, newly flooded lowland glows cyan, today's 0 m coastline stays as a dashed reference, and any level can be locked as a second comparison shoreline.
@@ -37,7 +40,8 @@ The basemap is not a buffer drawn around today's coastline. It comes from a real
 - **Bathtub model**: global mean sea level is shifted uniformly and compared cell by cell with elevation. It does not account for post-glacial isostatic rebound, land subsidence, sea defences and pumping, ocean gravity and rotation effects, tides or storm surge. It is meant for continental-scale intuition, not site-specific flood forecasting or engineering decisions.
 - **Area accounting**: excludes Antarctica (grid clipped at 62°S), so modern non-Antarctic land is about 134.31 million km² (about 148.9 million km² including Antarctica).
 - **Reference figures**: Last Glacial Maximum about −120 m; IPCC AR6 SSP5-8.5 likely range for 2100 is 0.65–1.01 m above 1995–2014; Greenland ice sheet holds about 7.4 m of sea-level equivalent, Antarctica about 58 m, and all land ice combined about 65 m.
-- **Landmark elevations**: dossiers use representative elevations compiled from public geographic sources to illustrate landform–water-level relationships; point-probe readings come directly from the 10 arc-minute grid and represent the average elevation of an approximately 18 km cell.
+- **Landmark elevations**: dossiers use representative elevations compiled from public geographic sources to illustrate landform–water-level relationships; probes sample the active grid. At the global display limits of −1200 m and +3000 m, probes fetch the original value on demand.
+- Area always uses the global 10′ grid. Only cells with integer elevations strictly above water count as land.
 
 ## How to Explore
 
