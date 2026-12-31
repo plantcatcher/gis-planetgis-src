@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061321">
+<meta name="robots" content="noindex">
+<title>大陆漂移模拟实验室 · 星球小捕手</title>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C5 8 5 16 12 21.5M12 2.5C19 8 19 16 12 21.5M4.5 6.5Q12 10 19.5 6.5M4.5 17.5Q12 14 19.5 17.5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="outline" viewBox="0 0 24 24"><path stroke-dasharray="3 3" d="m3 7 9-4 8 5v7l-4-1-6 7-4-8Z"/></symbol>
+  <symbol id="rift" viewBox="0 0 24 24"><path d="m3 16 6-8 3 9 3-9 6 2"/></symbol>
+  <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5 20 12 7 19.5Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <a href="/works" aria-label="返回精选作品" title="返回精选作品"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+  <h1>大陆漂移模拟实验室</h1>
+  <nav aria-label="探索模式"><button id="free" aria-pressed="true"><svg><use href="#world"/></svg>自由探索</button><button id="stories" aria-haspopup="dialog"><svg><use href="#book"/></svg>地质故事</button></nav>
+  <button id="about" aria-label="数据与说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.5v.1"/></svg><span>数据与说明</span></button>
+  <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</header>
+<main>
+  <div id="stage" role="group" tabindex="0" aria-label="全球重建地球。拖动或按方向键旋转，加减键缩放，点选陆块查看运动。">
+    <div id="disc"><canvas id="earth"></canvas></div><canvas id="labels"></canvas>
+    <p id="loading" role="status">正在重建地球…</p><span id="hover" hidden></span>
+  </div>
+  <section id="panel">
+    <div class="era" id="period"></div>
+    <div class="age"><strong id="age"></strong><span id="unit"></span></div>
+    <article>
+      <h2 id="title"></h2>
+      <div id="chapters" role="group" aria-label="跳至故事阶段" hidden></div>
+      <p id="note"></p>
+      <div id="cityDetails" hidden>
+        <div id="cityBlock"></div><small id="cityLimit" role="status" hidden></small>
+        <div id="distancePlot" hidden>
+          <svg preserveAspectRatio="none" aria-hidden="true"><path/><line/><circle r="5"/><line/></svg>
+          <input id="distanceSeek" type="range" aria-label="拖动查看两点地表距离" min="0" step="0.1">
+          <output hidden></output>
+          <div><span></span><button id="samples">距离表 (km)</button>现代</div>
+        </div>
+        <div id="cityTimes" role="group" aria-label="地点对照年代"></div>
+      </div>
+      <div id="reading" hidden><span id="measure"></span><span id="delta"></span></div>
+    </article>
+    <div class="actions"><button id="cityOpen" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>我的家乡</button><button id="addCity" aria-haspopup="dialog" hidden>添加对比地点</button><button id="removeCity" hidden>移除对比</button><button id="dualOpen" aria-haspopup="dialog" disabled>年代对比</button><button id="lookup" aria-haspopup="dialog">查询陆块 <span>＋</span></button><button id="sectionOpen" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M2 10l6-6 6 7 4-3 4 3v9H2zM2 14l7-2 7 4 6-2"/></svg>构造剖面</button><button id="back" hidden>返回全景</button></div>
+    <div class="layers">
+      <label><svg><use href="#rift"/></svg>构造线（示意）<input id="boundary" type="checkbox"></label>
+      <label><svg><use href="#outline"/></svg>现代轮廓<input id="compare" type="checkbox"></label>
+      <label><svg><use href="#world"/></svg>经纬网<input id="grid" type="checkbox" checked></label>
+    </div>
+  </section>
+  <div class="tools">
+    <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="reset" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+  </div>
+  <div id="caption"><span id="key"></span><span id="projection">现代陆块按模型回推</span></div>
+</main>
+<footer>
+  <div class="controls">
+    <button id="play" title="播放" aria-label="播放" disabled><svg><use href="#start"/></svg></button>
+    <button id="reverse" aria-pressed="false" title="切换播放方向"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4m4 12H3l4 4"/></svg><span>正放</span></button>
+    <button id="speed" title="切换速度">1×</button>
+  </div>
+  <div class="time">
+    <div id="periods"></div>
+    <div class="rail"><span id="windowRange" hidden></span><i></i><input id="time" aria-label="地质时间，从 2.5 亿年前至现代" type="range" min="0" max="250" step="0.1" value="0"></div>
+    <div class="dates" aria-hidden="true"><span>250 Ma</span><span>200</span><span>150</span><span>100</span><span>50</span><span>现代</span></div>
+  </div>
+  <button id="today">回到现代</button>
+</footer>
+<dialog id="dual" aria-label="双年代地球对比">
+  <div class="dualBar">
+    <strong>年代对比</strong><span>拖动任一地球，同步旋转和缩放</span>
+    <button id="dualTrack" aria-haspopup="dialog">追踪地点</button>
+    <button id="dualMinus" aria-label="同步缩小">−</button><button id="dualPlus" aria-label="同步放大">＋</button>
+    <button id="dualReset">复位</button><button id="dualSwap">交换年代</button>
+    <button id="dualExit" aria-label="退出对比"><svg><use href="#x"/></svg>退出</button>
+  </div>
+  <div id="trackBar" hidden>
+    <span>地表位置差 <strong id="trackKm"></strong></span>
+    <label><input id="trackPath" type="checkbox" aria-label="显示漂移轨迹">漂移轨迹</label>
+    <button id="trackInfo" aria-haspopup="dialog">说明</button>
+    <button id="trackClear" aria-label="清除追踪">清除</button>
+    <small id="trackNotice" role="status" hidden></small>
+  </div>
+  <div class="dualViews"></div>
+  <template id="dualPane">
+    <div class="dualPane">
+      <div class="dualHeading">
+        <div class="dualDate"><b></b><output></output><span></span></div>
+        <div class="trackPoint" hidden><strong></strong><span></span><em></em></div>
+      </div>
+      <canvas tabindex="0" role="img"></canvas>
+      <label><span>250 Ma</span><input type="range" min="0" max="250" step="0.1">现代</label>
+    </div>
+  </template>
+</dialog>
+<dialog id="trackHelp" aria-labelledby="trackTitle">
+  <form method="dialog"><button aria-label="关闭追踪说明"><svg><use href="#x"/></svg></button></form>
+  <h2 id="trackTitle">地表位置差</h2>
+  <p id="trackSite"></p>
+  <p>两球追踪同一现代测点所在的陆块。远古时期尚无这些城市，古经度依赖 Müller 等（2019 v1.2）模型的参考系。</p>
+  <p>位置差取两个年代测点间的球面短弧，地球半径取 6371 km。它不表示累计漂移路程、运动速度或城市的实际移动距离。</p>
+  <p>每侧青线从该年代延伸至现代，空心圆标出现代测点。拖动后可按「复位」恢复自动取景。</p>
+</dialog>
+<dialog id="distances" aria-label="两点距离表">
+  <form method="dialog"><button aria-label="关闭距离表"><svg><use href="#x"/></svg></button></form>
+  <h2>两点距离表</h2><p>按百万年采样，取两处测点之间的地表短弧长度。</p>
+  <table><thead><tr><th>距今 Ma</th><th>距离 km</th><th>较现代 km</th></tr></thead><tbody></tbody></table>
+</dialog>
+<dialog id="cityDialog" aria-labelledby="cityHeading">
+  <form method="dialog"><button aria-label="关闭地点选择"><svg><use href="#x"/></svg></button></form>
+  <h2 id="cityHeading">我的家乡在哪里？</h2>
+  <p>选择今天的城市，沿时间轴追踪脚下的陆块。青线连起各年代的位置，空心圆标出今天的位置。</p>
+  <div id="siteModes" role="group" aria-label="选择方式">
+    <button id="byCity" aria-pressed="true">搜索城市</button><button id="byGlobe">地球选点</button><button id="byCoord" aria-pressed="false">输入经纬度</button>
+  </div>
+  <div id="coordBox" hidden>
+    <label for="coordinates">现代纬度（±90°），经度（±180°）</label>
+    <input id="coordinates" placeholder="39.9042, 116.4074" autocomplete="off" spellcheck="false" aria-describedby="coordHint coordError">
+    <small id="coordHint">南纬、西经用负数，也可输入 25°S, 135°E</small>
+    <p id="coordError" role="alert"></p>
+    <button id="previewSite">在现代地球上预览</button>
+  </div>
+  <div id="searchBox">
+  <input type="search" id="cityQuery" aria-label="搜索城市" placeholder="城市名或拼音，如北京、Beijing" autocomplete="off" autofocus>
+  <p id="cityStatus" role="status"></p>
+  <button id="cityNearby" hidden></button>
+  <div id="cityResults"></div>
+  <small>GeoNames · 12,423 条城市记录 · 坐标按纬度、经度排列</small>
+  </div>
+</dialog>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="pickHead"><h2 id="pickTitle">请在现代地球上选择地点</h2><button id="cancelPick">取消</button></div>
+  <canvas id="pickGlobe" tabindex="0" aria-label="现代地球，方向键旋转，加减缩放，回车选择中心"></canvas>
+  <div class="pickFoot">
+    <div id="pickStatus" role="status"></div>
+    <div class="pickActions"><button id="retryPick">重新选择</button><button id="acceptPick" disabled>确认地点</button></div>
+    <small>0 Ma · 现代地形仅辅助辨认，模型可能省略湖泊和海岸细节。古经度依赖模型参考系。</small>
+  </div>
+</dialog>
+<dialog id="sectionView" aria-labelledby="sectionTitle">
+  <form method="dialog"><button aria-label="关闭剖面"><svg><use href="#x"/></svg></button></form>
+  <div id="sectionStory"></div><h2 id="sectionTitle"></h2>
+  <canvas id="cutaway" width="1440" height="680" role="img" aria-describedby="sectionNote"></canvas>
+  <div id="sectionSteps" role="group" aria-label="剖面阶段"></div>
+  <p id="sectionNote"></p>
+  <div class="sectionTransport">
+    <button id="sectionPlay"></button><button id="sectionReverse" title="切换方向"></button>
+    <input id="sectionTime" aria-label="剖面故事时间" type="range" min="0" step="0.1">
+    <span id="sectionAge"></span>
+  </div>
+  <small>教学示意 · 箭头按地质时间正向标示运动。剖面形状和进度用于讲解机制，不代表实测厚度、速率或当地的古地形。</small>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalogTitle"><form method="dialog"><button aria-label="关闭"><svg><use href="#x"/></svg></button></form><h2 id="catalogTitle"></h2><p id="intro"></p><div id="choices"></div></dialog>
+<dialog id="info" aria-label="重建数据与说明"><form method="dialog"><button aria-label="关闭"><svg><use href="#x"/></svg></button></form>
+<h2>如何读这颗地球</h2>
+<p>拖动地球，点选陆地。选择「地质故事」会跳到起始年代，镜头跟随目标，播至故事终点自动暂停。拖动或缩放可接管镜头，点「复位视角」恢复跟随。金色圆点标出陆块代表点或查询位置。空格播放或暂停，方向键可旋转地球或微调时间轴。</p>
+<h3>怎样读懂故事里的运动</h3><p>青色实线沿模型参考系中的历史位置绘制，从故事起点延伸到当前年代，每百万年采样一次。金色虚线表示两点间的短大圆弧。距离按地球平均半径 6,371 千米计算，取整到 10 千米，不能用来判定洋宽或碰撞时间。印度北漂显示代表点的纬度。变化量按未取整的数据计算，始终与故事起点比较，倒放时也一样。</p>
+<p>点阶段名称可暂停并跳转。阶段时间用于引导观察。在地质故事中点「构造剖面」，可查看与故事同步的机制示意。地球按模型重建陆块运动，剖面不参与测量。</p>
+<h3>陆块位置与古海岸线</h3><p>图中把现代陆地切成刚性块体，用全球参考系回推。Ma 指距今百万年。古老陆块存在重叠与裂缝，不代表海峡；地形明暗只为辨认位置，不是古气候或古海拔。史前时期越久，不确定性通常越大。</p>
+<h3>构造线和查询</h3><p>橙线仅示意部分构造的位置，取自模型中的洋脊、俯冲带、转换断层、裂谷与推断边界等有效线段，按年代显示，洋脊采用等分扩张近似。线段未经完整的交点裁剪和变形网络求解，可能有断口、交叉或延伸，不用于判定闭合板块范围。白虚线包含现代陆块分割线。</p>
+<p>查询返回所点现代陆块的重建编号，不等同于当时完整板块。速度为选点相对模型参考系的邻近年代平均值，不是 GPS 实测。海域不推断归属。</p>
+<h3>我的家乡</h3><p>先用现代地点坐标确定陆块，再按该陆块的旋转重建位置。城市名称仅作定位。青线每百万年取样，背面的轨迹不可见。古经度依赖模型参考系，速度为模型估计。若中心点落在简化轮廓外，可选择附近陆地点，所有读数随之改用该点。有效年代以陆块记录为限。</p>
+<p>城市坐标来自 <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames cities15000</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>），沿用站内筛选和名称译注。</p>
+<h3>来源与许可</h3><p><a href="https://doi.org/10.5281/zenodo.10525287" target="_blank" rel="noreferrer">Müller 等（2019）全球板块模型 v1.2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。对原始旋转链逐百万年采样，简化海岸、筛选构造线，并在浏览器中球面插值。地形纹理由 NOAA ETOPO1（10′）重新着色。渲染：Three.js（MIT）。</p>
+<a href="/labs/plate-tectonics/index.html">对照体验：南大西洋局部原型 ↗</a></dialog>
+<script src="/maps/eo-satellites/js/three.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

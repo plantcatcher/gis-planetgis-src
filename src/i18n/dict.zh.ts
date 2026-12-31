@@ -182,7 +182,7 @@ export const zh = {
 
   'home.works.title': '精选作品',
   'home.works.lead':
-    '精选的地理可视化作品，用数据讲述地球的尺度与变迁——从海平面模拟到更多交互实验。',
+    '追踪大陆漂移、模拟海平面变化，或圈选一片区域分析地形。',
   'home.works.all': '浏览全部作品',
   'home.works.hover': '访问作品 →',
 
@@ -281,7 +281,7 @@ export const zh = {
   // ===== 列表页 · 板块头（/learn /works /tools /downloads /subdomains）=====
   'meta.work.title': '精选作品',
   'meta.work.subtitle':
-    '从海平面模拟到河流分布，用交互可视化把复杂的地理数据变成可感知的体验——地理与数据的直观对话。',
+    '把地球拨回 2.5 亿年前，观察海平面上升对海岸的影响，或查看一片区域的高程、坡度与河网。',
   'meta.tool.title': '地理小工具',
   'meta.tool.subtitle':
     '带完整说明的在线工具：每条都有独立介绍页（功能特点、使用教程、常见问题），先看清能干什么，再点开前往。',

@@ -91,7 +91,8 @@ function buildSeriesCfg(t: LocaleValue['t'], board: BoardType): SeriesFooterConf
 // 打开入口卡：标题 + 口号 + 主按钮（跳作品本体 link）/ 副按钮（跳系列汇总页）。
 // 详情页开头与底部复用同一份，确保「打开/全部」入口在首屏和文末都出现。
 function LaunchLink({ href, className, children }: React.PropsWithChildren<{ href: string; className: string }>) {
-  return href.startsWith('/') ? (
+  // 静态实验室需完整加载自己的 HTML，不能交给 React Router。
+  return href.startsWith('/') && !href.startsWith('/labs/') ? (
     <Link to={href} className={className}>{children}</Link>
   ) : (
     <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
@@ -395,7 +396,7 @@ export default function ContentDetail({ type }: Props) {
   // 板块 footer 适用范围：互动地图 / 地理小游戏 / 模拟实验 / 地理小工具。
   // 哪些 type 有 footer 由 BOARD_TYPES 决定，同板块数据与上一个/下一个按各自 order 排序。
   const boardKey = BOARD_TYPES.has(type) ? (type as BoardType) : null;
-  const launch = boardKey && boardKey !== 'work' ? item.link : undefined;
+  const launch = boardKey && (boardKey !== 'work' || item.link?.startsWith('/labs/')) ? item.link : undefined;
   const boardCfg = boardKey ? buildSeriesCfg(t, boardKey) : null;
   // 板块内条目同样按当前语言取展示视图（英文站有英文版就用英文标题/摘要）
   const boardSiblings = boardKey
