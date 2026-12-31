@@ -226,11 +226,11 @@ CATALOG_TPL = '''<!DOCTYPE html>
 </head>
 <body class="lib-page">
 <nav class="p-topbar">
-  <a class="back" href="../index.html">← 返回深圳图书馆分布地图</a>
+  <a class="back" href="/maps/@@SLUG@@">← 返回深圳图书馆分布地图</a>
   <span class="crumb">深圳图书馆分布 / 总馆目录</span>
 </nav>
 <main class="max-w-7xl mx-auto px-4 md:px-8">
-  <p class="crumb"><a href="../index.html">互动地图</a> / 总馆目录</p>
+  <p class="crumb"><a href="/maps/@@SLUG@@">互动地图</a> / 总馆目录</p>
   <header class="lib-hero">
     <h1>深圳公共图书馆总馆目录<span class="h1sub">15 处馆舍 · 一馆一篇</span></h1>
     <p class="sub">深圳「图书馆之城」的市级与区级<b>总馆馆舍</b>清单，按辖区分组。收录口径为<b>独立馆舍</b>——有独立建筑、能查到官方「馆舍简介」的那种；<b>不含</b>街道分馆、社区图书馆、自助图书馆与 24 小时书香亭（全市逾千个，属服务网点而非独立馆舍）。点任一馆名进入完整馆情页。</p>
@@ -261,7 +261,7 @@ CATALOG_TPL = '''<!DOCTYPE html>
     </ul>
     <p class="dim">数据来源：各馆官网「概况 / 本馆简介」页、各区政府门户场馆介绍页、深圳市政府门户场馆名录、深圳市 2026 年「图书馆之城」阅读报告。馆址坐标由天地图地理编码服务按门址号匹配，为<b>定位级精度</b>而非测绘级。本目录为公开资料整理，不构成场馆官方信息，参观前请以各馆官方公告为准。</p>
     <div class="related" style="margin-top:16px">
-      <a href="../index.html"><div class="rd">互动地图</div><div class="rn">深圳图书馆分布地图</div><div class="rr">15 处馆舍的空间格局与逐馆速览</div></a>
+      <a href="/maps/@@SLUG@@"><div class="rd">互动地图</div><div class="rn">深圳图书馆分布地图</div><div class="rr">15 处馆舍的空间格局与逐馆速览</div></a>
       <a href="/works/sz-libraries" target="_top"><div class="rd">主站</div><div class="rn">作品介绍</div><div class="rr">这张图怎么做出来的、数据口径与复现方式</div></a>
     </div>
   </section>

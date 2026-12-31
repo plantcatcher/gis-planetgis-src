@@ -41,6 +41,16 @@ export function patchSsrLoadModuleTimeout(vite, timeoutMs = 600_000) {
   return vite;
 }
 
+// ===== 游戏全屏壳页（noindex + 移出 sitemap）=====
+//
+// /geoshape /geotype /chinapuzzle /geoquiz /geodaily /japanpuzzle 是游戏本体的全屏 iframe 壳，
+// 预渲染正文只有 150~200 字，而 /games/<slug> 才是 2000 字左右的介绍页——
+// 同一个游戏两个 URL，薄的那个与 /maps/<slug>/full 同样处理：
+// 对搜索引擎 noindex, follow，权重集中到 /games/<slug>；用户分享的游玩链接照常可用。
+//
+// ⚠️ 与 src/AppShell.tsx 的 GAME_PATHS 是同一组路由（那边决定全屏布局）。
+export const GAME_SHELL_PATHS = new Set(['/geoquiz', '/geoshape', '/geotype', '/chinapuzzle', '/geodaily', '/japanpuzzle']);
+
 /** 不依赖内容文件的固定路由 */
 export const staticRoutes = [
   '/',
@@ -62,11 +72,7 @@ export const staticRoutes = [
   '/wiki',
   '/downloads',
   '/changelog',
-  '/geoquiz',
-  '/geoshape',
-  '/geotype',
-  '/chinapuzzle',
-  '/geodaily',
+  ...GAME_SHELL_PATHS,
   // 儿童地理板块（P0）：枢纽页 + 三套在线测验 + 可打印练习册。中英两版都有正文，
   // 不在 EN_EXCLUDE 里，enRoutes() 会自动产出 /en 版本（hreflang 白名单见 i18n/config.ts）。
   '/geography-for-kids',
@@ -100,20 +106,12 @@ export const staticRoutes = [
  *    那边决定页面声明哪些 hreflang，这边决定实际预渲染哪些 /en 页面。
  *    两边漂移 → hreflang 指向 dist 里不存在的地址，check-seo.mjs 会判构建失败。
  *
- * - 四个游戏壳页：游戏本体是 public/games/<slug>/ 下的独立应用，界面文案仍是中文，
- *   给它们挂英文壳只会让人点进去看到中文界面，反而更困惑。等游戏本体做了 i18n 再放开。
  * - /wiki：GIS 资源导航收录的 172 个站点绝大多数是中文平台，英文用户用不上。
  * - /changelog：content/changelog.md 只有中文维护，/en/changelog 会是一整页中文；
  *   英文站导航与页脚已撤掉入口，这里也不预渲染，并 301 回中文页（见 gen-redirects）。
  */
 const EN_EXCLUDE = new Set([
   '/changelog',
-  '/geoquiz',
-  '/geoshape',
-  '/geotype',
-  '/chinapuzzle',
-  '/geodaily',
-  '/japanpuzzle',
   '/wiki',
 ]);
 
@@ -162,66 +160,26 @@ export function enRoutes(routes) {
   return localizedRoutes(routes, 'en');
 }
 
-// ===== 游戏全屏壳页（noindex + 移出 sitemap）=====
-//
-// /geoshape /geotype /chinapuzzle /geoquiz /geodaily 是游戏本体的全屏 iframe 壳，
-// 预渲染正文只有 150~200 字，而 /games/<slug> 才是 2000 字左右的介绍页——
-// 同一个游戏两个 URL，薄的那个与 /maps/<slug>/full 同样处理：
-// 对搜索引擎 noindex, follow，权重集中到 /games/<slug>；用户分享的游玩链接照常可用。
-//
-// ⚠️ 与 src/AppShell.tsx 的 GAME_PATHS 是同一组路由（那边决定全屏布局）。
-export const GAME_SHELL_PATHS = new Set(['/geoquiz', '/geoshape', '/geotype', '/chinapuzzle', '/geodaily', '/japanpuzzle']);
-
 // ===== 薄内容页面（noindex + 移出 sitemap）=====
 //
-// downloads 里有 306 篇「国土空间规划」，全部套用同一份六段式模板：
-// 批复底线指标 / 规划目标 / 空间格局 / 指标体系 ……
-// 实测 8-gram 重合度中位 0.65，最高 0.89 —— 字数不少（中位 1732 字），
-// 但读起来几乎是同一篇文章换了地名，搜索引擎判定为模板化重复内容。
-// 这正是「收录数长期不涨」的核心：300 篇近似重复页在消耗抓取配额，
-// 还拉低整站的页面质量信号，连累真正有内容的页面。
-//
-// 判据（两条同时满足）：
-//   1. 属于 downloads / 国土空间规划 —— 只有这批页面共用模板；
-//   2. 站内热度 < 5 —— 确实有人在搜的页面保留，不因模板化误伤。
-//
-// 2026-12 起去掉了原先的第三条「独有 8-gram < 400」：GSC 显示全站仅 1 页被编入索引、
-// 708 页「已发现 - 尚未编入索引」，说明 Google 对整站的抓取意愿极低。
-// 独有度 ≥ 400 的那 65 篇规划页依旧是同一份六段式模板（抽样两两相似度 0.77~0.89），
-// 留着只会继续拖累整站评价。若以后给某篇规划页写了真正独有的解读，
-// 把它的 slug 加进 THIN_KEEP 即可恢复收录。
-// 处理方式是 noindex, follow：页面照常可访问、站内导航照常链接、权重照常传递，
-// 只是不再占用索引位与抓取配额。
-//
-// ⚠️ 阈值集中在这里，prerender 与 gen-sitemap 都调用同一个函数，
-//    避免出现「prerender 说 noindex、sitemap 还收录着」的矛盾信号。
+// 规划类下载页多为同一模板。保留 2027-01-01 线上 sitemap 中的 61 篇候选，
+// 后续按独立解读、来源和图表人工评审，在 planning-indexable.json 中增删 slug。
+// 热度只影响排序，不改变收录资格。名单或内容索引缺失时中止构建，防止批量误放开。
 const THIN_CATEGORY = '国土空间规划';
-const THIN_HEAT_MAX = 5;
-/** 人工豁免：内容已重写、确有独有价值的规划页 slug */
-const THIN_KEEP = new Set([]);
+const planningIndexable = new Set(
+  JSON.parse(readFileSync(new URL('./planning-indexable.json', import.meta.url), 'utf8')),
+);
 
-/**
- * 返回应当 noindex 的详情页路径集合（形如 /downloads/<slug>）。
- * 读 src/data/content-index.json（由 gen-content-index.mjs 生成）
- * 与 src/data/heat.json（站内热度）。读不到就返回空集，构建照常进行。
- */
+/** prerender 和 sitemap 共用同一批 noindex 详情页。 */
 export function getThinDetailPaths() {
   const out = new Set();
-  let rows;
-  let heat;
-  try {
-    rows = JSON.parse(readFileSync(join(process.cwd(), 'src/data/content-index.json'), 'utf-8'));
-    heat = JSON.parse(readFileSync(join(process.cwd(), 'src/data/heat.json'), 'utf-8'));
-  } catch {
-    return out;
-  }
+  const rows = JSON.parse(readFileSync(join(process.cwd(), 'src/data/content-index.json'), 'utf8'));
   for (const row of rows) {
     if (row.folder !== 'downloads') continue;
     const fm = row.fm || {};
     if (fm.category !== THIN_CATEGORY) continue;
     const slug = fm.slug || row.filename;
-    if (THIN_KEEP.has(slug)) continue;
-    if ((heat[slug] || 0) >= THIN_HEAT_MAX) continue;
+    if (planningIndexable.has(slug)) continue;
     // 与 getAllDetailPaths() 同口径：slug 原样拼，不做 URL 编码
     out.add(`/downloads/${slug}`);
   }
@@ -320,6 +278,8 @@ export async function collectRoutes(vite) {
     const langStatic = [
       ...staticRoutes,
       ...langPagedRoutes,
+      // 直达、刷新和新标签页均保留 iframe 的语言。/full 继续 noindex。
+      ...getVizMapPaths(),
       ...currencyRoutes,
       ...getLocalizedDetailPaths(lang),
     ];

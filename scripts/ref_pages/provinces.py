@@ -26,6 +26,16 @@ META = {
     '63': ('青', '', '西宁市'), '64': ('宁', '', '银川市'), '65': ('新', '', '乌鲁木齐市'), '71': ('台', '', '台北'),
     '81': ('港', '', '—'), '82': ('澳', '', '—'),
 }
+# 与 public/maps/cn-provinces/provinces/*.html 对应。省名链接直接随首屏 HTML 输出。
+PROFILE = {
+    '11': 'beijing', '12': 'tianjin', '13': 'hebei', '14': 'shanxi', '15': 'neimenggu',
+    '21': 'liaoning', '22': 'jilin', '23': 'heilongjiang', '31': 'shanghai', '32': 'jiangsu',
+    '33': 'zhejiang', '34': 'anhui', '35': 'fujian', '36': 'jiangxi', '37': 'shandong',
+    '41': 'henan', '42': 'hubei', '43': 'hunan', '44': 'guangdong', '45': 'guangxi',
+    '46': 'hainan', '50': 'chongqing', '51': 'sichuan', '52': 'guizhou', '53': 'yunnan',
+    '54': 'xizang', '61': 'shaanxi', '62': 'gansu', '63': 'qinghai', '64': 'ningxia',
+    '65': 'xinjiang', '71': 'taiwan', '81': 'xianggang', '82': 'aomen',
+}
 REGION = {  # 统计公报的四大区域划分
     '东部': '11 12 13 31 32 33 35 37 44 46', '中部': '14 34 36 41 42 43', '西部': '15 45 50 51 52 53 54 61 62 63 64 65',
     '东北': '21 22 23',
@@ -62,7 +72,8 @@ def build():
         pp = pop.get(short) if short else None
         kind = '直辖市' if p in ('11', '12', '31', '50') else '特别行政区' if p in ('81', '82') else \
             '自治区' if n.endswith('自治区') else '省'
-        rows.append([code(c), n, kind, ab + (f'（{ab2}）' if ab2 else ''), cap, reg_of.get(p, '—'),
+        name_link = f'<a href="/maps/cn-provinces/provinces/{PROFILE[p]}">{html.escape(n)}</a>'
+        rows.append([code(c), name_link, kind, ab + (f'（{ab2}）' if ab2 else ''), cap, reg_of.get(p, '—'),
                      npref or '—', ncty or '—', f'{pp / 10000:,.0f}' if pp else '—'])
         if pp:
             ranks.append((pp, n))
@@ -87,7 +98,9 @@ def build():
 
 ## 二、省级行政区一览表
 
-{table(['代码', '名称', '类型', '简称', '省会 / 首府', '区域', '地级数', '县级数', '常住人口（万人，2020）'], rows, raw_cols=(0,))}
+点击省级行政区名称，查看当地的人口、经济、地形与水系。
+
+{table(['代码', '名称', '类型', '简称', '省会 / 首府', '区域', '地级数', '县级数', '常住人口（万人，2020）'], rows, raw_cols=(0, 1), prerender=True)}
 
 说明：
 - **简称**括号内为另一个常用简称，例如贵州简称「黔」或「贵」，车牌用「贵」；云南简称「滇」或「云」，车牌用「云」。各省车牌字母见[全国车牌代码对照表](/learn/china-license-plate-codes)。
@@ -119,6 +132,7 @@ def build():
         'title': '中国 34 个省级行政区一览表：简称、省会、代码、人口与地级县级数量',
         'summary': '中国 34 个省级行政区（23 个省、5 个自治区、4 个直辖市、2 个特别行政区）一览表，列出行政区划代码、简称、省会（首府）、所属区域、地级与县级单位数量、第七次全国人口普查常住人口，附人口排名，以及简称与车牌用字的区别。',
         'date': UPDATED,
+        'updated': '2027-01-01',
         'category': '地理基础',
         'subject': '区域地理',
         'tags': '省级行政区, 省份简称, 省会, 中国34个省, 人口, 行政区划',

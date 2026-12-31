@@ -1,11 +1,12 @@
 ---
 slug: hist-imagery
-title: 卫星历史影像地图 · 2014 年至今对比同一地点
+title: 历史卫星影像查询与对比｜2014 年 2 月至 2026 年 8 月
 cover: https://blogphoto.planetgis.cn/PicGo/2026-10-09-vizmap-hist-imagery-cover.jpg
-summary: 把 2014 年至今的卫星影像拉成一条时间轴——196 期存档影像，拖动滑块就能看着一片滩涂长成一座城，还能用卷帘把手左右对比两个年份的同一块地。
+summary: 在线查询同一地点的历史卫星影像。拖动时间轴，浏览 2014 年 2 月至 2026 年 8 月的 196 期存档。用卷帘对比深圳前海、上海洋山港等地的变化。存档日期与实际拍摄日期有区别。
 link: /maps/hist-imagery/full
 order: 3
 date: 2026-09-28
+updated: 2027-01-01
 category: 互动地图
 topics: 历史地理
 scope: 世界

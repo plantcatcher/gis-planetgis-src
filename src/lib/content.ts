@@ -14,7 +14,7 @@
 // 页面热度（浏览量）：由 scripts/gen_heat.mjs 从 GA4 取数生成，构建期 baked 进静态数据。
 import heatRaw from '../data/heat.json';
 import type { Lang } from '@/i18n/config';
-import { langFromPath, stripLang } from '@/i18n/config';
+import { hasZhHantVersion, langFromPath, stripLang } from '@/i18n/config';
 import { ensureHant, hant, toSimp } from './hant';
 const HEAT: Record<string, number> = (heatRaw as unknown as Record<string, number>) || {};
 
@@ -476,7 +476,7 @@ export function rewriteInternalLinksForEn(md: string): string {
   return rewriteInternalLinksForLang(md, 'en');
 }
 
-/** 繁中站正文渲染前的站内链接重写：给站内根相对链接补上 /zh-hant 前缀（繁中站是全量镜像）。 */
+/** 繁中站正文渲染前的站内链接重写：给站内根相对链接补上 /zh-hant 前缀（独立地图子页保留简中地址）。 */
 export function rewriteInternalLinks(md: string, lang: Lang): string {
   if (lang === 'zh-hant') return rewriteInternalLinksForHant(md);
   if (lang === 'en' || lang === 'ja' || lang === 'ko') return rewriteInternalLinksForLang(md, lang);
@@ -485,7 +485,7 @@ export function rewriteInternalLinks(md: string, lang: Lang): string {
 
 /**
  * 繁中正文渲染前的站内链接重写：给站内根相对链接补上 /zh-hant 前缀，
- * 让繁中读者点击正文里的引用链接后仍留在繁中站（繁中站是全量镜像）。
+ * 让繁中读者点击正文里的引用链接后仍留在繁中站（独立地图子页保留简中地址）。
  * 外链、锚点、图片/文件等静态资源、以及已带语言前缀的链接不动。
  */
 export function rewriteInternalLinksForHant(md: string): string {
@@ -493,7 +493,7 @@ export function rewriteInternalLinksForHant(md: string): string {
     if (!path.startsWith('/') || path.startsWith('//')) return path;
     if (/^\/(en|zh-hant|ja|ko)(\/|$)/.test(path)) return path;
     if (/\.(png|jpe?g|gif|webp|svg|pdf|zip|geojson|json|csv|xlsx?|docx?|pptx?)($|[?#])/i.test(path)) return path;
-    return `/zh-hant${path}`;
+    return hasZhHantVersion(path) ? `/zh-hant${path}` : path;
   };
   let out = md.replace(/(?<!!)\]\(\s*(\/[^)\s]+)\s*\)/g, (_m, p) => `](${rewrite(p)})`);
   out = out.replace(/href="(\/[^"\s]+)"/g, (_m, p) => `href="${rewrite(p)}"`);

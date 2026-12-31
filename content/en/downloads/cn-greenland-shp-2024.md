@@ -99,4 +99,4 @@ Urban park green space inventory, park accessibility and service radius analysis
 
 - Preview the distribution and colours of this green space: [China Green Space Distribution Interactive Map](/maps/cn-greenland-shp-2024)
 - Need China water system layers with river names and levels? See [China Level 1-5 River Systems SHP Data](/downloads/cn-zhuyao-shuixi-shp)
-- Need administrative boundaries at every level? See [China Province / City / County Administrative Divisions SHP Collection](/downloads/cn-xingzhengquhua-shp)
+- Need administrative boundaries at every level? See [China Province / City / County Administrative Divisions SHP Collection](/downloads/gs-2026-4921)

@@ -99,4 +99,4 @@ size: 约 28.7 MB
 
 - 在线预览这张绿地的分布与配色：[中国绿地分布互动地图](/maps/cn-greenland-shp-2024)
 - 需要带河流名称与等级的中国水系图层，请看 [中国 1-5 级水系 SHP 数据](/downloads/cn-zhuyao-shuixi-shp)
-- 需要各级行政区划边界，请看 [中国省/市/县行政区划 SHP 合集](/downloads/cn-xingzhengquhua-shp)
+- 需要各级行政区划边界，请看 [中国省/市/县行政区划 SHP 合集](/downloads/gs-2026-4921)

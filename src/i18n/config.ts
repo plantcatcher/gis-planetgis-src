@@ -106,15 +106,11 @@ export function withLang(pathname: string, lang: Lang): string {
 /** 是否为英文路径（含 /en 本身） */
 export const isEnPath = (pathname: string): boolean => langFromPath(pathname) === 'en';
 
-/**
- * 繁中版是否有该路径的页面。
- *
- * 繁中站是简中站的全量镜像：每条简中路由都预渲染一份 /zh-hant 版本
- * （与 scripts/site-routes.mjs 的 collectRoutes 同源），因此恒为 true。
- * 保留该函数是为了与 hasEnglishVersion 对称，便于将来按需收紧。
- */
-export function hasZhHantVersion(_pathname: string): boolean {
-  return true;
+/** React 路由有繁中镜像，public/maps 下独立生成的目录和地区详情只提供简中。 */
+export function hasZhHantVersion(pathname: string): boolean {
+  return !/^\/maps\/[^/]+\/(?:catalog|(?:countries|libraries|provinces)\/[^/]+)\/?$/.test(
+    stripLang(pathname.split(/[?#]/)[0]),
+  );
 }
 
 // 英文内容键清单（src/data/content-index.en.keys.json）：由 gen-content-index.mjs 扫描

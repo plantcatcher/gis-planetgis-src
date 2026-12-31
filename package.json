@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/gen-content-index.mjs && vite",
-    "build": "node scripts/gen-content-index.mjs && tsc && vite build && node scripts/gen-redirects.mjs && node scripts/prerender.mjs && node scripts/gen-sitemap.mjs && node scripts/gen-llms.mjs && node scripts/check-seo.mjs && node scripts/baidu-push.mjs",
+    "build": "node scripts/gen-content-index.mjs && tsc && vite build && node scripts/gen-redirects.mjs --dist && node scripts/prerender.mjs && node scripts/gen-sitemap.mjs && node scripts/gen-llms.mjs && node scripts/check-seo.mjs && node scripts/baidu-push.mjs",
     "gen:index": "node scripts/gen-content-index.mjs",
     "gen:llms": "node scripts/gen-llms.mjs --public",
     "fx:assets": "node scripts/build-fx-assets.mjs",

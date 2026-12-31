@@ -99,4 +99,4 @@ size: 약 28.7 MB
 
 - 이 녹지의 분포와 색상을 온라인으로 미리 보기: [중국 녹지 분포 인터랙티브 지도](/maps/cn-greenland-shp-2024)
 - 하천 이름과 등급이 있는 중국 수계 레이어가 필요하면 [중국 1-5급 수계 SHP 데이터](/downloads/cn-zhuyao-shuixi-shp)
-- 각급 행정구역 경계가 필요하면 [중국 성/시/현 행정구역 SHP 모음](/downloads/cn-xingzhengquhua-shp)
+- 각급 행정구역 경계가 필요하면 [중국 성/시/현 행정구역 SHP 모음](/downloads/gs-2026-4921)

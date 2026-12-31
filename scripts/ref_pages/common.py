@@ -28,9 +28,11 @@ def esc(s) -> str:
     return html.escape('' if s is None else str(s), quote=False)
 
 
-def table(headers, rows, row_class=None, raw_cols=()) -> str:
+def table(headers, rows, row_class=None, raw_cols=(), prerender=False) -> str:
     """rows: list[list]；raw_cols 中的列下标不做转义（用于 <code> / 链接）。"""
-    out = ['<div class="admin-table-wrapper">', '<table>', '  <thead>',
+    # 带正文导航的短表保留在 HTML 中，gen-table-data 只外置普通 <table>。
+    tag = '<table data-prerender>' if prerender else '<table>'
+    out = ['<div class="admin-table-wrapper">', tag, '  <thead>',
            '    <tr>' + ''.join(f'<th>{esc(h)}</th>' for h in headers) + '</tr>',
            '  </thead>', '  <tbody>']
     for i, r in enumerate(rows):
@@ -79,7 +81,12 @@ SERIES = [
 
 
 def series_block(slug: str) -> str:
-    items = [f'- [{t}](/learn/{s})' for s, t in SERIES if s != slug]
+    items = []
+    for key, label in SERIES:
+        if key != slug:
+            items.append(f'- [{label}](/learn/{key})')
+        if key == 'china-license-plate-codes' and slug in ('china-admin-division-codes', 'id-card-region-codes'):
+            items.append('- [全国车牌代码互动地图](/maps/china-license-plate-codes)')
     return '\n## 地理编码速查系列\n\n' + '\n'.join(items) + '\n'
 
 

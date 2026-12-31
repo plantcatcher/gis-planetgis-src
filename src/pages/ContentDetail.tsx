@@ -625,10 +625,13 @@ export default function ContentDetail({ type }: Props) {
 
       {item.tags && item.tags.length > 0 && (
         <div className="mt-8 flex flex-wrap gap-2">
-          {item.tags.map((t) => (
+          {/* 繁中标签文件沿用简中键。英日韩没有独立标签页，按本地标签搜索。 */}
+          {item.tags.map((t, index) => (
             <Link
               key={t}
-              to={`/tag/${encodeURIComponent(t)}`}
+              to={isContentLang(lang)
+                ? `/search?q=${encodeURIComponent(t)}`
+                : `/tag/${encodeURIComponent(rawItem?.tags?.[index] ?? t)}`}
               className="px-3 py-1 rounded-full text-xs font-medium bg-muted hover:bg-primary/10 text-primary border border-border/50 transition-colors"
             >
               # {t}

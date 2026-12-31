@@ -215,10 +215,63 @@ if (existsSync(assetsDir)) {
   for (const name of readdirSync(assetsDir)) {
     if (!name.endsWith('.js')) continue;
     const code = readFileSync(join(assetsDir, name), 'utf-8');
-    const hits = code.match(/location\.(href\s*=|assign\(|replace\()/g);
+    const hits = code.match(/location\.(href\s*=(?!=)|assign\(|replace\()/g);
     if (hits) {
       warnings.push(`assets/${name}: 检测到 ${hits.length} 处 location 跳转写法（第三方库可能误报，请人工确认）`);
     }
+  }
+}
+
+// 从真实页面解析相对链接，覆盖独立地图目录与多语言正文。忽略页内锚点和外站。
+const redirects = new Map(
+  readFileSync(join(DIST, '_redirects'), 'utf8')
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('/') && !line.includes('*'))
+    .map((line) => line.trim().split(/\s+/, 2)),
+);
+const linkTargets = new Map();
+
+function checkLinks(path, html) {
+  const base = SITE + path;
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
+    if (href.startsWith('#') || href.startsWith('?')) continue;
+    try {
+      // React 将撇号转成 &#x27;。直接按 URL 解析会把 # 后的名称误认为锚点。
+      const url = new URL(href.replace(/&#x27;|&#39;/gi, "'").replace(/&amp;/g, '&'), base);
+      if (url.origin !== SITE) continue;
+      const target = decodeURIComponent(url.pathname);
+      if (!linkTargets.has(target)) {
+        const dest = redirects.get(target) || target;
+        const route = dest.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+        linkTargets.set(target, /^https?:\/\//.test(dest) || knownPaths.has(route) ||
+          knownPaths.has(route + '/index') || (route.includes('.') && existsSync(join(DIST, route))) ||
+          // macOS 大小写不敏感，Vivo 和 vivo 等同名标签会共用本地文件。
+          (route.includes('/tag/') && existsSync(join(DIST, route + '.html'))));
+      }
+      if (!linkTargets.get(target)) errors.push(`${path}: 站内链接 ${href} 没有对应产物（${target}）`);
+    } catch {
+      errors.push(`${path}: 无法解析链接 ${href}`);
+    }
+  }
+}
+
+// 按 LazyTables 的语言回退顺序核对数据。相同下标被复用会把两张不同的表渲染成同一张。
+function checkTables(path, html) {
+  const ids = Array.from(html.matchAll(/data-lazy-table="(\d+)"/g), (m) => Number(m[1]));
+  if (!ids.length) return;
+  const match = path.match(/^\/(?:(zh-hant|en|ja|ko)\/)?learn\/([^/]+)$/);
+  if (!match) return;
+  const [, lang, slug] = match;
+  const langs = lang === 'ja' || lang === 'ko' ? [lang, 'en', 'zh'] : [lang === 'en' ? 'en' : 'zh'];
+  const file = langs.map((l) => join(DIST, 'table-data', l, slug + '.json')).find((f) => existsSync(f));
+  if (!file) {
+    errors.push(`${path}: 找不到外置表格数据`);
+    return;
+  }
+  const tables = JSON.parse(readFileSync(file, 'utf8'));
+  if (ids.length !== tables.length || new Set(ids).size !== ids.length ||
+      ids.some((id) => !tables[id]?.h?.length || !tables[id]?.r?.length)) {
+    errors.push(`${path}: 表格占位 [${ids}] 与 ${tables.length} 张外置表不匹配`);
   }
 }
 
@@ -228,6 +281,9 @@ if (existsSync(sitemapPath)) {
   const xml = readFileSync(sitemapPath, 'utf-8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const fileByPath = new Map(files.map((f) => [decodeURIComponent(fileToUrlPath(f)), f]));
+  for (const [path, file] of fileByPath) {
+    if (/\/page\/\d+$/.test(path)) checkLinks(path, readFileSync(file, 'utf8'));
+  }
   for (const loc of locs) {
     if (!loc.startsWith(SITE)) {
       errors.push(`sitemap: ${loc} 不是 ${SITE} 开头`);
@@ -251,6 +307,8 @@ if (existsSync(sitemapPath)) {
     //    上面的逐页校验整片豁免了 maps/<slug>/** 等静态目录，这些页一旦进了 sitemap
     //    就必须在这里补校：曾有 17 个地图内容页缺 canonical、og:url 指向不存在的子域而无人发现。
     const html = readFileSync(file, 'utf-8');
+    checkLinks(p, html);
+    checkTables(p, html);
     if (/<meta\s+name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
       errors.push(`sitemap: ${loc} 是 noindex 页面（「请收录」与「别收录」矛盾）`);
       continue;
@@ -258,6 +316,7 @@ if (existsSync(sitemapPath)) {
     const canon = (html.match(/rel="canonical"[^>]*href="([^"]*)"/) || [])[1];
     if (canon !== loc) errors.push(`sitemap: ${loc} 的 canonical 为 ${canon || '（缺失）'}，应自引用`);
   }
+  console.log(`[check-seo] 站点地图及分页内链目标 ${linkTargets.size} 个`);
   console.log(`[check-seo] sitemap 条目 ${locs.length} 条`);
 
   // 5b) 百度专用简中 sitemap（sitemap-zh.xml）：只能含无语言前缀的简中 URL，

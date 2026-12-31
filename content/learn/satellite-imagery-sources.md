@@ -3,6 +3,7 @@ slug: satellite-imagery-sources
 title: 卫星影像到底从哪来？从 Landsat 到 Maxar，看懂历史影像的来路
 summary: 把时间轴拖回 2014 年，深圳前海还是一片滩涂。这些影像到底是谁拍的？拆开 Esri 底图的署名你会发现：没有"一颗卫星"在拍地球，每一期都是 Maxar 商业星、Earthstar 全球底图和各国航空影像拼起来的一张地球马赛克。本文讲清卫星影像的来路、分辨率分档，以及三个最容易搞错的地方。
 date: 2026-11-20
+updated: 2027-01-01
 category: 地理基础
 subject: 地理信息技术
 tags: 地理, 遥感, 卫星影像, 地理科普
@@ -102,7 +103,7 @@ Esri 的 Wayback 能把 2014 年至今的存档免费开放出来，是因为它
 ## 关联阅读
 
 - [从 0.3 米到 300 米：遥感卫星能力梯队全盘点](/learn/remote-sensing-satellites-roundup)：本文提到的这些卫星，按清晰度排队逐个点名。
-- [卫星历史影像查看器](/maps/hist-imagery/full)：196 期存档影像，亲手拖一遍本文讲的变化。
+- [历史卫星影像查询与对比](/maps/hist-imagery)：查看 196 期影像的时间范围、卷帘对比步骤和前海案例。
 - [用遥感反演城市热岛](/learn/urban-heat-island-remote-sensing)：Landsat 热红外波段的实战用法。
 - [地球不是正球体](/learn/earth-is-pear)：搞懂影像坐标背靠的地球形状。
 - [我国主要河流分布图](/maps/cn-rivers)：把地表变化放回静态的地理底图里看。
