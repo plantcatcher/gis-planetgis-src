@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="世界国花版图封面">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="0.55" stop-color="#0d1a2a"/>
+      <stop offset="1" stop-color="#151323"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.42" r="0.52">
+      <stop offset="0" stop-color="#f08fa8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f08fa8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0dc"/><stop offset="1" stop-color="#e8798a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#f2b659"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6f0e0"/><stop offset="1" stop-color="#6ec6b3"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d3dcff"/><stop offset="1" stop-color="#8fa8f0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#7f9bc0" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <!-- 抽象世界点阵（不含国界，仅作装饰） -->
+  <g fill="#a8c2e2" fill-opacity="0.24">
+    <!-- 北美 -->
+    <circle cx="235" cy="196" r="3"/><circle cx="259" cy="190" r="3"/><circle cx="283" cy="198" r="3"/>
+    <circle cx="212" cy="218" r="3"/><circle cx="238" cy="220" r="3"/><circle cx="262" cy="216" r="3"/><circle cx="286" cy="224" r="3"/>
+    <circle cx="224" cy="244" r="3"/><circle cx="248" cy="246" r="3"/><circle cx="272" cy="242" r="3"/>
+    <circle cx="252" cy="270" r="3"/><circle cx="274" cy="274" r="3"/><circle cx="296" cy="268" r="3"/>
+    <circle cx="306" cy="300" r="3"/><circle cx="326" cy="312" r="3"/>
+    <!-- 南美 -->
+    <circle cx="342" cy="356" r="3"/><circle cx="366" cy="350" r="3"/><circle cx="388" cy="362" r="3"/>
+    <circle cx="354" cy="382" r="3"/><circle cx="378" cy="384" r="3"/><circle cx="400" cy="390" r="3"/>
+    <circle cx="370" cy="410" r="3"/><circle cx="392" cy="414" r="3"/><circle cx="386" cy="440" r="3"/>
+    <circle cx="380" cy="468" r="3"/><circle cx="374" cy="494" r="3"/>
+    <!-- 欧洲 -->
+    <circle cx="568" cy="186" r="3"/><circle cx="592" cy="180" r="3"/><circle cx="616" cy="186" r="3"/>
+    <circle cx="556" cy="210" r="3"/><circle cx="580" cy="208" r="3"/><circle cx="604" cy="212" r="3"/><circle cx="628" cy="208" r="3"/>
+    <circle cx="572" cy="234" r="3"/><circle cx="596" cy="236" r="3"/>
+    <!-- 非洲 -->
+    <circle cx="580" cy="286" r="3"/><circle cx="606" cy="280" r="3"/><circle cx="632" cy="286" r="3"/><circle cx="656" cy="296" r="3"/>
+    <circle cx="574" cy="312" r="3"/><circle cx="600" cy="314" r="3"/><circle cx="626" cy="312" r="3"/><circle cx="652" cy="320" r="3"/>
+    <circle cx="592" cy="340" r="3"/><circle cx="618" cy="342" r="3"/><circle cx="642" cy="346" r="3"/>
+    <circle cx="610" cy="370" r="3"/><circle cx="634" cy="374" r="3"/><circle cx="622" cy="402" r="3"/>
+    <!-- 亚洲 -->
+    <circle cx="676" cy="196" r="3"/><circle cx="702" cy="188" r="3"/><circle cx="728" cy="192" r="3"/><circle cx="754" cy="184" r="3"/>
+    <circle cx="780" cy="190" r="3"/><circle cx="806" cy="198" r="3"/><circle cx="832" cy="192" r="3"/><circle cx="858" cy="202" r="3"/>
+    <circle cx="664" cy="222" r="3"/><circle cx="690" cy="218" r="3"/><circle cx="716" cy="224" r="3"/><circle cx="742" cy="218" r="3"/>
+    <circle cx="768" cy="224" r="3"/><circle cx="794" cy="220" r="3"/><circle cx="820" cy="228" r="3"/><circle cx="846" cy="224" r="3"/>
+    <circle cx="680" cy="250" r="3"/><circle cx="706" cy="252" r="3"/><circle cx="732" cy="250" r="3"/><circle cx="758" cy="254" r="3"/>
+    <circle cx="784" cy="250" r="3"/><circle cx="810" cy="256" r="3"/><circle cx="836" cy="252" r="3"/>
+    <circle cx="754" cy="280" r="3"/><circle cx="780" cy="282" r="3"/><circle cx="806" cy="280" r="3"/>
+    <circle cx="826" cy="310" r="3"/><circle cx="850" cy="318" r="3"/>
+    <!-- 大洋洲 -->
+    <circle cx="938" cy="402" r="3"/><circle cx="964" cy="398" r="3"/><circle cx="990" cy="406" r="3"/>
+    <circle cx="952" cy="428" r="3"/><circle cx="978" cy="432" r="3"/><circle cx="1004" cy="426" r="3"/>
+  </g>
+
+  <!-- 四朵装饰花 -->
+  <!-- 玫瑰 -->
+  <g transform="translate(935,185)">
+    <circle r="64" fill="#e8798a" fill-opacity="0.10"/>
+    <g fill="none" stroke="url(#rose)" stroke-width="3.2" stroke-linecap="round">
+      <path d="M0 -44 C26 -44 44 -26 44 0 C44 26 26 44 0 44 C-26 44 -44 26 -44 0 C-44 -26 -26 -44 0 -44Z"/>
+      <path d="M0 -32 C20 -32 32 -18 32 0 C32 20 18 32 0 32 C-20 32 -32 18 -32 0 C-32 -20 -18 -32 0 -32Z"/>
+      <path d="M0 -19 C12 -19 19 -10 19 0 C19 12 10 19 0 19 C-12 19 -19 10 -19 0 C-19 -12 -10 -19 0 -19Z"/>
+      <path d="M0 -8 C7 -8 9 -3 9 2 C9 8 4 10 0 10 C-6 10 -9 5 -9 0 C-9 -5 -5 -8 0 -8Z"/>
+    </g>
+    <path d="M0 44 L0 68 M0 58 C-14 52 -22 58 -24 68 C-12 70 -4 66 0 58Z M0 62 C14 56 22 62 24 72 C12 74 4 70 0 62Z"
+          fill="#6ec6b3" fill-opacity="0.35" stroke="#6ec6b3" stroke-width="2"/>
+  </g>
+  <!-- 郁金香 -->
+  <g transform="translate(1058,320) rotate(8)">
+    <circle r="52" fill="#f2b659" fill-opacity="0.10"/>
+    <path d="M0 -34 C-12 -20 -26 -18 -26 6 C-26 24 -12 36 0 36 C12 36 26 24 26 6 C26 -18 12 -20 0 -34Z"
+          fill="url(#gold)" fill-opacity="0.22" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M0 -34 C-8 -14 -10 10 0 36 C10 10 8 -14 0 -34Z" fill="none" stroke="#ffe39a" stroke-width="2"/>
+    <path d="M0 36 L0 66 M0 52 C-16 42 -26 48 -28 62 C-14 64 -4 60 0 52Z M0 54 C16 44 26 50 28 64 C14 66 4 62 0 54Z"
+          fill="#6ec6b3" fill-opacity="0.32" stroke="#6ec6b3" stroke-width="2"/>
+  </g>
+  <!-- 莲花 / 睡莲 -->
+  <g transform="translate(1010,492)">
+    <circle r="54" fill="#8fa8f0" fill-opacity="0.08"/>
+    <g fill="url(#iris)" fill-opacity="0.16" stroke="url(#iris)" stroke-width="2.4">
+      <path d="M0 18 C-18 -2 -18 -28 0 -42 C18 -28 18 -2 0 18Z"/>
+      <path d="M0 18 C-30 4 -42 -16 -32 -32 C-14 -26 -2 -4 0 18Z"/>
+      <path d="M0 18 C30 4 42 -16 32 -32 C14 -26 2 -4 0 18Z"/>
+      <path d="M0 18 C-42 14 -56 0 -50 -14 C-30 -14 -10 0 0 18Z"/>
+      <path d="M0 18 C42 14 56 0 50 -14 C30 -14 10 0 0 18Z"/>
+    </g>
+    <path d="M-56 24 Q0 34 56 24" fill="none" stroke="#6ec6b3" stroke-opacity="0.6" stroke-width="2.5"/>
+  </g>
+  <!-- 金合欢 / 向日葵点缀 -->
+  <g transform="translate(430,470)">
+    <circle r="46" fill="#f2b659" fill-opacity="0.10"/>
+    <g stroke="#f2b659" stroke-width="2" stroke-opacity="0.85">
+      <circle r="13" fill="#f2b659" fill-opacity="0.35"/>
+      <path d="M0 -16 L0 -38 M0 16 L0 38 M-16 0 L-38 0 M16 0 L38 0 M-12 -12 L-27 -27 M12 12 L27 27 M12 -12 L27 -27 M-12 12 L-27 27"/>
+    </g>
+  </g>
+
+  <!-- 标题 -->
+  <g>
+    <text x="72" y="430" fill="#f08fa8" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+          font-size="16" letter-spacing="4" font-weight="600">NATIONAL FLOWERS OF THE WORLD</text>
+    <text x="68" y="512" fill="#f7e4ea" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+          font-size="64" font-weight="700" letter-spacing="2">世界国花<tspan fill="#f08fa8">版图</tspan></text>
+    <text x="72" y="558" fill="#9fb2cb" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+          font-size="21">130 个国家 · 95 类花 · 玫瑰 8 国共享</text>
+    <rect x="72" y="586" width="44" height="3" rx="1.5" fill="#f08fa8"/>
+    <text x="128" y="592" fill="#7288a6" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+          font-size="14" letter-spacing="1">PlanetGIS · 互动地图</text>
+  </g>
+</svg>

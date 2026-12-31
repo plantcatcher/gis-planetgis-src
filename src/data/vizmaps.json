@@ -2,6 +2,42 @@
   "_comment": "可视化互动地图 · 数据资产登记册。职责单一：只记录每张地图的『数据与技术信息』（入口、坐标系、数据源、数据文件清单、要素数）。标题 / 封面 / 摘要 / 介绍页一律来自 content/works/<slug>.md，此处不再重复维护，避免两处不同步。新增地图 = public/maps/<slug>/ 放源码 + 这里加一条 + content/works/<slug>.md（series: map）写介绍页。data[].file 为 public/ 下的相对路径，便于审计体积与共享情况。",
   "maps": [
     {
+      "slug": "world-national-flowers",
+      "entry": "/maps/world-national-flowers/index.html",
+      "bbox": [-180.0, -60.0, 180.0, 80.0],
+      "crs": "WGS84 / EPSG:4326（Natural Earth 110m 国界底图，台湾已并入中国、港澳台不单列；18 个 110m 无面要素的小国以首都附近 WGS84 代表点补齐）",
+      "basemap": "深色自绘矢量底图（默认，国花按花种/口径/大洲三种口径着色，叠 30° 经纬网与随缩放分级标注）/ Esri 卫星影像 / 高德矢量路网；填色、小国代表点、标注、经纬网可独立开关",
+      "source": "国花口径按「正式确立 / 传统通行 / 来源分歧 / 无正式国花」逐国标注：主源为中文维基百科《国花》与英文维基百科 List of national flowers（2027-01-01 核对），360百科《世界各国国花》作旧口径对照；来源冲突或一国多说时保留并列并在详情卡写明，不替来源下结论。中国未以法律形式确定国花，牡丹与梅花为民间主要候选；加拿大、巴西、新西兰、葡萄牙亦明确无正式国花。同义花名按花种 key 归并，同花国家共用配色。构建脚本 scripts/build_world_national_flowers.py + scripts/world_national_flowers_data.py，输出 flowers.json、countries.geojson、points.geojson 与 meta.json。",
+      "updated": "2027-01-01",
+      "viewport": "全球默认 center=[18,20] zoom=1.25（移动端 [20,18] zoom=0.6），minZoom=0.35 / maxZoom=10；左上面板含国家/花名/拉丁学名搜索、三种着色模式、四种口径筛选与同花国家排行；左下面录可按大洲或花种分组；点国家出详情卡（中英文名、花名与拉丁学名、口径、确立年份、同花国家）并压暗非同花国家；点花种高亮同花国家并 fitBounds；#c/<国家> 与 #f/<花种> 分享深链，中英界面（日韩回退英文）。",
+      "data": [
+        {
+          "file": "maps/world-national-flowers/data/flowers.json",
+          "features": 184,
+          "unit": "个国家/地区条目",
+          "desc": "130 国有明确国花或通行花卉、5 国明确无正式国花、49 国未收录留作底色；每条含中英文名、大洲、花名中英、拉丁学名、归并花种 key、口径、确立年份、来源口径备注、代表点与配色"
+        },
+        {
+          "file": "maps/world-national-flowers/data/countries.geojson",
+          "features": 166,
+          "unit": "个国界要素",
+          "desc": "站内 Natural Earth 110m 合规国界富化属性：台湾已并入中国，港澳台不单列；剔除西撒哈拉、科索沃等非主权要素，修正北马其顿名称乱码，按最大多边形代表点预置标注中心"
+        },
+        {
+          "file": "maps/world-national-flowers/data/points.geojson",
+          "features": 18,
+          "unit": "个小国代表点",
+          "desc": "110m 底图无面要素但有国花资料的国家/地区代表点（马尔代夫、新加坡、阿联酋、摩纳哥、马耳他、毛里求斯、塞舌尔等）"
+        },
+        {
+          "file": "maps/world-national-flowers/data/meta.json",
+          "features": 95,
+          "unit": "类归并花种",
+          "desc": "花种清单（中英名、国家数、配色）、口径与大洲统计；玫瑰 8 国居首，鸢尾 5 国，虞美人 4 国；20 类花种由两个及以上国家共享"
+        }
+      ]
+    },
+    {
       "slug": "cn-food",
       "entry": "/maps/cn-food/index.html",
       "bbox": [73.0, 17.5, 135.5, 54.5],

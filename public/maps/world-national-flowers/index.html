@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="/shared/ga-bridge.js"></script>
+  <script src="/shared/map-i18n.js"></script>
+  <script src="/shared/slot.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界国花版图 · 130 个国家的花名片</title>
+  <meta name="description" content="把 130 个国家的国花画在同一张地图上：按花种着色，点国家看中文名、拉丁学名与确立口径，按花名找哪些国家选了同一种花。" />
+  <meta name="keywords" content="国花,世界各国国花,国花地图,花名片,玫瑰,郁金香,莲花,互动地图" />
+  <meta name="author" content="PlanetGIS" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://planetgis.cn/maps/world-national-flowers" />
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labels"></div>
+
+  <!-- 左上介绍栏 -->
+  <aside class="intro" id="intro">
+    <div class="intro-head">
+      <a class="btn-back" href="/maps/world-national-flowers" target="_top"><i>&#8249;</i> <span data-i18n="作品介绍">作品介绍</span></a>
+      <button class="btn-overview" id="btnOverview" type="button"><i>&#9673;</i> <span data-i18n="全球总览">全球总览</span></button>
+    </div>
+    <div class="intro-bar" id="introBar" role="button" tabindex="0" aria-expanded="true">
+      <i class="ic-eq"></i>
+      <b data-i18n="世界国花版图">世界国花版图</b>
+      <span><em id="introBarText">收起</em><i class="caret"></i></span>
+    </div>
+    <div class="intro-body" id="introBody">
+      <small class="eyebrow">NATIONAL FLOWERS OF THE WORLD</small>
+      <h1><span>世界国花</span><b>版图</b></h1>
+      <p class="lead" data-i18n="130 个国家，95 种花。玫瑰被 8 国共享，更多花只属于一个国家。点色块看花名，点花名找同花国家。">130 个国家，95 种花。玫瑰被 8 国共享，更多花只属于一个国家。点色块看花名，点花名找同花国家。</p>
+
+      <div class="facts">
+        <span><small data-i18n="有国花国家">有国花国家</small><b><em id="fCountry">—</em><i>个</i></b></span>
+        <span><small data-i18n="归并花种">归并花种</small><b><em id="fKind">—</em><i>类</i></b></span>
+        <span><small data-i18n="多国共享">多国共享</small><b><em id="fShared">—</em><i>类</i></b></span>
+      </div>
+
+      <section class="block">
+        <header><small data-i18n="按国家、花名或学名搜索">按国家、花名或学名搜索</small><small class="hint-n">如 日本 / 玫瑰 / Rosa</small></header>
+        <div class="searchbox intro-search">
+          <input type="text" id="searchInput" placeholder="输入国家、花名或拉丁学名" autocomplete="off" />
+          <ul id="searchResult"></ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <header><small data-i18n="着色方式">着色方式</small><small class="hint-n" id="modeHint">按花种</small></header>
+        <div class="seg" id="colorMode">
+          <button type="button" class="active" data-mode="flower" data-i18n="按花种">按花种</button>
+          <button type="button" data-mode="status" data-i18n="按口径">按口径</button>
+          <button type="button" data-mode="cont" data-i18n="按大洲">按大洲</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <header><small data-i18n="口径筛选">口径筛选</small><small class="hint-n" id="filterHint">全部</small></header>
+        <div class="seg wrap" id="statusFilter">
+          <button type="button" class="active" data-status="all" data-i18n="全部">全部</button>
+          <button type="button" data-status="official" data-i18n="正式确立">正式确立</button>
+          <button type="button" data-status="traditional" data-i18n="传统通行">传统通行</button>
+          <button type="button" data-status="disputed" data-i18n="来源分歧">来源分歧</button>
+          <button type="button" data-status="none" data-i18n="无正式国花">无正式国花</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <header><small data-i18n="同花国家排行">同花国家排行</small><small class="hint-n" data-i18n="点击高亮">点击高亮</small></header>
+        <div class="top-flowers" id="topFlowers"></div>
+      </section>
+
+      <p class="footnote" data-i18n="口径：中英维基《国花》条目交叉核对，正式确立 / 传统通行 / 来源分歧逐国标注；台湾、香港、澳门并入中国，不单列国家。">口径：中英维基《国花》条目交叉核对，正式确立 / 传统通行 / 来源分歧逐国标注；台湾、香港、澳门并入中国，不单列国家。</p>
+      <div class="ctrl-nav">
+        <a href="/maps/world-national-flowers" target="_top" data-i18n="作品介绍">作品介绍</a>
+        <a href="/maps" target="_top" data-i18n="全部地图">全部地图</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 左上收起后的展开按钮（移动端） -->
+  <button class="intro-open" id="introOpen" type="button" aria-label="展开介绍" aria-expanded="false">世界国花版图</button>
+
+  <!-- 右上搜索与设置 -->
+  <div class="top-right">
+    <div class="top-search">
+      <input type="text" id="quickSearch" placeholder="搜索国家 / 花名" autocomplete="off" />
+      <ul id="quickResult"></ul>
+    </div>
+    <button class="opts-btn" id="optsBtn" type="button" aria-label="底图与叠加设置" aria-expanded="false" title="底图与叠加设置">⚙</button>
+    <div class="opts" id="opts" role="dialog" aria-label="底图与叠加设置">
+      <div class="mo-group">
+        <span class="mo-label" data-i18n="底图（三选一）">底图（三选一）</span>
+        <div class="bm-seg">
+          <label class="bm-opt"><input type="radio" name="basemap" value="none" checked /><span data-i18n="深色">深色</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="img" /><span data-i18n="卫星影像">卫星影像</span></label>
+          <label class="bm-opt"><input type="radio" name="basemap" value="vec" /><span data-i18n="矢量路网">矢量路网</span></label>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label" data-i18n="叠加图层">叠加图层</span>
+        <div class="mo-row">
+          <button class="tool-btn active" id="toggleFill" type="button" aria-pressed="true" data-i18n="国花填色">国花填色</button>
+          <button class="tool-btn active" id="togglePoint" type="button" aria-pressed="true" data-i18n="小国代表点">小国代表点</button>
+          <button class="tool-btn active" id="toggleLabel" type="button" aria-pressed="true" data-i18n="国家标注">国家标注</button>
+          <button class="tool-btn active" id="toggleGrid" type="button" aria-pressed="true" data-i18n="经纬网">经纬网</button>
+        </div>
+      </div>
+      <div class="mo-group">
+        <span class="mo-label" data-i18n="数据口径">数据口径</span>
+        <p class="mo-note" data-i18n="主源为中文维基百科《国花》与英文维基百科 List of national flowers（2026-12-31 核对），360百科作旧口径对照。国花并非都有立法：正式确立、传统通行与来源分歧逐国标注，不替来源下结论。110m 国界底图中台湾已并入中国，港澳台不单列。">主源为中文维基百科《国花》与英文维基百科 List of national flowers（2026-12-31 核对），360百科作旧口径对照。国花并非都有立法：正式确立、传统通行与来源分歧逐国标注，不替来源下结论。110m 国界底图中台湾已并入中国，港澳台不单列。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧详情卡 -->
+  <aside class="detail" id="detail" aria-live="polite">
+    <button class="dt-close" id="dtClose" type="button" aria-label="关闭详情">×</button>
+    <div class="dt-eyebrow" id="dtCont">—</div>
+    <h2 id="dtName">—</h2>
+    <div class="dt-en" id="dtEn">—</div>
+    <div class="dt-flower" id="dtFlower">
+      <span class="dt-dot" id="dtDot"></span>
+      <div>
+        <div class="dt-fname" id="dtFname">—</div>
+        <div class="dt-latin" id="dtLatin">—</div>
+      </div>
+    </div>
+    <div class="dt-tags" id="dtTags"></div>
+    <p class="dt-note" id="dtNote"></p>
+    <div class="dt-same" id="dtSame"></div>
+  </aside>
+
+  <!-- 左下按大洲/花种目录 -->
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <h2 id="panelTitle">国家目录</h2>
+      <button class="panel-close" id="panelClose" type="button" aria-label="收起目录">×</button>
+    </div>
+    <div class="seg panel-seg" id="groupMode">
+      <button type="button" class="active" data-group="cont" data-i18n="按大洲">按大洲</button>
+      <button type="button" data-group="flower" data-i18n="按花种">按花种</button>
+    </div>
+    <select class="cont-select" id="contSelect" aria-label="按大洲筛选"></select>
+    <div class="panel-list" id="panelList"></div>
+    <div class="panel-count" id="panelCount"></div>
+  </aside>
+  <button class="panel-open" id="panelOpen" type="button" aria-label="展开国家目录" aria-expanded="true">目录</button>
+
+  <script src="/maps/_shared/maplibre-gl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
