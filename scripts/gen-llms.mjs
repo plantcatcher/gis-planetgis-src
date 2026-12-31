@@ -201,12 +201,15 @@ if (tools.length) {
 }
 
 // ── 游戏与实验 ─────────────────────────────────────────────────────────────
-const playables = [...games, ...labs];
+const playables = [
+  ...games.map(item => ({ item, path: 'games' })),
+  ...labs.map(item => ({ item, path: 'works' })),
+];
 if (playables.length) {
   push('## 地理游戏与可视化实验');
   push();
-  for (const g of playables) {
-    push(`- [${g.title}](${SITE}/games/${g.slug}): ${oneLine(g.summary)}`);
+  for (const { item: g, path } of playables) {
+    push(`- [${g.title}](${SITE}/${path}/${g.slug}): ${oneLine(g.summary)}`);
   }
   push();
 }

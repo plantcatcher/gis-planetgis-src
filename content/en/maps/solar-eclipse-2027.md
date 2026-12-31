@@ -58,7 +58,7 @@ The Moon is 3,474 km across and its apparent size is only just larger than the S
 - Only inside the path of totality, between second and third contact (C2–C3), may you briefly remove your glasses to look at the corona. As soon as the "diamond ring" of third contact appears, put them back on.
 - If you are outside the path or the weather is poor, use pinhole projection (a small hole in card casting the Sun onto white paper) — it is simple and completely safe.
 
-The detail card repeats the safety warning for every visible location. When planning a trip, also check the Sun altitude shown for your site: the Mediterranean and North Africa enjoy a very high Sun in August, while the Spanish and Somali ends of the track have a lower Sun and need a clear western horizon.
+The detail card repeats the safety warning for every visible location. When planning your trip, check the Sun’s altitude and azimuth at maximum eclipse for your location. Choose a spot where hills, buildings and trees won’t block your view of the Sun at that time.
 
 ## Data sources and accuracy
 
