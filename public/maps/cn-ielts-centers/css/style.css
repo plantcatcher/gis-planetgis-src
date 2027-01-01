@@ -26,6 +26,14 @@
 .olabel.is-sel em { color: rgba(8, 18, 31, .78); }
 
 /* ── 介绍卡：检索 + 筛选 + 考点目录 ──────────────────────── */
+.exam-notice, .mobile-notice {
+  margin: 10px 0 14px; padding: 9px 11px; border-radius: 8px;
+  background: rgba(245, 184, 65, .09); border-left: 3px solid #f5b841;
+  color: #f4e5c8; font-size: 12px; line-height: 1.65;
+}
+.exam-notice strong { display: block; margin-bottom: 3px; color: #ffd580; }
+.exam-notice a, .mobile-notice a { color: var(--accent-light); white-space: nowrap; text-underline-offset: 2px; }
+.mobile-notice { display: none; }
 .dir-count { color: var(--dim); font-weight: 500; font-size: 10.5px; margin-left: 4px; }
 .search-wrap { display: block; margin: 0 0 8px; position: relative; }
 .search-wrap input {
@@ -104,6 +112,8 @@
 #legend .lg-dot { border-radius: 50%; width: 10px; height: 10px; border: 1.5px solid currentColor; background: rgba(0,0,0,0); }
 
 /* ── 详情卡补充 ─────────────────────────────────────────── */
+.detail { max-height: calc(100vh - 32px); overflow-y: auto; }
+.dt-metrics small, .dt-metrics #dtV1 { white-space: normal; word-break: keep-all; }
 .detail .dt-history { border-top: 1px solid var(--line); padding-top: 10px; }
 .detail .dt-history p { margin: 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
 .detail .dt-history b { color: #dbe8f6; font-weight: 600; }
@@ -199,6 +209,10 @@
   .panel, .panel-gear { bottom: 76px; }
 }
 @media (max-width: 900px) {
+  body:not(.has-detail) .intro.is-collapsed ~ .statusbar .mobile-notice {
+    display: block; position: absolute; left: 0; right: 0; bottom: 100%;
+    margin: 0 0 6px; background: var(--panel-solid);
+  }
   .panel-gear { left: 10px; top: 10px; bottom: auto; }
   .panel {
     left: 10px; right: 10px; top: 10px; bottom: auto; width: auto;
@@ -206,6 +220,7 @@
   }
   body.has-detail .panel, body.has-detail .panel-gear { display: none; }
   .statusbar { left: 12px; right: 12px; width: auto; transform: none; bottom: 54px; padding: 8px 12px; }
+  .statusbar > span { white-space: nowrap; }
   .glabel { font-size: 10.5px; }
   .olabel { font-size: 10.5px; padding: 2px 6px; }
   .detail { max-height: 60vh; max-height: 60dvh; overflow-y: auto; }

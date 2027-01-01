@@ -20,6 +20,8 @@
     return null;
   }
   function fmtColor(f) { return CFG.FMT_COLOR[f] || '#a5c8e8'; }
+  // 保留名单原始 fmt 作为筛选、计数和配色的键。
+  function fmtLabel(f) { return f === '纸笔' ? '纸笔（历史标签）' : f; }
   function matchFmt(c) { return fmt === '全部' || c.fmt === fmt; }
   function matchQ(c) {
     if (!q) return true;
@@ -80,7 +82,7 @@
     document.getElementById('sbCount').textContent = cs.length;
     document.getElementById('sbCities').textContent = cnames.length;
     document.getElementById('sbTip').textContent = (q || fmt !== '全部')
-      ? ('当前筛选：' + (fmt === '全部' ? '全部形式' : fmt) + (q ? ' · 关键词「' + q + '」' : ''))
+      ? ('当前筛选：' + (fmt === '全部' ? '全部标签' : fmtLabel(fmt)) + (q ? ' · 关键词「' + q + '」' : ''))
       : '放大到 5.5 级可展开单个考点 · 点省份或城市查看详情';
     renderLegend(pc);
     renderDirectory(cs);
@@ -216,7 +218,7 @@
       var n = f === '全部' ? META.total : META.byFmt[f];
       var c = f === '全部' ? '#38bdf8' : fmtColor(f);
       return '<button type="button" data-f="' + f + '" class="' + (fmt === f ? 'active' : '') + '">' +
-        '<i style="background:' + c + '"></i>' + f + ' ' + n + '</button>';
+        '<i style="background:' + c + '"></i>' + fmtLabel(f) + ' ' + n + '</button>';
     }).join('');
     Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) {
       b.addEventListener('click', function () { fmt = b.getAttribute('data-f'); renderChips(); applyFilters(); });
@@ -232,7 +234,7 @@
     list.forEach(function (c) { (byProv[c.prov] = byProv[c.prov] || []).push(c); });
     var provs = Object.keys(byProv).sort(function (a, b) { return byProv[b].length - byProv[a].length || a.localeCompare(b, 'zh'); });
     var searching = !!(q || fmt !== '全部');
-    if (!provs.length) { el.innerHTML = '<div class="empty-hit">没有匹配的考点，试试清空关键词或切换考试形式</div>'; }
+    if (!provs.length) { el.innerHTML = '<div class="empty-hit">没有匹配的考点，试试清空关键词或切换名称标签</div>'; }
     else {
       el.innerHTML = provs.map(function (p, pi) {
         var items = byProv[p];
@@ -242,7 +244,7 @@
         var body = '<div class="dir-group-items"' + (open ? '' : ' hidden') + '>' + items.map(function (c) {
           return '<button type="button" class="of-item' + (selCenter === c.id ? ' active' : '') + '" data-id="' + c.id + '" style="--c:' + c.color + '">' +
             '<i></i><span><b>' + esc(c.name) + '</b><small>' + esc(c.city) + ' · ' + esc(c.org) + '</small></span>' +
-            '<span class="of-yr">' + esc(c.fmt === '名称未注明' ? '—' : c.fmt) + '</span></button>';
+            '<span class="of-yr">' + esc(c.fmt === '名称未注明' ? '—' : fmtLabel(c.fmt)) + '</span></button>';
         }).join('') + '</div>';
         return '<div class="dir-group">' + hd + body + '</div>';
       }).join('');
@@ -280,12 +282,12 @@
     var rows = CFG.STEPS.map(function (st) {
       return '<span class="lg-row"><i style="background:' + st.color + '"></i>' + st.label + '</span>';
     }).join('');
-    rows += '<div class="lg-sub">考点环颜色 · 考试形式</div>';
+    rows += '<div class="lg-sub">考点环颜色 · 入场须知名单中的名称标签</div>';
     FMTS.slice(1).forEach(function (f) {
-      rows += '<span class="lg-row"><i class="lg-dot" style="color:' + fmtColor(f) + '"></i>' + f + '</span>';
+      rows += '<span class="lg-row"><i class="lg-dot" style="color:' + fmtColor(f) + '"></i>' + fmtLabel(f) + '</span>';
     });
     el.innerHTML = '<div class="lg-cap">省级考点数量</div>' + rows +
-      '<div class="lg-note">底色按<b>当前筛选结果</b>实时汇总。城市聚合环半径 ∝ √考点数；放大到 5.5 级后展开单个考点。</div>';
+      '<div class="lg-note">名称标签不代表当前可报名的考试形式。底色按<b>当前筛选结果</b>实时汇总。城市聚合环半径 ∝ √考点数；放大到 5.5 级后展开单个考点。</div>';
   }
 
   /* ── 选中与详情卡 ───────────────────────────────────────── */
@@ -358,10 +360,10 @@
     var c = centerById(id), el = document.getElementById('detail');
     el.hidden = false; app.setDetailOpen(true);
     document.getElementById('dtRole').textContent = 'IELTS TEST CENTRE · ' + c.id;
-    document.getElementById('dtName').innerHTML = esc(c.name) + '<span class="dt-tag">' + esc(c.fmt === '名称未注明' ? '形式未注明' : c.fmt) + '</span>';
+    document.getElementById('dtName').innerHTML = esc(c.name) + '<span class="dt-tag">' + esc(fmtLabel(c.fmt)) + '</span>';
     document.getElementById('dtSub').textContent = c.prov + ' · ' + c.city + ' · ' + c.org;
-    document.getElementById('dtLb1').textContent = '考试形式';
-    document.getElementById('dtV1').textContent = c.fmt;
+    document.getElementById('dtLb1').textContent = '名称标签';
+    document.getElementById('dtV1').textContent = fmtLabel(c.fmt);
     document.getElementById('dtU1').textContent = '';
     document.getElementById('dtLb2').textContent = '所在城市';
     document.getElementById('dtV2').textContent = c.city;
@@ -371,8 +373,8 @@
     document.getElementById('dtU3').textContent = '';
     document.getElementById('dtDescLb').textContent = '机构与名单口径';
     document.getElementById('dtDesc').innerHTML =
-      '<b>' + esc(c.org) + '</b><br>名单中的考试形式标注：' + esc(c.fmt) + '。' +
-      (c.fmt === '名称未注明' ? '官方入校要求表未在该考点名称中标注机考或纸笔，本图不作推测。' : '') +
+      '<b>' + esc(c.org) + '</b><br>名称标签不代表当前可报名的考试形式。' +
+      (c.fmt === '纸笔' ? '不能据此判断该考点已转为机考或已关闭。' : '') +
       '<br><a class="dt-link" href="' + NEEA_URL + '" target="_blank" rel="noopener">查看 NEEA 官方入校/入场要求 ›</a>';
     var same = META.centers.filter(function (x) { return x.city === c.city && x.id !== c.id; });
     document.getElementById('dtHistLb').textContent = '同城其他考点（' + same.length + '）';
@@ -401,7 +403,7 @@
     document.getElementById('dtLb2').textContent = '机考（名称标注）';
     document.getElementById('dtV2').textContent = mc;
     document.getElementById('dtU2').textContent = '个';
-    document.getElementById('dtLb3').textContent = '纸笔（名称标注）';
+    document.getElementById('dtLb3').textContent = fmtLabel('纸笔');
     document.getElementById('dtV3').textContent = pb;
     document.getElementById('dtU3').textContent = '个';
     document.getElementById('dtDescLb').textContent = '考点清单';
@@ -409,7 +411,7 @@
       return '<button type="button" data-id="' + c.id + '">' + esc(c.name) + '</button>';
     }).join('') + '</div>';
     document.getElementById('dtHistLb').textContent = '说明';
-    document.getElementById('dtHist').innerHTML = '机考与纸笔仅统计官方考点名称中明确标注的条目；未标注的不作形式推断。点上方考点名看详情。';
+    document.getElementById('dtHist').innerHTML = '仅统计考点原名中带相应字样的记录，不代表当前可报名的考试形式。点上方考点名看详情。';
     Array.prototype.forEach.call(document.querySelectorAll('#dtDesc .dt-list button'), function (b) {
       b.addEventListener('click', function () { selectCenter(b.getAttribute('data-id'), true); });
     });
@@ -455,7 +457,7 @@
   }
   function uiBoxes() {
     var out = [];
-    ['.intro', '.detail', '.panel-gear', '.panel', '.statusbar'].forEach(function (sel) {
+    ['.intro', '.detail', '.panel-gear', '.panel', '.statusbar', '.mobile-notice'].forEach(function (sel) {
       var n = document.querySelector(sel);
       if (!n || n.hidden) return;
       var r = n.getBoundingClientRect();
@@ -513,7 +515,8 @@
       if (sel) {
         var pt = app.map.project(sel.coord);
         html += '<div class="olabel is-sel" style="left:' + pt.x.toFixed(1) + 'px;top:' + (pt.y - 16).toFixed(1) +
-          'px;--c:' + sel.color + '">' + esc(sel.name) + '<em>' + esc(sel.city) + '</em></div>';
+          'px;--c:' + sel.color + '">' + esc(sel.name) + '<em>' + esc(sel.city) +
+          (sel.fmt === '纸笔' ? ' · 历史标签' : '') + '</em></div>';
       }
     }
 
@@ -610,7 +613,7 @@
         if (!f) return;
         var p = f.properties;
         map.getCanvas().style.cursor = 'pointer';
-        app.tooltip('<b>' + esc(p.name) + '</b><br>' + esc(p.city + ' · ' + p.fmt) +
+        app.tooltip('<b>' + esc(p.name) + '</b><br>' + esc(p.city + ' · ' + fmtLabel(p.fmt)) +
           '<br><span style="color:#9fb4cd">点按看考点详情</span>', e.point.x, e.point.y);
       });
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; app.tooltip(null); });

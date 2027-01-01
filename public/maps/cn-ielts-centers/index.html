@@ -7,7 +7,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>中国雅思考点分布图 · 140 个考点与 45 座城市 · 互动地图</title>
-  <meta name="description" content="教育部教育考试院官方名单整理的中国大陆雅思考点分布图。140 个考点覆盖 28 个省级行政区、45 座城市，支持按机考、纸笔、生活技能类筛选，搜索城市与考点，点击查看考点归属与定位精度。" />
+  <meta name="description" content="中国大陆雅思考点分布图。入场须知名单中的 140 个考点覆盖 28 个省级行政区、45 座城市。普通雅思和 UKVI 雅思已停止纸笔考试。「纸笔」仅为考点名称的历史标签，考位以官方报名系统为准。" />
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="/maps/_shared/maplibre-gl.css" />
   <link rel="stylesheet" href="/maps/_shared/thematic/thematic.css" />
@@ -35,7 +35,12 @@
     <div class="intro-body" id="introBody">
       <small class="eyebrow"><i class="ic-eq"></i> IELTS TEST CENTRES IN CHINA · 2026</small>
       <h1><span>中国雅思</span><b>考点分布图</b></h1>
-      <p class="lead">按教育部教育考试院公布的雅思考点名单，梳理 <b>140 个考点</b>在 <b>45 座城市</b>的分布。江苏、北京、广东、上海合计过半，西部与东北多省会城市仅有 1—2 个考点。可按考试形式筛选，逐点查询名称与定位口径。</p>
+      <div class="exam-notice" role="note">
+        <strong>中国大陆普通雅思和 UKVI 雅思已停止纸笔考试</strong>
+        普通雅思自 2026 年 9 月 1 日起、UKVI 雅思自 2026 年 7 月 1 日起均改为机考。生活技能类考试单独安排。
+        <br>「纸笔」仅为入场须知名单中的历史名称标签，不代表当前可报名的考试形式。
+        <br><a href="https://ielts.neea.edu.cn/" target="_blank" rel="noopener">官方考位查询与报名 ↗</a> · <a href="https://www.chinaielts.org/press-office/IELTS-Chinese-Mainland-Exam-Registration-2026-7-9" target="_blank" rel="noopener">雅思官方公告 ↗</a>
+      </div>
 
       <div class="facts">
         <span><small>考点数量</small><b><span class="v"><em id="fTotal">140</em></span><i>个</i></b></span>
@@ -60,13 +65,14 @@
 
       <section class="block">
         <header><small>怎么读这张图</small></header>
-        <p class="note">底色代表<b>该省级行政区的考点数量</b>，颜色越暖考点越密集；0 档为名单内无考点。缩放较小时显示<b>城市聚合环</b>，环越大考点越多；放大到 5.5 级后展开为<b>单个考点环</b>，颜色对应考试形式。</p>
+        <p class="note">底色代表<b>该省级行政区的考点数量</b>，颜色越暖考点越密集；0 档为名单内无考点。缩放较小时显示<b>城市聚合环</b>，环越大考点越多；放大到 5.5 级后展开为<b>单个考点环</b>，颜色对应名单中的名称标签。</p>
+        <p class="note">选「纸笔（历史标签）11」可查看原名含「纸笔」的 11 条记录。不能据此判断考点已改为机考或已经关闭。</p>
         <p class="note">点圆环看考点名称、机构类型与定位精度；点省份看该省全部考点。左侧搜索与筛选同步作用于地图，底部状态条显示当前命中数量。</p>
       </section>
 
       <section class="block">
         <header><small>口径与点位精度</small></header>
-        <p class="note">名单取自<b>教育部教育考试院（NEEA）「雅思考点入校/入场要求」</b>，含纸笔、机考与生活技能类考点；名称中未标注考试形式的，归入「名称未注明」，不作推测。考点开考状态、具体考位与入场要求以报名系统及 NEEA 公告为准。</p>
+        <p class="note">名单取自<b>教育部教育考试院（NEEA）「雅思考点入校/入场要求」</b>。考点名称未标注考试形式的，归入「名称未注明」。开考状态、具体考位与入场要求以报名系统及 NEEA 公告为准。</p>
         <p class="note"><b>点位精度</b>：51 个高校考点匹配站内高校主数据，按校区定位；其余 89 个按所在城市中心定位，同城多考点作小幅发散以便分辨，不代表具体考场地址。本图仅统计 NEEA 公布的大陆雅思考点，不含中国香港、中国澳门、中国台湾地区考点。</p>
       </section>
 
@@ -92,9 +98,13 @@
     <h2 id="dtName">—</h2>
     <p id="dtSub">—</p>
     <div class="dt-metrics">
-      <span><small id="dtLb1">考试形式</small><b><em id="dtV1">—</em><i id="dtU1"></i></b></span>
+      <span><small id="dtLb1">名称标签</small><b><em id="dtV1">—</em><i id="dtU1"></i></b></span>
       <span><small id="dtLb2">所在城市</small><b><em id="dtV2">—</em><i id="dtU2"></i></b></span>
       <span><small id="dtLb3">定位精度</small><b><em id="dtV3">—</em><i id="dtU3"></i></b></span>
+    </div>
+    <div class="exam-notice" role="note">
+      入场须知名单中的「纸笔」仅为历史标签。中国大陆普通雅思和 UKVI 雅思已停止纸笔考试。生活技能类考试另查场次。
+      <a href="https://ielts.neea.edu.cn/" target="_blank" rel="noopener">官方考位查询与报名 ↗</a>
     </div>
     <section class="dt-desc">
       <small id="dtDescLb">考点信息</small>
@@ -138,6 +148,7 @@
 
   <!-- ── 底部：筛选状态条 ───────────────────────────────────── -->
   <div class="statusbar" id="statusbar">
+    <div class="mobile-notice">中国大陆普通雅思及 UKVI 已停止纸笔考试。<br>「纸笔」仅为历史标签。<a href="https://ielts.neea.edu.cn/" target="_blank" rel="noopener">官方考位查询与报名 ↗</a></div>
     <span class="sb-dot"></span>
     <b id="sbCount">140</b><span>个考点 · </span><b id="sbCities">45</b><span>座城市</span>
     <span class="sb-sep"></span>
