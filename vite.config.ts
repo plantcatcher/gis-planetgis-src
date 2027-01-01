@@ -174,6 +174,17 @@ export default defineConfig({
     // <link rel="modulepreload">，让正文 chunk 与 main bundle 并行下载
     //（否则要等 main bundle 执行后才知道下载谁，多一个网络往返）。
     manifest: true,
+    // 跨路由复用的 Lucide 图标合并缓存，避免每个小图标单独发起脚本请求。
+    // 只被一个页面使用的图标继续跟随该页面加载。
+    rollupOptions: {
+      output: {
+        advancedChunks: {
+          groups: [
+            { name: "icons", minShareCount: 2, test: /[\\/]node_modules[\\/]lucide-react[\\/]/ },
+          ],
+        },
+      },
+    },
     // 小于 4KB 的字体切片默认会被 Vite 内联成 base64 写进 CSS：
     // 一来 CSS 体积暴涨（实测 12 片共 43KB base64），二来 base64 字体无法被
     // 浏览器跨页缓存、也会阻塞 CSS 解析。字体一律走独立文件 + 长缓存，禁止内联；

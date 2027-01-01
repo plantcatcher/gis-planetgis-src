@@ -11,6 +11,7 @@ const About = lazyPage(() => import('./pages/About'), 'src/pages/About.tsx');
 const Contact = lazyPage(() => import('./pages/Contact'), 'src/pages/Contact.tsx');
 const PrivacyPolicy = lazyPage(() => import('./pages/PrivacyPolicy'), 'src/pages/PrivacyPolicy.tsx');
 const Terms = lazyPage(() => import('./pages/Terms'), 'src/pages/Terms.tsx');
+const MapDetail = lazyPage(() => import('./pages/MapDetail'), 'src/pages/MapDetail.tsx');
 const ContentDetail = lazyPage(() => import('./pages/ContentDetail'), 'src/pages/ContentDetail.tsx');
 const Changelog = lazyPage(() => import('./pages/Changelog'), 'src/pages/Changelog.tsx');
 const TagPage = lazyPage(() => import('./pages/TagPage'), 'src/pages/TagPage.tsx');
@@ -88,7 +89,7 @@ const routes: RouteConfig[] = [
   {
     name: '地图详情',
     path: '/maps/:slug',
-    element: <ContentDetail type="map" />
+    element: <MapDetail />
   },
   {
     name: '互动地图分页',

@@ -116,6 +116,11 @@ function buildSlugToFile() {
   return map;
 }
 
+// Vite 已为入口的静态依赖生成 modulepreload，页面依赖复用同一文件时跳过重复标签。
+const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
+const entryPreloads = new Set(
+  Array.from(template.matchAll(/<link rel="modulepreload"[^>]* href="([^"]+)"/g), (m) => m[1]),
+);
 const manifest = readManifest();
 const bodyChunkMap = buildBodyChunkMap(manifest);
 
@@ -145,7 +150,9 @@ if (!bodyChunkMap.size) {
 
 /** 详情页 URL -> <link rel="modulepreload">；非详情页或查不到映射时返回空串 */
 function modulePreloadTag(url, pageSrc) {
-  const pageTags = pageChunkFiles(pageSrc).map((f) => `<link rel="modulepreload" href="${f}" />`);
+  const pageTags = pageChunkFiles(pageSrc)
+    .filter((f) => !entryPreloads.has(f))
+    .map((f) => `<link rel="modulepreload" href="${f}" />`);
   const bodyTag = bodyPreloadTag(url);
   return [...pageTags, bodyTag].filter(Boolean).join('\n');
 }
@@ -265,7 +272,6 @@ function buildHtml(template, { html, head, lang }, { noindex = false, preload = 
 try {
   const routes = await collectRoutes(vite);
   const { render, preloadRoute } = await vite.ssrLoadModule('/src/entry-server.tsx');
-  const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
   // 模板类重复页（downloads/国土空间规划 里的低独有度页）：noindex, follow。
   // 判据与 sitemap 剔除共用 site-routes.mjs 的同一份函数，见那里的注释。
   const thinDetailPaths = getThinDetailPaths();

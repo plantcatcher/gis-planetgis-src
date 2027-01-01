@@ -5,7 +5,7 @@
 import type { ContentItem, ContentType } from './content';
 import { getWorks, getMaps, getGames, getTools, getArticles, getLearns, getResources, BASE_PATH, canonical } from './content';
 import { toSimp } from './hant';
-import { getVizMap } from './vizmaps';
+import type { VizMap } from './vizmaps';
 import { localizeLabel, localizeUnit } from '@/i18n/labels';
 import type { Lang } from '@/i18n/config';
 import type { LocaleValue } from '@/i18n/LocaleContext';
@@ -265,9 +265,7 @@ const firstBasemap = (s: string | undefined): string => {
  * `个互动页面` 是入口页自身，不是数据。
  * 运行时拉数据的地图（earthquake / truesize）没有静态数据文件，返回 null。
  */
-const getDataVolume = (slug: string): { n: number; unit: string } | null => {
-  const viz = getVizMap(slug);
-  if (!viz) return null;
+const getDataVolume = (viz: VizMap): { n: number; unit: string } | null => {
   const primary = viz.data.find(
     (d) => d.features > 0 && !d.file.startsWith('maps/_shared/') && d.unit !== '个互动页面',
   );
@@ -286,6 +284,7 @@ export const buildInfobox = (
   item: ContentItem,
   t: LocaleValue['t'],
   lang: Lang,
+  viz?: VizMap,
 ): InfoboxRow[] => {
   const rows: InfoboxRow[] = [];
   if (item.subject) {
@@ -316,19 +315,16 @@ export const buildInfobox = (
     });
   }
 
-  if (item.type === 'map') {
-    const viz = getVizMap(item.slug);
-    if (viz) {
-      // vizmaps.json 的坐标系 / 底图说明目前只有中文：非中文站跳过，避免栏里夹中文段落。
-      if (lang === 'zh' || lang === 'zh-hant') {
-        rows.push({ label: t('detail.info.crs'), value: localizeLabel(firstClause(viz.crs), lang) });
-        rows.push({ label: t('detail.info.basemap'), value: localizeLabel(firstBasemap(viz.basemap), lang) });
-      }
-      const volume = getDataVolume(item.slug);
-      if (volume) {
-        const unit = localizeUnit(volume.unit, lang) || t('maps.unit.default');
-        rows.push({ label: t('detail.info.features'), value: `${volume.n.toLocaleString()} ${unit}` });
-      }
+  if (item.type === 'map' && viz) {
+    // vizmaps.json 的坐标系 / 底图说明目前只有中文：非中文站跳过，避免栏里夹中文段落。
+    if (lang === 'zh' || lang === 'zh-hant') {
+      rows.push({ label: t('detail.info.crs'), value: localizeLabel(firstClause(viz.crs), lang) });
+      rows.push({ label: t('detail.info.basemap'), value: localizeLabel(firstBasemap(viz.basemap), lang) });
+    }
+    const volume = getDataVolume(viz);
+    if (volume) {
+      const unit = localizeUnit(volume.unit, lang) || t('maps.unit.default');
+      rows.push({ label: t('detail.info.features'), value: `${volume.n.toLocaleString()} ${unit}` });
     }
   }
 
@@ -336,7 +332,7 @@ export const buildInfobox = (
     rows.push({ label: t('detail.info.published'), value: item.date });
   }
   // 更新时间只在真与发布日不同时才有意义（113 张图里只有 6 张）
-  const updated = item.type === 'map' ? getVizMap(item.slug)?.updated : undefined;
+  const updated = item.type === 'map' ? viz?.updated : undefined;
   if (updated && updated !== item.date) {
     rows.push({ label: t('detail.info.updated'), value: updated });
   }

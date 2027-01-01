@@ -27,10 +27,11 @@ import TableSearch from '@/components/knowledge/TableSearch';
 import LazyTables from '@/components/knowledge/LazyTables';
 import TocNav from '@/components/knowledge/TocNav';
 import { getAllItems, crossBoardItems, buildInfobox, getSeeAlso, getReadingTime, getWordCount, getRelatedInBoard } from '@/lib/knowledge';
+import type { VizMap } from '@/lib/vizmaps';
 
-interface Props {
-  type: ContentType;
-}
+type Props =
+  | { type: 'map'; viz: VizMap | undefined }
+  | { type: Exclude<ContentType, 'map'>; viz?: never };
 
 // 相关推荐卡片的分类图标，与【互动地图】【地理小游戏】卡片风格一致
 const REL_ICON: Record<ContentType, React.ComponentType<{ className?: string }>> = {
@@ -348,7 +349,7 @@ const HowToJsonLd: React.FC<{ item: ContentItem; type: ContentType }> = ({ item,
   return <HowToSchema item={item} steps={steps} />;
 };
 
-export default function ContentDetail({ type }: Props) {
+export default function ContentDetail({ type, viz }: Props) {
   const { slug } = useParams();
   const { t, lang } = useI18n();
   const { lightbox, onImageClick, closeLightbox, navLightbox } = useImageLightbox();
@@ -388,7 +389,7 @@ export default function ContentDetail({ type }: Props) {
   const related = getRelated(type, item.slug, 6, localePool).map((r) => localizedView(r, lang).view);
   const toc = type === 'article' || type === 'learn' ? extractHeadings(body) : [];
   const showAds = type === 'article' || type === 'learn' || type === 'map';
-  const infobox = buildInfobox(item, t, lang);
+  const infobox = buildInfobox(item, t, lang, viz);
   const seeAlso = getSeeAlso(item, 5, localePool);
   const readingTime = type === 'article' || type === 'learn' ? getReadingTime(item) : 0;
   const wordCount = type === 'article' || type === 'learn' ? getWordCount(item) : 0;
