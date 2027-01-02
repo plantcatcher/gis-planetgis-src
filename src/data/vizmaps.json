@@ -4992,6 +4992,213 @@
     ]
   },
   {
+    "slug": "fr-postal-codes",
+    "entry": "/maps/fr-postal-codes/index.html",
+    "bbox": [-5.2, 41.2, 9.6, 51.1],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——13 个大区多边形复用站内 fra-regions 的 GADM 4.1 边界；邮编来自 GeoNames FR（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames FR（download.geonames.org/export/zip/FR.zip，CC BY 4.0，2027 年 1 月快照）：51,611 条记录 / 6064 个本土 5 位邮编（Code postal）/ 13 个大区 / 96 个省。前两位为省号，科西嘉用 2A/2B；CEDEX 企业专用后缀码不计为独立邮编，23 个跨省邮编按名录多数归属。大区边界复用站内 fra-regions 的 GADM 4.1 行政边界。着色为四大地理分组（首都与北部/东部与阿尔卑斯/西部与西南/地中海与科西嘉），不代表邮编号段。构建脚本 scripts/build_fr_postal_map.py；与速查页 /learn/fr-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/fr-postal-codes/data/areas.geojson",
+        "features": 13,
+        "unit": "大区多边形",
+        "desc": "13 个大区（GADM 4.1 WGS84 边界），属性含 code、中文名/法文名/英文名、地理分组、首府、邮编数(n)、省数(places)、省号段数(areas)、两位省号分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/fr-postal-codes/data/districts.json",
+        "features": 96,
+        "unit": "省份索引",
+        "desc": "96 个省，属性含所属大区代码(p)、法文省名(n)、中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)；供即时搜索与详情卡分组"
+      }
+    ]
+  },
+  {
+    "slug": "es-postal-codes",
+    "entry": "/maps/es-postal-codes/index.html",
+    "bbox": [-18.3, 27.4, 4.5, 44.1],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——18 个自治区级单元复用站内 esp-regions 的 GADM 4.1 边界（含加那利群岛）；邮编来自 GeoNames ES（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames ES（download.geonames.org/export/zip/ES.zip，CC BY 4.0，2027 年 1 月快照）：37,867 条记录 / 11,150 个 5 位邮编（Código postal）/ 52 个省 / 18 个自治区级单元。前两位为 INE 省号（01–52），15 个跨省号段按名录多数归属；休达与梅利利亚两座自治市合并为 CEML 单元。边界复用站内 esp-regions 的 GADM 4.1 行政边界。着色为四大地理分组（北部与西北/中部高原/东部与地中海/南部与岛屿），不代表邮编号段。构建脚本 scripts/build_es_postal_map.py；与速查页 /learn/es-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/es-postal-codes/data/areas.geojson",
+        "features": 18,
+        "unit": "自治区级单元多边形",
+        "desc": "17 个自治区 + 休达与梅利利亚合并单元（GADM 4.1 WGS84 边界），属性含 code、中文名/本地名/英文名、地理分组、首府、邮编数(n)、省数(places)、省号段数(areas)、两位省号分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/es-postal-codes/data/districts.json",
+        "features": 52,
+        "unit": "省份索引",
+        "desc": "52 个省（INE 01–52），属性含所属自治区代码(p)、本地省名(n)、中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "au-postcodes",
+    "entry": "/maps/au-postcodes/index.html",
+    "bbox": [112.5, -44.0, 154.5, -10.0],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——8 个州与领地复用站内 au-regions 的 GADM 4.1 边界；郊区邮编与代表点来自 Australian Postcodes（MIT 社区整理）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 5° 经纬网格",
+    "source": "Australian Postcodes（MIT 社区整理，2026-05-27 快照，基于澳大利亚邮政与 ABS 公开资料）：16,511 条原始记录，仅取 16,237 条 Delivery Area（实际投递区，剔除 274 条 PO Box 专用码），得 2645 个唯一 4 位邮编 / 16,069 个郊区（Suburb / Locality）/ 8 个州与领地 / 53 个两位号段。保留 0810 等前导 0；16 个边境邮编跨两州服务，各州之和 2661。州与领地边界复用站内 au-regions 的 GADM 4.1 行政边界。着色为四大地理分组（东部沿海/南部与塔斯马尼亚/西部/北部与内陆），不代表邮编号段。构建脚本 scripts/build_au_postal_map.py；与速查页 /learn/au-postcodes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/au-postcodes/data/areas.geojson",
+        "features": 8,
+        "unit": "州与领地多边形",
+        "desc": "8 个州与领地（GADM 4.1 WGS84 边界），属性含 code、中文名/英文名、地理分组、首府、邮编数(n)、郊区数(places)、两位号段数(areas)、两位号段分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/au-postcodes/data/districts.json",
+        "features": 16069,
+        "unit": "郊区索引",
+        "desc": "16,069 条郊区（Suburb / Locality），属性含所属州领地代码(p)、郊区名(n)、主要城市中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)；供即时搜索与详情卡分组"
+      }
+    ]
+  },
+  {
+    "slug": "in-pin-codes",
+    "entry": "/maps/in-pin-codes/index.html",
+    "bbox": [67.6, 6.3, 96.5, 35.8],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——34 个邦/直辖区单元复用站内 ind-regions 的中方主张界线合规边界；PIN 来自印度邮政部 All India Pincode Directory",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 5° 经纬网格",
+    "source": "印度邮政部（Department of Posts）All India Pincode Directory（2026-07 镜像，GODL-India）：165,627 条邮局记录，剔除 715 条邦名缺失、1,171 条藏南地区（印方所谓「阿鲁纳恰尔邦」）与 2 条军事邮件（APS CIRCLE / 9xxxxx）记录后得 19,433 个民用 6 位 PIN / 729 个县或邮区 / 402 个三位号段 / 34 个邦与直辖区单元。拉达克并入查谟和克什米尔（JK），达德拉-纳加尔哈维利与达曼和第乌合并为 DH。制图合规：遵循中国法律法规与地图编制规范，藏南地区整体属于中国领土，本图不作呈现；阿克赛钦与喀喇昆仑走廊归入中国，查谟和克什米尔只保留印方实控部分，GADM 标记他国主张版本的 Z 系列重复要素去除，正式制图请使用自然资源部标准地图服务官方数据。着色为五大地理分组（北部/东部与东北/南部/西部与中部/岛屿）。构建脚本 scripts/build_in_pin_map.py；与速查页 /learn/in-pin-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/in-pin-codes/data/areas.geojson",
+        "features": 34,
+        "unit": "邦与中央直辖区单元多边形",
+        "desc": "34 个合规 WGS84 单元，属性含 code、中文名/英文名、地理分组、首府、PIN 数(n)、县/邮区数(places)、三位号段数(areas)、两位号段分布(seg2)、代表 PIN(center)、PIN 串(zips)"
+      },
+      {
+        "file": "maps/in-pin-codes/data/districts.json",
+        "features": 729,
+        "unit": "县 / 邮区索引",
+        "desc": "729 个县或邮区，属性含所属单元代码(p)、官方县名(n)、主要城市中文名(zh)、英文名(en)、PIN 数(z)、三位号段数(s)、代表 PIN(rep)、中心坐标(lat/lon)与全部 PIN 串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "it-postal-codes",
+    "entry": "/maps/it-postal-codes/index.html",
+    "bbox": [6.5, 35.3, 18.7, 47.2],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——20 个大区多边形复用站内 ita-regions 的 GADM 4.1 边界；邮编来自 GeoNames IT（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames IT（download.geonames.org/export/zip/IT.zip，CC BY 4.0，2027 年 1 月快照）：18,415 条记录 / 4,736 个 5 位 CAP（Codice di avviamento postale）/ 20 大区 / 107 省 / 93 个两位号段，100% 带坐标。前两位大致对应投递省或省群，与车牌省代码（RM/MI/TO）不是同一体系；2 个跨大区 CAP 按名录多数归属。大区边界复用站内 ita-regions 的 GADM 4.1 行政边界。着色为 ISTAT 四大宏观区（北部/中部/南部/岛屿）。构建脚本 scripts/build_it_postal_map.py；与速查页 /learn/it-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/it-postal-codes/data/areas.geojson",
+        "features": 20,
+        "unit": "大区多边形",
+        "desc": "20 个大区（GADM 4.1 WGS84 边界），属性含 code、中文名/英文名、ISTAT 宏观分组、首府、CAP 数(n)、省数(places)、两位号段数(areas)、两位号段分布(seg2)、代表 CAP(center)、CAP 串(zips)"
+      },
+      {
+        "file": "maps/it-postal-codes/data/districts.json",
+        "features": 107,
+        "unit": "省份索引",
+        "desc": "107 个省，属性含所属大区代码(p)、本地省名(n)、中文名(zh)、英文名(en)、CAP 数(z)、两位号段数(s)、代表 CAP(rep)、中心坐标(lat/lon)与全部 CAP 串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "pt-postal-codes",
+    "entry": "/maps/pt-postal-codes/index.html",
+    "bbox": [-31.6, 32.2, -6.0, 42.5],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——20 个区多边形复用站内 prt-regions 的 GADM 4.1 边界（含亚速尔与马德拉）；邮编来自 GeoNames PT（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 5° 经纬网格",
+    "source": "GeoNames PT（download.geonames.org/export/zip/PT.zip，CC BY 4.0，2027 年 1 月快照）：206,942 条记录 / 197,772 个 7 位 Código postal（NNNN-NNN，精确到街道或门牌组）/ 20 区 / 308 市镇 / 79 个两位号段，100% 带坐标。0 个完整邮编跨区，连字符可在搜索时省略；马德拉用 90–94、亚速尔用 95–99。区边界复用站内 prt-regions 的 GADM 4.1 行政边界。着色为四大地理分组（北部/中部/南部与里斯本/岛屿）。构建脚本 scripts/build_pt_postal_map.py；与速查页 /learn/pt-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/pt-postal-codes/data/areas.geojson",
+        "features": 20,
+        "unit": "区多边形",
+        "desc": "20 个区（含亚速尔与马德拉，GADM 4.1 WGS84 边界），属性含 code、中文名/英文名、地理分组、首府、邮编数(n)、市镇数(places)、两位号段数(areas)、两位号段分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/pt-postal-codes/data/districts.json",
+        "features": 308,
+        "unit": "市镇索引",
+        "desc": "308 个市镇（concelho），属性含所属区代码(p)、葡文名(n)、主要城市中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "mx-postal-codes",
+    "entry": "/maps/mx-postal-codes/index.html",
+    "bbox": [-118.5, 14.4, -86.6, 32.8],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——32 个州多边形复用站内 mex-regions 的 GADM 4.1 边界；邮编来自 GeoNames MX（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 5° 经纬网格",
+    "source": "GeoNames MX（download.geonames.org/export/zip/MX.zip，CC BY 4.0，2027 年 1 月快照）：144,655 条记录 / 32,448 个 5 位 Código postal / 32 州 / 2,457 个「州+市镇代码」索引 / 96 个两位号段，100% 带坐标。前两位按州连续分配、互不重叠，0 个跨州邮编，但号段数字不等于 INE 州号（墨西哥城占 01–16，INE 州号 09；阿瓜斯卡连特斯 INE 01，邮编用 20）。州边界复用站内 mex-regions 的 GADM 4.1 行政边界。着色为四大地理分组（北部与西北/中部高原/南部/东南与尤卡坦）。构建脚本 scripts/build_mx_postal_map.py；与速查页 /learn/mx-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/mx-postal-codes/data/areas.geojson",
+        "features": 32,
+        "unit": "州多边形",
+        "desc": "32 个州（GADM 4.1 WGS84 边界），属性含 code、中文名/英文名、地理分组、首府、邮编数(n)、市镇数(places)、两位号段数(areas)、两位号段分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/mx-postal-codes/data/districts.json",
+        "features": 2457,
+        "unit": "市镇索引",
+        "desc": "2,457 条「州 + 市镇代码」组合，属性含所属州代码(p)、西文市镇名(n)、主要城市中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "ch-postal-codes",
+    "entry": "/maps/ch-postal-codes/index.html",
+    "bbox": [5.9, 45.75, 10.55, 47.85],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——26 个州多边形复用站内 che-regions 的 GADM 4.1 边界；邮编来自 GeoNames CH（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 1° 经纬网格",
+    "source": "GeoNames CH（download.geonames.org/export/zip/CH.zip，CC BY 4.0，2027 年 1 月快照）：4,526 条记录 / 3,358 个 4 位 PLZ（Postleitzahl / Code postal）/ 26 州 / 149 区 / 83 个两位号段，100% 带坐标。83 个号段仅 36 个纯属一州，19 个 PLZ 跨州服务，按名录多数归属。州边界复用站内 che-regions 的 GADM 4.1 行政边界。着色为四大语言区（德语区/法语区/意大利语区/多语区，伯尔尼、弗里堡、瓦莱为双语州，格劳宾登为三语州）。构建脚本 scripts/build_ch_postal_map.py；与速查页 /learn/ch-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/ch-postal-codes/data/areas.geojson",
+        "features": 26,
+        "unit": "州多边形",
+        "desc": "26 个州（GADM 4.1 WGS84 边界），属性含 code、中文名/英文名、语言分组、首府、PLZ 数(n)、区数(places)、两位号段数(areas)、两位号段分布(seg2)、代表 PLZ(center)、PLZ 串(zips)"
+      },
+      {
+        "file": "maps/ch-postal-codes/data/districts.json",
+        "features": 149,
+        "unit": "区索引",
+        "desc": "149 个区（District / Bezirk），属性含所属州代码(p)、本地区名(n)、主要城市中文名(zh)、英文名(en)、PLZ 数(z)、两位号段数(s)、代表 PLZ(rep)、中心坐标(lat/lon)与全部 PLZ 串(codes)"
+      }
+    ]
+  },
+  {
+    "slug": "fi-postal-codes",
+    "entry": "/maps/fi-postal-codes/index.html",
+    "bbox": [20.5, 59.7, 31.6, 70.1],
+    "crs": "WGS84 / EPSG:4326（与天地图底图同源，无偏移）——18 个现代 Maakunta 区多边形由站内 fin-regions 的 21 个区面合并而成；邮编来自 GeoNames FI（2027-01 快照）",
+    "basemap": "天地图：卫星影像 img_w / 矢量路网 vec_w / 深色无底图；可叠加 2° 经纬网格",
+    "source": "GeoNames FI（download.geonames.org/export/zip/FI.zip，CC BY 4.0，2027 年 1 月快照）：3,576 条记录 / 3,576 个 5 位 postinumero / 18 区 / 67 市镇 / 99 个两位号段，100% 带坐标。前两位纯属一个区、0 个跨区邮编，赫尔辛基首都区用 00 开头；站内 fin-regions 的 21 个 Maakunta 面按旧省切分，本图合并 Päijänne Tavastia 三块并将 Eastern Uusimaa 并入 Uusimaa，得 18 个现代区。着色为四大地理分组（南部/西部/中部与东部/北部）。构建脚本 scripts/build_fi_postal_map.py；与速查页 /learn/fi-postal-codes 双向互链。",
+    "updated": "2027-01-02",
+    "data": [
+      {
+        "file": "maps/fi-postal-codes/data/areas.geojson",
+        "features": 18,
+        "unit": "现代区（Maakunta）多边形",
+        "desc": "18 个现代区（由站内 21 个区面合并，WGS84），属性含 code、中文名/英文名、地理分组、邮编数(n)、市镇数(places)、两位号段数(areas)、两位号段分布(seg2)、代表邮编(center)、邮编串(zips)"
+      },
+      {
+        "file": "maps/fi-postal-codes/data/districts.json",
+        "features": 67,
+        "unit": "市镇索引",
+        "desc": "67 个市镇，属性含所属区代码(p)、本地市镇名(n)、主要城市中文名(zh)、英文名(en)、邮编数(z)、两位号段数(s)、代表邮编(rep)、中心坐标(lat/lon)与全部邮编串(codes)"
+      }
+    ]
+  },
+  {
     "slug": "china-visa-free",
     "entry": "/maps/china-visa-free/index.html",
     "bbox": [-180.0, -60.0, 180.0, 83.0],
